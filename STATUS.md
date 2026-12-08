@@ -1,11 +1,18 @@
 # Freshness status
 
-_Generated 2026-12-08 07:44 UTC by `scripts/okv.py check` (GitHub Actions, weekly). Metadata only - nothing is downloaded._
+_Generated 2026-12-08 08:15 UTC by `scripts/okv.py check` (GitHub Actions, weekly). Metadata only - nothing is downloaded._
 
-- Entries checked live: **159** resolved, **0** errors, **16** manual (app-managed or no machine-readable listing).
-- Entries with a snapshot newer than the one recorded in `catalog.yaml`: **0**
+- Entries checked live: **167** resolved, **0** errors, **16** manual (app-managed or no machine-readable listing).
+- Entries with a snapshot newer than the one recorded in `catalog.yaml`: **2**
 
 Age = days since the newest published snapshot. *behind cadence* = no new snapshot for more than 1.5x the stated cadence: the recipe is failing or the content is effectively static. Either way, keep the copy you have - nothing newer exists.
+
+## New snapshots since the catalog was last verified
+
+| id | catalog had | now published | date | size |
+|---|---|---|---|---|
+| `wikidata-json` | file dated 2026-12-02 | 2026-12-08 | 2026-12-08 | 104.3 GB |
+| `beready-uk` | 2026-11 | 2026-11a | 2026-11-27 | 165.7 MB |
 
 ## Encyclopedias & reference
 
@@ -40,8 +47,10 @@ Age = days since the newest published snapshot. *behind cadence* = no new snapsh
 | `internet-encyclopedia-philosophy` | 2026-11 | 2026-11-24 | 14 | 123.7 MB | Quarterly | ok |
 | `enwiki-dump-articles` | 2026-12-03 | 2026-12-03 | 5 | 27.1 GB | Monthly | ok |
 | `mediawiki-content-current` | 2026-12-01 | 2026-12-01 | 7 | ? | Monthly | ok |
-| `wikidata-json` | 2026-12-02 | 2026-12-02 | 6 | 104.2 GB | Weekly | ok |
+| `wikidata-json` | 2026-12-08 | 2026-12-08 | 0 | 104.3 GB | Weekly | updated since catalog |
 | `wikidata-truthy-nt` | 2026-12-04 | 2026-12-04 | 4 | 43.8 GB | Weekly | ok |
+| `wikipedia-en-top-mini` | 2026-09 | 2026-09-18 | 81 | 296.7 MB | Quarterly | ok |
+| `wikivoyage-en-nopic` | 2026-09 | 2026-09-18 | 81 | 272.6 MB | Quarterly | ok |
 
 ## Dictionaries & language
 
@@ -80,6 +89,7 @@ Age = days since the newest published snapshot. *behind cadence* = no new snapsh
 | `osmand-maps` | monthly maps 2026-12-01 | 2026-12-01 | 7 | ? | Monthly | ok |
 | `noaa-enc` | 2026-12-08 | 2026-12-08 | 0 | 798.8 MB | Continuous | ok |
 | `faa-vfr-charts` | see page (catalog) | - | - | - | 56-day | manual |
+| `organic-maps-region-example` | map data 261206 | 2026-12-06 | 2 | 74.3 MB | About twice a month (Organic M | ok |
 
 ## Books & literature
 
@@ -129,11 +139,12 @@ Age = days since the newest published snapshot. *behind cadence* = no new snapsh
 | `wikimed-mdwiki` | 2025-11 | 2025-11-13 | 390 | 2.3 GB | Quarterly | behind cadence: no new snapshot in 390 d |
 | `medlineplus` | 2025-01 | 2025-01-04 | 703 | 1.9 GB | Quarterly | behind cadence: no new snapshot in 703 d |
 | `cdc-travel` | 2024-11 | 2024-11-14 | 754 | 178.3 MB | Quarterly | behind cadence: no new snapshot in 754 d |
-| `nhs-medicines` | 2025-12 | 2025-12-14 | 359 | 16.8 MB | Quarterly | behind cadence: no new snapshot in 359 d |
+| `nhs-medicines` | 2026-09b | 2026-09-18 | 81 | 15.7 MB | Quarterly | ok |
 | `military-medicine` | 2026-10 | 2026-10-31 | 38 | 65.0 MB | Quarterly | ok |
 | `librepathology` | 2026-11 | 2026-11-30 | 8 | 79.7 MB | Quarterly | ok |
 | `quickguides-medicine` | 2026-11 | 2026-11-30 | 8 | 527.4 MB | Quarterly | ok |
 | `zimgit-medicine` | 2024-08 | 2024-08-29 | 831 | 70.3 MB | Quarterly | behind cadence: no new snapshot in 831 d |
+| `wikipedia-en-medicine-mini` | 2026-10 | 2026-10-12 | 57 | 174.1 MB | Quarterly | ok |
 
 ## Practical, survival & repair
 
@@ -147,7 +158,7 @@ Age = days since the newest published snapshot. *behind cadence* = no new snapsh
 | `zimgit-knots` | 2024-08 | 2024-08-29 | 831 | 28.3 MB | Quarterly | behind cadence: no new snapshot in 831 d |
 | `usda-2015` | 2025-04 | 2025-04-11 | 606 | 19.9 MB | Quarterly | behind cadence: no new snapshot in 606 d |
 | `ready-gov` | 2026-10 | 2026-10-15 | 54 | 2.0 GB | Quarterly | ok |
-| `beready-uk` | 2026-11 | 2026-11-25 | 13 | 165.7 MB | Quarterly | ok |
+| `beready-uk` | 2026-11a | 2026-11-27 | 11 | 165.7 MB | Quarterly | NEWER than catalog |
 | `armypubs` | 2024-12 | 2024-12-06 | 732 | 8.3 GB | Quarterly | behind cadence: no new snapshot in 732 d |
 | `survivorlibrary` | 2026-09 | 2026-09-18 | 81 | 220.1 GB | Quarterly | ok |
 | `cd3wd` | 2026-11 | 2026-11-07 | 31 | 572.5 MB | Quarterly | ok |
@@ -160,6 +171,8 @@ Age = days since the newest published snapshot. *behind cadence* = no new snapsh
 | `lrnselfreliance` | 2026-09 | 2026-09-29 | 70 | 4.0 GB | Quarterly | ok |
 | `based-cooking` | 2026-11 | 2026-11-09 | 29 | 23.1 MB | Quarterly | ok |
 | `publicdomainrecipes` | 2026-11 | 2026-11-02 | 36 | 16.8 MB | Quarterly | ok |
+| `scoutwiki-en` | 2026-10 | 2026-10-02 | 67 | 25.2 MB | Quarterly | ok |
+| `restarters` | 2026-10 | 2026-10-22 | 47 | 16.8 MB | Quarterly | ok |
 
 ## Q&A, programming & sysadmin
 
@@ -215,6 +228,8 @@ Age = days since the newest published snapshot. *behind cadence* = no new snapsh
 | `kiwix-tools` | kiwix-tools_linux-x86_64-3.8.2.tar.gz | 2026-03-02 | 281 | 21.7 MB | A few releases per year | ok |
 | `kiwix-apps` | 4.0.1 | 2026-11-18 | 20 | ? | A few releases per year | ok |
 | `pmtiles-cli` | v1.31.2 | 2026-07-22 | 139 | ? | Several releases per year | ok |
+| `kiwix-android-apk` | 2026-11-18 | 2026-11-18 | 20 | 98.7 MB | A few releases per year | ok |
+| `organic-maps-apk` | 2026-12-02 | 2026-12-02 | 6 | 66.1 MB | About monthly app releases | ok |
 
 ## Offline AI (optional)
 

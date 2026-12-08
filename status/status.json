@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-08T07:44:15+00:00",
+ "checked_at": "2026-12-08T08:15:00+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -876,13 +876,13 @@
    "refresh": "Every few months at most; this is a data-science asset, not a reader",
    "catalog_snapshot": "file dated 2026-12-02",
    "verified_on": "2026-12-07",
-   "latest": "2026-12-02",
-   "date": "2026-12-02",
-   "size": 104191333713,
+   "latest": "2026-12-08",
+   "date": "2026-12-08",
+   "size": 104284183510,
    "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.bz2",
    "status": "ok",
-   "age_days": 6,
-   "flag": ""
+   "age_days": 0,
+   "flag": "updated since catalog"
   },
   {
    "id": "wikidata-truthy-nt",
@@ -1908,19 +1908,20 @@
    "category": "medical",
    "cadence": "Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months",
    "refresh": "Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync",
-   "catalog_snapshot": "2025-12",
+   "catalog_snapshot": "2026-09b",
    "verified_on": "2026-12-07",
-   "latest": "2025-12",
-   "date": "2025-12-14",
-   "size": 16777216,
-   "url": "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2025-12.zim",
-   "checksum_url": "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2025-12.zim.sha256",
-   "meta4": "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2025-12.zim.meta4",
+   "latest": "2026-09b",
+   "date": "2026-09-18",
+   "size": 15728640,
+   "url": "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim",
+   "checksum_url": "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim.meta4",
    "history": [
-    "2025-12"
+    "2025-12",
+    "2026-09b"
    ],
    "status": "ok",
-   "age_days": 359,
+   "age_days": 81,
    "flag": ""
   },
   {
@@ -2149,18 +2150,19 @@
    "refresh": "Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync",
    "catalog_snapshot": "2026-11",
    "verified_on": "2026-12-07",
-   "latest": "2026-11",
-   "date": "2026-11-25",
+   "latest": "2026-11a",
+   "date": "2026-11-27",
    "size": 165675008,
-   "url": "https://download.kiwix.org/zim/zimit/beready.campaign.gov.uk_en_all_2026-11.zim",
-   "checksum_url": "https://download.kiwix.org/zim/zimit/beready.campaign.gov.uk_en_all_2026-11.zim.sha256",
-   "meta4": "https://download.kiwix.org/zim/zimit/beready.campaign.gov.uk_en_all_2026-11.zim.meta4",
+   "url": "https://download.kiwix.org/zim/zimit/beready.campaign.gov.uk_en_all_2026-11a.zim",
+   "checksum_url": "https://download.kiwix.org/zim/zimit/beready.campaign.gov.uk_en_all_2026-11a.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/zimit/beready.campaign.gov.uk_en_all_2026-11a.zim.meta4",
    "history": [
-    "2026-11"
+    "2026-11",
+    "2026-11a"
    ],
    "status": "ok",
-   "age_days": 13,
-   "flag": ""
+   "age_days": 11,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "armypubs",
@@ -3137,6 +3139,7 @@
    "checksum_url": "https://download.kiwix.org/zim/zimit/docs.python.org_en_all_2026-11.zim.sha256",
    "meta4": "https://download.kiwix.org/zim/zimit/docs.python.org_en_all_2026-11.zim.meta4",
    "history": [
+    "2026-08a",
     "2026-11"
    ],
    "status": "ok",
@@ -3491,6 +3494,164 @@
    "url": "https://github.com/protomaps/go-pmtiles/releases/tag/v1.31.2",
    "status": "ok",
    "age_days": 139,
+   "flag": ""
+  },
+  {
+   "id": "wikipedia-en-top-mini",
+   "name": "Wikipedia English - top ~50k articles, intro + infobox only (mini)",
+   "category": "reference",
+   "cadence": "Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months",
+   "refresh": "Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync",
+   "catalog_snapshot": "2026-09",
+   "verified_on": "2026-12-07",
+   "latest": "2026-09",
+   "date": "2026-09-18",
+   "size": 296747008,
+   "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-09.zim",
+   "checksum_url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-09.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-09.zim.meta4",
+   "history": [
+    "2026-06",
+    "2026-09"
+   ],
+   "status": "ok",
+   "age_days": 81,
+   "flag": ""
+  },
+  {
+   "id": "wikipedia-en-medicine-mini",
+   "name": "Wikipedia English - Medicine subset (WikiProject Medicine), intro + infobox only (mini)",
+   "category": "medical",
+   "cadence": "Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months",
+   "refresh": "Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync",
+   "catalog_snapshot": "2026-10",
+   "verified_on": "2026-12-07",
+   "latest": "2026-10",
+   "date": "2026-10-12",
+   "size": 174063616,
+   "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_mini_2026-10.zim",
+   "checksum_url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_mini_2026-10.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_mini_2026-10.zim.meta4",
+   "history": [
+    "2026-04",
+    "2026-10"
+   ],
+   "status": "ok",
+   "age_days": 57,
+   "flag": ""
+  },
+  {
+   "id": "wikivoyage-en-nopic",
+   "name": "Wikivoyage English (travel guide), no images",
+   "category": "reference",
+   "cadence": "Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months",
+   "refresh": "Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync",
+   "catalog_snapshot": "2026-09",
+   "verified_on": "2026-12-07",
+   "latest": "2026-09",
+   "date": "2026-09-18",
+   "size": 272629760,
+   "url": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_nopic_2026-09.zim",
+   "checksum_url": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_nopic_2026-09.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_nopic_2026-09.zim.meta4",
+   "history": [
+    "2026-06",
+    "2026-09"
+   ],
+   "status": "ok",
+   "age_days": 81,
+   "flag": ""
+  },
+  {
+   "id": "scoutwiki-en",
+   "name": "ScoutWiki English (scouting, camping & outdoor skills)",
+   "category": "survival",
+   "cadence": "Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months",
+   "refresh": "Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync",
+   "catalog_snapshot": "2026-10",
+   "verified_on": "2026-12-07",
+   "latest": "2026-10",
+   "date": "2026-10-02",
+   "size": 25165824,
+   "url": "https://download.kiwix.org/zim/other/scoutwiki.org_en_all_maxi_2026-10.zim",
+   "checksum_url": "https://download.kiwix.org/zim/other/scoutwiki.org_en_all_maxi_2026-10.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/other/scoutwiki.org_en_all_maxi_2026-10.zim.meta4",
+   "history": [
+    "2026-10"
+   ],
+   "status": "ok",
+   "age_days": 67,
+   "flag": ""
+  },
+  {
+   "id": "restarters",
+   "name": "Restarters repair wiki (community electronics repair)",
+   "category": "survival",
+   "cadence": "Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months",
+   "refresh": "Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync",
+   "catalog_snapshot": "2026-10",
+   "verified_on": "2026-12-07",
+   "latest": "2026-10",
+   "date": "2026-10-22",
+   "size": 16777216,
+   "url": "https://download.kiwix.org/zim/other/restarters_en_all_maxi_2026-10.zim",
+   "checksum_url": "https://download.kiwix.org/zim/other/restarters_en_all_maxi_2026-10.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/other/restarters_en_all_maxi_2026-10.zim.meta4",
+   "history": [
+    "2026-04",
+    "2026-10"
+   ],
+   "status": "ok",
+   "age_days": 47,
+   "flag": ""
+  },
+  {
+   "id": "kiwix-android-apk",
+   "name": "Kiwix for Android APK - universal (reads every ZIM on a phone/tablet)",
+   "category": "software",
+   "cadence": "A few releases per year",
+   "refresh": "Before going offline. The URL is pinned to 4.0.1; a newer APK appears in the same directory (the checker reports its Last-Modified).",
+   "catalog_snapshot": "4.0.1",
+   "verified_on": "2026-12-07",
+   "latest": "2026-11-18",
+   "date": "2026-11-18",
+   "size": 98735146,
+   "url": "https://download.kiwix.org/release/kiwix-android/org.kiwix.kiwixmobile.standalone-4.0.1.apk",
+   "checksum_url": "https://download.kiwix.org/release/kiwix-android/org.kiwix.kiwixmobile.standalone-4.0.1.apk.md5",
+   "status": "ok",
+   "age_days": 20,
+   "flag": ""
+  },
+  {
+   "id": "organic-maps-apk",
+   "name": "Organic Maps Android APK (offline maps, search, routing)",
+   "category": "software",
+   "cadence": "About monthly app releases; map data about twice a month",
+   "refresh": "Before going offline",
+   "catalog_snapshot": "2026.12.02-5-android",
+   "verified_on": "2026-12-07",
+   "latest": "2026-12-02",
+   "date": "2026-12-02",
+   "size": 66071726,
+   "url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk",
+   "status": "ok",
+   "age_days": 6,
+   "flag": ""
+  },
+  {
+   "id": "organic-maps-region-example",
+   "name": "Organic Maps region map - Sacramento, California (EXAMPLE - swap in your own region)",
+   "category": "maps",
+   "cadence": "About twice a month (Organic Maps data releases)",
+   "refresh": "Before going offline; copy the .mwm into the phone's Organic Maps folder or just download it in the app",
+   "catalog_snapshot": "map data version 261206 (file dated 2026-12-07)",
+   "verified_on": "2026-12-07",
+   "latest": "map data 261206",
+   "date": "2026-12-06",
+   "size": 74306094,
+   "url": "https://omaps.webfreak.org/maps/261206/US_California_Sacramento_Sacramento.mwm",
+   "status": "ok",
+   "age_days": 2,
    "flag": ""
   }
  ]
