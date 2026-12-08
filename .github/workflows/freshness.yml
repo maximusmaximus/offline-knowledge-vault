@@ -1,0 +1,43 @@
+name: Freshness check
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"   # Mondays 14:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["catalog.yaml", "scripts/okv.py", ".github/workflows/freshness.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: freshness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Validate catalog + regenerate views
+        run: |
+          python3 scripts/okv.py list > /dev/null
+          python3 scripts/okv.py catalog-md
+          python3 scripts/okv.py kits-md
+          for t in 64 256 1000 4000; do python3 scripts/okv.py plan --tier $t | tail -3; done
+      - name: Check every publisher (metadata only)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/okv.py check --status-md STATUS.md --json status/status.json
+      - name: Commit report
+        run: |
+          git config user.name "okv-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add STATUS.md status/status.json CATALOG.md KITS.md
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Freshness report $(date -u +%F)" && git push; fi

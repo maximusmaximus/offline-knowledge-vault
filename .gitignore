@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/vault/
+*.zim
+*.pbf
+*.pmtiles
+.okv-state.json

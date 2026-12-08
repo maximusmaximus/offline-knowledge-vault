@@ -1,0 +1,3783 @@
+schema_version: 1
+generated_from_live_research_on: '2026-12-07'
+notes:
+- size_gb is as listed by the publisher on verified_on (Kiwix/Apache listings use binary units, so 'G' ~ GiB).
+- snapshot_seen is the newest snapshot visible on verified_on. Run `python3 scripts/okv.py check` for live values.
+- tiers lists the storage kits (GB) that include the item; see README.md.
+- Anything marked 'unverified' could not be confirmed from the publisher's own page on verified_on.
+entries:
+- id: wikipedia-en-maxi
+  name: Wikipedia English - full, with images (maxi)
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-08.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_all_maxi
+  snapshot_seen: 2026-08
+  size_gb: 119.0
+  previous_snapshots_seen:
+  - 2026-02
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+  notes: The flagship offline Wikipedia. ~7M articles with thumbnails, full-text search index built in.
+- id: wikipedia-en-nopic
+  name: Wikipedia English - full text, no images (nopic)
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_nopic_2026-06.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_all_nopic
+  snapshot_seen: 2026-06
+  size_gb: 49.0
+  previous_snapshots_seen:
+  - 2026-03
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+  notes: All articles, no pictures. Good on mid-size drives if you skip maxi.
+- id: wikipedia-en-mini
+  name: Wikipedia English - intro + infobox only (mini)
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_mini_2026-09.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_all_mini
+  snapshot_seen: 2026-09
+  size_gb: 13.0
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 64
+  verified_on: '2026-12-07'
+  notes: Lead section of every article. Best value for phones / 64 GB kits.
+- id: wikipedia-en-top1m-nopic
+  name: Wikipedia English - top 1M articles, no images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_top1m_nopic_2026-11.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_top1m_nopic
+  snapshot_seen: 2026-11
+  size_gb: 22.0
+  previous_snapshots_seen:
+  - 2026-04
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-top-maxi
+  name: Wikipedia English - top ~50k articles with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_maxi_2026-09.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_top_maxi
+  snapshot_seen: 2026-09
+  size_gb: 6.5
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-100
+  name: Wikipedia English - 100 most important articles (demo/test)
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_100_2026-08.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_100
+  snapshot_seen: 2026-08
+  size_gb: 0.311
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-medicine-maxi
+  name: Wikipedia English - Medicine subset (WikiProject Medicine), with images
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_medicine_maxi
+  snapshot_seen: 2026-10
+  size_gb: 1.7
+  previous_snapshots_seen:
+  - 2026-04
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: wikipedia-en-history-maxi
+  name: Wikipedia English - history subset, with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_history_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_history_maxi
+  snapshot_seen: 2026-10
+  size_gb: 1.9
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-geography-maxi
+  name: Wikipedia English - geography subset, with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_geography_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_geography_maxi
+  snapshot_seen: 2026-10
+  size_gb: 1.1
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-physics-maxi
+  name: Wikipedia English - physics subset, with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_physics_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_physics_maxi
+  snapshot_seen: 2026-10
+  size_gb: 0.85
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-chemistry-maxi
+  name: Wikipedia English - chemistry subset, with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_chemistry_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_chemistry_maxi
+  snapshot_seen: 2026-10
+  size_gb: 0.357
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-mathematics-maxi
+  name: Wikipedia English - mathematics subset, with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_mathematics_maxi_2026-09.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_mathematics_maxi
+  snapshot_seen: 2026-09
+  size_gb: 0.928
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-computer-maxi
+  name: Wikipedia English - computer subset, with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_computer_maxi_2026-09.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_computer_maxi
+  snapshot_seen: 2026-09
+  size_gb: 0.848
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-molcell-maxi
+  name: Wikipedia English - molcell subset, with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_molcell_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_molcell_maxi
+  snapshot_seen: 2026-10
+  size_gb: 0.679
+  previous_snapshots_seen:
+  - 2026-04
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-climate-change-maxi
+  name: Wikipedia English - climate-change subset, with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_climate-change_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_climate-change_maxi
+  snapshot_seen: 2026-10
+  size_gb: 0.178
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-astronomy-maxi
+  name: Wikipedia English - astronomy subset, with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_astronomy_maxi_2026-11.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_astronomy_maxi
+  snapshot_seen: 2026-11
+  size_gb: 1.2
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-sociology-maxi
+  name: Wikipedia English - sociology subset, with images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_sociology_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_sociology_maxi
+  snapshot_seen: 2026-10
+  size_gb: 0.457
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: wikipedia-en-knots
+  name: Wikipedia English - knots subset
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_knots_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_knots_maxi
+  snapshot_seen: 2026-10
+  size_gb: 0.013
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: wikipedia-es-nopic
+  name: Wikipedia Spanish - full text, no images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_es_all_nopic_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_es_all_nopic
+  snapshot_seen: 2026-10
+  size_gb: 12.0
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+  notes: Swap in your own languages; every Wikipedia language has a ZIM in the same directory.
+- id: wikipedia-fr-nopic
+  name: Wikipedia French - full text, no images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_nopic_2026-05.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_fr_all_nopic
+  snapshot_seen: 2026-05
+  size_gb: 12.0
+  previous_snapshots_seen:
+  - 2026-02
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+  notes: Swap in your own languages; every Wikipedia language has a ZIM in the same directory.
+- id: wikipedia-de-nopic
+  name: Wikipedia German - full text, no images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_de_all_nopic_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_de_all_nopic
+  snapshot_seen: 2026-10
+  size_gb: 17.0
+  previous_snapshots_seen:
+  - 2026-01
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+  notes: Swap in your own languages; every Wikipedia language has a ZIM in the same directory.
+- id: wikipedia-pt-nopic
+  name: Wikipedia Portuguese - full text, no images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_pt_all_nopic_2026-05.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_pt_all_nopic
+  snapshot_seen: 2026-05
+  size_gb: 6.6
+  previous_snapshots_seen:
+  - 2026-02
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+  notes: Swap in your own languages; every Wikipedia language has a ZIM in the same directory.
+- id: wikipedia-ru-nopic
+  name: Wikipedia Russian - full text, no images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_ru_all_nopic_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_ru_all_nopic
+  snapshot_seen: 2026-10
+  size_gb: 17.0
+  previous_snapshots_seen:
+  - 2026-01
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+  notes: Swap in your own languages; every Wikipedia language has a ZIM in the same directory.
+- id: wikipedia-zh-nopic
+  name: Wikipedia Chinese - full text, no images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_zh_all_nopic_2026-07.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_zh_all_nopic
+  snapshot_seen: 2026-07
+  size_gb: 14.0
+  previous_snapshots_seen:
+  - 2026-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+  notes: Swap in your own languages; every Wikipedia language has a ZIM in the same directory.
+- id: wikipedia-ar-nopic
+  name: Wikipedia Arabic - full text, no images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_ar_all_nopic_2026-08.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_ar_all_nopic
+  snapshot_seen: 2026-08
+  size_gb: 8.4
+  previous_snapshots_seen:
+  - 2026-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+  notes: Swap in your own languages; every Wikipedia language has a ZIM in the same directory.
+- id: wiktionary-en
+  name: Wiktionary English (dictionary + thesaurus, all languages defined in English)
+  category: language
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-11.zim
+  check:
+    type: kiwix
+    dir: wiktionary
+    prefix: wiktionary_en_all_nopic
+  snapshot_seen: 2026-11
+  size_gb: 14.0
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: wiktionary-en-simple
+  name: Simple English Wiktionary
+  category: language
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wiktionary/wiktionary_en-simple_all_nopic_2026-10.zim
+  check:
+    type: kiwix
+    dir: wiktionary
+    prefix: wiktionary_en-simple_all_nopic
+  snapshot_seen: 2026-10
+  size_gb: 0.029
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: wikivoyage-en
+  name: Wikivoyage English (travel guide)
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_maxi_2026-09.zim
+  check:
+    type: kiwix
+    dir: wikivoyage
+    prefix: wikivoyage_en_all_maxi
+  snapshot_seen: 2026-09
+  size_gb: 1.0
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: wikibooks-en-nopic
+  name: Wikibooks English (open textbooks & manuals), no images
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_nopic_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikibooks
+    prefix: wikibooks_en_all_nopic
+  snapshot_seen: 2026-10
+  size_gb: 3.3
+  previous_snapshots_seen:
+  - 2026-04
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 64
+  verified_on: '2026-12-07'
+- id: wikibooks-en-maxi
+  name: Wikibooks English, with images
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikibooks
+    prefix: wikibooks_en_all_maxi
+  snapshot_seen: 2026-10
+  size_gb: 4.4
+  previous_snapshots_seen:
+  - 2026-04
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: wikiquote-en
+  name: Wikiquote English
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikiquote/wikiquote_en_all_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikiquote
+    prefix: wikiquote_en_all_maxi
+  snapshot_seen: 2026-10
+  size_gb: 0.931
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: wikisource-en
+  name: Wikisource English (public-domain source texts), no images
+  category: books
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikisource/wikisource_en_all_nopic_2026-09.zim
+  check:
+    type: kiwix
+    dir: wikisource
+    prefix: wikisource_en_all_nopic
+  snapshot_seen: 2026-09
+  size_gb: 3.6
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: wikiversity-en
+  name: Wikiversity English (learning resources)
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikiversity/wikiversity_en_all_maxi_2026-11.zim
+  check:
+    type: kiwix
+    dir: wikiversity
+    prefix: wikiversity_en_all_maxi
+  snapshot_seen: 2026-11
+  size_gb: 2.0
+  previous_snapshots_seen:
+  - 2026-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: wikispecies
+  name: Wikispecies (taxonomy of life), no images
+  category: science
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/wikispecies_en_all_nopic_2026-10.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: wikispecies_en_all_nopic
+  snapshot_seen: 2026-10
+  size_gb: 1.6
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: world-factbook
+  name: CIA World Factbook - final edition (discontinued 4 Feb 2026)
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/theworldfactbook_en_all_2026-02.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: theworldfactbook_en_all
+  snapshot_seen: 2026-02
+  size_gb: 0.379
+  previous_snapshots_seen: []
+  cadence: FROZEN. The CIA discontinued The World Factbook on 2026-02-04; no further editions will be published.
+  refresh: Pull once and keep forever. No updates are coming.
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: US Government work - public domain
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+  notes: 'Verified: AP News 2026-02-04 and en.wikipedia ''The World Factbook''. Community successor: OpenFactBook (unverified data quality).'
+- id: vikidia-en
+  name: Vikidia English (encyclopedia for 8-13 year olds)
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/vikidia/vikidia_en_all_maxi_2026-09.zim
+  check:
+    type: kiwix
+    dir: vikidia
+    prefix: vikidia_en_all_maxi
+  snapshot_seen: 2026-09
+  size_gb: 0.072
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Vikidia)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: internet-encyclopedia-philosophy
+  name: Internet Encyclopedia of Philosophy
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/internet-encyclopedia-philosophy_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: internet-encyclopedia-philosophy_en_all
+  snapshot_seen: 2026-11
+  size_gb: 0.115
+  previous_snapshots_seen:
+  - 2026-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Copyright IEP - free to read; see site (unverified reuse terms)
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: openstreetmap-wiki
+  name: OpenStreetMap Wiki (mapping/tagging docs)
+  category: maps
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/openstreetmap-wiki_en_all_nopic_2026-10.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: openstreetmap-wiki_en_all_nopic
+  snapshot_seen: 2026-10
+  size_gb: 0.497
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 2.0 (OSM wiki)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: enwiki-dump-articles
+  name: English Wikipedia raw XML dump (pages-articles-multistream, current revisions)
+  category: reference
+  publisher: Wikimedia Foundation
+  format: xml.bz2 (multistream, with index)
+  url: https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream.xml.bz2
+  check:
+    type: http
+    url: https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream.xml.bz2
+  snapshot_seen: 2026-12-01 run (file dated 2026-12-03)
+  size_gb: 27.13
+  cadence: Monthly run starting the 1st (full history). Wikitech also documents a 2nd 'current-only' run on the 20th, but the enwiki index on 2026-12-07 shows only YYYYMM01 run directories for Jun-Dec 2026.
+  refresh: Only if you need wikitext for processing/reindexing; Kiwix ZIM is the practical offline reader. Pull ~10 days after the 1st when the run is marked done.
+  checksum: sha1sums / md5sums files in each run dir (enwiki-YYYYMMDD-sha1sums.txt)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 4000
+  cadence_source: https://wikitech.wikimedia.org/wiki/Dumps/Current_Architecture
+  verified_on: '2026-12-07'
+- id: mediawiki-content-current
+  name: MediaWiki Content File Exports (new-style monthly dumps, current revisions, all wikis)
+  category: reference
+  publisher: Wikimedia Foundation
+  format: xml.bz2
+  url: https://dumps.wikimedia.org/other/mediawiki_content_current/
+  check:
+    type: dirlist
+    url: https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/
+    regex: href="(\d{4}-\d\d-\d\d)/"
+  snapshot_seen: '2026-11-01'
+  size_gb: null
+  cadence: Monthly; state as of 00:00 UTC on the 1st, published ~7 days later (SHA256SUMS appears when ready)
+  refresh: Pull after ~8th of the month if you need raw wikitext
+  checksum: SHA256SUMS per wiki/date
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  cadence_source: https://wikitech.wikimedia.org/wiki/MediaWiki_Content_File_Exports
+  verified_on: '2026-12-07'
+- id: wikidata-json
+  name: Wikidata full entity dump (JSON, bz2)
+  category: reference
+  publisher: Wikimedia Foundation
+  format: json.bz2
+  url: https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.bz2
+  check:
+    type: http
+    url: https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.bz2
+  snapshot_seen: file dated 2026-12-02
+  size_gb: 104.19
+  cadence: Weekly (entity dumps run once a week; dated dirs observed every 2-3 days in other/wikibase/wikidatawiki for different formats)
+  refresh: Every few months at most; this is a data-science asset, not a reader
+  checksum: md5/sha1 sums in dated dirs under /wikidatawiki/entities/YYYYMMDD/
+  license: CC0 1.0
+  tiers:
+  - 4000
+  cadence_source: https://wikitech.wikimedia.org/wiki/Dumps
+  verified_on: '2026-12-07'
+- id: wikidata-truthy-nt
+  name: Wikidata 'truthy' triples (N-Triples, bz2) - smaller graph
+  category: reference
+  publisher: Wikimedia Foundation
+  format: nt.bz2
+  url: https://dumps.wikimedia.org/wikidatawiki/entities/latest-truthy.nt.bz2
+  check:
+    type: http
+    url: https://dumps.wikimedia.org/wikidatawiki/entities/latest-truthy.nt.bz2
+  snapshot_seen: file dated 2026-12-04
+  size_gb: 43.81
+  cadence: Weekly
+  refresh: Optional
+  checksum: sums in dated dir
+  license: CC0 1.0
+  tiers: []
+  verified_on: '2026-12-07'
+- id: osm-planet-pbf
+  name: OpenStreetMap full planet (PBF)
+  category: maps
+  publisher: OpenStreetMap Foundation
+  format: osm.pbf
+  url: https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf
+  check:
+    type: dirlist
+    url: https://planet.openstreetmap.org/pbf/
+    regex: planet-(\d{6})\.osm\.pbf"
+    file_template: planet-{latest}.osm.pbf
+    checksum_suffix: .md5
+  snapshot_seen: planet-261130 (data as of Mon 2026-11-30, file modified 2026-12-03)
+  size_gb: 96.21
+  cadence: Weekly - 'Each week, a new and complete copy of all data in OpenStreetMap is made' (dated Monday, published a few days later). Minutely/hourly/daily diffs under /replication/.
+  refresh: Monthly is plenty for an archive; pull the newest weekly file in your final pre-offline sync. Prefer the .torrent.
+  checksum: md5 (<file>.md5) and torrent
+  license: 'ODbL 1.0 (attribution: (c) OpenStreetMap contributors)'
+  tiers:
+  - 4000
+  cadence_source: https://planet.openstreetmap.org/
+  verified_on: '2026-12-07'
+- id: geofabrik-north-america
+  name: Geofabrik OSM extract - North America (PBF)
+  category: maps
+  publisher: Geofabrik GmbH
+  format: osm.pbf (also .shp.zip/.gpkg.zip for many regions)
+  url: https://download.geofabrik.de/ (resolve via index-v1-nogeom.json id 'north-america')
+  check:
+    type: geofabrik
+    region: north-america
+  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  size_gb: 18.2
+  cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
+  refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
+  checksum: md5 sidecar (<file>.md5)
+  license: ODbL 1.0
+  tiers:
+  - 1000
+  - 4000
+  cadence_source: https://download.geofabrik.de/
+  verified_on: '2026-12-07'
+- id: geofabrik-us
+  name: Geofabrik OSM extract - United States (PBF)
+  category: maps
+  publisher: Geofabrik GmbH
+  format: osm.pbf (also .shp.zip/.gpkg.zip for many regions)
+  url: https://download.geofabrik.de/ (resolve via index-v1-nogeom.json id 'us')
+  check:
+    type: geofabrik
+    region: us
+  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  size_gb: 11.5
+  cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
+  refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
+  checksum: md5 sidecar (<file>.md5)
+  license: ODbL 1.0
+  tiers: []
+  cadence_source: https://download.geofabrik.de/
+  verified_on: '2026-12-07'
+- id: geofabrik-europe
+  name: Geofabrik OSM extract - Europe (PBF)
+  category: maps
+  publisher: Geofabrik GmbH
+  format: osm.pbf (also .shp.zip/.gpkg.zip for many regions)
+  url: https://download.geofabrik.de/ (resolve via index-v1-nogeom.json id 'europe')
+  check:
+    type: geofabrik
+    region: europe
+  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  size_gb: 33.2
+  cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
+  refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
+  checksum: md5 sidecar (<file>.md5)
+  license: ODbL 1.0
+  tiers: []
+  cadence_source: https://download.geofabrik.de/
+  verified_on: '2026-12-07'
+- id: geofabrik-asia
+  name: Geofabrik OSM extract - Asia (PBF)
+  category: maps
+  publisher: Geofabrik GmbH
+  format: osm.pbf (also .shp.zip/.gpkg.zip for many regions)
+  url: https://download.geofabrik.de/ (resolve via index-v1-nogeom.json id 'asia')
+  check:
+    type: geofabrik
+    region: asia
+  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  size_gb: 15.4
+  cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
+  refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
+  checksum: md5 sidecar (<file>.md5)
+  license: ODbL 1.0
+  tiers: []
+  cadence_source: https://download.geofabrik.de/
+  verified_on: '2026-12-07'
+- id: geofabrik-africa
+  name: Geofabrik OSM extract - Africa (PBF)
+  category: maps
+  publisher: Geofabrik GmbH
+  format: osm.pbf (also .shp.zip/.gpkg.zip for many regions)
+  url: https://download.geofabrik.de/ (resolve via index-v1-nogeom.json id 'africa')
+  check:
+    type: geofabrik
+    region: africa
+  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  size_gb: 7.4
+  cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
+  refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
+  checksum: md5 sidecar (<file>.md5)
+  license: ODbL 1.0
+  tiers: []
+  cadence_source: https://download.geofabrik.de/
+  verified_on: '2026-12-07'
+- id: geofabrik-south-america
+  name: Geofabrik OSM extract - South America (PBF)
+  category: maps
+  publisher: Geofabrik GmbH
+  format: osm.pbf (also .shp.zip/.gpkg.zip for many regions)
+  url: https://download.geofabrik.de/ (resolve via index-v1-nogeom.json id 'south-america')
+  check:
+    type: geofabrik
+    region: south-america
+  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  size_gb: 3.9
+  cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
+  refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
+  checksum: md5 sidecar (<file>.md5)
+  license: ODbL 1.0
+  tiers: []
+  cadence_source: https://download.geofabrik.de/
+  verified_on: '2026-12-07'
+- id: geofabrik-australia-oceania
+  name: Geofabrik OSM extract - Australia-Oceania (PBF)
+  category: maps
+  publisher: Geofabrik GmbH
+  format: osm.pbf (also .shp.zip/.gpkg.zip for many regions)
+  url: https://download.geofabrik.de/ (resolve via index-v1-nogeom.json id 'australia-oceania')
+  check:
+    type: geofabrik
+    region: australia-oceania
+  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  size_gb: 1.5
+  cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
+  refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
+  checksum: md5 sidecar (<file>.md5)
+  license: ODbL 1.0
+  tiers: []
+  cadence_source: https://download.geofabrik.de/
+  verified_on: '2026-12-07'
+- id: geofabrik-central-america
+  name: Geofabrik OSM extract - Central America (PBF)
+  category: maps
+  publisher: Geofabrik GmbH
+  format: osm.pbf (also .shp.zip/.gpkg.zip for many regions)
+  url: https://download.geofabrik.de/ (resolve via index-v1-nogeom.json id 'central-america')
+  check:
+    type: geofabrik
+    region: central-america
+  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  size_gb: 0.76
+  cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
+  refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
+  checksum: md5 sidecar (<file>.md5)
+  license: ODbL 1.0
+  tiers: []
+  cadence_source: https://download.geofabrik.de/
+  verified_on: '2026-12-07'
+- id: geofabrik-california
+  name: Geofabrik OSM extract - California (example US state) (PBF)
+  category: maps
+  publisher: Geofabrik GmbH
+  format: osm.pbf (also .shp.zip/.gpkg.zip for many regions)
+  url: https://download.geofabrik.de/ (resolve via index-v1-nogeom.json id 'us/california')
+  check:
+    type: geofabrik
+    region: us/california
+  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  size_gb: 1.2
+  cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
+  refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
+  checksum: md5 sidecar (<file>.md5)
+  license: ODbL 1.0
+  tiers:
+  - 64
+  cadence_source: https://download.geofabrik.de/
+  verified_on: '2026-12-07'
+- id: protomaps-planet
+  name: Protomaps basemap - whole planet vector tiles (PMTiles, z0-15)
+  category: maps
+  publisher: Protomaps
+  format: pmtiles
+  url: https://build.protomaps.com/YYYYMMDD.pmtiles
+  check:
+    type: protomaps
+  snapshot_seen: 20261207 (basemap v4.15.2)
+  size_gb: 140.22
+  cadence: Daily builds; bucket retains every build from the past week plus the latest build of each patch version
+  refresh: Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).
+  checksum: BLAKE3 (b3sum) and md5 published in https://build-metadata.protomaps.dev/builds.json
+  license: ODbL produced work (OSM attribution required); code BSD
+  tiers:
+  - 1000
+  - 4000
+  cadence_source: https://docs.protomaps.com/basemaps/downloads
+  verified_on: '2026-12-07'
+- id: protomaps-region-extract
+  name: Protomaps regional extract (your area, via pmtiles extract)
+  category: maps
+  publisher: Protomaps
+  format: pmtiles
+  url: pmtiles extract https://build.protomaps.com/<latest>.pmtiles region.pmtiles --bbox=...
+  check:
+    type: protomaps
+  snapshot_seen: '20261207'
+  size_gb: 5
+  size_note: Depends on bbox/maxzoom; 5 GB is a planning placeholder for a US state to z15 (unverified estimate)
+  cadence: Daily (source builds)
+  refresh: Every 3-6 months
+  checksum: none for extracts; verify source build
+  license: ODbL produced work
+  tiers:
+  - 64
+  - 256
+  verified_on: '2026-12-07'
+- id: mapterhorn-terrain
+  name: Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12)
+  category: maps
+  publisher: Mapterhorn
+  format: pmtiles
+  url: https://download.mapterhorn.com/planet.pmtiles
+  check:
+    type: http
+    url: https://download.mapterhorn.com/planet.pmtiles
+  snapshot_seen: Last-Modified 2026-09-11
+  size_gb: 355.58
+  cadence: Unverified (irregular; terrain changes slowly)
+  refresh: Once; elevation does not need refreshing
+  checksum: none published (record your own sha256)
+  license: Mixed open sources - see mapterhorn.com attribution (unverified summary)
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: natural-earth-vector
+  name: Natural Earth vector (all scales, all themes)
+  category: maps
+  publisher: Natural Earth / NACIS
+  format: zip (shp)
+  url: https://naciscdn.org/naturalearth/packages/natural_earth_vector.zip
+  check:
+    type: http
+    url: https://naciscdn.org/naturalearth/packages/natural_earth_vector.zip
+  snapshot_seen: v5.1.2 (2022-05-13)
+  size_gb: 0.59
+  cadence: Irregular; last release v5.1.2 in May 2022
+  refresh: Once; re-check yearly
+  checksum: none published
+  license: Public domain
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  cadence_source: https://github.com/nvkelso/natural-earth-vector/releases
+  verified_on: '2026-12-07'
+- id: natural-earth-quickstart
+  name: Natural Earth quick start kit (incl. raster shaded relief)
+  category: maps
+  publisher: Natural Earth / NACIS
+  format: zip
+  url: https://naciscdn.org/naturalearth/packages/Natural_Earth_quick_start.zip
+  check:
+    type: http
+    url: https://naciscdn.org/naturalearth/packages/Natural_Earth_quick_start.zip
+  snapshot_seen: '2022-05-13'
+  size_gb: 0.22
+  cadence: Irregular (tied to Natural Earth releases)
+  refresh: Once
+  checksum: none
+  license: Public domain
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: copernicus-dem-30
+  name: Copernicus DEM GLO-30 (30 m global elevation, COG GeoTIFF)
+  category: maps
+  publisher: ESA / Copernicus (AWS Open Data mirror)
+  format: Cloud-Optimized GeoTIFF tiles
+  url: s3://copernicus-dem-30m/ (https://copernicus-dem-30m.s3.amazonaws.com/)
+  check:
+    type: none
+  snapshot_seen: bucket listing 2026-12-07
+  size_gb: 1384
+  size_note: Sum of all 423,204 objects in the public AWS bucket on 2026-12-07 (includes auxiliary layers per tile); DEM rasters alone are smaller
+  cadence: Static releases (rare re-releases)
+  refresh: Once; download only your region's tiles
+  checksum: none centrally; record your own
+  license: Copernicus DEM licence (free use with attribution)
+  tiers: []
+  notes: 'For most users: download only the tiles for your area, or use Mapterhorn/OsmAnd contour lines instead.'
+  verified_on: '2026-12-07'
+- id: geonames
+  name: GeoNames gazetteer (allCountries + cities + alternate names)
+  category: maps
+  publisher: GeoNames
+  format: zip (tsv)
+  url: https://download.geonames.org/export/dump/allCountries.zip
+  check:
+    type: http
+    url: https://download.geonames.org/export/dump/allCountries.zip
+  snapshot_seen: 2026-12-08 03:48 (server time)
+  size_gb: 0.4
+  cadence: Daily (files regenerated daily; daily modification files provided)
+  refresh: Every 6-12 months
+  checksum: none
+  license: CC BY 4.0
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  cadence_source: https://download.geonames.org/export/dump/readme.txt
+  verified_on: '2026-12-07'
+- id: photon-planet
+  name: Photon geocoder planet database (ready-to-run search index for OSM)
+  category: maps
+  publisher: GraphHopper / komoot Photon
+  format: tar.bz2
+  url: https://download1.graphhopper.com/public/photon-db-planet-1.0-latest.tar.bz2
+  check:
+    type: http
+    url: https://download1.graphhopper.com/public/photon-db-planet-1.0-latest.tar.bz2
+  snapshot_seen: 2026-12-01 (1.x DB)
+  size_gb: 63.5
+  cadence: Recurring rebuilds (1.x DB 2026-12-01, master 2026-12-03); exact schedule not stated - unverified
+  refresh: Every 6 months, matching your Photon major version (1.3.0 latest release)
+  checksum: .md5 sidecar
+  license: ODbL (OSM data)
+  tiers:
+  - 4000
+  notes: Regional DB dumps exist per continent on the same page; supports EN/DE/FR + local names only.
+  verified_on: '2026-12-07'
+- id: osm-routing-osrm-valhalla-graphhopper
+  name: Offline routing engines (OSRM / Valhalla / GraphHopper) - build from a Geofabrik extract
+  category: maps
+  publisher: Project-OSRM / Valhalla / GraphHopper
+  format: software + self-built graph
+  url: https://github.com/Project-OSRM/osrm-backend
+  check:
+    type: github_release
+    repo: Project-OSRM/osrm-backend
+  snapshot_seen: OSRM v26.11.0, Valhalla 3.9.3, GraphHopper 11.1
+  size_gb: null
+  cadence: No prebuilt public routing graphs; rebuild whenever you refresh the PBF
+  refresh: With your PBF refresh
+  checksum: n/a
+  license: BSD-2 (OSRM), MIT (Valhalla), Apache-2.0 (GraphHopper)
+  tiers: []
+  notes: See docs/maps.md for commands.
+  verified_on: '2026-12-07'
+- id: organic-maps
+  name: Organic Maps app + offline regions (phone/desktop)
+  category: maps
+  publisher: Organic Maps
+  format: mwm (app-managed)
+  url: https://organicmaps.app/
+  check:
+    type: github_release
+    repo: organicmaps/organicmaps
+  snapshot_seen: app 2026.12.02 (OSM data as of 2026-11-10 per App Store notes for prior release)
+  size_gb: 2
+  size_note: Per region; planning placeholder
+  cadence: 'Map data refreshed about twice a month, bound to app releases (App Store listing: ''refreshed twice a month'')'
+  refresh: Update the app + 'Update All' maps right before going offline; monthly otherwise
+  checksum: app-managed
+  license: App Apache-2.0; data ODbL
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  cadence_source: https://apps.apple.com/us/app/organic-maps-offline-maps-gps/id1567437057
+  verified_on: '2026-12-07'
+- id: comaps
+  name: CoMaps app + offline regions (community fork of Organic Maps)
+  category: maps
+  publisher: CoMaps
+  format: mwm (app-managed)
+  url: https://www.comaps.app/
+  check:
+    type: none
+  snapshot_seen: app 2026.11.07
+  size_gb: null
+  cadence: Map updates roughly weekly, decoupled from app releases since May 2026
+  refresh: Right before going offline
+  checksum: app-managed
+  license: App Apache-2.0; data ODbL
+  tiers: []
+  cadence_source: https://www.comaps.app/support/how-often-are-the-maps-updated/
+  verified_on: '2026-12-07'
+- id: osmand-maps
+  name: OsmAnd app + offline maps (.obf), contour lines, Wikipedia/Wikivoyage plugins
+  category: maps
+  publisher: OsmAnd B.V.
+  format: obf (app-managed)
+  url: https://download.osmand.net/
+  check:
+    type: osmand
+  snapshot_seen: monthly maps dated 01.12.2026
+  size_gb: 1
+  size_note: California = several files; planning placeholder
+  cadence: Monthly; released usually between the 2nd and 5th, containing OSM data to the last day of the previous month. Live (hourly) updates for Pro/OSM mappers.
+  refresh: After the 5th of each month; final sync before going offline
+  checksum: app-managed (zip containers)
+  license: Data ODbL; app GPLv3 (free version limits downloads to one region since v5.5)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  cadence_source: https://osmand.net/docs/user/personal/maps-resources/
+  verified_on: '2026-12-07'
+- id: noaa-enc
+  name: NOAA Electronic Navigational Charts - all US ENCs (S-57)
+  category: maps
+  publisher: NOAA Office of Coast Survey
+  format: zip (S-57)
+  url: https://charts.noaa.gov/ENCs/All_ENCs.zip
+  check:
+    type: http
+    url: https://charts.noaa.gov/ENCs/All_ENCs.zip
+  snapshot_seen: 2026-12-07 05:49
+  size_gb: 0.76
+  cadence: Continuously corrected; bundle regenerated daily (One Day / One Week / Ten Days update zips also offered)
+  refresh: Before any voyage; not for navigation once outdated
+  checksum: none
+  license: US Government work - public domain
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  cadence_source: https://charts.noaa.gov/ENCs/ENCs.shtml
+  verified_on: '2026-12-07'
+- id: faa-vfr-charts
+  name: FAA VFR sectional / terminal area charts (GeoTIFF)
+  category: maps
+  publisher: FAA Aeronautical Information Services
+  format: GeoTIFF zip
+  url: https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/
+  check:
+    type: none
+  snapshot_seen: see page
+  size_gb: null
+  cadence: 56-day chart cycle; next editions available 20 days before effective date
+  refresh: Each 56-day cycle if flying; otherwise once for reference
+  checksum: none
+  license: US Government work - public domain
+  tiers: []
+  cadence_source: https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/
+  verified_on: '2026-12-07'
+- id: gutenberg-en
+  name: Project Gutenberg - all English books (ZIM, with covers)
+  category: books
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/gutenberg/gutenberg_en_all_2025-11.zim
+  check:
+    type: kiwix
+    dir: gutenberg
+    prefix: gutenberg_en_all
+  snapshot_seen: 2025-11
+  size_gb: 206.0
+  previous_snapshots_seen:
+  - 2023-08
+  cadence: 'Irregular (very large recipe): observed 2023-08 then 2025-11'
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Public domain in the USA (check your country); PG trademark license
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: gutenberg-mul
+  name: Project Gutenberg - all languages (ZIM)
+  category: books
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/gutenberg/gutenberg_mul_all_2025-11.zim
+  check:
+    type: kiwix
+    dir: gutenberg
+    prefix: gutenberg_mul_all
+  snapshot_seen: 2025-11
+  size_gb: 236.0
+  previous_snapshots_seen: []
+  cadence: Irregular (very large recipe)
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Public domain in the USA; PG trademark license
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: gutenberg-rsync
+  name: Project Gutenberg rsync mirror (raw collection, all formats)
+  category: books
+  publisher: Project Gutenberg / PGLAF
+  format: rsync tree
+  url: rsync://gutenberg.pglaf.org::gutenberg (and ::gutenberg-epub for generated files)
+  check:
+    type: none
+  snapshot_seen: live
+  size_gb: null
+  size_note: ~6 million files; size listed in metadata.json at the root of the collection (not fetched)
+  cadence: Continuous; new books daily. PG's sample cron syncs daily.
+  refresh: rsync monthly; incremental, so cheap
+  checksum: rsync checksums
+  license: Public domain in the USA; PG trademark license
+  tiers:
+  - 4000
+  cadence_source: https://www.gutenberg.org/help/mirroring.html
+  verified_on: '2026-12-07'
+- id: gutenberg-txt-zip
+  name: Project Gutenberg - all plain-text books (single zip)
+  category: books
+  publisher: Project Gutenberg
+  format: zip
+  url: https://gutenberg.pglaf.org/cache/epub/feeds/txt-files.tar.zip
+  check:
+    type: http
+    url: https://gutenberg.pglaf.org/cache/epub/feeds/txt-files.tar.zip
+  snapshot_seen: '2026-11-09'
+  size_gb: 11.33
+  cadence: Regenerated periodically (catalog CSV weekly-ish; MARC daily) - exact cadence unverified
+  notes: www.gutenberg.org CDN returns 503 for this large object; the PGLAF origin (gutenberg.pglaf.org) serves it.
+  refresh: Every 6 months
+  checksum: none
+  license: Public domain in the USA
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: gutenberg-catalog
+  name: Project Gutenberg catalog (CSV + RDF metadata)
+  category: books
+  publisher: Project Gutenberg
+  format: csv.gz / tar.bz2
+  url: https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv.gz
+  check:
+    type: http
+    url: https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv.gz
+  snapshot_seen: '2026-11-08'
+  size_gb: 0.005
+  cadence: Regenerated periodically (unverified)
+  refresh: With the txt zip
+  checksum: none
+  license: Public domain
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: standard-ebooks
+  name: Standard Ebooks (carefully typeset public-domain ebooks)
+  category: books
+  publisher: Standard Ebooks
+  format: epub/azw3/kepub zip
+  url: https://standardebooks.org/bulk-downloads
+  check:
+    type: none
+  snapshot_seen: n/a
+  size_gb: null
+  cadence: Continuous (new releases weekly-ish, unverified)
+  refresh: Yearly
+  checksum: none
+  license: CC0 for SE's work; texts public domain in US
+  notes: Bulk zips are a Patrons Circle benefit (donation). Individual books are free; the source is also on GitHub (github.com/standardebooks).
+  tiers: []
+  verified_on: '2026-12-07'
+- id: open-library-dump
+  name: Open Library full data dump (editions, works, authors)
+  category: books
+  publisher: Internet Archive / Open Library
+  format: txt.gz (TSV + JSON)
+  url: https://openlibrary.org/data/ol_dump_latest.txt.gz
+  check:
+    type: archive_org
+    query: identifier:ol_dump_*
+  snapshot_seen: ol_dump_2026-11-30 (published 2026-12-01)
+  size_gb: 18.38
+  size_note: Combined dump; editions-only 12.74 GB, works 4.12 GB, authors 0.79 GB
+  cadence: Monthly (dated last day of month, published 1st-2nd)
+  refresh: Yearly (metadata only, not book scans)
+  checksum: archive.org item md5/sha1 per file
+  license: CC0 (data)
+  tiers:
+  - 4000
+  cadence_source: https://openlibrary.org/developers/dumps
+  verified_on: '2026-12-07'
+- id: arxiv-bulk
+  name: arXiv bulk full text (PDF + source, AWS requester-pays S3)
+  category: science
+  publisher: arXiv / Cornell
+  format: tar chunks on S3
+  url: s3://arxiv/ (requester pays)
+  check:
+    type: none
+  snapshot_seen: n/a
+  size_gb: 9200
+  size_note: Complete set as of April 2025 about 9.2 TB, growing ~100 GB/month (arXiv page). You pay AWS egress.
+  cadence: Continuous (new monthly chunks; manifest with dates/checksums)
+  refresh: Only for research archives
+  checksum: manifest XML with md5
+  license: Per-paper licenses (many are arXiv non-exclusive license - not redistributable)
+  tiers: []
+  cadence_source: https://info.arxiv.org/help/bulk_data_s3.html
+  verified_on: '2026-12-07'
+- id: wikisource-maxi-en
+  name: Wikisource English with images
+  category: books
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikisource/wikisource_en_all_maxi_2026-09.zim
+  check:
+    type: kiwix
+    dir: wikisource
+    prefix: wikisource_en_all_maxi
+  snapshot_seen: 2026-09
+  size_gb: 8.0
+  previous_snapshots_seen:
+  - 2026-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers: []
+  verified_on: '2026-12-07'
+- id: onemorelibrary
+  name: One More Library (free public-domain books)
+  category: books
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/onemorelibrary.com_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: onemorelibrary.com_en_all
+  snapshot_seen: 2026-11
+  size_gb: 3.7
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: 'Public domain texts (site terms: unverified)'
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: mutopia
+  name: Mutopia Project (public-domain sheet music)
+  category: books
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/mutopiaproject.org_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: mutopiaproject.org_en_all
+  snapshot_seen: 2026-11
+  size_gb: 6.2
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Public domain / CC per piece
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: khan-academy-zim
+  name: Khan Academy English (videos + exercises, ZIM)
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/khanacademy_en_all_2023-03.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: khanacademy_en_all
+  snapshot_seen: 2023-03
+  size_gb: 168.0
+  previous_snapshots_seen: []
+  cadence: Irregular - last ZIM 2023-03; for a fresher copy use Kolibri
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-NC-SA 3.0 (Khan Academy)
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+  notes: Stale ZIM; Kolibri channel is the maintained route.
+- id: kolibri-khan
+  name: Kolibri (Learning Equality) + Khan Academy English channel
+  category: education
+  publisher: Learning Equality
+  format: Kolibri channel (app-managed)
+  url: https://learningequality.org/kolibri/
+  check:
+    type: github_release
+    repo: learningequality/kolibri
+  snapshot_seen: Kolibri v0.19.5 (2026-07-13)
+  size_gb: 61
+  size_note: '~61 GB for the full Khan EN channel per a Kolibri user report (GitHub issue #13680) - unverified; you can import a subset'
+  cadence: Channels re-published by curators irregularly; app releases every few months
+  refresh: Yearly
+  checksum: app-managed
+  license: Kolibri MIT; Khan content CC BY-NC-SA
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: crashcourse
+  name: Crash Course (all series, video ZIM)
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/crashcourse_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: crashcourse_en_all
+  snapshot_seen: 2026-11
+  size_gb: 23.0
+  previous_snapshots_seen:
+  - 2026-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: See Crash Course terms (unverified)
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: ted-mul
+  name: TED talks - all (multi-language subtitles, video ZIM)
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/ted/ted_mul_all_2026-09.zim
+  check:
+    type: kiwix
+    dir: ted
+    prefix: ted_mul_all
+  snapshot_seen: 2026-09
+  size_gb: 85.0
+  previous_snapshots_seen:
+  - 2026-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-NC-ND 4.0 (TED)
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: phet-en
+  name: PhET interactive science & math simulations (English)
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/phet/phet_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: phet
+    prefix: phet_en_all
+  snapshot_seen: 2026-11
+  size_gb: 0.107
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY 4.0 (PhET)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: libretexts-math
+  name: LibreTexts Mathematics
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_math_2026-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_math
+  snapshot_seen: 2026-01
+  size_gb: 0.773
+  previous_snapshots_seen:
+  - 2025-01
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mostly CC BY-NC-SA; per-book
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: libretexts-phys
+  name: LibreTexts Physics
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_phys_2026-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_phys
+  snapshot_seen: 2026-01
+  size_gb: 0.521
+  previous_snapshots_seen:
+  - 2025-01
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mostly CC BY-NC-SA; per-book
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: libretexts-chem
+  name: LibreTexts Chemistry
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_chem_2025-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_chem
+  snapshot_seen: 2025-01
+  size_gb: 2.0
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mostly CC BY-NC-SA; per-book
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: libretexts-bio
+  name: LibreTexts Biology
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_bio_2025-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_bio
+  snapshot_seen: 2025-01
+  size_gb: 2.1
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mostly CC BY-NC-SA; per-book
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: libretexts-med
+  name: LibreTexts Medicine
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_med_2025-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_med
+  snapshot_seen: 2025-01
+  size_gb: 1.1
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mostly CC BY-NC-SA; per-book
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: libretexts-eng
+  name: LibreTexts Engineering
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_eng_2025-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_eng
+  snapshot_seen: 2025-01
+  size_gb: 0.632
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mostly CC BY-NC-SA; per-book
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: libretexts-geo
+  name: LibreTexts Geosciences
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_geo_2026-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_geo
+  snapshot_seen: 2026-01
+  size_gb: 1.1
+  previous_snapshots_seen:
+  - 2025-01
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mostly CC BY-NC-SA; per-book
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: libretexts-k12
+  name: LibreTexts K-12
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_k12_2026-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_k12
+  snapshot_seen: 2026-01
+  size_gb: 0.345
+  previous_snapshots_seen:
+  - 2025-01
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mostly CC BY-NC-SA; per-book
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: libretexts-workforce
+  name: 'LibreTexts Workforce (trades: welding, HVAC, electrical...)'
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_workforce_2026-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_workforce
+  snapshot_seen: 2026-01
+  size_gb: 0.479
+  previous_snapshots_seen:
+  - 2025-01
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mostly CC BY-NC-SA; per-book
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: milne-open-textbooks
+  name: Milne Open Textbooks (SUNY)
+  category: education
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/milneopentextbooks.org_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: milneopentextbooks.org_en_all
+  snapshot_seen: 2026-11
+  size_gb: 1.5
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC per book
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: freecodecamp
+  name: freeCodeCamp curriculum
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/freecodecamp/freecodecamp_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: freecodecamp
+    prefix: freecodecamp_en_all
+  snapshot_seen: 2026-11
+  size_gb: 0.011
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: BSD-3 (curriculum)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: openstax
+  name: OpenStax textbooks (free peer-reviewed college textbooks, PDF per book)
+  category: education
+  publisher: OpenStax / Rice University
+  format: pdf
+  url: https://openstax.org/subjects
+  check:
+    type: none
+  snapshot_seen: n/a
+  size_gb: null
+  cadence: Per-book errata releases; no bulk dump
+  refresh: Yearly; download the PDFs you need
+  checksum: none
+  license: CC BY 4.0 (most titles)
+  tiers: []
+  notes: No bulk download endpoint found - manual per book.
+  verified_on: '2026-12-07'
+- id: wikimed-mdwiki
+  name: WikiMed / MDWiki medical encyclopedia (offline medical reference)
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/mdwiki_en_all_maxi_2025-11.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: mdwiki_en_all_maxi
+  snapshot_seen: 2025-11
+  size_gb: 2.1
+  previous_snapshots_seen:
+  - 2024-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (MDWiki)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: medlineplus
+  name: MedlinePlus (US NLM consumer health)
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/medlineplus.gov_en_all_2025-01.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: medlineplus.gov_en_all
+  snapshot_seen: 2025-01
+  size_gb: 1.8
+  previous_snapshots_seen:
+  - 2024-10
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mostly US Government public domain; some licensed content
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: cdc-travel
+  name: CDC Travelers' Health (wwwnc.cdc.gov)
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/wwwnc.cdc.gov_en_all_2024-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: wwwnc.cdc.gov_en_all
+  snapshot_seen: 2024-11
+  size_gb: 0.166
+  previous_snapshots_seen:
+  - 2024-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: US Government work - public domain
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: nhs-medicines
+  name: NHS A-Z of medicines
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2025-12.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: nhs.uk_en_medicines
+  snapshot_seen: 2025-12
+  size_gb: 0.016
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Open Government Licence (unverified)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: military-medicine
+  name: FAS military medicine manuals
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/irp.fas.org_en_military-medicine_2026-10.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: irp.fas.org_en_military-medicine
+  snapshot_seen: 2026-10
+  size_gb: 0.061
+  previous_snapshots_seen:
+  - 2026-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: US Government works
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: librepathology
+  name: Libre Pathology
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/librepathology_en_all_maxi_2026-11.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: librepathology_en_all_maxi
+  snapshot_seen: 2026-11
+  size_gb: 0.074
+  previous_snapshots_seen:
+  - 2026-09
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: quickguides-medicine
+  name: Quick Guides for Medicine (videos)
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/videos/quickguidesformedicine_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: videos
+    prefix: quickguidesformedicine_en_all
+  snapshot_seen: 2026-11
+  size_gb: 0.491
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: See source
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: zimgit-medicine
+  name: Medicine survival collection (zimgit)
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: zimgit-medicine_en
+  snapshot_seen: 2024-08
+  size_gb: 0.065
+  previous_snapshots_seen:
+  - 2024-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mixed open/public-domain documents
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: zimgit-post-disaster
+  name: Post-disaster resources collection (zimgit)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: zimgit-post-disaster_en
+  snapshot_seen: 2024-05
+  size_gb: 0.601
+  previous_snapshots_seen:
+  - 2023-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mixed open/public-domain documents
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: zimgit-water
+  name: Water treatment collection (zimgit)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: zimgit-water_en
+  snapshot_seen: 2024-08
+  size_gb: 0.02
+  previous_snapshots_seen:
+  - 2024-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mixed open/public-domain documents
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: zimgit-food-preparation
+  name: Food preparation & preservation collection (zimgit)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/zimgit-food-preparation_en_2025-04.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: zimgit-food-preparation_en
+  snapshot_seen: 2025-04
+  size_gb: 0.091
+  previous_snapshots_seen:
+  - 2024-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mixed open/public-domain documents
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: zimgit-knots
+  name: Knots collection (zimgit)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/zimgit-knots_en_2024-08.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: zimgit-knots_en
+  snapshot_seen: 2024-08
+  size_gb: 0.026
+  previous_snapshots_seen:
+  - 2024-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mixed
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: usda-2015
+  name: USDA Complete Guide to Home Canning (2015)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/usda-2015_en_2025-04.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: usda-2015_en
+  snapshot_seen: 2025-04
+  size_gb: 0.019
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: US Government work - public domain
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: ready-gov
+  name: Ready.gov (FEMA emergency preparedness)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: ready.gov_en_all
+  snapshot_seen: 2026-10
+  size_gb: 1.9
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: US Government work - public domain
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: beready-uk
+  name: UK Be Ready (government preparedness)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/beready.campaign.gov.uk_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: beready.campaign.gov.uk_en_all
+  snapshot_seen: 2026-11
+  size_gb: 0.154
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Open Government Licence (unverified)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: armypubs
+  name: US Army publications (field manuals, ATPs, TMs - public release)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/armypubs_en_all_2024-12.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: armypubs_en_all
+  snapshot_seen: 2024-12
+  size_gb: 7.7
+  previous_snapshots_seen:
+  - 2024-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: US Government work - public domain (distribution A)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: survivorlibrary
+  name: Survivor Library (pre-industrial how-to books)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/survivorlibrary.com_en_all_2026-09.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: survivorlibrary.com_en_all
+  snapshot_seen: 2026-09
+  size_gb: 205.0
+  previous_snapshots_seen:
+  - 2025-12
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Public-domain scans (site compilation)
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: cd3wd
+  name: CD3WD (developing-world appropriate technology docs)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/cd3wdproject.org_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: cd3wdproject.org_en_all
+  snapshot_seen: 2026-11
+  size_gb: 0.533
+  previous_snapshots_seen:
+  - 2025-11
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mixed
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: appropedia
+  name: Appropedia (sustainability & appropriate technology)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/appropedia_en_all_maxi_2026-02.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: appropedia_en_all_maxi
+  snapshot_seen: 2026-02
+  size_gb: 0.542
+  previous_snapshots_seen:
+  - 2025-11
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: energypedia
+  name: Energypedia (off-grid / renewable energy)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: energypedia_en_all_maxi
+  snapshot_seen: 2026-06
+  size_gb: 0.745
+  previous_snapshots_seen:
+  - 2025-12
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: ifixit
+  name: iFixit repair guides (English)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim
+  check:
+    type: kiwix
+    dir: ifixit
+    prefix: ifixit_en_all
+  snapshot_seen: 2025-12
+  size_gb: 3.3
+  previous_snapshots_seen:
+  - 2025-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-NC-SA 3.0 (iFixit)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: gardenology
+  name: Gardenology plant encyclopedia
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/gardenology.org_en_all_2026-09.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: gardenology.org_en_all
+  snapshot_seen: 2026-09
+  size_gb: 0.104
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (unverified)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: trueprepper
+  name: TruePrepper (preparedness articles)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/trueprepper.com_en_all_2026-05.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: trueprepper.com_en_all
+  snapshot_seen: 2026-05
+  size_gb: 1.3
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Copyright site owner (Kiwix-distributed)
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: lowtech-magazine
+  name: Low-tech Magazine (solar site)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/solar.lowtechmagazine.com_mul_all_2025-01.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: solar.lowtechmagazine.com_mul_all
+  snapshot_seen: 2025-01
+  size_gb: 0.652
+  previous_snapshots_seen:
+  - 2024-12
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-NC-SA (unverified)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: lrnselfreliance
+  name: Learn Self Reliance (videos)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/videos/lrnselfreliance_en_all_2026-09.zim
+  check:
+    type: kiwix
+    dir: videos
+    prefix: lrnselfreliance_en_all
+  snapshot_seen: 2026-09
+  size_gb: 3.7
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: See source
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: based-cooking
+  name: Based.Cooking (recipes)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/based.cooking_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: based.cooking_en_all
+  snapshot_seen: 2026-11
+  size_gb: 0.021
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Public domain (site)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: publicdomainrecipes
+  name: Public Domain Recipes
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/publicdomainrecipes.com_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: publicdomainrecipes.com_en_all
+  snapshot_seen: 2026-11
+  size_gb: 0.016
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Public domain / 0BSD (site)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-stackoverflow
+  name: Stack Exchange - stackoverflow.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/stackoverflow.com_en_all_2026-07.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: stackoverflow.com_en_all
+  snapshot_seen: 2026-07
+  size_gb: 107.0
+  previous_snapshots_seen:
+  - 2023-11
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-superuser
+  name: Stack Exchange - superuser.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/superuser.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: superuser.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 3.7
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-askubuntu
+  name: Stack Exchange - askubuntu.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/askubuntu.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: askubuntu.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 2.6
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-unix
+  name: Stack Exchange - unix.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/unix.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: unix.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 1.2
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-serverfault
+  name: Stack Exchange - serverfault.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/serverfault.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: serverfault.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 1.5
+  previous_snapshots_seen:
+  - 2026-02
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-electronics
+  name: Stack Exchange - electronics.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/electronics.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: electronics.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 4.0
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-diy
+  name: Stack Exchange - diy.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: diy.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 1.9
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-cooking
+  name: Stack Exchange - cooking.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/cooking.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: cooking.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 0.222
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-gardening
+  name: Stack Exchange - gardening.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: gardening.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 0.869
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-outdoors
+  name: Stack Exchange - outdoors.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/outdoors.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: outdoors.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 0.132
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-mechanics
+  name: Stack Exchange - mechanics.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/mechanics.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: mechanics.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 0.318
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-bicycles
+  name: Stack Exchange - bicycles.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/bicycles.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: bicycles.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 0.465
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-ham
+  name: Stack Exchange - ham.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/ham.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: ham.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 0.072
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-physics
+  name: Stack Exchange - physics.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/physics.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: physics.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 1.7
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-chemistry
+  name: Stack Exchange - chemistry.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/chemistry.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: chemistry.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 0.392
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-math
+  name: Stack Exchange - math.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/math.stackexchange.com_en_all_2026-08.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: math.stackexchange.com_en_all
+  snapshot_seen: 2026-08
+  size_gb: 6.9
+  previous_snapshots_seen:
+  - 2026-02
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-medicalsciences
+  name: Stack Exchange - medicalsciences.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/medicalsciences.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: medicalsciences.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 0.057
+  previous_snapshots_seen:
+  - 2026-02
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: se-sustainability
+  name: Stack Exchange - sustainability.stackexchange.com
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/stack_exchange/sustainability.stackexchange.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: stack_exchange
+    prefix: sustainability.stackexchange.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 0.025
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (Stack Exchange user content)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: stackexchange-data-dump
+  name: Stack Exchange data dump (all sites, XML 7z) - community re-release
+  category: tech
+  publisher: Community (archive.org)
+  format: 7z XML
+  url: https://archive.org/details/stackexchange_20260930
+  check:
+    type: archive_org
+    query: identifier:stackexchange_2*
+  snapshot_seen: stackexchange_20260930 (published 2026-10-11)
+  size_gb: 99
+  cadence: Quarterly (dumps dated Mar 31 / Jun 30 / Sep 30 / Dec 31, published 1-7 weeks later)
+  refresh: Optional; the per-site ZIMs above are the readable form
+  checksum: archive.org per-file md5/sha1
+  license: CC BY-SA
+  tiers:
+  - 4000
+  notes: Unofficial community release replacing the discontinued official archive.org upload (per item description).
+  verified_on: '2026-12-07'
+- id: devdocs-python
+  name: DevDocs - python
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_python_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_python
+  snapshot_seen: 2026-10
+  size_gb: 0.004
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-bash
+  name: DevDocs - bash
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_bash_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_bash
+  snapshot_seen: 2026-10
+  size_gb: 0.001
+  previous_snapshots_seen:
+  - 2026-04
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-c
+  name: DevDocs - c
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_c_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_c
+  snapshot_seen: 2026-10
+  size_gb: 0.001
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-javascript
+  name: DevDocs - javascript
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_javascript_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_javascript
+  snapshot_seen: 2026-10
+  size_gb: 0.002
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-html
+  name: DevDocs - html
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_html_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_html
+  snapshot_seen: 2026-10
+  size_gb: 0.002
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-css
+  name: DevDocs - css
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_css_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_css
+  snapshot_seen: 2026-10
+  size_gb: 0.003
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-git
+  name: DevDocs - git
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_git_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_git
+  snapshot_seen: 2026-10
+  size_gb: 0.001
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-docker
+  name: DevDocs - docker
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_docker_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_docker
+  snapshot_seen: 2026-10
+  size_gb: 0.002
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-rust
+  name: DevDocs - rust
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_rust_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_rust
+  snapshot_seen: 2026-10
+  size_gb: 0.006
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-go
+  name: DevDocs - go
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_go_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_go
+  snapshot_seen: 2026-10
+  size_gb: 0.002
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-man
+  name: DevDocs - man
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_man_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_man
+  snapshot_seen: 2026-10
+  size_gb: 0.027
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-postgresql
+  name: DevDocs - postgresql
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_postgresql_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_postgresql
+  snapshot_seen: 2026-10
+  size_gb: 0.002
+  previous_snapshots_seen:
+  - 2026-08
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: devdocs-sqlite
+  name: DevDocs - sqlite
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_sqlite_2026-10.zim
+  check:
+    type: kiwix
+    dir: devdocs
+    prefix: devdocs_en_sqlite
+  snapshot_seen: 2026-10
+  size_gb: 0.003
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per upstream docs license
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: python-docs
+  name: docs.python.org (full official Python docs)
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/docs.python.org_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: docs.python.org_en_all
+  snapshot_seen: 2026-11
+  size_gb: 3.6
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: PSF Documentation License
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: mdn
+  name: MDN Web Docs (developer.mozilla.org)
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/developer.mozilla.org_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: developer.mozilla.org_en_all
+  snapshot_seen: 2026-11
+  size_gb: 0.547
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 2.5 (MDN prose)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: archwiki
+  name: ArchWiki
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/archlinux_en_all_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: archlinux_en_all_maxi
+  snapshot_seen: 2026-10
+  size_gb: 0.036
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: GFDL 1.3+
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: gentoo-wiki
+  name: Gentoo Wiki
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/gentoo_en_all_maxi_2026-07.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: gentoo_en_all_maxi
+  snapshot_seen: 2026-07
+  size_gb: 0.09
+  previous_snapshots_seen:
+  - 2021-03
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 3.0
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: mankier
+  name: ManKier man pages
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/www.mankier.com_en_all_2026-10.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: www.mankier.com_en_all
+  snapshot_seen: 2026-10
+  size_gb: 0.17
+  previous_snapshots_seen:
+  - 2026-07
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per man page
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: openwrt
+  name: OpenWrt docs
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/openwrt.org_en_all_2026-07.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: openwrt.org_en_all
+  snapshot_seen: 2026-07
+  size_gb: 0.484
+  previous_snapshots_seen:
+  - 2026-03
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (unverified)
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: cheatography
+  name: Cheatography cheat sheets
+  category: tech
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/cheatography.com_en_all_2025-07.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: cheatography.com_en_all
+  snapshot_seen: 2025-07
+  size_gb: 11.0
+  previous_snapshots_seen:
+  - 2024-12
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Per sheet
+  tiers:
+  - 4000
+  verified_on: '2026-12-07'
+- id: debian-mirror
+  name: Debian package mirror (amd64 + all + source) for offline installs
+  category: software
+  publisher: Debian
+  format: apt repository
+  url: rsync://<mirror>/debian/ (use debmirror or apt-mirror)
+  check:
+    type: none
+  snapshot_seen: size page 2026-12-07
+  size_gb: 1394
+  size_note: 'debian.org/mirror/size on 2026-12-07: amd64 933 GB + all 334 GB + source 127 GB (all suites). One suite (e.g. stable only) is far smaller.'
+  cadence: Mirrors sync 4x daily; point releases roughly every 2 months; size page updated daily
+  refresh: Before going offline; use debmirror filtered to one release/arch
+  checksum: Signed Release/InRelease files + per-package SHA256
+  license: DFSG-free (per package)
+  tiers: []
+  cadence_source: https://www.debian.org/mirror/size
+  verified_on: '2026-12-07'
+- id: debian-dvd-iso
+  name: Debian install ISO (netinst + DVD-1)
+  category: software
+  publisher: Debian
+  format: iso
+  url: https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/
+  check:
+    type: dirlist
+    url: https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/
+    regex: href="(debian-[\d.]+-amd64-DVD-1\.iso)"
+  snapshot_seen: see STATUS.md
+  size_gb: 4
+  size_note: DVD-1 ~4 GB (unverified exact)
+  cadence: Each Debian point release (~every 2 months)
+  refresh: Each point release, and before going offline
+  checksum: SHA256SUMS + SHA512SUMS (GPG-signed)
+  license: DFSG
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: llm-llama31-8b
+  name: Offline LLM via Ollama - llama3.1:8b
+  category: ai
+  publisher: Ollama library (model authors vary)
+  format: GGUF (Ollama blob)
+  url: https://ollama.com/library/llama3.1
+  check:
+    type: none
+  snapshot_seen: '2026-12-07'
+  size_gb: 4.9
+  cadence: Model weights are static; new model generations every few months
+  refresh: Optional; pull a newer model if one matters to you
+  checksum: sha256 content-addressed blobs (Ollama verifies on pull)
+  license: Llama 3.1 Community License
+  tiers: []
+  notes: 'LLMs hallucinate - treat as an assistant, never a source of truth for medical/safety facts. Software: ollama v0.40.21 / llama.cpp.'
+  verified_on: '2026-12-07'
+- id: llm-qwen3-8b
+  name: Offline LLM via Ollama - qwen3:8b
+  category: ai
+  publisher: Ollama library (model authors vary)
+  format: GGUF (Ollama blob)
+  url: https://ollama.com/library/qwen3
+  check:
+    type: none
+  snapshot_seen: '2026-12-07'
+  size_gb: 5.2
+  cadence: Model weights are static; new model generations every few months
+  refresh: Optional; pull a newer model if one matters to you
+  checksum: sha256 content-addressed blobs (Ollama verifies on pull)
+  license: Apache-2.0
+  tiers:
+  - 1000
+  - 4000
+  notes: 'LLMs hallucinate - treat as an assistant, never a source of truth for medical/safety facts. Software: ollama v0.40.21 / llama.cpp.'
+  verified_on: '2026-12-07'
+- id: llm-gemma3-12b
+  name: Offline LLM via Ollama - gemma3:12b
+  category: ai
+  publisher: Ollama library (model authors vary)
+  format: GGUF (Ollama blob)
+  url: https://ollama.com/library/gemma3
+  check:
+    type: none
+  snapshot_seen: '2026-12-07'
+  size_gb: 8.2
+  cadence: Model weights are static; new model generations every few months
+  refresh: Optional; pull a newer model if one matters to you
+  checksum: sha256 content-addressed blobs (Ollama verifies on pull)
+  license: Gemma Terms of Use
+  tiers:
+  - 1000
+  - 4000
+  notes: 'LLMs hallucinate - treat as an assistant, never a source of truth for medical/safety facts. Software: ollama v0.40.21 / llama.cpp.'
+  verified_on: '2026-12-07'
+- id: llm-gpt-oss-20b
+  name: Offline LLM via Ollama - gpt-oss:20b
+  category: ai
+  publisher: Ollama library (model authors vary)
+  format: GGUF (Ollama blob)
+  url: https://ollama.com/library/gpt-oss
+  check:
+    type: none
+  snapshot_seen: '2026-12-07'
+  size_gb: 14
+  cadence: Model weights are static; new model generations every few months
+  refresh: Optional; pull a newer model if one matters to you
+  checksum: sha256 content-addressed blobs (Ollama verifies on pull)
+  license: Apache-2.0
+  tiers:
+  - 1000
+  - 4000
+  notes: 'LLMs hallucinate - treat as an assistant, never a source of truth for medical/safety facts. Software: ollama v0.40.21 / llama.cpp.'
+  verified_on: '2026-12-07'
+- id: llm-mistral-7b
+  name: Offline LLM via Ollama - mistral:7b
+  category: ai
+  publisher: Ollama library (model authors vary)
+  format: GGUF (Ollama blob)
+  url: https://ollama.com/library/mistral
+  check:
+    type: none
+  snapshot_seen: '2026-12-07'
+  size_gb: 4.4
+  cadence: Model weights are static; new model generations every few months
+  refresh: Optional; pull a newer model if one matters to you
+  checksum: sha256 content-addressed blobs (Ollama verifies on pull)
+  license: Apache-2.0
+  tiers: []
+  notes: 'LLMs hallucinate - treat as an assistant, never a source of truth for medical/safety facts. Software: ollama v0.40.21 / llama.cpp.'
+  verified_on: '2026-12-07'
+- id: llm-phi4-14b
+  name: Offline LLM via Ollama - phi4:14b
+  category: ai
+  publisher: Ollama library (model authors vary)
+  format: GGUF (Ollama blob)
+  url: https://ollama.com/library/phi4
+  check:
+    type: none
+  snapshot_seen: '2026-12-07'
+  size_gb: 9.1
+  cadence: Model weights are static; new model generations every few months
+  refresh: Optional; pull a newer model if one matters to you
+  checksum: sha256 content-addressed blobs (Ollama verifies on pull)
+  license: MIT
+  tiers: []
+  notes: 'LLMs hallucinate - treat as an assistant, never a source of truth for medical/safety facts. Software: ollama v0.40.21 / llama.cpp.'
+  verified_on: '2026-12-07'
+- id: llm-gemma3-4b
+  name: Offline LLM via Ollama - gemma3:4b
+  category: ai
+  publisher: Ollama library (model authors vary)
+  format: GGUF (Ollama blob)
+  url: https://ollama.com/library/gemma3
+  check:
+    type: none
+  snapshot_seen: '2026-12-07'
+  size_gb: 3.4
+  cadence: Model weights are static; new model generations every few months
+  refresh: Optional; pull a newer model if one matters to you
+  checksum: sha256 content-addressed blobs (Ollama verifies on pull)
+  license: Gemma Terms of Use
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  notes: 'LLMs hallucinate - treat as an assistant, never a source of truth for medical/safety facts. Software: ollama v0.40.21 / llama.cpp.'
+  verified_on: '2026-12-07'
+- id: argos-translate
+  name: Argos Translate offline translation models (~100 language pairs)
+  category: language
+  publisher: Argos Open Technologies
+  format: .argosmodel
+  url: https://github.com/argosopentech/argospm-index
+  check:
+    type: none
+  snapshot_seen: index has 100 packages
+  size_gb: 1
+  size_note: Planning figure for ~10 pairs; individual model sizes unverified
+  cadence: Irregular model updates
+  refresh: Once; re-check yearly
+  checksum: none
+  license: Per model (index); software MIT
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  notes: LibreTranslate (v1.10.0) wraps Argos with a local web UI/API.
+  verified_on: '2026-12-07'
+- id: stellarium
+  name: Stellarium planetarium + star catalogs
+  category: science
+  publisher: Stellarium
+  format: installer + catalogs
+  url: https://stellarium.org/
+  check:
+    type: github_release
+    repo: Stellarium/stellarium
+  snapshot_seen: v26.3 (2026-09-28)
+  size_gb: 0.5
+  size_note: App ~ few hundred MB; optional extra star catalogs add more (unverified totals)
+  cadence: Quarterly-ish releases
+  refresh: Once
+  checksum: GitHub release assets
+  license: GPL-2.0
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: apod
+  name: NASA Astronomy Picture of the Day archive
+  category: science
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/zimit/apod.nasa.gov_en_all_2026-08.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: apod.nasa.gov_en_all
+  snapshot_seen: 2026-08
+  size_gb: 16.0
+  previous_snapshots_seen:
+  - 2026-05
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: Mixed (per image credits)
+  tiers:
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: kiwix-tools
+  name: kiwix-tools (kiwix-serve, kiwix-manage) Linux static build
+  category: software
+  publisher: Kiwix
+  format: tar.gz
+  url: https://download.kiwix.org/release/kiwix-tools/kiwix-tools_linux-x86_64.tar.gz
+  check:
+    type: http
+    url: https://download.kiwix.org/release/kiwix-tools/kiwix-tools_linux-x86_64.tar.gz
+  snapshot_seen: 3.8.2
+  size_gb: 0.03
+  cadence: A few releases per year
+  refresh: Before going offline; keep builds for every OS you own
+  checksum: .sha256 sidecar
+  license: GPL-3.0
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: kiwix-apps
+  name: Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK)
+  category: software
+  publisher: Kiwix
+  format: installers
+  url: https://download.kiwix.org/release/
+  check:
+    type: github_release
+    repo: kiwix/kiwix-android
+  snapshot_seen: kiwix-desktop 2.5.1, kiwix-android 4.0.1
+  size_gb: 0.5
+  cadence: A few releases per year
+  refresh: Before going offline
+  checksum: .sha256 sidecars
+  license: GPL-3.0
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
+- id: pmtiles-cli
+  name: pmtiles CLI (go-pmtiles) - extract/serve/verify PMTiles
+  category: software
+  publisher: Protomaps
+  format: binary
+  url: https://github.com/protomaps/go-pmtiles/releases
+  check:
+    type: github_release
+    repo: protomaps/go-pmtiles
+  snapshot_seen: v1.31.2
+  size_gb: 0.02
+  cadence: Several releases per year
+  refresh: Before going offline
+  checksum: GitHub release checksums
+  license: BSD-3-Clause
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  verified_on: '2026-12-07'
