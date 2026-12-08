@@ -37,6 +37,30 @@ def load_catalog(path: Path = CATALOG) -> list[dict]:
         return yaml.safe_load(f)["entries"]
 
 
+_IPV4_ONLY = os.environ.get("OKV_IPV4") == "1"
+
+
+def _force_ipv4():
+    """Some hosts publish AAAA records but CI runners have no IPv6 route (ENETUNREACH). Prefer IPv4."""
+    import socket
+    global _IPV4_ONLY
+    if getattr(socket, "_okv_patched", False):
+        return
+    orig = socket.getaddrinfo
+
+    def v4(host, *a, **k):
+        res = orig(host, *a, **k)
+        only4 = [r for r in res if r[0] == socket.AF_INET]
+        return only4 or res
+    socket.getaddrinfo = v4
+    socket._okv_patched = True
+    _IPV4_ONLY = True
+
+
+if _IPV4_ONLY:
+    _force_ipv4()
+
+
 def http(url: str, *, data_range: str | None = None, timeout: int = 60, retries: int = 3):
     hdrs = {"User-Agent": UA}
     if data_range:
@@ -56,6 +80,8 @@ def http(url: str, *, data_range: str | None = None, timeout: int = 60, retries:
             last = e
         except Exception as e:  # network hiccup
             last = e
+            if "Network is unreachable" in str(e) or "No route to host" in str(e):
+                _force_ipv4()
         time.sleep(2 * (i + 1))
     raise last
 

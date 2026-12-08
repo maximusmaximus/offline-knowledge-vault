@@ -34,6 +34,7 @@ jobs:
       - name: Check every publisher (metadata only)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OKV_IPV4: "1"   # runners have no IPv6 route; some publishers (e.g. Geofabrik) resolve AAAA first
         run: python3 scripts/okv.py check --status-md STATUS.md --json status/status.json
       - name: Commit report
         run: |
