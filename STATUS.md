@@ -1,6 +1,6 @@
 # Freshness status
 
-_Generated 2026-12-08 07:43 UTC by `scripts/okv.py check` (GitHub Actions, weekly). Metadata only - nothing is downloaded._
+_Generated 2026-12-08 07:44 UTC by `scripts/okv.py check` (GitHub Actions, weekly). Metadata only - nothing is downloaded._
 
 - Entries checked live: **159** resolved, **0** errors, **16** manual (app-managed or no machine-readable listing).
 - Entries with a snapshot newer than the one recorded in `catalog.yaml`: **0**
