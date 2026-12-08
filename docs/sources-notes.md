@@ -38,3 +38,11 @@ Add an entry to `catalog.yaml` with a `check:` block:
 - `{type: protomaps}` · `{type: osmand}` · `{type: github_release, repo: owner/name}` · `{type: archive_org, query: 'identifier:foo_*'}` · `{type: none}` (manual)
 
 Then run `python3 scripts/okv.py check --id <id>` and regenerate the views (`catalog-md`, `kits-md`).
+
+## 2 GB grab-and-go kit (added 2026-12-07 PT)
+- Sizes for all 17 kit items are exact byte counts from 1-byte range requests (`size_bytes` in catalog.yaml), rechecked 2026-12-07. The kit total is **1,552,691,823 bytes = 1.553 GB decimal** (1.446 GiB).
+- New catalog entries: `wikipedia-en-top-mini`, `wikipedia-en-medicine-mini`, `wikivoyage-en-nopic`, `scoutwiki-en`, `restarters`, `kiwix-android-apk`, `organic-maps-apk`, `organic-maps-region-example`.
+- The regional map comes from the Organic Maps community mirror (omaps.webfreak.org). It is listed by dated directory, and the `omaps` checker picks the newest directory containing the file. The license of the mirror itself isn't stated; the data is ODbL.
+- Licenses of ScoutWiki and Restarters are marked *unverified*.
+- A new NHS medicines ZIM (`2026-09b`, 15.3 MB) appeared after the first catalog version; the catalog now points to it.
+- The Kiwix checker now also recognises version suffixes like `2026-07a` / `2026-09b`.

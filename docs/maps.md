@@ -54,3 +54,8 @@ Nobody publishes prebuilt routing graphs, so building them yourself is the only 
 ## Marine & aviation
 - NOAA ENCs: `https://charts.noaa.gov/ENCs/All_ENCs.zip` (≈762 MB, rebuilt daily), readable in **OpenCPN**. Not for navigation once outdated.
 - FAA VFR sectionals and TACs: GeoTIFF zips from the FAA digital products page, on a 56-day cycle.
+
+## 2 GB grab-and-go kit: the map
+The 2 GB kit carries the **Organic Maps Android APK** (66.1 MB) and one **example region file**, `US_California_Sacramento_Sacramento.mwm` (74.3 MB, map data 261206). Swap in your own region: set `check.file` of `organic-maps-region-example` in `catalog.yaml` to a file name from https://omaps.webfreak.org/maps/<latest>/. The downloader then resolves the newest dated directory automatically.
+
+For scale (Organic Maps mirror, 261206): whole California = 12 files, 1.14 GB. Single-file states: Delaware 30.6 MB, Hawaii 33.5 MB, Rhode Island 42.0 MB, Vermont 44.0 MB, New Hampshire 69.2 MB. The Geofabrik PBF for California (1.2 GB) and the Protomaps extracts do not belong in a 2 GB kit.

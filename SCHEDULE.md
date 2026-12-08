@@ -82,3 +82,6 @@ The goal is a vault that's never more than about one quarter behind, without re-
 - **OSM data is live, but most of the value is roads and places that change slowly** → monthly is plenty for regions, twice a year for the planet. Always do a final pull before you leave, because Geofabrik and OsmAnd make that cheap.
 - **Raw dumps (Wikimedia, Wikidata, Open Library) are for rebuilding and analysis, not reading** → refresh rarely.
 - **Navigation charts expire** → follow the official cycle if you actually navigate with them.
+
+## 5. The 2 GB grab-and-go kit
+Same publishers, same cadences, smaller files. Most items are Kiwix ZIMs (quarterly by default, but several small survival ZIMs are effectively static, see above). The Organic Maps APK and region file follow Organic Maps' roughly twice-monthly map data. Because a 2 GB stick leaves only ~0.44 GB free, **re-downloading an updated large file means the old one must go**: use `okv.py download --kit 2gb --dest <stick> --prune`, or delete the superseded ZIM by hand. Check with `okv.py check --kit 2gb --local <stick>`.

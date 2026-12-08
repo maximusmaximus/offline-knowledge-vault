@@ -30,7 +30,7 @@ jobs:
           python3 scripts/okv.py list > /dev/null
           python3 scripts/okv.py catalog-md
           python3 scripts/okv.py kits-md
-          for t in 64 256 1000 4000; do python3 scripts/okv.py plan --tier $t | tail -3; done
+          for t in 2gb 64 256 1tb 4tb; do python3 scripts/okv.py plan --tier $t | tail -3; done
       - name: Check every publisher (metadata only)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

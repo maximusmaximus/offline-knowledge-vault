@@ -3,8 +3,9 @@ generated_from_live_research_on: '2026-12-07'
 notes:
 - size_gb is as listed by the publisher on verified_on (Kiwix/Apache listings use binary units, so 'G' ~ GiB).
 - snapshot_seen is the newest snapshot visible on verified_on. Run `python3 scripts/okv.py check` for live values.
-- tiers lists the storage kits (GB) that include the item; see README.md.
+- tiers lists the storage kits that include the item (2 = 2 GB grab-and-go kit; 64 / 256 / 1000 / 4000 GB); see README.md and KITS.md.
 - Anything marked 'unverified' could not be confirmed from the publisher's own page on verified_on.
+- size_bytes = exact file size in bytes from a 1-byte range request (Content-Range) where recorded; the 2 GB kit totals are computed from size_bytes (decimal GB).
 entries:
 - id: wikipedia-en-maxi
   name: Wikipedia English - full, with images (maxi)
@@ -570,6 +571,7 @@ entries:
   checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
   license: CC BY-SA 4.0 (Wikimedia content)
   tiers:
+  - 2
   - 64
   - 256
   - 1000
@@ -2025,6 +2027,7 @@ entries:
   checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
   license: US Government work - public domain
   tiers:
+  - 2
   - 64
   - 256
   - 1000
@@ -2035,24 +2038,27 @@ entries:
   category: medical
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2025-12.zim
+  url: https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim
   check:
     type: kiwix
     dir: zimit
     prefix: nhs.uk_en_medicines
-  snapshot_seen: 2025-12
-  size_gb: 0.016
-  previous_snapshots_seen: []
+  snapshot_seen: 2026-09b
+  size_gb: 0.014
+  previous_snapshots_seen:
+  - 2025-12
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
   checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
   license: Open Government Licence (unverified)
   tiers:
+  - 2
   - 64
   - 256
   - 1000
   - 4000
   verified_on: '2026-12-07'
+  size_bytes: 15322705
 - id: military-medicine
   name: FAS military medicine manuals
   category: medical
@@ -2072,6 +2078,7 @@ entries:
   checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
   license: US Government works
   tiers:
+  - 2
   - 64
   - 256
   - 1000
@@ -2142,6 +2149,7 @@ entries:
   checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
   license: Mixed open/public-domain documents
   tiers:
+  - 2
   - 64
   - 256
   - 1000
@@ -2190,6 +2198,7 @@ entries:
   checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
   license: Mixed open/public-domain documents
   tiers:
+  - 2
   - 64
   - 256
   - 1000
@@ -2214,6 +2223,7 @@ entries:
   checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
   license: Mixed open/public-domain documents
   tiers:
+  - 2
   - 64
   - 256
   - 1000
@@ -2238,6 +2248,7 @@ entries:
   checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
   license: Mixed
   tiers:
+  - 2
   - 64
   - 256
   - 1000
@@ -2261,6 +2272,7 @@ entries:
   checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
   license: US Government work - public domain
   tiers:
+  - 2
   - 64
   - 256
   - 1000
@@ -3781,3 +3793,179 @@ entries:
   - 1000
   - 4000
   verified_on: '2026-12-07'
+- id: wikipedia-en-top-mini
+  name: Wikipedia English - top ~50k articles, intro + infobox only (mini)
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-09.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_top_mini
+  snapshot_seen: 2026-09
+  size_gb: 0.276
+  size_bytes: 296858160
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 2
+  verified_on: '2026-12-07'
+  notes: 'The encyclopedia core of the 2 GB kit: lead sections of the most-read articles.'
+  sizes_rechecked_on: '2026-12-07'
+- id: wikipedia-en-medicine-mini
+  name: Wikipedia English - Medicine subset (WikiProject Medicine), intro + infobox only (mini)
+  category: medical
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_mini_2026-10.zim
+  check:
+    type: kiwix
+    dir: wikipedia
+    prefix: wikipedia_en_medicine_mini
+  snapshot_seen: 2026-10
+  size_gb: 0.162
+  size_bytes: 174350854
+  previous_snapshots_seen:
+  - 2026-04
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 2
+  verified_on: '2026-12-07'
+  sizes_rechecked_on: '2026-12-07'
+- id: wikivoyage-en-nopic
+  name: Wikivoyage English (travel guide), no images
+  category: reference
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_nopic_2026-09.zim
+  check:
+    type: kiwix
+    dir: wikivoyage
+    prefix: wikivoyage_en_all_nopic
+  snapshot_seen: 2026-09
+  size_gb: 0.254
+  size_bytes: 272495142
+  previous_snapshots_seen:
+  - 2026-06
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA 4.0 (Wikimedia content)
+  tiers:
+  - 2
+  verified_on: '2026-12-07'
+  sizes_rechecked_on: '2026-12-07'
+- id: scoutwiki-en
+  name: ScoutWiki English (scouting, camping & outdoor skills)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/scoutwiki.org_en_all_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: scoutwiki.org_en_all_maxi
+  snapshot_seen: 2026-10
+  size_gb: 0.024
+  size_bytes: 25332511
+  previous_snapshots_seen: []
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (ScoutWiki; unverified)
+  tiers:
+  - 2
+  verified_on: '2026-12-07'
+  sizes_rechecked_on: '2026-12-07'
+- id: restarters
+  name: Restarters repair wiki (community electronics repair)
+  category: survival
+  publisher: Kiwix/openZIM
+  format: zim
+  url: https://download.kiwix.org/zim/other/restarters_en_all_maxi_2026-10.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: restarters_en_all_maxi
+  snapshot_seen: 2026-10
+  size_gb: 0.016
+  size_bytes: 17044635
+  previous_snapshots_seen:
+  - 2026-04
+  cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to 6+ months
+  refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
+  checksum: sha256 + md5 sidecars (<url>.sha256/.md5), Metalink (.meta4), BitTorrent (.torrent/.magnet)
+  license: CC BY-SA (unverified)
+  tiers:
+  - 2
+  verified_on: '2026-12-07'
+  sizes_rechecked_on: '2026-12-07'
+- id: kiwix-android-apk
+  name: Kiwix for Android APK - universal (reads every ZIM on a phone/tablet)
+  category: software
+  publisher: Kiwix
+  format: apk
+  url: https://download.kiwix.org/release/kiwix-android/org.kiwix.kiwixmobile.standalone-4.0.1.apk
+  check:
+    type: http
+    url: https://download.kiwix.org/release/kiwix-android/org.kiwix.kiwixmobile.standalone-4.0.1.apk
+    checksum_suffix: .md5
+  snapshot_seen: 4.0.1
+  size_gb: 0.092
+  size_bytes: 98735146
+  cadence: A few releases per year
+  refresh: Before going offline. The URL is pinned to 4.0.1; a newer APK appears in the same directory (the checker reports its Last-Modified).
+  checksum: .md5 sidecar
+  license: GPL-3.0
+  tiers:
+  - 2
+  verified_on: '2026-12-07'
+  notes: Smaller per-ABI builds are on GitHub releases (arm64-v8a 33.1 MB). The universal APK installs on every Android device.
+- id: organic-maps-apk
+  name: Organic Maps Android APK (offline maps, search, routing)
+  category: software
+  publisher: Organic Maps
+  format: apk
+  url: https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk
+  check:
+    type: http
+    url: https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk
+  snapshot_seen: 2026.12.02-5-android
+  size_gb: 0.062
+  size_bytes: 66071726
+  cadence: About monthly app releases; map data about twice a month
+  refresh: Before going offline
+  checksum: OrganicMaps-...apk.sha256sum asset on the same release
+  license: Apache-2.0 (app); data ODbL
+  tiers:
+  - 2
+  verified_on: '2026-12-07'
+- id: organic-maps-region-example
+  name: Organic Maps region map - Sacramento, California (EXAMPLE - swap in your own region)
+  category: maps
+  publisher: Organic Maps (community mirror omaps.webfreak.org)
+  format: mwm
+  url: https://omaps.webfreak.org/maps/261206/US_California_Sacramento_Sacramento.mwm
+  check:
+    type: omaps
+    file: US_California_Sacramento_Sacramento.mwm
+  snapshot_seen: map data version 261206 (file dated 2026-12-07)
+  size_gb: 0.069
+  size_bytes: 74306094
+  cadence: About twice a month (Organic Maps data releases)
+  refresh: Before going offline; copy the .mwm into the phone's Organic Maps folder or just download it in the app
+  checksum: none published
+  license: ODbL
+  tiers:
+  - 2
+  verified_on: '2026-12-07'
+  notes: 'Example only. The whole of California is 12 Organic Maps files totalling 1.14 GB, which does not fit the 2 GB kit; one metro area does. Small US states as one file: Delaware 30.6 MB, Hawaii 33.5
+    MB, Rhode Island 42.0 MB, Vermont 44.0 MB. Sizes from the mirror listing 261206.'

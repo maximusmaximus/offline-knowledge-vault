@@ -6,7 +6,7 @@ The repo holds **no datasets**. It holds:
 
 - **[`catalog.yaml`](catalog.yaml)**: one machine-readable list of **175 sources**. Each entry records its URL, format, size, publisher snapshot cadence, when to pull it, checksum method, license and the date it was verified.
 - **[`CATALOG.md`](CATALOG.md)**: the same catalog as readable tables, grouped by category.
-- **[`KITS.md`](KITS.md)**: exact item lists and totals for 64 GB, 256 GB, 1 TB and 4 TB kits.
+- **[`KITS.md`](KITS.md)**: exact item lists and totals for the 2 GB grab-and-go kit and the 64 GB, 256 GB, 1 TB and 4 TB kits.
 - **[`SCHEDULE.md`](SCHEDULE.md)**: how often each publisher releases snapshots, a month-by-month refresh calendar, and a checklist to run just before you go offline.
 - **[`STATUS.md`](STATUS.md)**: a freshness report. GitHub Actions regenerates it every week by checking every publisher live.
 - **[`scripts/okv.py`](scripts/okv.py)**: one CLI. It plans disk usage, downloads with resume, verifies checksums, reports which local copies are stale, and builds a Kiwix library.
@@ -22,7 +22,9 @@ The repo holds **no datasets**. It holds:
 git clone https://github.com/maximusmaximus/offline-knowledge-vault && cd offline-knowledge-vault
 pip install pyyaml                       # the only dependency (or: apt install python3-yaml)
 
-python3 scripts/okv.py list --tier 64    # what's in the pocket kit
+python3 scripts/okv.py list --kit 2gb    # what's in the 2 GB grab-and-go kit (smallest)
+python3 scripts/okv.py plan --kit 2gb      # exact-byte total vs a 2 GB drive
+python3 scripts/okv.py list --tier 64     # what's in the pocket kit
 python3 scripts/okv.py plan --tier 256 --disk-gb 256   # will it fit?
 python3 scripts/okv.py check             # newest snapshot of every source, live
 python3 scripts/okv.py download --tier 256 --dest /mnt/vault --dry-run
@@ -47,14 +49,32 @@ Shell wrappers live in `scripts/` too (`download.sh`, `check-updates.sh`, `plan.
 
 ## Storage kits
 
-| Kit | Items | Total (catalog sizes) | Highlights |
+| Kit | Items | Total | Highlights |
 |---|---|---|---|
+| **2 GB** grab-and-go | 17 | **1.553 GB** (exact bytes: 1,552,691,823; 0.447 GB free on a 2 GB drive) | Wikipedia EN top ~50k articles, intro only (297 MB); Wikipedia medicine subset, intro only (174 MB); Wikivoyage nopic (273 MB); Simple English Wiktionary (31 MB); first-aid/medical set (CDC travel, zimgit medicine, military medicine, NHS medicines: 331 MB); water, food preservation, USDA canning, knots, ScoutWiki, Restarters repair (210 MB); one example Organic Maps region (74 MB); Kiwix Android + Organic Maps APKs (165 MB) |
 | **64 GB** pocket | 64 | **47.9 GB** | Wikipedia EN *mini* (13 GB), WikiMed, the Wikipedia medicine subset, MedlinePlus, CDC, iFixit, Wikivoyage, post-disaster/water/food/knots collections, USDA canning guide, Ready.gov, Appropedia, CD3WD, LibreTexts trades, PhET, practical Stack Exchange sites, DevDocs, ArchWiki, the CIA Factbook (final edition), maps of your state (Geofabrik + Organic Maps + OsmAnd + Protomaps extract), Natural Earth, reader apps |
 | **256 GB** household | 92 | **216.2 GB** | Adds Wikipedia EN *maxi* with images (119 GB), Wiktionary EN (14 GB), Wikibooks, Wikiquote, Wikisource, Wikiversity, Wikispecies, LibreTexts, US Army publications, more Stack Exchange, GeoNames, NOAA charts, Gemma 3 4B LLM, Debian DVD |
 | **1 TB** library | 109 | **813 GB** | Adds Project Gutenberg EN (206 GB), Stack Overflow (107 GB), Khan Academy via Kolibri (~61 GB), the Protomaps planet basemap (140 GB), the North America OSM extract, Python docs, more LLMs |
 | **4 TB+** archive | 129 | **2.32 TB** | Adds the OSM planet PBF, Wikidata JSON, the enwiki XML dump, Mapterhorn global terrain (356 GB), the Photon planet geocoder, Gutenberg in all languages, TED (85 GB), Survivor Library (205 GB), the Stack Exchange data dump, Khan ZIM, Crash Course, APOD. About 1.3 TB is left free for a filtered Debian mirror or Copernicus DEM tiles for your continent |
 
-Full item-by-item lists are in **[KITS.md](KITS.md)**. Swap the example region (California) for your own in `catalog.yaml`. For non-English languages, add the matching `wikipedia_<lang>_all_*` ZIMs. Every language is in the same Kiwix directory.
+Full item-by-item lists are in **[KITS.md](KITS.md)**. Totals for the 64 GB+ kits are catalog sizes (GiB-style); the 2 GB kit uses exact byte sizes.
+
+### The 2 GB grab-and-go kit
+
+```bash
+python3 scripts/okv.py plan --kit 2gb                 # exact-byte total and free space on a 2 GB drive
+python3 scripts/okv.py download --kit 2gb --dest /media/usb --dry-run
+python3 scripts/okv.py download --kit 2gb --dest /media/usb
+```
+`--kit` and `--tier` are the same option; both accept `2gb`, `64`, `256`, `1tb`, `4tb`.
+
+- **What's inside (17 items, 1.553 GB decimal):** see the table at the top of [KITS.md](KITS.md). Every size was rechecked with a 1-byte range request on 2026-12-07.
+- **Readers:** install `software/org.kiwix.kiwixmobile.standalone-4.0.1.apk` (Kiwix for Android, universal) and open the `.zim` files from the stick or copy them to the phone. On a computer, use Kiwix Desktop or `kiwix-serve` (the 64 GB+ kits carry `kiwix-tools`; it is left out of the 2 GB kit to save ~22 MB, but fits in the spare space if you want it).
+- **Map:** install `software/OrganicMaps-...apk`, then copy `maps/US_California_Sacramento_Sacramento.mwm` into Organic Maps' maps folder, or download your region in the app. **The Sacramento file is an example. Replace it with your own region** by editing `check.file` of `organic-maps-region-example` in `catalog.yaml` (file names are listed at https://omaps.webfreak.org/maps/).
+- **Swap list** (sizes on 2026-12-07): CIA World Factbook final edition 407 MB (kit would become 1.960 GB), Appropedia 582 MB (2.137 GB, does not fit), post-disaster collection 615 MB, Wikipedia medicine *nopic* 1.05 GB, iFixit 3.3 GB, WikiMed 2.1 GB, Ready.gov 1.9 GB. Whole-California Organic Maps = 1.14 GB in 12 files. Small single-file US states: Delaware 30.6 MB, Hawaii 33.5 MB, Rhode Island 42.0 MB, Vermont 44.0 MB.
+- **Budget:** 0.447 GB (22%) stays free on a 2 GB (decimal) drive. That covers formatting overhead and one small update, but not a second copy of the largest file.
+
+Swap the example region (California) for your own in `catalog.yaml`. For non-English languages, add the matching `wikipedia_<lang>_all_*` ZIMs. Every language is in the same Kiwix directory.
 
 ## Master freshness table (headline sources)
 

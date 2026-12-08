@@ -28,7 +28,32 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog.yaml"
 UA = "offline-knowledge-vault/1.0 (+https://github.com/maximusmaximus/offline-knowledge-vault)"
 STATE_FILE = ".okv-state.json"
-TIERS = [64, 256, 1000, 4000]
+TIERS = [2, 64, 256, 1000, 4000]
+KIT_ALIASES = {"2": 2, "2gb": 2, "2g": 2, "64": 64, "64gb": 64, "256": 256, "256gb": 256,
+               "1000": 1000, "1tb": 1000, "1t": 1000, "4000": 4000, "4tb": 4000, "4t": 4000}
+
+
+def kit_arg(v: str):
+    if str(v).lower() not in KIT_ALIASES:
+        raise argparse.ArgumentTypeError(f"unknown kit '{v}' (use 2gb, 64, 256, 1tb, 4tb)")
+    return KIT_ALIASES[str(v).lower()]
+
+
+KIT_CAPACITY_BYTES = {2: 2_000_000_000}  # smallest kit: a "2 GB" drive, decimal GB
+TIER_LABEL = {2: "2G", 64: "64G", 256: "256G", 1000: "1T", 4000: "4T"}
+
+
+def kit_name(t: int) -> str:
+    return f"{t} GB" if t < 1000 else f"{t // 1000} TB"
+
+
+def entry_bytes(e: dict) -> float | None:
+    """Exact bytes when recorded (size_bytes); otherwise size_gb converted from GiB (Kiwix listings use binary units)."""
+    if e.get("size_bytes"):
+        return float(e["size_bytes"])
+    if e.get("size_gb") is not None:
+        return float(e["size_gb"]) * 1024**3
+    return None
 
 # ----------------------------------------------------------------- helpers
 
@@ -127,7 +152,7 @@ def _get_text(url: str) -> str:
 def r_kiwix(c: dict) -> dict:
     base = f"https://download.kiwix.org/zim/{c['dir']}/"
     txt = _get_text(base)
-    rx = re.compile(r'<a href="(' + re.escape(c["prefix"]) + r'_(\d{4}-\d\d)\.zim)">.*?</a>\s+(\d{4}-\d\d-\d\d) \d\d:\d\d\s+(\S+)')
+    rx = re.compile(r'<a href="(' + re.escape(c["prefix"]) + r'_(\d{4}-\d\d[a-z]?)\.zim)">.*?</a>\s+(\d{4}-\d\d-\d\d) \d\d:\d\d\s+(\S+)')
     hits = sorted(rx.findall(txt), key=lambda h: h[1])
     if not hits:
         raise RuntimeError(f"no {c['prefix']}_YYYY-MM.zim in {base}")
@@ -153,7 +178,7 @@ def r_http(c: dict) -> dict:
     d = parse_http_date(resp.headers.get("Last-Modified"))
     final = resp.geturl() if hasattr(resp, "geturl") else c["url"]
     req_name, final_name = Path(urllib.parse.urlparse(c["url"]).path).name, Path(urllib.parse.urlparse(final).path).name
-    latest = final_name if final_name != req_name else (d or "?")   # e.g. *-latest alias -> versioned file
+    latest = final_name if (final_name != req_name and "." in final_name) else (d or "?")   # e.g. *-latest alias -> versioned file
     out = dict(latest=latest, date=d, size=size, url=c["url"])
     if c.get("checksum_suffix"):
         out["checksum_url"] = c["url"] + c["checksum_suffix"]
@@ -253,7 +278,20 @@ def r_osmand(c: dict) -> dict:
     return dict(latest=f"monthly maps {latest}", date=latest, size=None, url="https://download.osmand.net/")
 
 
-RESOLVERS = {"kiwix": r_kiwix, "http": r_http, "dirlist": r_dirlist, "geofabrik": r_geofabrik, "protomaps": r_protomaps,
+def r_omaps(c: dict) -> dict:
+    """Organic Maps community mirror: /maps/<YYMMDD>/<file>.mwm - pick the newest dated dir that has the file."""
+    base = "https://omaps.webfreak.org/maps/"
+    dirs = sorted(set(re.findall(r'href="\./(\d{6})/"', _get_text(base))))
+    for d in reversed(dirs):
+        txt = _get_text(f"{base}{d}/")
+        m = re.search(r'href="\./' + re.escape(urllib.parse.quote(c["file"])) + r'">.*?</a></td>\s*<td title="(\d+) B"', txt)
+        if m:
+            return dict(latest=f"map data {d}", date=f"20{d[:2]}-{d[2:4]}-{d[4:]}", size=int(m.group(1)),
+                        url=f"{base}{d}/" + urllib.parse.quote(c["file"]))
+    raise RuntimeError(f"{c['file']} not found on {base}")
+
+
+RESOLVERS = {"kiwix": r_kiwix, "omaps": r_omaps, "http": r_http, "dirlist": r_dirlist, "geofabrik": r_geofabrik, "protomaps": r_protomaps,
              "github_release": r_github_release, "archive_org": r_archive_org, "osmand": r_osmand}
 
 
@@ -281,7 +319,7 @@ def select(entries, ids=None, tier=None, category=None):
             sys.exit(f"unknown id(s): {', '.join(sorted(missing))}  (try: okv.py list)")
         out = [e for e in out if e["id"] in want]
     if tier:
-        out = [e for e in out if int(tier) in (e.get("tiers") or [])]
+        out = [e for e in out if KIT_ALIASES[str(tier).lower()] in (e.get("tiers") or [])]
     if category:
         out = [e for e in out if e["category"] == category]
     return out
@@ -298,17 +336,37 @@ def cmd_list(a):
 
 def cmd_plan(a):
     es = select(load_catalog(), a.id, a.tier, a.category)
-    total, unknown, bycat = 0.0, [], {}
+    total, total_b, unknown, bycat, bycat_b = 0.0, 0.0, [], {}, {}
     for e in es:
-        s = e.get("size_gb")
-        if s is None:
+        s_ = e.get("size_gb")
+        b = entry_bytes(e)
+        if s_ is None and b is None:
             unknown.append(e["id"]); continue
-        total += s
-        bycat[e["category"]] = bycat.get(e["category"], 0) + s
-    label = f"tier {a.tier} GB" if a.tier else "selection"
+        if s_ is None:
+            s_ = b / 1024**3
+        total += s_
+        total_b += b
+        bycat[e["category"]] = bycat.get(e["category"], 0) + s_
+        bycat_b[e["category"]] = bycat_b.get(e["category"], 0) + b
+    tier = KIT_ALIASES.get(str(a.tier).lower()) if a.tier is not None else None
+    label = f"{kit_name(tier)} kit" if tier else "selection"
     print(f"Disk plan for {label}: {len(es)} items")
-    for c, s in sorted(bycat.items(), key=lambda x: -x[1]):
-        print(f"  {c:<12} {s:9.1f} GB")
+    if tier in KIT_CAPACITY_BYTES:
+        cap = KIT_CAPACITY_BYTES[tier]
+        for c, s_ in sorted(bycat_b.items(), key=lambda x: -x[1]):
+            print(f"  {c:<12} {s_ / 1e9:9.3f} GB")
+        print(f"  {'TOTAL':<12} {total_b / 1e9:9.3f} GB  ({int(total_b):,} bytes, decimal GB) = {total_b / 1024**3:.3f} GiB")
+        print(f"  Capacity of a {kit_name(tier)} drive: {cap / 1e9:.3f} GB -> free after kit: {(cap - total_b) / 1e9:.3f} GB ({100 * (cap - total_b) / cap:.1f}%)")
+        print("  Note: a drive's usable space is a little less than its label after formatting; keep some room for updates.")
+        if a.disk_gb and total_b * 1.0 > a.disk_gb * 1e9:
+            sys.exit(1)
+        if a.verbose:
+            for e in sorted(es, key=lambda e: -(entry_bytes(e) or 0)):
+                b = entry_bytes(e)
+                print(f"    {e['id']:<38} {b / 1e6 if b else 0:9.1f} MB")
+        return
+    for c, s_ in sorted(bycat.items(), key=lambda x: -x[1]):
+        print(f"  {c:<12} {s_:9.1f} GB")
     print(f"  {'TOTAL':<12} {total:9.1f} GB  (catalog sizes; Kiwix 'G' = GiB, so real bytes ~7% higher)")
     headroom = total * 1.10
     print(f"  Recommended free space incl. 10% headroom for re-downloads/overlap: {headroom:.1f} GB")
@@ -488,15 +546,16 @@ def cmd_download(a):
     dest = Path(a.dest).expanduser()
     dest.mkdir(parents=True, exist_ok=True)
     state = load_state(dest)
-    planned = sum(e.get("size_gb") or 0 for e in entries)
+    planned_b = sum(entry_bytes(e) or 0 for e in entries)
+    planned = planned_b / 1024**3
     free = shutil.disk_usage(dest).free / 1e9
-    print(f"Selected {len(entries)} entries, ~{planned:.1f} GB (catalog sizes). Free on {dest}: {free:.1f} GB")
-    if planned * 1.07 > free and not a.dry_run and not a.force:
+    print(f"Selected {len(entries)} entries, ~{planned_b / 1e9:.3f} GB (decimal; exact-byte sizes where recorded). Free on {dest}: {free:.1f} GB")
+    if planned_b * 1.02 > free * 1e9 and not a.dry_run and not a.force:
         sys.exit("Not enough free space (use --force to try anyway, or pick a smaller tier).")
     manual = []
     for e in entries:
         t = e["check"]["type"]
-        if t not in ("kiwix", "http", "geofabrik", "protomaps", "dirlist") or (e["id"] == "protomaps-region-extract"):
+        if t not in ("kiwix", "http", "geofabrik", "protomaps", "dirlist", "omaps") or (e["id"] == "protomaps-region-extract"):
             manual.append(e); continue
         r = resolve(e)
         if r["status"] != "ok" or not r.get("url"):
@@ -588,7 +647,7 @@ def cmd_catalog_md(a):
     L = ["# Catalog - every source, its snapshot cadence and when to pull it", "",
          "_Generated from `catalog.yaml` by `python3 scripts/okv.py catalog-md`. Do not edit by hand - edit catalog.yaml._", "",
          f"**{len(es)} sources.** Sizes and 'snapshot seen' are as verified on the date in the last column; see [STATUS.md](STATUS.md) for this week's live values.", "",
-         "Tier columns: which storage kit includes the item (64 GB / 256 GB / 1 TB / 4 TB). See README.", ""]
+         "Tier columns: which storage kit includes the item (2 GB / 64 GB / 256 GB / 1 TB / 4 TB). See README.", ""]
     slug = lambda t: re.sub(r"[^a-z0-9 -]", "", t.lower()).replace(" ", "-")  # GitHub heading anchors
     L.append("Jump to: " + " - ".join(f"[{t}](#{slug(t)})" for c, t in CATEGORY_TITLES.items() if any(e['category'] == c for e in es)))
     L.append("")
@@ -601,7 +660,7 @@ def cmd_catalog_md(a):
             size = f"{e['size_gb']:.2f} GB" if e.get("size_gb") else "?"
             if e.get("size_gb") and e["size_gb"] >= 10:
                 size = f"{e['size_gb']:.0f} GB"
-            tiers = " ".join({64: "64G", 256: "256G", 1000: "1T", 4000: "4T"}[t] for t in e.get("tiers") or []) or "-"
+            tiers = " ".join(TIER_LABEL[t] for t in e.get("tiers") or []) or "-"
             name = f"[{md(e['name'])}]({e['url']})" if str(e.get("url", "")).startswith("http") else md(e["name"])
             extra = []
             if e.get("size_note"): extra.append(e["size_note"])
@@ -614,6 +673,10 @@ def cmd_catalog_md(a):
 
 
 KIT_TEXT = {
+    2: ("Grab-and-go kit - 2 GB (USB stick / microSD / phone)",
+        "The smallest kit: the intro sections of Wikipedia's top ~50k articles, a medicine subset, Wikivoyage and Simple English Wiktionary without images, "
+        "first-aid, water, food-preservation, knots, camping and repair guides, one example Organic Maps region (swap in your own), "
+        "and the Android reader + maps APKs so a phone can use it with no other software."),
     64: ("Pocket kit - 64 GB (phone / microSD / USB stick)", "Intro-only Wikipedia plus every high-value medical, survival, repair and how-to collection, maps of your home region, and the reader apps."),
     256: ("Household kit - 256 GB", "Full English Wikipedia with images, Wiktionary, the Wikimedia sister projects, open textbooks, practical Stack Exchange sites, field manuals, regional maps, and a small local LLM."),
     1000: ("Library kit - 1 TB", "Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), a whole-planet vector basemap, continent-scale OSM data and more models."),
@@ -624,13 +687,30 @@ KIT_TEXT = {
 def cmd_kits_md(a):
     es = load_catalog()
     L = ["# Storage kits - exact contents and totals", "",
-         "_Generated from `catalog.yaml` by `python3 scripts/okv.py kits-md`. Each kit includes everything in the smaller kits unless a larger, better variant replaces it._", "",
+         "_Generated from `catalog.yaml` by `python3 scripts/okv.py kits-md`. From the 64 GB kit up, each kit includes everything in the smaller kits unless a larger, better variant replaces it. "
+         "The 2 GB grab-and-go kit is curated separately: it uses smaller variants (Wikipedia top-articles mini, medicine mini, Wikivoyage nopic) and is not a subset of the 64 GB kit._", "",
          "Sizes are catalog sizes (Kiwix listings use binary units, so add ~7% for real bytes) and change with every snapshot - run `python3 scripts/okv.py plan --tier N --disk-gb <your disk>` before buying a drive.",
-         "Download any kit with `python3 scripts/okv.py download --tier N --dest /path/to/vault` (add `--dry-run` first).", ""]
+         "Download any kit with `python3 scripts/okv.py download --kit 2gb --dest /path/to/vault` (or `--tier 64`, `--kit 1tb` ...; add `--dry-run` first).", ""]
     for t in TIERS:
         rows = [e for e in es if t in (e.get("tiers") or [])]
-        tot = sum(e.get("size_gb") or 0 for e in rows)
         title, blurb = KIT_TEXT[t]
+        if t in KIT_CAPACITY_BYTES:
+            tot_b = sum(entry_bytes(e) or 0 for e in rows)
+            cap = KIT_CAPACITY_BYTES[t]
+            L += [f"## {title}", "", blurb, "",
+                  f"**{len(rows)} items, {tot_b / 1e9:.3f} GB** ({int(tot_b):,} bytes, decimal GB = {tot_b / 1024**3:.3f} GiB). "
+                  f"A {kit_name(t)} drive ({cap / 1e9:.1f} GB) keeps **{(cap - tot_b) / 1e9:.3f} GB ({100 * (cap - tot_b) / cap:.0f}%) free**. "
+                  "Sizes are exact file sizes from 1-byte range requests, rechecked 2026-12-07.", "",
+                  "| id | item | size (MB) | category |", "|---|---|---|---|"]
+            for e in sorted(rows, key=lambda e: (e["category"], -(entry_bytes(e) or 0))):
+                b_ = entry_bytes(e)
+                L.append(f"| `{e['id']}` | {e['name']} | {b_ / 1e6:.1f} MB | {e['category']} |" if b_ else f"| `{e['id']}` | {e['name']} | ? | {e['category']} |")
+            L += ["", "**Left out on purpose (too big for 2 GB):** CIA World Factbook final edition (407 MB) and Appropedia (582 MB) - either one would push the kit to ~1.9-2.1 GB; "
+                  "Ready.gov (1.9 GB), iFixit (3.3 GB), WikiMed (2.1 GB), the post-disaster collection (615 MB), full Wikipedia mini (13 GB). "
+                  "With the Factbook added the kit would be 1.960 GB (40 MB free, too tight once a drive is formatted). "
+                  "If your own map region is bigger than the 74 MB example, see the swap list in the README.", ""]
+            continue
+        tot = sum(e.get("size_gb") or 0 for e in rows)
         L += [f"## {title}", "", blurb, "", f"**{len(rows)} items, {tot:.1f} GB** (catalog sizes; leave 10% free).", "",
               "| id | item | size | category |", "|---|---|---|---|"]
         for e in sorted(rows, key=lambda e: (e["category"], -(e.get("size_gb") or 0))):
@@ -647,7 +727,8 @@ def main(argv=None):
 
     def sel(sp):
         sp.add_argument("--id", action="append", help="entry id(s), comma separated; repeatable")
-        sp.add_argument("--tier", type=int, choices=TIERS, help="storage kit: 64, 256, 1000, 4000 (GB)")
+        sp.add_argument("--tier", "--kit", dest="tier", type=kit_arg, metavar="KIT",
+                        help="storage kit: 2gb, 64, 256, 1tb (=1000), 4tb (=4000)")
         sp.add_argument("--category")
     s = sub.add_parser("list"); sel(s); s.set_defaults(fn=cmd_list)
     s = sub.add_parser("plan"); sel(s); s.add_argument("--disk-gb", type=float); s.add_argument("-v", "--verbose", action="store_true"); s.set_defaults(fn=cmd_plan)

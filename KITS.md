@@ -1,9 +1,37 @@
 # Storage kits - exact contents and totals
 
-_Generated from `catalog.yaml` by `python3 scripts/okv.py kits-md`. Each kit includes everything in the smaller kits unless a larger, better variant replaces it._
+_Generated from `catalog.yaml` by `python3 scripts/okv.py kits-md`. From the 64 GB kit up, each kit includes everything in the smaller kits unless a larger, better variant replaces it. The 2 GB grab-and-go kit is curated separately: it uses smaller variants (Wikipedia top-articles mini, medicine mini, Wikivoyage nopic) and is not a subset of the 64 GB kit._
 
 Sizes are catalog sizes (Kiwix listings use binary units, so add ~7% for real bytes) and change with every snapshot - run `python3 scripts/okv.py plan --tier N --disk-gb <your disk>` before buying a drive.
-Download any kit with `python3 scripts/okv.py download --tier N --dest /path/to/vault` (add `--dry-run` first).
+Download any kit with `python3 scripts/okv.py download --kit 2gb --dest /path/to/vault` (or `--tier 64`, `--kit 1tb` ...; add `--dry-run` first).
+
+## Grab-and-go kit - 2 GB (USB stick / microSD / phone)
+
+The smallest kit: the intro sections of Wikipedia's top ~50k articles, a medicine subset, Wikivoyage and Simple English Wiktionary without images, first-aid, water, food-preservation, knots, camping and repair guides, one example Organic Maps region (swap in your own), and the Android reader + maps APKs so a phone can use it with no other software.
+
+**17 items, 1.553 GB** (1,552,691,823 bytes, decimal GB = 1.446 GiB). A 2 GB drive (2.0 GB) keeps **0.447 GB (22%) free**. Sizes are exact file sizes from 1-byte range requests, rechecked 2026-12-07.
+
+| id | item | size (MB) | category |
+|---|---|---|---|
+| `wiktionary-en-simple` | Simple English Wiktionary | 31.1 MB | language |
+| `organic-maps-region-example` | Organic Maps region map - Sacramento, California (EXAMPLE - swap in your own region) | 74.3 MB | maps |
+| `cdc-travel` | CDC Travelers' Health (wwwnc.cdc.gov) | 178.2 MB | medical |
+| `wikipedia-en-medicine-mini` | Wikipedia English - Medicine subset (WikiProject Medicine), intro + infobox only (mini) | 174.4 MB | medical |
+| `zimgit-medicine` | Medicine survival collection (zimgit) | 69.8 MB | medical |
+| `military-medicine` | FAS military medicine manuals | 65.5 MB | medical |
+| `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
+| `wikipedia-en-top-mini` | Wikipedia English - top ~50k articles, intro + infobox only (mini) | 296.9 MB | reference |
+| `wikivoyage-en-nopic` | Wikivoyage English (travel guide), no images | 272.5 MB | reference |
+| `kiwix-android-apk` | Kiwix for Android APK - universal (reads every ZIM on a phone/tablet) | 98.7 MB | software |
+| `organic-maps-apk` | Organic Maps Android APK (offline maps, search, routing) | 66.1 MB | software |
+| `zimgit-food-preparation` | Food preparation & preservation collection (zimgit) | 97.7 MB | survival |
+| `zimgit-knots` | Knots collection (zimgit) | 27.9 MB | survival |
+| `scoutwiki-en` | ScoutWiki English (scouting, camping & outdoor skills) | 25.3 MB | survival |
+| `zimgit-water` | Water treatment collection (zimgit) | 21.5 MB | survival |
+| `usda-2015` | USDA Complete Guide to Home Canning (2015) | 20.4 MB | survival |
+| `restarters` | Restarters repair wiki (community electronics repair) | 17.0 MB | survival |
+
+**Left out on purpose (too big for 2 GB):** CIA World Factbook final edition (407 MB) and Appropedia (582 MB) - either one would push the kit to ~1.9-2.1 GB; Ready.gov (1.9 GB), iFixit (3.3 GB), WikiMed (2.1 GB), the post-disaster collection (615 MB), full Wikipedia mini (13 GB). With the Factbook added the kit would be 1.960 GB (40 MB free, too tight once a drive is formatted). If your own map region is bigger than the 74 MB example, see the swap list in the README.
 
 ## Pocket kit - 64 GB (phone / microSD / USB stick)
 
@@ -32,7 +60,7 @@ Intro-only Wikipedia plus every high-value medical, survival, repair and how-to 
 | `cdc-travel` | CDC Travelers' Health (wwwnc.cdc.gov) | 0.17 GB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 0.07 GB | medical |
 | `military-medicine` | FAS military medicine manuals | 0.06 GB | medical |
-| `nhs-medicines` | NHS A-Z of medicines | 0.02 GB | medical |
+| `nhs-medicines` | NHS A-Z of medicines | 0.01 GB | medical |
 | `wikipedia-en-mini` | Wikipedia English - intro + infobox only (mini) | 13.00 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `world-factbook` | CIA World Factbook - final edition (discontinued 4 Feb 2026) | 0.38 GB | reference |
@@ -121,7 +149,7 @@ Full English Wikipedia with images, Wiktionary, the Wikimedia sister projects, o
 | `librepathology` | Libre Pathology | 0.07 GB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 0.07 GB | medical |
 | `military-medicine` | FAS military medicine manuals | 0.06 GB | medical |
-| `nhs-medicines` | NHS A-Z of medicines | 0.02 GB | medical |
+| `nhs-medicines` | NHS A-Z of medicines | 0.01 GB | medical |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
@@ -229,7 +257,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), a whole-p
 | `librepathology` | Libre Pathology | 0.07 GB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 0.07 GB | medical |
 | `military-medicine` | FAS military medicine manuals | 0.06 GB | medical |
-| `nhs-medicines` | NHS A-Z of medicines | 0.02 GB | medical |
+| `nhs-medicines` | NHS A-Z of medicines | 0.01 GB | medical |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
@@ -358,7 +386,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `librepathology` | Libre Pathology | 0.07 GB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 0.07 GB | medical |
 | `military-medicine` | FAS military medicine manuals | 0.06 GB | medical |
-| `nhs-medicines` | NHS A-Z of medicines | 0.02 GB | medical |
+| `nhs-medicines` | NHS A-Z of medicines | 0.01 GB | medical |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
 | `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 104.19 GB | reference |
 | `enwiki-dump-articles` | English Wikipedia raw XML dump (pages-articles-multistream, current revisions) | 27.13 GB | reference |
