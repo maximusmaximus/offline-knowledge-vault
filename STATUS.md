@@ -1,8 +1,8 @@
 # Freshness status
 
-_Generated 2026-12-08 07:42 UTC by `scripts/okv.py check` (GitHub Actions, weekly). Metadata only - nothing is downloaded._
+_Generated 2026-12-08 07:43 UTC by `scripts/okv.py check` (GitHub Actions, weekly). Metadata only - nothing is downloaded._
 
-- Entries checked live: **150** resolved, **9** errors, **16** manual (app-managed or no machine-readable listing).
+- Entries checked live: **159** resolved, **0** errors, **16** manual (app-managed or no machine-readable listing).
 - Entries with a snapshot newer than the one recorded in `catalog.yaml`: **0**
 
 Age = days since the newest published snapshot. *behind cadence* = no new snapshot for more than 1.5x the stated cadence: the recipe is failing or the content is effectively static. Either way, keep the copy you have - nothing newer exists.
@@ -57,15 +57,15 @@ Age = days since the newest published snapshot. *behind cadence* = no new snapsh
 |---|---|---|---|---|---|---|
 | `openstreetmap-wiki` | 2026-10 | 2026-10-18 | 51 | 533.7 MB | Quarterly | ok |
 | `osm-planet-pbf` | 261130 | 2026-11-30 | 8 | ? | Weekly | ok |
-| `geofabrik-north-america` | - | - | - | - | Daily | error: URLError: <urlopen error [Errno 101] Network is unreachable> |
-| `geofabrik-us` | - | - | - | - | Daily | error: URLError: <urlopen error [Errno 101] Network is unreachable> |
-| `geofabrik-europe` | - | - | - | - | Daily | error: URLError: <urlopen error [Errno 101] Network is unreachable> |
-| `geofabrik-asia` | - | - | - | - | Daily | error: URLError: <urlopen error [Errno 101] Network is unreachable> |
-| `geofabrik-africa` | - | - | - | - | Daily | error: URLError: <urlopen error [Errno 101] Network is unreachable> |
-| `geofabrik-south-america` | - | - | - | - | Daily | error: URLError: <urlopen error [Errno 101] Network is unreachable> |
-| `geofabrik-australia-oceania` | - | - | - | - | Daily | error: URLError: <urlopen error [Errno 101] Network is unreachable> |
-| `geofabrik-central-america` | - | - | - | - | Daily | error: URLError: <urlopen error [Errno 101] Network is unreachable> |
-| `geofabrik-california` | - | - | - | - | Daily | error: URLError: <urlopen error [Errno 101] Network is unreachable> |
+| `geofabrik-north-america` | 2026-12-07T21:21:35Z | 2026-12-07 | 1 | ? | Daily | ok |
+| `geofabrik-us` | 2026-12-07T21:21:35Z | 2026-12-07 | 1 | ? | Daily | ok |
+| `geofabrik-europe` | 2026-12-07T21:21:35Z | 2026-12-07 | 1 | ? | Daily | ok |
+| `geofabrik-asia` | 2026-12-07T21:21:35Z | 2026-12-07 | 1 | ? | Daily | ok |
+| `geofabrik-africa` | 2026-12-07T21:21:35Z | 2026-12-07 | 1 | ? | Daily | ok |
+| `geofabrik-south-america` | 2026-12-07T21:21:35Z | 2026-12-07 | 1 | ? | Daily | ok |
+| `geofabrik-australia-oceania` | 2026-12-07T21:21:35Z | 2026-12-07 | 1 | ? | Daily | ok |
+| `geofabrik-central-america` | 2026-12-07T21:21:35Z | 2026-12-07 | 1 | ? | Daily | ok |
+| `geofabrik-california` | 2026-12-07T21:21:35Z | 2026-12-07 | 1 | ? | Daily | ok |
 | `protomaps-planet` | 20261207 (v4.15.2) | 2026-12-07 | 1 | 140.2 GB | Daily | ok |
 | `protomaps-region-extract` | 20261207 (v4.15.2) | 2026-12-07 | 1 | 140.2 GB | Daily | ok |
 | `mapterhorn-terrain` | 2026-09-11 | 2026-09-11 | 88 | 355.6 GB | Unverified (irregular | ok |
@@ -78,7 +78,7 @@ Age = days since the newest published snapshot. *behind cadence* = no new snapsh
 | `organic-maps` | 2026.12.02-5-android | 2026-12-02 | 6 | ? | Map data refreshed about twice | ok |
 | `comaps` | app 2026.11.07 (catalog) | - | - | - | Map updates roughly weekly, de | manual |
 | `osmand-maps` | monthly maps 2026-12-01 | 2026-12-01 | 7 | ? | Monthly | ok |
-| `noaa-enc` | 2026-12-07 | 2026-12-07 | 1 | 798.8 MB | Continuous | ok |
+| `noaa-enc` | 2026-12-08 | 2026-12-08 | 0 | 798.8 MB | Continuous | ok |
 | `faa-vfr-charts` | see page (catalog) | - | - | - | 56-day | manual |
 
 ## Books & literature
