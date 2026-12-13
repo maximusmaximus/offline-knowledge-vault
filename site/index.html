@@ -33,6 +33,7 @@
     </div>
 
     <nav class="nav-bar" role="tablist" aria-label="Primary sections">
+      <button class="nav-tab" data-tab="overview" role="tab">Overview</button>
       <button class="nav-tab active" data-tab="search" role="tab">Search &amp; Links <span class="badge" id="tabCountSearch">0</span></button>
       <button class="nav-tab" data-tab="categories" role="tab">Categories</button>
       <button class="nav-tab" data-tab="cadence" role="tab">Update Cadence &amp; Freshness</button>
@@ -80,6 +81,221 @@
   </section>
 
   <main class="container">
+    <!-- ==================== VIEW 0: CLEAN PRODUCT OVERVIEW (DEFAULT ON GITHUB PAGES) ==================== -->
+    <section id="view-overview" class="view">
+      <!-- Hero -->
+      <div class="ov-hero">
+        <div class="ov-eyebrow">100% Offline · Open Source · Windows, macOS, Linux &amp; Android</div>
+        <h2>Your Complete Offline Library, Local AI &amp; Open-Source Toolkit on Any Drive.</h2>
+        <p class="ov-lead">
+          <strong>Offline Knowledge Vault</strong> turns any USB stick or SSD (<strong>2 GB to 8 TB</strong>) into a self-contained, searchable offline workstation—packing Wikipedia, medical &amp; field manuals, global maps, open-source software, Linux rescue OSes, Home Assistant, 3D-printable parts, and local AI that work with <strong>zero internet</strong>.
+        </p>
+        <div class="ov-cta-row">
+          <button class="btn btn-primary" data-ov-jump="search">Browse All Sources →</button>
+          <button class="btn" data-ov-jump="wizard">Plan Your Drive Size</button>
+          <button class="btn" data-ov-jump="cadence">Live Freshness Tracker</button>
+          <button class="btn" id="btnOvInstallApp">Download Desktop App</button>
+        </div>
+        <div class="ov-stats" id="ovLiveStats">
+          <div><div class="ov-stat-val" id="ovStatTotal">379</div><div class="ov-stat-lbl">Verified open knowledge &amp; software sources</div></div>
+          <div><div class="ov-stat-val" id="ovStatLive">350 OK</div><div class="ov-stat-lbl">Auto-checked daily with 0 broken links</div></div>
+          <div><div class="ov-stat-val">2 GB – 8 TB</div><div class="ov-stat-lbl">6 right-sized kits with 10% headroom</div></div>
+          <div><div class="ov-stat-val" id="ovStatCadence">86 d median</div><div class="ov-stat-lbl">Real observed upstream update cadence</div></div>
+        </div>
+      </div>
+
+      <!-- 1. What It Is -->
+      <div class="ov-section">
+        <div class="ov-sec-head">
+          <div>
+            <h3>What It Is</h3>
+            <p>Three offline systems bundled into one portable, cross-platform vault.</p>
+          </div>
+        </div>
+        <div class="ov-grid-3">
+          <div class="ov-card">
+            <div class="ov-card-icon" aria-hidden="true">📚</div>
+            <h4>A Searchable Offline Library</h4>
+            <ul class="ov-bullets">
+              <li>Instant full-text search across <strong>Wikipedia, medical manuals, 6,472 U.S. field manuals, books &amp; Q&amp;A sites</strong> via built-in Kiwix + SQLite FTS5.</li>
+              <li>Works in <strong>any web browser</strong> locally or shared over offline Wi-Fi/LAN to phones &amp; tablets.</li>
+              <li>Export matched sources to clickable <strong>PDF, PNG, SVG, CSV, JSON</strong> or <code>aria2c</code> lists in one click.</li>
+            </ul>
+          </div>
+          <div class="ov-card">
+            <div class="ov-card-icon" aria-hidden="true">🧠</div>
+            <h4>Built-In Local AI &amp; Visual Agents</h4>
+            <ul class="ov-bullets">
+              <li>Every kit includes a right-sized <strong>GGUF AI model</strong> + <code>llama.cpp</code> for Windows, macOS (Metal) &amp; Linux.</li>
+              <li>Tracks live <strong>PirateFace</strong> Top-5 Stock &amp; Uncensored models plus offline image search &amp; generation (<strong>FLUX, Z-Image, Qwen-Image, SigLIP2</strong>).</li>
+              <li>Ships with <strong>Hermes Agent</strong>, <strong>7 <code>SOUL.md</code> personas</strong>, <strong>18 toggleable <code>SKILL.md</code> packs</strong>, sub-agent spawning &amp; a zero-dependency <strong>MCP server</strong>.</li>
+            </ul>
+          </div>
+          <div class="ov-card">
+            <div class="ov-card-icon" aria-hidden="true">🧰</div>
+            <h4>Self-Contained Software, OS &amp; Fabrication</h4>
+            <ul class="ov-bullets">
+              <li>Bundles top <strong>open-source apps</strong> (office, security, radio/mesh, CAD, media, dev &amp; recovery).</li>
+              <li>Includes <strong>Ubuntu 26.04 LTS + lightweight Linux rescue ISOs</strong> and <strong>Home Assistant OS</strong> for local smart-home control.</li>
+              <li>Adds <strong>10,000+ free 3D-printable STL/CAD models</strong> + <strong>OrcaSlicer &amp; PrusaSlicer</strong> for offline replacement parts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. What It Loads -->
+      <div class="ov-section">
+        <div class="ov-sec-head">
+          <div>
+            <h3>What It Loads Onto Your Drive</h3>
+            <p>Click any domain card to filter and inspect exact files, sizes, checksums, and upstream URLs.</p>
+          </div>
+          <button class="btn btn-sm" data-ov-jump="categories">View All 11 Categories →</button>
+        </div>
+        <div class="ov-grid-3">
+          <div class="ov-card clickable" data-ov-cat="reference">
+            <h4>Encyclopedias, Medicine &amp; Field Manuals</h4>
+            <ul class="ov-bullets">
+              <li><strong>Wikipedia EN</strong> (full maxi with photos or compact mini), Wiktionary &amp; Wikivoyage</li>
+              <li><strong>WikiMed, MedlinePlus, CDC &amp; Borden Institute</strong> combat/trauma medical textbooks</li>
+              <li><strong>T.REX ARMS Field Manual Vault</strong> (all 6,472 publications in ZIM, Markdown, PDF &amp; EPUB), <strong>iFixit</strong> &amp; Survivor Library</li>
+            </ul>
+            <div class="ov-card-foot"><span>Explore reference &amp; survival</span><span>→</span></div>
+          </div>
+
+          <div class="ov-card clickable" data-ov-cat="maps">
+            <h4>Global Maps, Elevation &amp; Navigation</h4>
+            <ul class="ov-bullets">
+              <li><strong>Protomaps</strong> planet vector basemap + <strong>OpenStreetMap</strong> PBF extracts by continent</li>
+              <li><strong>Mapterhorn</strong> global terrain elevation tiles &amp; <strong>USGS 1:24k</strong> topographic quads</li>
+              <li><strong>Organic Maps, OsmAnd, NOAA</strong> nautical ENCs, FAA VFR charts &amp; <strong>QGIS</strong> desktop GIS</li>
+            </ul>
+            <div class="ov-card-foot"><span>Explore maps &amp; geodata</span><span>→</span></div>
+          </div>
+
+          <div class="ov-card clickable" data-ov-cat="ai">
+            <h4>Local AI, Uncensored Models &amp; Image Tools</h4>
+            <ul class="ov-bullets">
+              <li><strong>Gemma 3/4, Qwen 3.5/4</strong> &amp; live <strong>PirateFace</strong> Top-5 Stock + Top-5 Uncensored/Abliterated GGUFs</li>
+              <li><strong>Offline Image Search</strong> across mounted Kiwix ZIMs &amp; local folders (FTS5 + <strong>SigLIP2</strong>)</li>
+              <li><strong><code>stable-diffusion.cpp</code></strong> smart router across <strong>FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo &amp; Qwen-Image-2.1</strong></li>
+            </ul>
+            <div class="ov-card-foot"><span>Explore offline AI stack</span><span>→</span></div>
+          </div>
+
+          <div class="ov-card clickable" data-ov-cat="education">
+            <h4>Books, Textbooks, STEM &amp; Developer Docs</h4>
+            <ul class="ov-bullets">
+              <li><strong>Project Gutenberg</strong> (English &amp; multilingual), <strong>LibriVox</strong> audiobooks &amp; OpenStax textbooks</li>
+              <li><strong>Khan Academy</strong> (ZIM + Kolibri), <strong>MIT OpenCourseWare</strong>, TED Talks &amp; PhET labs</li>
+              <li><strong>Stack Overflow, Stack Exchange, PubMed Central, arXiv, OpenAlex</strong>, DevDocs &amp; ArchWiki</li>
+            </ul>
+            <div class="ov-card-foot"><span>Explore education &amp; science</span><span>→</span></div>
+          </div>
+
+          <div class="ov-card clickable" data-ov-cat="software" data-ov-q="ubuntu OR alpine OR haos">
+            <h4>Ubuntu 26.04 LTS, Lightweight Linux &amp; Home Assistant</h4>
+            <ul class="ov-bullets">
+              <li><strong>Ubuntu 26.04.1 LTS</strong> (Desktop &amp; Server), Xubuntu, Lubuntu, Linux Mint Xfce &amp; Debian Live</li>
+              <li>Ultra-light &amp; rescue ISOs: <strong>Alpine, Tiny Core, Void, Arch, Tails, SystemRescue, MX &amp; antiX</strong></li>
+              <li><strong>Home Assistant OS</strong> (x86-64, RPi5, RPi4, Proxmox/KVM QCOW2), Core &amp; zero-Google-Play Android APK</li>
+            </ul>
+            <div class="ov-card-foot"><span>Explore Linux &amp; Home Assistant</span><span>→</span></div>
+          </div>
+
+          <div class="ov-card clickable" data-ov-cat="software" data-ov-q="3d- OR slicer OR libreoffice OR keepass">
+            <h4>Open-Source Apps, 3D Models &amp; Slicers</h4>
+            <ul class="ov-bullets">
+              <li><strong>Office, Security &amp; Comms:</strong> LibreOffice, Calibre, Firefox ESR, KeePassXC/DX, VeraCrypt, Syncthing, Briar, Meshtastic, SDR++</li>
+              <li><strong>Creative, CAD &amp; Dev:</strong> FreeCAD, KiCad, OpenSCAD, Blender, GIMP, VLC, FFmpeg, VSCodium, Git, Python, 7-Zip, MultiPar, Rufus, Ventoy</li>
+              <li><strong>3D Printing:</strong> <strong>Thingi10K</strong> (10,000 STLs + renders), <strong>BOSL2</strong>, Gridfinity, KiCad 3D, FreeCAD-library, NASA 3D, Voron 2.4, <strong>OrcaSlicer &amp; PrusaSlicer</strong></li>
+            </ul>
+            <div class="ov-card-foot"><span>Explore software &amp; 3D models</span><span>→</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. How It Works -->
+      <div class="ov-section">
+        <div class="ov-sec-head">
+          <div>
+            <h3>How It Works (4 Simple Steps)</h3>
+            <p>Designed to be effortless on your first drive and automatic across multiple drives over time.</p>
+          </div>
+        </div>
+        <div class="ov-grid-4">
+          <div class="ov-card">
+            <div class="ov-step-num">1</div>
+            <h4>Format &amp; Plug In a Drive</h4>
+            <ul class="ov-bullets">
+              <li>Format any USB stick or SSD as <strong>GPT + <code>exFAT</code> (128 KB clusters)</strong> for full read/write on Windows, macOS, Linux &amp; Android.</li>
+              <li>Handles 100+ GB ZIMs, GGUFs &amp; Linux ISOs with zero 4 GiB file limits.</li>
+            </ul>
+          </div>
+          <div class="ov-card">
+            <div class="ov-step-num">2</div>
+            <h4>Pick a Kit &amp; Auto-Transfer</h4>
+            <ul class="ov-bullets">
+              <li>Choose a preset kit (<strong>2 GB → 8 TB</strong>) or customize individual items in the Drive Setup Wizard.</li>
+              <li>Strictly verifies free space first, auto-switches slow mirrors, resumes interrupted transfers &amp; checks <strong>SHA-256</strong> hashes.</li>
+            </ul>
+          </div>
+          <div class="ov-card">
+            <div class="ov-step-num">3</div>
+            <h4>Run Offline Anywhere</h4>
+            <ul class="ov-bullets">
+              <li>Double-click <code>OKV-START-WINDOWS.cmd</code>, <code>OKV-START-MACOS.command</code>, or run <code>bash okv-start-linux.sh</code>.</li>
+              <li>On locked-down PCs, just open <code>index.html</code> right off the drive—zero install required.</li>
+            </ul>
+          </div>
+          <div class="ov-card">
+            <div class="ov-step-num">4</div>
+            <h4>Plug Back In to Auto-Sync</h4>
+            <ul class="ov-bullets">
+              <li>Daily CI/CD watches all 379 upstream publishers &amp; updates <code>catalog.yaml</code> automatically.</li>
+              <li>Reconnect any OKV drive later to repair missing files, replace outdated snapshots/models, pull new repo items &amp; prune old files.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Storage Kits (Live-populated from vault-data.js) -->
+      <div class="ov-section">
+        <div class="ov-sec-head">
+          <div>
+            <h3>Choose Your Drive Size (2 GB to 8 TB)</h3>
+            <p>Every tier automatically bundles offline runtimes + a right-sized AI model and reserves 10% free headroom.</p>
+          </div>
+          <button class="btn btn-sm btn-primary" data-ov-jump="wizard">Open Interactive Drive Planner →</button>
+        </div>
+        <div class="ov-kit-grid" id="ovKitGrid"></div>
+      </div>
+
+      <!-- 5. Quick Start -->
+      <div class="ov-section">
+        <div class="ov-quickstart">
+          <div>
+            <h3 style="margin:0 0 8px;font-size:19px;">Start in Under 60 Seconds</h3>
+            <ul class="ov-bullets" style="margin-bottom:12px;">
+              <li><strong>Single dependency:</strong> Python 3.10+ &amp; <code>pyyaml</code> only (all search, web UI, PDF/PNG exports &amp; MCP server are built-in stdlib).</li>
+              <li><strong>Or use standalone executables</strong> on GitHub Releases for Windows, macOS &amp; Linux—no Python required.</li>
+              <li><strong>Cross-platform format tip:</strong> <code>Format-Volume -DriveLetter E -FileSystem exFAT -AllocationUnitSize 131072</code> (Windows) or <code>mkfs.exfat -c 128K</code> (Linux).</li>
+            </ul>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" id="btnOvCopyQuick">Copy Quick-Start Commands</button>
+              <a class="btn btn-sm" href="https://github.com/maximusmaximus/offline-knowledge-vault" target="_blank" rel="noopener">View README on GitHub ↗</a>
+            </div>
+          </div>
+          <pre class="ov-code" id="ovQuickCode">git clone https://github.com/maximusmaximus/offline-knowledge-vault.git
+cd offline-knowledge-vault
+pip install -r requirements.txt
+
+# Launch Web UI + First-Run Drive Setup Wizard
+python scripts/okv.py serve --wizard</pre>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== VIEW 1: SEARCH & EXPLORER ==================== -->
     <section id="view-search" class="view active">
       <div class="kpi-grid" id="searchKpis"></div>
@@ -87,7 +303,7 @@
       <div class="search-bar-row">
         <div class="search-input-wrap">
           <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="qInput" class="input" type="search" placeholder='Search 210+ knowledge sources, formats, URLs, tags… (e.g. "first aid", medicine OR water, kiwix)' autocomplete="off">
+          <input id="qInput" class="input" type="search" placeholder='Search 379+ knowledge sources, formats, URLs, tags… (e.g. "first aid", home assistant, 3d, ubuntu, kiwix)' autocomplete="off">
           <button id="qClear" class="clear-btn" title="Clear search">×</button>
         </div>
         <select id="searchModeSelect" class="select" style="display:none;" title="Switch between installed SQLite FTS5 database and direct catalog search">

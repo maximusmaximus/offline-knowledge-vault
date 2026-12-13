@@ -79,7 +79,8 @@ def build_static_site(
         r = row_map.get(eid, {})
         em = em_map.get(eid, {})
         eb = entry_bytes(e)
-        eff_b = int(e["size_bytes"]) if e.get("size_bytes") else (int(r["size"]) if r.get("size") else (int(eb) if eb else None))
+        use_row_size = bool(r.get("size")) and eid != "protomaps-region-extract"
+        eff_b = int(e["size_bytes"]) if e.get("size_bytes") else (int(r["size"]) if use_row_size else (int(eb) if eb else None))
         links = extract_entry_links(e, r)
         tags = extract_entry_tags(e)
         local_list = []

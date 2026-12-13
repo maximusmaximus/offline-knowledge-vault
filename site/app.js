@@ -216,6 +216,7 @@
     }
 
     populateFilters();
+    renderOverview();
     renderSearchKpis();
     renderCategories();
     renderCadenceView();
@@ -236,14 +237,16 @@
       ? "Offline Portable Drive — Browser Fallback Mode"
       : "GitHub Pages Live Freshness & Fallback Catalog";
 
-    // Route from hash or auto-launch First-Run Setup Wizard
+    // Route from hash, or open clean Overview on GitHub Pages / First-Run Wizard in local app
     const hash = window.location.hash.replace("#", "");
-    if (["search", "categories", "cadence", "wizard", "drives", "ai"].includes(hash)) {
+    if (["overview", "search", "categories", "cadence", "wizard", "drives", "ai", "visual"].includes(hash)) {
       switchTab(hash);
     } else if (S.appMode && S.boot.first_run) {
       $("tabBadgeWizard").style.display = "inline";
       $("btnSkipWizard").style.display = "inline-flex";
       switchTab("wizard");
+    } else if (!S.appMode) {
+      switchTab("overview");
     }
   }
 
@@ -288,11 +291,8 @@
   function setupFallbackModeUI() {
     const pill = $("modePill");
     pill.className = "mode-pill fallback";
-    $("modePillText").textContent = S.boot.is_drive_bundle ? "USB FALLBACK" : "BROWSER FALLBACK";
+    $("modePillText").textContent = S.boot.is_drive_bundle ? "USB FALLBACK" : "LIVE CATALOG";
     pill.addEventListener("click", () => openModal("upgradeModal"));
-    if (!sessionStorage.getItem("okv_dismiss_upgrade")) {
-      $("upgradeBanner").style.display = "block";
-    }
     $("btnGetApp").style.display = "inline-flex";
     $("wizardFallbackNotice").style.display = "block";
     $("wizSimWrap").style.display = "block";
@@ -419,6 +419,10 @@
     S.activeTab = tab;
     document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${tab}`));
+    if (!S.appMode && $("upgradeBanner")) {
+      const showBanner = tab !== "overview" && !sessionStorage.getItem("okv_dismiss_upgrade");
+      $("upgradeBanner").style.display = showBanner ? "block" : "none";
+    }
     if (window.location.hash !== `#${tab}`) {
       history.replaceState(null, "", `#${tab}`);
     }
@@ -426,6 +430,132 @@
     if (tab === "drives" && S.appMode) refreshDrivesView();
     if (tab === "ai") refreshAiStatus();
     if (tab === "visual") refreshVisualHub();
+  }
+
+  function renderOverview() {
+    if (!$("view-overview")) return;
+    const ms = (S.boot && S.boot.metrics && S.boot.metrics.summary) || {};
+    const tot = S.allItems.length || ms.total_entries || 0;
+    const okCnt = ms.live_ok != null ? ms.live_ok : S.allItems.filter((i) => i.status === "ok").length;
+    const errCnt = ms.live_error != null ? ms.live_error : S.allItems.filter((i) => i.status === "error").length;
+    if ($("ovStatTotal")) $("ovStatTotal").textContent = String(tot);
+    if ($("ovStatLive")) $("ovStatLive").textContent = `${okCnt} OK · ${errCnt} err`;
+    if ($("ovStatCadence") && ms.observed_median_days != null) {
+      $("ovStatCadence").textContent = `${ms.observed_median_days} d median`;
+    }
+
+    const kitSpecs = [
+      {
+        tier: 2,
+        label: "2 GB Grab-and-Go",
+        bullets: [
+          "Emergency Wikipedia mini, medicine, first aid, water/food & knots",
+          "<strong>Gemma 3 270M</strong> local AI + Win/macOS/Linux runtimes",
+        ],
+      },
+      {
+        tier: 64,
+        label: "64 GB Pocket",
+        bullets: [
+          "Full Wikipedia mini, WikiMed, iFixit, Appropedia, DevDocs & ArchWiki",
+          "<strong>Qwen 3.5 2B</strong> local AI + regional maps & Android APKs",
+        ],
+      },
+      {
+        tier: 256,
+        label: "256 GB Household",
+        bullets: [
+          "Full <strong>Wikipedia EN maxi</strong> (with photos), Wiktionary, open textbooks & Debian DVD",
+          "<strong>Qwen 3.5 4B + Gemma 4 E2B</strong> local AI + NOAA charts",
+        ],
+      },
+      {
+        tier: 1000,
+        label: "1 TB Library",
+        bullets: [
+          "Project Gutenberg EN, Stack Overflow, Protomaps planet & North America OSM",
+          "<strong>Home Assistant OS</strong>, BOSL2/Gridfinity, OrcaSlicer & core FOSS utilities",
+        ],
+      },
+      {
+        tier: 4000,
+        label: "4 TB Archive",
+        bullets: [
+          "Field Manual Vault (all 6,472 manuals), Mapterhorn terrain, Survivor Library & <strong>Thingi10K</strong> 10k STLs",
+          "<strong>Ubuntu 26.04 LTS</strong> + lightweight Linux fleet, desktop FOSS apps, Hermes & Image Gen",
+        ],
+      },
+      {
+        tier: 8000,
+        label: "8 TB Expedition Vault",
+        bullets: [
+          "Full Debian apt mirror, PubMed Central, arXiv, OpenAlex, MIT OCW, LibriVox & USGS Topos",
+          "<strong>PirateFace Top-5 Stock & Uncensored</strong> (up to 35B MoE) + full 3D libraries (~758 GB free)",
+        ],
+      },
+    ];
+
+    if ($("ovKitGrid")) {
+      $("ovKitGrid").innerHTML = kitSpecs
+        .map((ks) => {
+          const items = S.allItems.filter((it) => (it.tiers || []).includes(ks.tier));
+          const bytes = items.reduce((a, it) => a + (it.effective_bytes || 0), 0);
+          return `
+            <div class="ov-kit">
+              <div class="ov-kit-top">
+                <span class="ov-kit-size">${esc(ks.label)}</span>
+                <span class="ov-kit-meta">${items.length} items · ${esc(humanBytes(bytes))}</span>
+              </div>
+              <ul class="ov-bullets" style="font-size:12.6px;">
+                ${ks.bullets.map((b) => `<li>${b}</li>`).join("")}
+              </ul>
+              <div style="margin-top:auto;padding-top:8px;">
+                <button class="btn btn-sm" data-ov-tier="${ks.tier}">Preview ${esc(ks.label.split(" ")[0] + " " + ks.label.split(" ")[1])} Kit →</button>
+              </div>
+            </div>`;
+        })
+        .join("");
+
+      $("ovKitGrid").querySelectorAll("[data-ov-tier]").forEach((btn) => {
+        btn.onclick = () => {
+          const t = btn.getAttribute("data-ov-tier");
+          $("qInput").value = "";
+          $("fCategory").value = "";
+          $("fTier").value = t;
+          switchTab("search");
+          runSearch();
+        };
+      });
+    }
+
+    document.querySelectorAll("[data-ov-jump]").forEach((btn) => {
+      btn.onclick = () => switchTab(btn.getAttribute("data-ov-jump"));
+    });
+    document.querySelectorAll("[data-ov-cat]").forEach((card) => {
+      card.onclick = () => {
+        const cat = card.getAttribute("data-ov-cat") || "";
+        const q = card.getAttribute("data-ov-q") || "";
+        $("fTier").value = "";
+        $("fCategory").value = cat;
+        $("qInput").value = q;
+        switchTab("search");
+        runSearch();
+      };
+    });
+    if ($("btnOvInstallApp")) {
+      $("btnOvInstallApp").onclick = () => openModal("upgradeModal");
+    }
+    if ($("btnOvCopyQuick")) {
+      $("btnOvCopyQuick").onclick = async () => {
+        const txt = ($("ovQuickCode") && $("ovQuickCode").textContent) || "";
+        try {
+          await navigator.clipboard.writeText(txt);
+          toast("Copied quick-start commands to clipboard!", "ok");
+        } catch (_) {
+          toast("Select and copy the commands on the right.", "warn");
+        }
+      };
+    }
   }
 
   // -------------------- Filters & Search --------------------
@@ -2294,7 +2424,7 @@
 
   function bindEvents() {
     $("btnTheme").onclick = toggleTheme;
-    $("brandHome").onclick = () => switchTab("search");
+    $("brandHome").onclick = () => switchTab(S.appMode ? "search" : "overview");
 
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.onclick = () => switchTab(btn.dataset.tab);
