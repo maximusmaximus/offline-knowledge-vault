@@ -1,0 +1,503 @@
+"""Unit & integration tests for smart mirror retry, transfer telemetry & macOS cross-platform support."""
+from __future__ import annotations
+
+import hashlib
+import os
+import plistlib
+import sys
+import tarfile
+import tempfile
+import threading
+import time
+import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import okv
+from okv import ai_harness, downloader, drives, server
+
+
+def _start_mock_server(handler_cls):
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler_cls)
+    srv.daemon_threads = True
+    port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    return srv, port
+
+
+class MirrorRetryTests(unittest.TestCase):
+    def test_fetch_metalink_mirrors_priority_and_filters_publisher(self):
+        xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <metalink xmlns="urn:ietf:params:xml:ns:metalink">
+          <publisher><name>Kiwix</name><url>https://kiwix.org</url></publisher>
+          <file name="demo.zim">
+            <url location="dk" priority="5">https://dk.example.org/demo.zim</url>
+            <url location="us" priority="1">https://us1.example.org/demo.zim</url>
+            <url location="nl" priority="3">https://nl.example.org/demo.zim</url>
+            <url location="us" priority="2">https://us2.example.org/demo.zim</url>
+            <url location="ftp" priority="1">ftp://ignored.example.org/demo.zim</url>
+          </file>
+        </metalink>""".encode("utf-8")
+
+        class H(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/metalink4+xml")
+                self.send_header("Content-Length", str(len(xml)))
+                self.end_headers()
+                self.wfile.write(xml)
+
+        srv, port = _start_mock_server(H)
+        try:
+            urls = downloader.fetch_metalink_mirrors(f"http://127.0.0.1:{port}/demo.zim.meta4")
+            self.assertEqual(urls, [
+                "https://us1.example.org/demo.zim",
+                "https://us2.example.org/demo.zim",
+                "https://nl.example.org/demo.zim",
+                "https://dk.example.org/demo.zim",
+            ])
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_mirror_health_tracker_ranking_and_recovery(self):
+        tr = downloader.MirrorHealthTracker(slow_cooldown=600, fail_cooldown=300)
+        u_a = "https://slow1.example.com/file.zim"
+        u_b = "https://slow2.example.com/file.zim"
+        u_c = "https://fast.example.com/file.zim"
+        u_d = "https://dead.example.com/file.zim"
+        tr.mark_slow("slow1.example.com", 200_000)
+        tr.mark_slow("slow2.example.com", 900_000)
+        tr.mark_failed("dead.example.com", "HTTP 503")
+        ranked = tr.rank_urls([u_a, u_d, u_b, u_c])
+        self.assertEqual(ranked, [u_c, u_b, u_a, u_d])
+        self.assertTrue(tr.is_penalized("slow1.example.com"))
+        snap = tr.snapshot()
+        self.assertEqual(len(snap), 3)
+        tr.mark_healthy("slow1.example.com", 25_000_000)
+        self.assertFalse(tr.is_penalized("slow1.example.com"))
+
+    def test_stream_download_fails_over_from_slow_mirror_with_range_resume(self):
+        payload = os.urandom(256 * 1024)
+        want_sha = hashlib.sha256(payload).hexdigest()
+        fast_ranges: list[str] = []
+
+        class SlowHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(payload)))
+                self.send_header("Accept-Ranges", "bytes")
+                self.end_headers()
+                pos = 0
+                try:
+                    while pos < len(payload):
+                        chunk = payload[pos : pos + 8192]
+                        self.wfile.write(chunk)
+                        self.wfile.flush()
+                        pos += len(chunk)
+                        time.sleep(0.08)  # ~100 KB/s
+                except OSError:
+                    pass
+
+        class FastHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                rng = self.headers.get("Range") or ""
+                fast_ranges.append(rng)
+                start = 0
+                if rng.startswith("bytes="):
+                    start = int(rng.split("=", 1)[1].split("-", 1)[0])
+                    body = payload[start:]
+                    self.send_response(206)
+                    self.send_header("Content-Range", f"bytes {start}-{len(payload)-1}/{len(payload)}")
+                    self.send_header("Content-Length", str(len(body)))
+                else:
+                    body = payload
+                    self.send_response(200)
+                    self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        slow_srv, slow_port = _start_mock_server(SlowHandler)
+        fast_srv, fast_port = _start_mock_server(FastHandler)
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "sample.bin"
+                tracker = downloader.MirrorHealthTracker(slow_cooldown=300)
+                events: list[str] = []
+                mirrors_seen: list[tuple[str, int]] = []
+                sz = downloader.stream_download_resumable(
+                    f"http://127.0.0.1:{slow_port}/sample.bin",
+                    out,
+                    expected_size=len(payload),
+                    mirror_urls=[
+                        f"http://127.0.0.1:{slow_port}/sample.bin",
+                        f"http://127.0.0.1:{fast_port}/sample.bin",
+                    ],
+                    mirror_tracker=tracker,
+                    min_speed_bps=500_000.0,
+                    slow_grace_seconds=0.35,
+                    speed_window_seconds=0.5,
+                    min_switch_remaining_bytes=16 * 1024,
+                    on_mirror=lambda h, s: mirrors_seen.append((h, s)),
+                    on_event=events.append,
+                )
+                self.assertEqual(sz, len(payload))
+                self.assertEqual(hashlib.sha256(out.read_bytes()).hexdigest(), want_sha)
+                self.assertTrue(any(r.startswith("bytes=") and r != "bytes=0-" for r in fast_ranges), f"Expected non-zero Range resume, got {fast_ranges}")
+                self.assertTrue(tracker.is_penalized(f"127.0.0.1:{slow_port}"))
+                self.assertTrue(any(s >= 1 for _, s in mirrors_seen))
+        finally:
+            slow_srv.shutdown(); slow_srv.server_close()
+            fast_srv.shutdown(); fast_srv.server_close()
+
+    def test_preserves_large_part_when_mirror_ignores_range(self):
+        payload = b"ABCD" * 32768  # 128 KiB
+        prefix_len = 64 * 1024
+
+        class NoRangeHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                try:
+                    self.wfile.write(payload)
+                except OSError:
+                    pass
+
+        seen_ranges: list[str] = []
+
+        class RangeHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                rng = self.headers.get("Range") or ""
+                seen_ranges.append(rng)
+                body = payload[prefix_len:]
+                self.send_response(206)
+                self.send_header("Content-Range", f"bytes {prefix_len}-{len(payload)-1}/{len(payload)}")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        nr_srv, nr_port = _start_mock_server(NoRangeHandler)
+        r_srv, r_port = _start_mock_server(RangeHandler)
+        try:
+            with tempfile.TemporaryDirectory() as td, mock.patch.object(downloader, "PRESERVE_PART_MIN_BYTES", 16 * 1024):
+                out = Path(td) / "big.bin"
+                out.with_name("big.bin.part").write_bytes(payload[:prefix_len])
+                tracker = downloader.MirrorHealthTracker()
+                sz = downloader.stream_download_resumable(
+                    f"http://127.0.0.1:{nr_port}/big.bin",
+                    out,
+                    expected_size=len(payload),
+                    mirror_urls=[
+                        f"http://127.0.0.1:{nr_port}/big.bin",
+                        f"http://127.0.0.1:{r_port}/big.bin",
+                    ],
+                    mirror_tracker=tracker,
+                    min_speed_bps=0,
+                )
+                self.assertEqual(sz, len(payload))
+                self.assertEqual(out.read_bytes(), payload)
+                self.assertTrue(any(r.startswith(f"bytes={prefix_len}-") for r in seen_ranges), seen_ranges)
+        finally:
+            nr_srv.shutdown(); nr_srv.server_close()
+            r_srv.shutdown(); r_srv.server_close()
+
+    def test_truncated_eof_resumes_to_completion(self):
+        payload = os.urandom(100_000)
+        calls = {"n": 0}
+
+        class FlakyHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                calls["n"] += 1
+                rng = self.headers.get("Range") or ""
+                if calls["n"] == 1:
+                    self.send_response(200)
+                    self.send_header("Content-Length", str(len(payload)))
+                    self.end_headers()
+                    self.wfile.write(payload[:40_000])
+                else:
+                    start = int(rng.split("=")[1].split("-")[0])
+                    body = payload[start:]
+                    self.send_response(206)
+                    self.send_header("Content-Range", f"bytes {start}-{len(payload)-1}/{len(payload)}")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+
+        srv, port = _start_mock_server(FlakyHandler)
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "trunc.bin"
+                sz = downloader.stream_download_resumable(
+                    f"http://127.0.0.1:{port}/trunc.bin",
+                    out,
+                    expected_size=len(payload),
+                    mirror_tracker=downloader.MirrorHealthTracker(),
+                    min_speed_bps=0,
+                )
+                self.assertEqual(sz, len(payload))
+                self.assertEqual(out.read_bytes(), payload)
+                self.assertGreaterEqual(calls["n"], 2)
+        finally:
+            srv.shutdown(); srv.server_close()
+
+    def test_fast_mirror_remembered_and_prioritized(self):
+        tr = downloader.MirrorHealthTracker()
+        u_untested = "https://untested.example.com/a.zim"
+        u_fast = "https://fast.example.com/a.zim"
+        u_faster = "https://faster.example.com/a.zim"
+        tr.mark_healthy("fast.example.com", 25_000_000)
+        tr.mark_healthy("faster.example.com", 65_000_000)
+        self.assertEqual(tr.rank_urls([u_untested, u_fast, u_faster]), [u_faster, u_fast, u_untested])
+        tr.mark_slow("faster.example.com", 400_000)
+        self.assertEqual(tr.rank_urls([u_untested, u_fast, u_faster]), [u_fast, u_untested, u_faster])
+
+    def test_defer_slow_single_mirror_raises_and_keeps_part(self):
+        payload = os.urandom(256 * 1024)
+
+        class CrawlHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                pos = 0
+                try:
+                    while pos < len(payload):
+                        self.wfile.write(payload[pos : pos + 4096])
+                        self.wfile.flush()
+                        pos += 4096
+                        time.sleep(0.08)  # ~50 KB/s
+                except OSError:
+                    pass
+
+        srv, port = _start_mock_server(CrawlHandler)
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "crawl.bin"
+                with self.assertRaises(downloader.DeferredSlowDownload) as ctx:
+                    downloader.stream_download_resumable(
+                        f"http://127.0.0.1:{port}/crawl.bin",
+                        out,
+                        expected_size=len(payload),
+                        mirror_tracker=downloader.MirrorHealthTracker(),
+                        min_speed_bps=10_000_000.0,
+                        defer_below_bps=500_000.0,
+                        slow_grace_seconds=0.3,
+                        speed_window_seconds=0.4,
+                        min_switch_remaining_bytes=16 * 1024,
+                    )
+                self.assertIn(str(port), ctx.exception.host)
+                part = out.with_name("crawl.bin.part")
+                self.assertTrue(part.exists() and part.stat().st_size > 0)
+                self.assertFalse(out.exists())
+        finally:
+            srv.shutdown(); srv.server_close()
+
+    def test_prune_entry_stale_parts_and_cleanup_orphaned_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            vault = Path(td)
+            (vault / "maps").mkdir()
+            (vault / "ai" / "skills" / "demo").mkdir(parents=True)
+            (vault / "medical").mkdir()
+
+            # Tracked finalized files
+            kept_map = vault / "maps" / "us-261210.osm.pbf"
+            kept_map.write_bytes(b"X" * 1024)
+            kept_med = vault / "medical" / "wikimed_en_2025-11.zim"
+            kept_med.write_bytes(b"M" * 2048)
+
+            # Superseded .part siblings + untracked stale .zim + protected AI launcher + root bundle files
+            p1 = vault / "maps" / "us-261208.osm.pbf.part"
+            p2 = vault / "maps" / "us-261209.osm.pbf.part"
+            p1.write_bytes(b"1" * 512)
+            p2.write_bytes(b"2" * 4096)
+            stale_zim = vault / "medical" / "wikimed_en_2024-01.zim"
+            stale_zim.write_bytes(b"S" * 1500)
+            launcher = vault / "ai" / "run-ai-macos.command"
+            launcher.write_text("#!/usr/bin/env bash\n", encoding="utf-8")
+            skill_md = vault / "ai" / "skills" / "demo" / "SKILL.md"
+            skill_md.write_text("# skill\n", encoding="utf-8")
+            root_db = vault / "vault.db"
+            root_db.write_bytes(b"SQLITE")
+
+            import json
+            (vault / ".okv-state.json").write_text(json.dumps({
+                "geofabrik-us": {"file": "maps/us-261210.osm.pbf", "version": "261210"},
+                "wikimed-mdwiki": {"file": "medical/wikimed_en_2025-11.zim", "version": "2025-11"},
+            }), encoding="utf-8")
+            (vault / ".okv-manifest.json").write_text(json.dumps({
+                "selected_ids": ["geofabrik-us"],
+            }), encoding="utf-8")
+
+            # 1. Per-entry stale part pruning removes dated .part siblings immediately
+            pruned = downloader.prune_entry_stale_parts(vault, kept_map)
+            self.assertEqual({x["path"] for x in pruned}, {"maps/us-261208.osm.pbf.part", "maps/us-261209.osm.pbf.part"})
+            self.assertFalse(p1.exists())
+            self.assertFalse(p2.exists())
+
+            # 2. Re-create one stale .part + one active .part; verify dry-run & active protection & protected files
+            p2.write_bytes(b"2" * 4096)
+            active_part = vault / "maps" / "planet-latest.osm.pbf.part"
+            active_part.write_bytes(b"A" * 256)
+            dry = downloader.cleanup_orphaned_files(vault, dry_run=True, active_part_paths=[active_part])
+            self.assertEqual({x["path"] for x in dry["removed"]}, {"maps/us-261209.osm.pbf.part", "medical/wikimed_en_2024-01.zim"})
+            self.assertEqual([x["path"] for x in dry["kept_parts"]], ["maps/planet-latest.osm.pbf.part"])
+            self.assertTrue(p2.exists() and stale_zim.exists())
+
+            real = downloader.cleanup_orphaned_files(vault, dry_run=False, active_part_paths=[active_part])
+            self.assertEqual(real["removed_count"], 2)
+            self.assertEqual(real["reclaimed_bytes"], 4096 + 1500)
+            self.assertFalse(p2.exists())
+            self.assertFalse(stale_zim.exists())
+            self.assertTrue(active_part.exists())
+            self.assertTrue(kept_map.exists() and kept_med.exists() and launcher.exists() and skill_md.exists() and root_db.exists())
+
+            # 3. prune_unselected removes deselected manifest entry & updates .okv-state.json
+            desel = downloader.cleanup_orphaned_files(vault, dry_run=False, prune_unselected=True, active_part_paths=[active_part])
+            self.assertIn("wikimed-mdwiki", desel["removed_state_ids"])
+            self.assertFalse(kept_med.exists())
+            new_state = json.loads((vault / ".okv-state.json").read_text(encoding="utf-8"))
+            self.assertNotIn("wikimed-mdwiki", new_state)
+            self.assertIn("geofabrik-us", new_state)
+
+
+class MacOSSupportTests(unittest.TestCase):
+    def test_config_dir_darwin(self):
+        with tempfile.TemporaryDirectory() as td:
+            fake_home = Path(td)
+            env = {k: v for k, v in os.environ.items() if k != "OKV_CONFIG_DIR"}
+            with mock.patch.dict(os.environ, env, clear=True), \
+                 mock.patch.object(sys, "platform", "darwin"), \
+                 mock.patch.object(Path, "home", return_value=fake_home):
+                cfg = okv.config_dir()
+                self.assertEqual(cfg, fake_home / "Library" / "Application Support" / "OfflineKnowledgeVault")
+                self.assertTrue(cfg.is_dir())
+
+    def test_darwin_list_drives_parses_external_and_ntfs(self):
+        with tempfile.TemporaryDirectory() as td:
+            vols = Path(td)
+            ext_exfat = vols / "VaultSSD"
+            ext_ntfs = vols / "WinDrive"
+            ext_exfat.mkdir()
+            ext_ntfs.mkdir()
+
+            def fake_info(mp: str):
+                if mp.endswith("VaultSSD"):
+                    return {
+                        "VolumeName": "VaultSSD",
+                        "FilesystemType": "exfat",
+                        "Internal": False,
+                        "BusProtocol": "USB",
+                        "VolumeUUID": "UUID-EXFAT-1",
+                    }
+                if mp.endswith("WinDrive"):
+                    return {
+                        "VolumeName": "WinDrive",
+                        "FilesystemType": "ntfs",
+                        "Internal": False,
+                        "BusProtocol": "Thunderbolt",
+                        "VolumeUUID": "UUID-NTFS-2",
+                    }
+                return {
+                    "VolumeName": "Macintosh HD",
+                    "FilesystemType": "apfs",
+                    "Internal": True,
+                    "VolumeUUID": "UUID-ROOT",
+                }
+
+            fake_usage = os.statvfs if hasattr(os, "statvfs") else None
+            _ = fake_usage
+            with mock.patch.object(drives, "_darwin_diskutil_info", side_effect=fake_info):
+                found = drives._darwin_list_drives(volumes_root=vols)
+            by_label = {d["label"]: d for d in found}
+            self.assertIn("VaultSSD", by_label)
+            self.assertTrue(by_label["VaultSSD"]["removable"])
+            self.assertEqual(by_label["VaultSSD"]["filesystem"], "EXFAT")
+            self.assertFalse(by_label["VaultSSD"]["ntfs_readonly_warning"])
+            self.assertTrue(by_label["WinDrive"]["ntfs_readonly_warning"])
+
+    def test_generate_autostart_darwin_plist(self):
+        with tempfile.TemporaryDirectory() as td:
+            fake_home = Path(td)
+            with mock.patch.object(sys, "platform", "darwin"), \
+                 mock.patch.object(Path, "home", return_value=fake_home):
+                info = drives.generate_autostart_files("/usr/local/bin/okv", root_dir=ROOT)
+            self.assertEqual(info["platform"], "macos")
+            self.assertTrue(info["target_path"].endswith("io.offlineknowledgevault.autosync.plist"))
+            parsed = plistlib.loads(info["content"].encode("utf-8"))
+            self.assertEqual(parsed["Label"], "io.offlineknowledgevault.autosync")
+            self.assertTrue(parsed["RunAtLoad"])
+            self.assertIn("watch", parsed["ProgramArguments"])
+
+    def test_detect_and_open_browser_darwin(self):
+        with mock.patch.object(sys, "platform", "darwin"), \
+             mock.patch.object(os.path, "exists", side_effect=lambda p: p in ("/Applications/Safari.app", "/Applications/Google Chrome.app")), \
+             mock.patch.object(server.subprocess, "Popen") as popen_mock:
+            browsers = server.detect_browsers()
+            ids = [b["id"] for b in browsers]
+            self.assertIn("safari", ids)
+            self.assertIn("chrome", ids)
+            ok_open = server.open_in_browser("http://127.0.0.1:8765/", "safari")
+            self.assertTrue(ok_open)
+            popen_mock.assert_called_once()
+            self.assertEqual(popen_mock.call_args[0][0][:2], ["open", "-a"])
+
+    def test_extract_macos_runtime_and_find_llama_arm64(self):
+        with tempfile.TemporaryDirectory() as td:
+            vault = Path(td)
+            arch_path = vault / "llama-b13098-bin-macos-arm64.tar.gz"
+            dummy = vault / "llama-server"
+            dummy.write_text("#!/bin/sh\necho ok\n", encoding="utf-8")
+            with tarfile.open(arch_path, "w:gz") as tf:
+                tf.add(dummy, arcname="build/bin/llama-server")
+            out_dir = downloader.extract_runtime_archive("llama-cpp-macos-arm64", arch_path, vault)
+            self.assertIsNotNone(out_dir)
+            self.assertTrue((vault / "runtime" / "macos" / "llama.cpp-arm64" / "build" / "bin" / "llama-server").is_file())
+
+            harness = ai_harness.AIHarness(ROOT, vault)
+            with mock.patch.object(sys, "platform", "darwin"), \
+                 mock.patch.object(ai_harness.platform, "machine", return_value="arm64"):
+                found = harness.find_llama_server(auto_extract=False)
+            self.assertIsNotNone(found)
+            self.assertIn("llama.cpp-arm64", str(found))
+
+    def test_stage_portable_bundle_writes_macos_command_lf(self):
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td) / "vault"
+            res = downloader.stage_portable_bundle(
+                dest,
+                ROOT,
+                selected_ids=["zimgit-water"],
+                kit=2,
+                build_db=False,
+                build_fallback_ui=False,
+            )
+            self.assertIn("OKV-START-MACOS.command", res["staged"])
+            self.assertIn("ai/run-ai-macos.command", res["staged"])
+            for rel in ("OKV-START-MACOS.command", "okv-start-linux.sh", "ai/run-ai-macos.command", "ai/run-ai-linux.sh"):
+                raw = (dest / rel).read_bytes()
+                self.assertNotIn(b"\r\n", raw, f"{rel} must use LF line endings for macOS/Linux")
+                self.assertTrue(raw.startswith(b"#!/usr/bin/env bash\n"))
+
+
+if __name__ == "__main__":
+    unittest.main()

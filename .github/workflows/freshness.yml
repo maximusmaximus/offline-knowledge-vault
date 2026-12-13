@@ -1,44 +1,131 @@
-name: Freshness check
+name: Freshness check & auto-update catalog
 
 on:
   schedule:
-    - cron: "17 14 * * 1"   # Mondays 14:17 UTC
+    - cron: "17 6 * * *"    # Daily 06:17 UTC — keeps repos persistently at latest verified version
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check only without updating catalog.yaml"
+        type: boolean
+        default: false
   push:
     branches: [main]
-    paths: ["catalog.yaml", "scripts/okv.py", ".github/workflows/freshness.yml"]
+    paths:
+      - "catalog.yaml"
+      - "okv/catalog.py"
+      - "okv/metrics.py"
+      - ".github/workflows/freshness.yml"
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: freshness
+  group: freshness-sync
   cancel-in-progress: false
 
 jobs:
-  check:
+  sync:
+    name: Check publishers, update latest versions & compute cadence metrics
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
       - run: pip install -r requirements.txt
-      - name: Validate catalog + regenerate views
-        run: |
-          python3 scripts/okv.py list > /dev/null
-          python3 scripts/okv.py catalog-md
-          python3 scripts/okv.py kits-md
-          for t in 2gb 64 256 1tb 4tb; do python3 scripts/okv.py plan --tier $t | tail -3; done
-      - name: Check every publisher (metadata only)
+
+      - name: Validate baseline catalog
+        run: python3 scripts/okv.py validate
+
+      - name: Live check every publisher, auto-update latest versions & rebuild views + site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OKV_IPV4: "1"   # runners have no IPv6 route; some publishers (e.g. Geofabrik) resolve AAAA first
-        run: python3 scripts/okv.py check --status-md STATUS.md --json status/status.json
-      - name: Commit report
+          OKV_IPV4: "1"  # CI runners lack IPv6 routes; avoid ENETUNREACH on dual-stack publishers
+        run: |
+          FLAGS="--workers 10 --build-site --summary-json /tmp/sync-summary.json"
+          if [[ "${{ inputs.dry_run }}" == "true" ]]; then
+            FLAGS="$FLAGS --dry-run"
+          fi
+          python3 scripts/okv.py pirateface --refresh --top 5 || true
+          python3 scripts/okv.py sync-catalog $FLAGS
+
+      - name: Post-sync validation gate & unit tests
+        run: |
+          python3 scripts/okv.py validate
+          for t in 2gb 64 256 1tb 4tb 8tb; do
+            python3 scripts/okv.py plan --tier "$t" | tail -n 3
+          done
+          python3 -m unittest discover -s tests
+
+      - name: Write workflow summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path("/tmp/sync-summary.json")
+          sp = pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"])
+          if not p.exists():
+              sp.write_text("### Freshness check finished (no summary file produced)\n")
+              raise SystemExit(0)
+          d = json.loads(p.read_text())
+          ms = d.get("metrics_summary", {})
+          lines = [
+              "## Offline Knowledge Vault — Live Sync Summary",
+              f"- **Resolved OK:** {d.get('ok')} | **Errors:** {d.get('errors')}",
+              f"- **Catalog auto-updates applied:** {d.get('updated_count')}",
+              f"- **Observed average update interval:** {ms.get('observed_avg_days')} days "
+              f"(median {ms.get('observed_median_days')} d across {ms.get('observed_count')} repos)",
+              "",
+          ]
+          if d.get("changes"):
+              lines += ["| Entry | Previous | Latest | Date |", "|---|---|---|---|"]
+              for ch in d["changes"]:
+                  lines.append(f"| `{ch['id']}` | `{ch['old_snapshot']}` | `{ch['new_snapshot']}` | {ch.get('date','')} |")
+          sp.write_text("\n".join(lines) + "\n")
+          PY
+
+      - name: Commit verified updates persistently
+        id: commit
+        if: inputs.dry_run != true
         run: |
           git config user.name "okv-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add STATUS.md status/status.json CATALOG.md KITS.md
-          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Freshness report $(date -u +%F)" && git push; fi
+          git add catalog.yaml CATALOG.md KITS.md STATUS.md status/status.json status/history.json status/metrics.json status/pirateface.json site/
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes to commit."
+          else
+            UPDATED="$(python3 -c 'import json; print(json.load(open("/tmp/sync-summary.json")).get("updated_count",0))' 2>/dev/null || echo 0)"
+            git commit -m "chore(catalog): sync freshness & ${UPDATED} repo update(s) ($(date -u +%F))"
+            git pull --rebase --autostash origin main || true
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload GitHub Pages artifact
+        if: inputs.dry_run != true
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy-pages:
+    name: Deploy updated GitHub Pages dashboard
+    needs: sync
+    if: inputs.dry_run != true && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,132 +1,275 @@
 # Offline Knowledge Vault
 
-**A guide, catalog and toolkit for keeping the world's free public knowledge usable for months or years without internet:** Wikipedia, maps, books, medicine, repair and survival manuals, textbooks, Q&A sites, developer docs, and the software you need to read them.
+[![CI](https://github.com/maximusmaximus/offline-knowledge-vault/actions/workflows/ci.yml/badge.svg)](https://github.com/maximusmaximus/offline-knowledge-vault/actions/workflows/ci.yml)
+[![Freshness & Auto-Sync](https://github.com/maximusmaximus/offline-knowledge-vault/actions/workflows/freshness.yml/badge.svg)](https://github.com/maximusmaximus/offline-knowledge-vault/actions/workflows/freshness.yml)
+[![GitHub Pages](https://github.com/maximusmaximus/offline-knowledge-vault/actions/workflows/pages.yml/badge.svg)](https://maximusmaximus.github.io/offline-knowledge-vault/)
+[![Releases](https://github.com/maximusmaximus/offline-knowledge-vault/actions/workflows/release.yml/badge.svg)](https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-The repo holds **no datasets**. It holds:
+**A complete, cross-platform catalog, desktop app, CLI, database, offline AI harness, and portable-drive toolkit for keeping public knowledge searchable for months or years without internet:** Wikipedia, maps, books, medicine, survival & repair manuals, textbooks, Q&A sites, developer docs, local GGUF AI models, and the Windows, macOS, and Linux runtimes needed to use them.
 
-- **[`catalog.yaml`](catalog.yaml)**: one machine-readable list of **175 sources**. Each entry records its URL, format, size, publisher snapshot cadence, when to pull it, checksum method, license and the date it was verified.
-- **[`CATALOG.md`](CATALOG.md)**: the same catalog as readable tables, grouped by category.
-- **[`KITS.md`](KITS.md)**: exact item lists and totals for the 2 GB grab-and-go kit and the 64 GB, 256 GB, 1 TB and 4 TB kits.
-- **[`SCHEDULE.md`](SCHEDULE.md)**: how often each publisher releases snapshots, a month-by-month refresh calendar, and a checklist to run just before you go offline.
-- **[`STATUS.md`](STATUS.md)**: a freshness report. GitHub Actions regenerates it every week by checking every publisher live.
-- **[`scripts/okv.py`](scripts/okv.py)**: one CLI. It plans disk usage, downloads with resume, verifies checksums, reports which local copies are stale, and builds a Kiwix library.
-- **[`docs/`](docs/)**: how to serve and search everything offline, maps, hardware, integrity, and licensing.
-
-> Verified live against the publishers' own listings on **2026-12-07**. Anything we could not confirm is marked *unverified* in the catalog. No numbers are invented.
+> **Live Catalog & Update Velocity Dashboard:** [**maximusmaximus.github.io/offline-knowledge-vault**](https://maximusmaximus.github.io/offline-knowledge-vault/)
+>
+> Verified live against publishers' own listings (**364 entries**, **337 resolved live**, **0 errors**, **27 manual**). Automated CI/CD checks every publisher daily (including **PirateFace** top stock & uncensored GGUF models, **Home Assistant**, **Ubuntu 26.04 LTS + lightweight Linux ISOs**, and **top open-source software**), updates `catalog.yaml` to verified newer releases, tracks real observed average update intervals, and redeploys GitHub Pages. No numbers are invented.
 
 ---
 
-## Quick start
+## Highlights
 
-```bash
-git clone https://github.com/maximusmaximus/offline-knowledge-vault && cd offline-knowledge-vault
-pip install pyyaml                       # the only dependency (or: apt install python3-yaml)
+- **Standalone Apps & CLI for Windows, macOS & Linux** — Run locally as single-file executables (`okv-app`, `okv`) or directly with Python 3.10+ (`pyyaml` is the only runtime dependency). Includes double-click launchers for Windows (`OKV-START-WINDOWS.cmd` / `.ps1`), macOS (`OKV-START-MACOS.command` with Apple Silicon Metal support), and Linux (`okv-start-linux.sh`).
+- **Use Any Web Browser** — Opens in the browser of your choice (Chrome, Edge, Firefox, Brave, Safari, Arc, Vivaldi, Opera, Chromium, mobile over LAN) with a responsive, zero-CDN UI that works offline.
+- **Zero-Install Browser Fallback** — Can't install apps on a locked-down PC? Open [GitHub Pages](https://maximusmaximus.github.io/offline-knowledge-vault/) or double-click `index.html` right off the USB drive (`file://` compatible, no CORS issues) to browse categories, search, inspect links, view update velocity, and export PDF/PNG dossiers. Clear in-app prompts show the extra capabilities unlocked by installing the app.
+- **Sophisticated Database *or* Direct Search** — Install the relational **SQLite FTS5** database (`vault.db`: Porter-stemmed BM25 ranking, **1,007 extracted typed links**, **1,433 tags**, **1,541 cross-item relations**, **232 AI skills**, snapshot history, saved collections, and local document text indexing) **or** search `catalog.yaml` directly without installing a database (`--direct`).
+- **One-Click Exports (PDF, PNG Image, SVG, Links)** — Pull all URLs, checksums, Metalinks, and torrents across matched items and download a **multi-page PDF with clickable hyperlinks**, a **high-DPI PNG image**, vector **SVG**, **CSV**, **JSON**, **Markdown**, or an **`aria2c`** batch input file.
+- **Bundled Offline AI + Organized `SOUL.md`, Toggleable `SKILL.md` & Zero-Dependency MCP Server** — Every storage kit from **2 GB to 8 TB** includes a right-sized, SHA-256-verified **GGUF AI model**, auto-updating **`llama.cpp`** binaries (Windows x64, macOS Apple Silicon Metal / Intel, Linux x64), **7 curated `SOUL.md` personas** (`coordinator`, `visual-analyst`, `home-automation`, `sysadmin-linux`, `field-ops`, `creative-media`, `security-crypto`), **17 domain-grouped toggleable `SKILL.md` packs** (`ai/agents/skills/<domain>/<skill-id>/SKILL.md`), persistent per-agent skill ON/OFF toggling & specialized sub-agent spawning (`okv agents` / Web UI / AI tool calls), and a **zero-dependency JSON-RPC 2.0 MCP (`2024-11-05`) stdio server** (`okv mcp` + `ai/agents/mcp/mcp-config.json`) exposing all **20 OKV & orchestration tools**, `okv://soul/*` and `okv://skill/*` resources, and role prompts to Hermes Agent, Claude Desktop, VSCodium, or any MCP client.
+- **Top Open-Source Software, Latest Ubuntu 26.04 LTS & Lightweight Linux Fleet + Home Assistant** — Tracks & bundles **117 offline software/OS/smart-home packages** across Windows, macOS, Linux & Android: **Home Assistant OS** (Generic x86-64, RPi5, RPi4, KVM/Proxmox QCOW2), Home Assistant Core & FOSS Minimal Android APK; **Ubuntu 26.04.1 LTS** (Desktop & Live Server), **Xubuntu 26.04.1**, **Lubuntu 26.04.1**, **Linux Mint 22.3 Xfce**, **Debian Live 13.8 Xfce**, **Void Linux Xfce**, **Alpine Extended 3.25.0**, **Tiny Core 16.2 CorePlus**, **Arch Linux**, **Tails 7.19**, **SystemRescue 13.03**, **MX Linux 25.3 Xfce**, and **antiX 26.1**; plus LibreOffice, Calibre, Firefox ESR, Thunderbird, Joplin, SumatraPDF, KeePassXC/DX, VeraCrypt, Gpg4win, Syncthing, Briar, F-Droid, Meshtastic, FreeCAD, KiCad, QGIS, OpenSCAD, SDR++, VLC, FFmpeg, GIMP, Blender, Audacity, HandBrake, OBS Studio, Kdenlive, 7-Zip, Git, Python, VSCodium, DB Browser for SQLite, MultiPar, par2cmdline, Rufus, Ventoy, TestDisk, Wireshark & Termux.
+- **PirateFace Top Stock & Uncensored GGUF Auto-Sync** — Integrates live with [`pirateface.co/models`](https://pirateface.co/models) (`/api/models/top-seeded-ggufs` & `/api/launches/featured`) to continuously track and verify the **Top 5 Stock** and **Top 5 Uncensored/Abliterated** open-weight GGUF models with Hugging Face LFS SHA-256 checksums, BitTorrent magnets, and HTTP webseeds.
+- **Hermes Agent + Offline Image Search & Local Image Generation** — Bundles **[`NousResearch/hermes-agent`](https://github.com/NousResearch/hermes-agent)** wired directly to local `llama-server` and the portable OKV MCP server with `agentskills.io` `SKILL.md` packs, **Offline Image Search** (SQLite FTS5 + live Kiwix ZIM illustration extraction + **SigLIP2** INT8 ONNX semantic embeddings), and **`stable-diffusion.cpp`** smart model routing across **FLUX.3 Image Klein**, **FLUX.2 Klein 4B**, **Z-Image-Turbo**, and **Qwen-Image-2.1-Turbo**.
+- **T.REX ARMS Field Manual Vault** — Includes all 6,472 public-release U.S. military publications in every format: Kiwix ZIM (`21.8 GB`), AI-ready Markdown (`787 MB`), 159k-edge RDF citation graph + `index.csv`, and full OCR-searchable PDF (`66 GB`) + EPUB (`41 GB`) + PAR2 archive.
+- **Guided First-Run Drive Setup Wizard & Live Transfer Monitor** — Detects real mounted drives (Windows Win32, macOS `diskutil`, Linux `lsblk`/`/proc/mounts`), lets you pick kits or individual items by size, **strictly verifies free space & FAT32 4 GiB file limits before proceeding**, features **automatic slow-mirror detection & Metalink/HTTP `Range` mirror retry** with slow-host cooldowns, shows a persistent **Live Transfer Monitor** (transferred vs remaining GB, items left, active mirror host, avoided slow mirrors, live speed/ETA, free drive space, filterable item queue, pause/resume/retry), stages **Windows, macOS & Linux** portable launchers + `vault.db` + browser fallback, and fires **desktop & browser notifications** when transfer finishes.
+- **Plug-In Drive Auto-Updater** — Reconnect a configured USB/SSD drive later and the background watcher (Windows Startup folder / macOS `LaunchAgent` / Linux `systemd --user`) automatically detects it, pulls updated upstream repo metadata, verifies checksums, downloads newer snapshots, prunes superseded files, and rebuilds `vault.db` + `index.html`.
+- **Real Observed Average Update Time** — Tracks persistent snapshot history in `status/history.json` and computes actual mean/median days between upstream releases across **188 multi-snapshot repos** (mean **125.0 d**, median **86.0 d**).
 
-python3 scripts/okv.py list --kit 2gb    # what's in the 2 GB grab-and-go kit (smallest)
-python3 scripts/okv.py plan --kit 2gb      # exact-byte total vs a 2 GB drive
-python3 scripts/okv.py list --tier 64     # what's in the pocket kit
-python3 scripts/okv.py plan --tier 256 --disk-gb 256   # will it fit?
-python3 scripts/okv.py check             # newest snapshot of every source, live
-python3 scripts/okv.py download --tier 256 --dest /mnt/vault --dry-run
-python3 scripts/okv.py download --tier 256 --dest /mnt/vault          # resumable; verifies sha256/md5
-python3 scripts/okv.py check --tier 256 --local /mnt/vault            # what's stale on MY disk?
-python3 scripts/okv.py library --dest /mnt/vault                      # build library.xml
-kiwix-serve --port 8080 --library /mnt/vault/library.xml              # search all ZIMs in one browser tab
-```
+---
 
-Shell wrappers live in `scripts/` too (`download.sh`, `check-updates.sh`, `plan.sh`). Install `aria2c` if you can. The downloader then uses Kiwix Metalinks, pulling from several mirrors at once and checking pieces as they arrive. Without it, the downloader falls back to `wget -c` or `curl -C -`.
+## Quick Start
 
-## How it stays searchable and manageable
+### Option 1 — Standalone App (Windows, macOS & Linux, No Python Needed)
 
-| Need | Tool | Doc |
+Download the latest release from [**GitHub Releases**](https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest):
+
+| Platform | Desktop App (launches UI + browser picker + auto-sync) | Standalone CLI |
 |---|---|---|
-| Full-text search across every ZIM (Wikipedia, Stack Exchange, medical, manuals...) in one web UI on the LAN | `kiwix-serve --library library.xml` | [docs/search-and-serve.md](docs/search-and-serve.md) |
-| Read on a phone or laptop with no server | Kiwix Android, iOS or desktop | same |
-| Offline navigation and address search on a phone | Organic Maps / CoMaps / OsmAnd | [docs/maps.md](docs/maps.md) |
-| Browser map of the whole planet from one file | Protomaps PMTiles + `pmtiles serve` + MapLibre | same |
-| Search PDFs, EPUBs and text dumps | Recoll (GUI) or `ripgrep-all` | [docs/search-and-serve.md](docs/search-and-serve.md) |
-| What do I have, and what's out of date? | `okv.py check --local DIR` reads `.okv-state.json` | [docs/integrity.md](docs/integrity.md) |
+| **Windows (x64)** | `okv-app-windows-x86_64.exe` | `okv-windows-x86_64.exe` |
+| **macOS (Apple Silicon)** | `okv-app-macos-arm64` (`chmod +x`) | `okv-macos-arm64` (`chmod +x`) |
+| **Linux (x64)** | `okv-app-linux-x86_64` (`chmod +x`) | `okv-linux-x86_64` (`chmod +x`) |
+| **Portable Starter Kit** | `okv-portable-starter-win-macos-linux.zip` (all 3 OSes + `vault.db` + `index.html`) | Included |
 
-## Storage kits
+On first run, the app opens the **First-Run Drive Setup Wizard** in your default browser (or choose Chrome / Edge / Firefox / Brave / Safari from the header bar).
 
-| Kit | Items | Total | Highlights |
-|---|---|---|---|
-| **2 GB** grab-and-go | 17 | **1.553 GB** (exact bytes: 1,552,691,823; 0.447 GB free on a 2 GB drive) | Wikipedia EN top ~50k articles, intro only (297 MB); Wikipedia medicine subset, intro only (174 MB); Wikivoyage nopic (273 MB); Simple English Wiktionary (31 MB); first-aid/medical set (CDC travel, zimgit medicine, military medicine, NHS medicines: 331 MB); water, food preservation, USDA canning, knots, ScoutWiki, Restarters repair (210 MB); one example Organic Maps region (74 MB); Kiwix Android + Organic Maps APKs (165 MB) |
-| **64 GB** pocket | 64 | **47.9 GB** | Wikipedia EN *mini* (13 GB), WikiMed, the Wikipedia medicine subset, MedlinePlus, CDC, iFixit, Wikivoyage, post-disaster/water/food/knots collections, USDA canning guide, Ready.gov, Appropedia, CD3WD, LibreTexts trades, PhET, practical Stack Exchange sites, DevDocs, ArchWiki, the CIA Factbook (final edition), maps of your state (Geofabrik + Organic Maps + OsmAnd + Protomaps extract), Natural Earth, reader apps |
-| **256 GB** household | 92 | **216.2 GB** | Adds Wikipedia EN *maxi* with images (119 GB), Wiktionary EN (14 GB), Wikibooks, Wikiquote, Wikisource, Wikiversity, Wikispecies, LibreTexts, US Army publications, more Stack Exchange, GeoNames, NOAA charts, Gemma 3 4B LLM, Debian DVD |
-| **1 TB** library | 109 | **813 GB** | Adds Project Gutenberg EN (206 GB), Stack Overflow (107 GB), Khan Academy via Kolibri (~61 GB), the Protomaps planet basemap (140 GB), the North America OSM extract, Python docs, more LLMs |
-| **4 TB+** archive | 129 | **2.32 TB** | Adds the OSM planet PBF, Wikidata JSON, the enwiki XML dump, Mapterhorn global terrain (356 GB), the Photon planet geocoder, Gutenberg in all languages, TED (85 GB), Survivor Library (205 GB), the Stack Exchange data dump, Khan ZIM, Crash Course, APOD. About 1.3 TB is left free for a filtered Debian mirror or Copernicus DEM tiles for your continent |
-
-Full item-by-item lists are in **[KITS.md](KITS.md)**. Totals for the 64 GB+ kits are catalog sizes (GiB-style); the 2 GB kit uses exact byte sizes.
-
-### The 2 GB grab-and-go kit
+### Option 2 — Run from Source (Windows, macOS & Linux)
 
 ```bash
-python3 scripts/okv.py plan --kit 2gb                 # exact-byte total and free space on a 2 GB drive
-python3 scripts/okv.py download --kit 2gb --dest /media/usb --dry-run
-python3 scripts/okv.py download --kit 2gb --dest /media/usb
+git clone https://github.com/maximusmaximus/offline-knowledge-vault.git
+cd offline-knowledge-vault
+pip install -r requirements.txt    # pyyaml>=6 only!
+
+# Launch the full web app + First-Run Setup Wizard + plug-in drive watcher
+python scripts/okv.py serve --wizard
+
+# Pick a specific browser or share on your local network (phones/tablets)
+python scripts/okv.py serve --browser firefox --lan
 ```
-`--kit` and `--tier` are the same option; both accept `2gb`, `64`, `256`, `1tb`, `4tb`.
 
-- **What's inside (17 items, 1.553 GB decimal):** see the table at the top of [KITS.md](KITS.md). Every size was rechecked with a 1-byte range request on 2026-12-07.
-- **Readers:** install `software/org.kiwix.kiwixmobile.standalone-4.0.1.apk` (Kiwix for Android, universal) and open the `.zim` files from the stick or copy them to the phone. On a computer, use Kiwix Desktop or `kiwix-serve` (the 64 GB+ kits carry `kiwix-tools`; it is left out of the 2 GB kit to save ~22 MB, but fits in the spare space if you want it).
-- **Map:** install `software/OrganicMaps-...apk`, then copy `maps/US_California_Sacramento_Sacramento.mwm` into Organic Maps' maps folder, or download your region in the app. **The Sacramento file is an example. Replace it with your own region** by editing `check.file` of `organic-maps-region-example` in `catalog.yaml` (file names are listed at https://omaps.webfreak.org/maps/).
-- **Swap list** (sizes on 2026-12-07): CIA World Factbook final edition 407 MB (kit would become 1.960 GB), Appropedia 582 MB (2.137 GB, does not fit), post-disaster collection 615 MB, Wikipedia medicine *nopic* 1.05 GB, iFixit 3.3 GB, WikiMed 2.1 GB, Ready.gov 1.9 GB. Whole-California Organic Maps = 1.14 GB in 12 files. Small single-file US states: Delaware 30.6 MB, Hawaii 33.5 MB, Rhode Island 42.0 MB, Vermont 44.0 MB.
-- **Budget:** 0.447 GB (22%) stays free on a 2 GB (decimal) drive. That covers formatting overhead and one small update, but not a second copy of the largest file.
+On Windows PowerShell/CMD you can also use `scripts\okv.cmd` or `.\scripts\okv.ps1`, or install console commands globally with `pip install .` (`okv` and `okv-app`).
 
-Swap the example region (California) for your own in `catalog.yaml`. For non-English languages, add the matching `wikipedia_<lang>_all_*` ZIMs. Every language is in the same Kiwix directory.
+### Option 3 — Zero-Install Browser Fallback
 
-## Master freshness table (headline sources)
+Cannot install software?
+- **Online:** Visit [**maximusmaximus.github.io/offline-knowledge-vault**](https://maximusmaximus.github.io/offline-knowledge-vault/)
+- **Offline (cloned repo or USB drive):** Double-click `site/index.html` (or `index.html` on any configured OKV drive) in Chrome, Edge, Firefox, Safari, or Brave.
 
-*Cadence* is how often the publisher releases a new snapshot. *Pull* is our advice. *Seen* is the newest snapshot on 2026-12-07. All 175 sources are in [CATALOG.md](CATALOG.md), and this week's live values are in [STATUS.md](STATUS.md).
+---
 
-| Source | Publisher | Snapshot cadence | Seen (2026-12-07) | When to pull | Size | License |
+## Essential CLI Commands
+
+```bash
+# Search using installed SQLite FTS5 database — OR directly without installing a DB
+okv db build                                          # install/rebuild vault.db (FTS5, links, relations)
+okv search "first aid OR water" --links               # ranked BM25 FTS5 search + all extracted URLs
+okv search "wikipedia" --direct --max-gb 25           # direct catalog search (zero DB required)
+
+# Pull links & export results to PDF, PNG image, SVG, CSV, JSON, aria2c
+okv links "medicine" --kit 64 --format raw -o urls.txt
+okv export "survival" --format pdf  -o survival.pdf   # multi-page PDF with clickable hyperlinks
+okv export "survival" --format png  -o survival.png   # standalone raster PNG dossier image
+okv export "survival" --format svg  -o survival.svg   # scalable vector image
+okv export --kit 2gb  --format aria2 -o kit2gb.aria2
+
+# Drive planning, first-run wizard, downloads & plug-in auto-sync
+okv drives                                            # inspect mounted Win/macOS/Linux drives & filesystems
+okv plan --kit 2gb --disk-gb 2.0                      # exact-byte check against a 2 GB drive
+okv wizard                                            # interactive terminal wizard (or --web)
+okv download --kit 2gb --dest E:\Vault --prune        # resumable, verified, prunes orphans & stages bundle
+okv stage --dest E:\Vault --kit 2gb                   # write Win/macOS/Linux launchers, vault.db & index.html
+okv verify --dest E:\Vault                            # re-hash every file to catch bit rot
+okv clean --dest E:\Vault --dry-run                   # preview/remove orphaned .part & superseded archives
+okv sync --dest E:\Vault --dry-run                    # preview multi-drive smart sync (repairs, updates, AI models, new repo items)
+okv watch --auto-update --sync-remote                 # auto-sync OKV drives on plug-in & invite Setup Wizard for blank drives
+okv autostart install                                 # run plug-in watcher automatically at OS login
+
+# Offline AI agent harness, Hermes Agent, PirateFace, Offline Image Search & Field Manuals
+okv skills profiles                                   # compare all model tiers, budgets & tool counts
+okv skills list --model llm-gemma3-270m-gguf          # inspect all custom skills for the 2 GB kit model
+okv skills match "purify water" --model llm-gemma3-270m-gguf
+okv skills build --model llm-gemma3-270m-gguf         # write ai/skills/<model>/ SKILL.md pack to disk
+okv ai recommend --free-gb 2.0                        # best GGUF model for your spare space
+okv ai status --vault E:\Vault                        # inspect detected .gguf models & llama-server
+okv ai chat --profile llm-qwen35-2b-gguf --show-trace -p "Export a PDF of medical sources"
+okv pirateface --refresh                              # live Top-5 Stock & Top-5 Uncensored GGUFs from pirateface.co
+okv image-search "solar inverter diagram" --vault E:\Vault
+okv image-gen "clean botanical diagram of yarrow" --vault E:\Vault --select-only
+okv hermes --setup --vault E:\Vault                   # provision Hermes Agent config, SOUL.md, SKILL.md packs & MCP server
+okv agents provision --vault E:\Vault                 # write 7 SOUL.md personas, 17 domain SKILL.md packs & MCP config
+okv agents skills --vault E:\Vault                    # list all modular skills with ON/OFF state per agent
+okv agents toggle okv-home-assistant --on --vault E:\Vault
+okv agents spawn --template home-automation --name "HA Architect" --vault E:\Vault
+okv mcp --vault E:\Vault                              # start zero-dependency JSON-RPC 2.0 MCP stdio server
+okv field-manuals "land navigation" --vault E:\Vault  # search all 6,472 T.REX ARMS Field Manual Vault publications
+
+# Live publisher freshness & persistent catalog auto-sync
+okv check                                             # live check all 364 entries (metadata only)
+okv sync-catalog --build-site                         # update catalog.yaml to verified latest + rebuild Pages
+okv build-site --out site                             # rebuild static GitHub Pages & fallback bundle
+```
+
+---
+
+## Storage Kits (Every Kit Includes Offline AI + Win, macOS & Linux Runtimes)
+
+Every kit automatically includes **`kiwix-tools`** and **`llama.cpp`** for **Windows, macOS & Linux** — all auto-updating to the latest release — plus a right-sized direct-downloadable **GGUF AI model** verified with Git LFS SHA-256:
+
+| Kit | Items | Total Size | Included Direct GGUF AI Model | Highlights |
+|---|---|---|---|---|
+| **2 GB** Grab-and-Go | 22 | **1.90 GB** decimal (`1.77 GiB`) | **Gemma 3 270M IT** (`253.1 MB`, Q4_K_M) | Wikipedia EN top ~50k mini, medicine mini, Wikivoyage nopic, Simple Wiktionary, CDC/NHS/military/zimgit medicine, water/food/knots/USDA canning/ScoutWiki/Restarters, example Organic Maps region, Android APKs, **Win + macOS + Linux `kiwix-tools` & `llama.cpp`** |
+| **64 GB** Pocket | 74 | **49.22 GiB** (`54.14 GiB` w/ 10% headroom) | **Qwen 3.5 2B** (`1.28 GB`, Apache-2.0) | Full Wikipedia EN *mini* (13 GB), WikiMed, MedlinePlus, iFixit, Appropedia, Ready.gov, CD3WD, LibreTexts trades, PhET, practical Stack Exchange, DevDocs, ArchWiki, CIA Factbook (final frozen edition), regional maps, **`pmtiles-cli`, `kiwix-tools` & `llama.cpp`** |
+| **256 GB** Household | 103 | **221.80 GiB** (`243.98 GiB` w/ headroom) | **Qwen 3.5 4B** (`2.74 GB`) + **Gemma 4 E2B** (`3.11 GB`) + Ollama Gemma 3 4B | Full Wikipedia EN *maxi* with images (119 GB), Wiktionary, Wikimedia sister projects, open textbooks, US Army publications, NOAA charts, GeoNames, Debian DVD |
+| **1 TB** Library | 161 | **839.41 GiB** (`923.35 GiB` w/ headroom) | All direct GGUFs + Qwen 3 8B / Gemma 3 12B / gpt-oss 20B | Adds Project Gutenberg EN (206 GB), Stack Overflow (107 GB), Khan Academy (Kolibri), Protomaps planet basemap (140 GB), North America OSM, Home Assistant OS (x86-64/RPi5/Android), Tiny Core, plus core FOSS security, comms, archiving & recovery utilities |
+| **4 TB+** Archive | 249 | **2.59 TB** (`2.85 TB` w/ headroom) | Full offline AI + core PirateFace & Image-Gen suite | Adds OSM planet PBF, Wikidata JSON, enwiki XML dump, Mapterhorn terrain (382 GB), Photon geocoder, TED, Survivor Library, Field Manual Vault (all formats), Borden Institute medical, `stable-diffusion.cpp` + FLUX.3/FLUX.2/Z-Image/SigLIP2 + Hermes Agent, Ubuntu 26.04.1 LTS + lightweight Linux fleet, Home Assistant full suite, and desktop FOSS apps (LibreOffice, Calibre, FreeCAD, KiCad, QGIS, GIMP, Blender, VLC, FFmpeg, VSCodium) |
+| **8 TB** Expedition Vault | 308 | **7.09 TB** decimal (`6.60 TiB` · `~912 GB` free headroom) | PirateFace Top-5 Stock + Top-5 Uncensored + Full Image-Gen & Vision Suite | Adds full Debian offline package mirror (1.5 TB), PubMed Central OA, arXiv STEM subset, OpenAlex, MIT OCW, LibriVox audio, Wikimedia Commons & Smithsonian visual packs, USGS Topos, all Geofabrik continents, complete Linux ISO fleet (incl. MX Linux & antiX), Wikispecies maxi, Qwen-Image-2.1, full multi-OS FOSS mirrors, and 10+ STEM/medical ZIMs |
+
+> **Optional compact AI swaps:** `llm-smollm2-360m-gguf` (`270.6 MB`, Apache-2.0, also fits 2 GB sticks) and `llm-qwen35-0.8b-gguf` (`532.5 MB`, Apache-2.0, ideal for 4–16 GB sticks).
+>
+> Full item-by-item breakdowns live in **[KITS.md](KITS.md)** and **[CATALOG.md](CATALOG.md)**.
+
+---
+
+## Drive Formatting & Cross-Platform Requirements
+
+### Host Requirements
+- **Operating Systems:** Windows 10/11 (`x64`), macOS (`Apple Silicon` Metal or `Intel x64`), Linux (`x86_64`, kernel **5.7+** for native `exFAT`), and Android (USB-OTG for offline APKs, Kiwix, Organic Maps, OsmAnd, Meshtastic & Librera).
+- **Running from Source:** Python **3.10+** and `pyyaml>=6` (`pip install -r requirements.txt`) — all SQLite FTS5, HTTP/Web UI, PDF/PNG/SVG exporters, Agent Souls/Skills, and the MCP stdio server use Python's standard library only.
+- **Zero-Install Fallback:** Any modern browser (Chrome, Edge, Firefox, Safari, Brave) can open `index.html` directly off the drive (`file://`) with zero software installed.
+- **RAM for Local AI:** `270M–2B` GGUFs run on **4 GB RAM**; `4B–8B` GGUFs (Gemma 4 E4B / Qwen 3.5 4B) run smoothly on **8–16 GB RAM**; `12B–35B` MoE models & local `FLUX.3` / `Qwen-Image-2.1` image generation recommend **16–32 GB RAM** (or GPU VRAM / Apple Silicon unified memory).
+
+### Recommended Drive Format: **GPT + `exFAT` (128 KB Allocation Unit)**
+
+To run this codebase, SQLite database (`vault.db`), AI models, agents, and large archives read/write across **Windows, macOS, Linux, and Android** without hitting the 4 GiB file-size cap:
+
+| Filesystem | Windows | macOS | Linux | Android OTG | >4 GB Files | Crash Journaling |
 |---|---|---|---|---|---|---|
-| Wikipedia EN maxi (ZIM) | Kiwix/openZIM | Nominally **quarterly**. openZIM made quarterly the default for every recipe in Nov 2025, and big recipes can lag 6+ months (observed 2026-02 → 2026-08) | 2026-08 | Every new release; at least every 6 months; always in the final sync | 119 GB | CC BY-SA 4.0 |
-| Wikipedia EN nopic / mini | Kiwix | Quarterly | 2026-06 / 2026-09 | Same | 49 / 13 GB | CC BY-SA 4.0 |
-| Wikipedia topic ZIMs (medicine, history...) | Kiwix | Quarterly (observed 3-month spacing) | 2026-09 – 2026-11 | Same | 0.01–5 GB | CC BY-SA 4.0 |
-| Wiktionary / Wikivoyage / Wikibooks / Wikisource / Wikiquote / Wikiversity | Kiwix | Quarterly | 2026-09 – 2026-11 | Same | 0.4–14 GB | CC BY-SA |
-| WikiMed / MDWiki | Kiwix | Quarterly default (last 2025-11) | 2025-11 | Every release | 2.1 GB | CC BY-SA |
-| Stack Exchange ZIMs | Kiwix | Quarterly (Stack Overflow observed 2023-11 → 2026-07) | 2026-07 – 2026-10 | Every release | 0.03–107 GB | CC BY-SA |
-| Project Gutenberg ZIM | Kiwix | Irregular (observed 2023-08 → 2025-11) | 2025-11 | Every release; old books don't change | 206 GB | Public domain (US) |
-| Project Gutenberg rsync | PGLAF | Continuous; new books daily | live | `rsync` monthly (incremental) | ~6 M files | Public domain (US) |
-| Enwiki XML dump | Wikimedia | **Monthly**, run starts on the 1st (only 01 runs visible for Jun–Dec 2026) | 2026-12-01 run | Only if you need raw wikitext; ~10 days after the 1st | 27 GB | CC BY-SA 4.0 |
-| Wikidata JSON | Wikimedia | **Weekly** | 2026-12-02 | Every few months at most | 104 GB | CC0 |
-| OSM planet PBF | OSMF | **Weekly** (dated Monday, posted a few days later) | planet-261130 | Monthly for an archive; newest weekly file in the final sync | 96 GB | ODbL |
-| Geofabrik regional extracts | Geofabrik | **Daily** | 2026-12-07 | Monthly; the day before going offline | 0.8–33 GB | ODbL |
-| Protomaps planet PMTiles | Protomaps | **Daily** builds; the last 7 days are kept | 20261207 | Every 3–6 months, or `pmtiles extract` your region | 140 GB | ODbL |
-| OsmAnd offline maps | OsmAnd | **Monthly**, out between the 2nd and 5th with data to month-end; hourly Live updates for Pro | 2026-12-01 | After the 5th; final sync | per region | ODbL |
-| Organic Maps | Organic Maps | About **twice a month**, tied to app releases | app 2026.12.02 | Update the app + "Update all" just before going offline | per region | ODbL |
-| CoMaps | CoMaps | About **weekly** (no longer tied to app releases since May 2026) | app 2026.11.07 | Final sync | per region | ODbL |
-| NOAA ENC (all US charts) | NOAA | Continuous; bundle rebuilt **daily** | 2026-12-07 | Before any voyage | 0.76 GB | Public domain |
-| FAA VFR charts | FAA | **56-day** cycle | – | Each cycle if flying | – | Public domain |
-| GeoNames | GeoNames | **Daily** | 2026-12-08 | Every 6–12 months | 0.4 GB | CC BY 4.0 |
-| Natural Earth | NACIS | Irregular (last v5.1.2, May 2022) | v5.1.2 | Once | 0.6 GB | Public domain |
-| Open Library dump | Internet Archive | **Monthly** (end of month) | 2026-11-30 | Yearly | 18 GB | CC0 |
-| Stack Exchange data dump | Community re-release on archive.org | **Quarterly** | 2026-09-30 | Optional | 99 GB | CC BY-SA |
-| CIA World Factbook | CIA (via Kiwix) | **Frozen**: discontinued 2026-02-04 | 2026-02 | Once, keep forever | 0.39 GB | Public domain |
-| Kiwix tools / apps | Kiwix | A few releases a year | kiwix-tools 3.8.2 | Final sync, for every OS you own | small | GPL-3.0 |
+| **`exFAT` (Recommended)** | Native R/W | Native R/W | Native R/W (kernel 5.7+) | Native R/W | Yes | No *(always Safely Eject)* |
+| **NTFS** | Native R/W | **Read-only** by default | Native R/W (`ntfs3`) | Limited | Yes | Yes |
+| **FAT32** | Native R/W | Native R/W | Native R/W | Native R/W | **No (4 GiB cap — breaks ZIMs/GGUFs/ISOs)** | No |
+| **APFS / ext4** | No | APFS only | ext4 only | No | Yes | Yes |
 
-## Freshness automation
+- **Use Partition Table `GPT` (GUID Partition Table):** Required for drives >2 TB and supported on all modern UEFI/OS platforms.
+- **Use `128 KB` (`131072` bytes) Allocation Unit / Cluster Size (not default 1–4 MB):** Multi-TB OKV drives store both huge archives (`1–120 GB` ZIMs, GGUFs, Linux ISOs) *and* thousands of small files (`SOUL.md`, `SKILL.md`, Hermes source, notes, docs). Default 1–4 MB clusters waste several GB to slack space; `128 KB` preserves full NVMe sequential speeds while keeping small-file overhead tiny.
+- **Keep the Volume Label Short (No Spaces):** e.g., `OKV-8TB` or `OKV-VAULT` so mount paths stay clean across Windows, macOS (`/Volumes/OKV-8TB`), and Linux (`/media/$USER/OKV-8TB`).
 
-`.github/workflows/freshness.yml` runs **every Monday** (and on demand). It runs `okv.py check` against every publisher, then commits an updated `STATUS.md` and `status/status.json`. It only fetches metadata: directory listings, 1-byte range requests and JSON indexes. If a source is newer than the snapshot recorded in `catalog.yaml`, the report lists it at the top.
-
-To refresh the catalog after a release, edit `catalog.yaml` (or rerun the research), then run `python3 scripts/okv.py catalog-md && python3 scripts/okv.py kits-md`.
-
-## Repo map
-
+#### Quick Formatting Commands
+```powershell
+# Windows (Admin PowerShell) — DOUBLE-CHECK the drive letter before running!
+Format-Volume -DriveLetter E -FileSystem exFAT -AllocationUnitSize 131072 -NewFileSystemLabel "OKV-VAULT"
 ```
-catalog.yaml            single source of truth (175 entries)
-CATALOG.md / KITS.md    generated views
-SCHEDULE.md             cadence explanations, refresh calendar, pre-offline checklist
-STATUS.md               weekly live freshness report (generated)
-status/status.json      same, machine-readable
-scripts/okv.py          CLI: list | plan | check | download | verify | library | catalog-md | kits-md
-scripts/*.sh            thin wrappers
-docs/                   search-and-serve, maps, hardware, integrity, licensing, sources-notes
-.github/workflows/      weekly freshness check
+```bash
+# Linux — after creating a single GPT partition (/dev/sdX1) via parted/gparted
+sudo mkfs.exfat -L OKV-VAULT -c 128K /dev/sdX1
 ```
+- **macOS (Disk Utility):** View → Show All Devices → select physical disk → **Erase** → Scheme: **GUID Partition Map**, Format: **ExFAT**. *(Formatting on Windows or Linux first lets you explicitly lock the 128 KB cluster size.)*
+
+#### Practical Best Practices for Cross-Platform Drives
+1. **Always Safely Eject / Unmount:** Because `exFAT` is non-journaled, stop the OKV server (`Ctrl+C`) and eject cleanly before unplugging to protect `vault.db` and `.okv-state.json`. Periodically run `okv verify --dest <drive>` to catch bit rot, and keep the bundled PAR2 recovery tools (`MultiPar` / `par2cmdline`) handy.
+2. **Linux Execute Permissions on `exFAT`:** `exFAT` does not store POSIX `chmod +x` bits. On Linux, launch with `bash okv-start-linux.sh` (or mount with `umask=000` / `fmask=0000`). macOS mounts `exFAT` executable by default so double-clicking `OKV-START-MACOS.command` works immediately.
+3. **Bootable Linux ISOs (Ventoy vs. Dedicated Archive Drive):**
+   - **Safest for 2–8 TB archive drives:** Keep your main SSD as a pure **GPT + `exFAT`** data drive (so unknown PC BIOS/UEFI firmware never writes to it), and flash a cheap **32–64 GB USB stick** with **Ventoy** (bundled in `software/apps/`) loaded with your Linux ISOs from `software/linux/`.
+   - **All-in-one option:** Initializing a drive with **Ventoy** (GPT + `exFAT` default on Partition 1) lets a single drive both boot every ISO in `software/linux/` *and* hold `OfflineKnowledgeVault/` readable/writable across Windows, macOS, and Linux.
+4. **Windows/Linux-Only Drives:** If you never need write access on macOS, **GPT + `NTFS`** adds crash journaling and remains readable on macOS (read-only) while working full read/write on Windows and Linux.
+
+See **[docs/hardware.md](docs/hardware.md)** for SSD/enclosure recommendations, power budgets, and 3-2-1 backup guidelines.
+
+---
+
+## Portable Drive Layout (Windows + macOS + Linux + Fallback)
+
+When the Setup Wizard (or `okv download` / `okv stage`) prepares a drive, it creates a self-contained offline vault:
+
+```text
+<DRIVE>/
+├── OKV-START-WINDOWS.cmd       # Double-click on Windows -> launches app in browser
+├── OKV-START-WINDOWS.ps1       # PowerShell launcher
+├── OKV-START-MACOS.command     # Double-click on macOS (Apple Silicon Metal & Intel)
+├── okv-start-linux.sh          # Run on Linux -> launches app in browser (bash okv-start-linux.sh)
+├── index.html                  # Zero-install browser fallback (works over file://)
+├── vault-data.js               # Embedded catalog + links + cadence metrics (no CORS)
+├── vault.db                    # Pre-built SQLite3 + FTS5 relational database
+├── library.xml                 # Kiwix library index (auto-built when .zim files exist)
+├── README-DRIVE.md             # Printed/offline emergency boot instructions
+├── catalog.yaml                # Machine-readable catalog snapshot
+├── .okv-manifest.json          # Tracks selected items, kit, auto-update preference
+├── .okv-state.json             # Installed versions, paths & SHA-256/MD5 hashes
+├── app/okv/ & scripts/         # Portable Python toolkit (fallback if exe absent)
+├── runtime/
+│   ├── windows/                # okv*.exe, kiwix-serve.exe, llama-server.exe, sd-cli.exe, aria2c.exe
+│   ├── macos/                  # kiwix-serve, llama-server (Metal/Intel), sd-cli, pmtiles
+│   └── linux/                  # okv-linux-x86_64, kiwix-serve, llama-server, sd-cli, pmtiles
+├── ai/
+│   ├── *.gguf / image-gen/     # Stock + PirateFace Uncensored LLMs, FLUX/Z-Image/Qwen-Image, SigLIP2
+│   ├── agents/                 # SOUL.md + 7 souls/, 17 domain SKILL.md packs, registry.json, mcp/okv_mcp_server.py
+│   └── hermes/                 # Hermes Agent source, config.yaml (wired to MCP + llama-server) & launchers
+├── software/
+│   ├── home-assistant/         # HAOS x86-64, RPi5, RPi4, KVM QCOW2 & Android FOSS Minimal APK
+│   ├── linux/                  # Ubuntu 26.04.1 LTS + Lubuntu/Mint/Void/Alpine/TinyCore/Arch/Tails/SystemRescue
+│   └── apps/                   # Top open-source Win/macOS/Linux/Android installers & APKs
+├── reference/ medical/ survival/ maps/ books/ education/ tech/ ...
+```
+
+---
+
+## Average Update Cadence & Persistent CI/CD
+
+GitHub Actions keeps this repository persistently up to date following CI/CD best practices (least-privilege permissions, concurrency guards, schema validation gates, unit tests across Windows & Linux, and atomic commits):
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | PRs & pushes | Validates `catalog.yaml` & kit sizes, runs `unittest` suite on **Ubuntu + Windows** (Python 3.11 & 3.12), builds `vault.db`, tests PDF/PNG/SVG export, builds `site/`, checks JS syntax |
+| [`.github/workflows/freshness.yml`](.github/workflows/freshness.yml) | **Daily 06:17 UTC** + manual | Live-checks every publisher (metadata only), **auto-updates `catalog.yaml` to verified newer snapshots**, appends to `status/history.json`, recalculates `status/metrics.json` (real observed average update days), regenerates `STATUS.md` / `CATALOG.md` / `KITS.md` / `site/`, commits & deploys GitHub Pages |
+| [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | UI / catalog push | Builds & deploys the clean interactive GitHub Pages site (`actions/deploy-pages@v4`) |
+| [`.github/workflows/release.yml`](.github/workflows/release.yml) | Git tags (`v*`) + manual | Matrix-builds standalone **Windows `.exe`** and **Linux `x86_64`** executables with PyInstaller, smoke-tests them, packages the portable Win+Linux starter zip & `SHA256SUMS.txt`, publishes GitHub Release |
+
+See **[STATUS.md](STATUS.md)** or the live **[GitHub Pages Freshness & Cadence Dashboard](https://maximusmaximus.github.io/offline-knowledge-vault/#cadence)** for current observed average update intervals by category and repository.
+
+---
+
+## Building Standalone Executables Locally
+
+```bash
+pip install -r requirements-dev.txt    # installs pyinstaller + pytest
+python scripts/build_binaries.py       # outputs dist/okv-<os>-x86_64[.exe], dist/okv-app-<os>-x86_64[.exe] & SHA256SUMS
+```
+
+---
+
+## Documentation
+
+| Document | Topic |
+|---|---|
+| [CATALOG.md](CATALOG.md) | Full generated table of all 364 sources, sizes, average update time & licenses |
+| [KITS.md](KITS.md) | Exact contents and byte totals for the 2 GB, 64 GB, 256 GB, 1 TB, 4 TB & 8 TB kits |
+| [STATUS.md](STATUS.md) | Live freshness report & observed average update intervals by category |
+| [SCHEDULE.md](SCHEDULE.md) | Publisher cadences, monthly refresh calendar & pre-offline checklist |
+| [docs/apps-and-fallback.md](docs/apps-and-fallback.md) | Windows/Linux apps, browser choice, zero-install fallback, setup wizard & plug-in auto-sync |
+| [docs/ai-offline.md](docs/ai-offline.md) | Bundled GGUF AI models, Win/Linux `llama.cpp` harness & vault RAG grounding |
+| [docs/ci-cd-and-pages.md](docs/ci-cd-and-pages.md) | Persistent auto-updating CI/CD, snapshot history metrics & enabling GitHub Pages |
+| [docs/search-and-serve.md](docs/search-and-serve.md) | Serving ZIMs via `kiwix-serve`, Kolibri, Recoll, `ripgrep-all` & port map |
+| [docs/maps.md](docs/maps.md) | Offline maps: Protomaps PMTiles, Geofabrik, Organic Maps & OsmAnd |
+| [docs/hardware.md](docs/hardware.md) | USB/SSD selection, exFAT vs FAT32, power & 3-2-1 backup notes |
+| [docs/integrity.md](docs/integrity.md) | Checksum verification, `.okv-state.json` & bit-rot testing |
+| [docs/licensing.md](docs/licensing.md) | Dataset licenses & redistribution notes |
+| [docs/sources-notes.md](docs/sources-notes.md) | Publisher quirks & verification methodology |
+
+---
 
 ## License
 
-The scripts and docs are MIT ([LICENSE](LICENSE)). **Every dataset keeps its own license**, recorded per entry in the catalog. Read [docs/licensing.md](docs/licensing.md) before you redistribute anything.
+All scripts, application code, web UI, and documentation are licensed under the **MIT License** ([LICENSE](LICENSE)). **Every external dataset and AI model retains its own license**, recorded per entry in `catalog.yaml`. See [docs/licensing.md](docs/licensing.md) before redistributing downloaded bundles.

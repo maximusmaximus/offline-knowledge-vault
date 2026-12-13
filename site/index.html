@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Knowledge Vault — Catalog, Search, Freshness &amp; Drive App</title>
+  <meta name="description" content="Definitive offline knowledge catalog, SQLite FTS5 search, live average update cadence dashboard, offline AI harness, and Windows/macOS/Linux portable drive sync.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" title="Offline Knowledge Vault">
+        <div class="brand-logo" aria-hidden="true">KV</div>
+        <div>
+          <h1>Offline Knowledge Vault</h1>
+          <small id="brandSub">Loading catalog…</small>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="modePill" class="mode-pill fallback" title="Runtime mode">
+          <span class="dot"></span>
+          <span id="modePillText">Detecting…</span>
+        </span>
+        <select id="browserSelect" class="select" style="display:none;font-size:12px;padding:4px 8px;" title="Open app in another browser"></select>
+        <button id="btnOpenBrowser" class="btn btn-sm" style="display:none;" title="Open in chosen browser">Open</button>
+        <button id="btnDbQuick" class="btn btn-sm" style="display:none;">DB</button>
+        <button id="btnTheme" class="btn btn-sm" title="Switch Light/Dark theme">Light</button>
+        <button id="btnGetApp" class="btn btn-sm btn-primary" style="display:none;">Get Desktop App</button>
+        <a id="repoLink" class="btn btn-sm" href="https://github.com/maximusmaximus/offline-knowledge-vault" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <nav class="nav-bar" role="tablist" aria-label="Primary sections">
+      <button class="nav-tab active" data-tab="search" role="tab">Search &amp; Links <span class="badge" id="tabCountSearch">0</span></button>
+      <button class="nav-tab" data-tab="categories" role="tab">Categories</button>
+      <button class="nav-tab" data-tab="cadence" role="tab">Update Cadence &amp; Freshness</button>
+      <button class="nav-tab" data-tab="wizard" role="tab">Drive Setup Wizard <span class="badge warn" id="tabBadgeWizard" style="display:none;">First Run</span></button>
+      <button class="nav-tab" data-tab="drives" role="tab">Drives &amp; Auto-Sync <span class="badge ok" id="tabBadgeTx" style="display:none;"></span><span class="badge" id="tabBadgeUpdates" style="display:none;">0</span></button>
+      <button class="nav-tab" data-tab="ai" role="tab">Offline AI</button>
+      <button class="nav-tab" data-tab="visual" role="tab">Agents, Skills &amp; Visual</button>
+    </nav>
+  </header>
+
+  <!-- Zero-install browser fallback upgrade invite -->
+  <section id="upgradeBanner" class="upgrade-banner" style="display:none;">
+    <div class="upgrade-banner-inner">
+      <div>
+        <strong>Browser Fallback Mode</strong>
+        <p>You can browse categories, search all entries, inspect links, view update velocity &amp; export PDF/PNG right here with no install. <strong>Install the standalone Windows, macOS, or Linux app</strong> to unlock SQLite FTS5 + local document indexing, Kiwix ZIM full-text search, automatic drive setup &amp; plug-in auto-updates, and the built-in Offline AI assistant.</p>
+      </div>
+      <div class="upgrade-actions">
+        <button class="btn btn-primary btn-sm" id="btnShowUpgradeModal">Install App (Win / macOS / Linux)</button>
+        <button class="btn btn-ghost btn-sm" id="btnDismissUpgrade" title="Dismiss banner">Dismiss</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live plug-in drive notification banner -->
+  <section id="alertStrip" class="alert-strip">
+    <div class="alert-strip-inner">
+      <div id="alertStripText"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-sm btn-success" id="btnAlertAction">View &amp; Sync</button>
+        <button class="btn btn-sm btn-ghost" id="btnAlertClose">×</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky mini progress bar visible on every tab while a transfer is active -->
+  <section id="liveTransferStrip" class="transfer-mini-bar" aria-live="polite">
+    <div class="transfer-mini-inner">
+      <div id="liveTransferStripText" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn btn-sm btn-primary" id="btnMiniBarView">View Transfer Monitor →</button>
+      </div>
+    </div>
+    <div class="transfer-mini-track"><div id="liveTransferStripFill" class="transfer-mini-fill" style="width:0%;"></div></div>
+  </section>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: SEARCH & EXPLORER ==================== -->
+    <section id="view-search" class="view active">
+      <div class="kpi-grid" id="searchKpis"></div>
+
+      <div class="search-bar-row">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="qInput" class="input" type="search" placeholder='Search 210+ knowledge sources, formats, URLs, tags… (e.g. "first aid", medicine OR water, kiwix)' autocomplete="off">
+          <button id="qClear" class="clear-btn" title="Clear search">×</button>
+        </div>
+        <select id="searchModeSelect" class="select" style="display:none;" title="Switch between installed SQLite FTS5 database and direct catalog search">
+          <option value="auto">Mode: Auto</option>
+          <option value="db">SQLite FTS5 DB</option>
+          <option value="direct">Direct (No DB)</option>
+        </select>
+        <button id="btnResetFilters" class="btn">Reset</button>
+      </div>
+
+      <div class="filter-row">
+        <select id="fCategory" class="select"><option value="">All Categories</option></select>
+        <select id="fTier" class="select">
+          <option value="">All Kits</option>
+          <option value="2">2 GB Grab-and-Go</option>
+          <option value="64">64 GB Pocket</option>
+          <option value="256">256 GB Household</option>
+          <option value="1000">1 TB Library</option>
+          <option value="4000">4 TB Archive</option>
+          <option value="8000">8 TB Expedition Vault</option>
+        </select>
+        <select id="fFormat" class="select"><option value="">All Formats</option></select>
+        <select id="fLicense" class="select"><option value="">All Licenses</option></select>
+        <select id="fCadence" class="select"><option value="">All Cadences</option></select>
+        <select id="fMaxGb" class="select">
+          <option value="">Any Size</option>
+          <option value="0.05">≤ 50 MB</option>
+          <option value="0.25">≤ 250 MB</option>
+          <option value="1">≤ 1 GB</option>
+          <option value="5">≤ 5 GB</option>
+          <option value="25">≤ 25 GB</option>
+          <option value="100">≤ 100 GB</option>
+        </select>
+        <select id="fSort" class="select">
+          <option value="relevance">Sort: Relevance</option>
+          <option value="name">Sort: Name (A–Z)</option>
+          <option value="size_asc">Sort: Smallest first</option>
+          <option value="size_desc">Sort: Largest first</option>
+          <option value="newest">Sort: Most recently updated</option>
+          <option value="fastest">Sort: Fastest avg update</option>
+          <option value="due">Sort: Due for update soonest</option>
+        </select>
+        <label class="filter-check"><input type="checkbox" id="fDownloadable"> Auto-downloadable only</label>
+        <label class="filter-check" id="wrapLocalOnly" style="display:none;"><input type="checkbox" id="fLocalOnly"> On my drive</label>
+      </div>
+
+      <div class="action-strip">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="resultsSummary" style="font-weight:600;">Loading…</span>
+          <button class="btn btn-sm" id="btnSelectVisible">Select visible</button>
+          <button class="btn btn-sm" id="btnClearSelection" style="display:none;">Clear selection (<span id="selCount">0</span>)</button>
+          <button class="btn btn-sm btn-primary" id="btnSendToWizard" style="display:none;">Send to Drive Wizard →</button>
+        </div>
+        <div class="export-group">
+          <span style="font-size:11.5px;color:var(--text-muted);font-weight:700;">EXPORT RESULTS:</span>
+          <button class="btn btn-sm btn-primary" data-export="pdf" title="Download multi-page PDF with clickable hyperlinks">PDF</button>
+          <button class="btn btn-sm btn-primary" data-export="png" title="Download high-resolution PNG image of results">PNG Image</button>
+          <button class="btn btn-sm" data-export="svg" title="Download crisp vector SVG image">SVG</button>
+          <button class="btn btn-sm" id="btnPullLinks" title="Inspect & copy all extracted URLs">Pull Links</button>
+          <button class="btn btn-sm" data-export="csv">CSV</button>
+          <button class="btn btn-sm" data-export="json">JSON</button>
+          <button class="btn btn-sm" data-export="aria2" title="Download aria2c batch URL list">aria2c</button>
+        </div>
+      </div>
+
+      <div id="localDocHits" class="card" style="display:none;margin-bottom:12px;"></div>
+      <div id="resultsGrid" class="results-grid"></div>
+      <div id="resultsEmpty" class="card" style="display:none;text-align:center;padding:36px;color:var(--text-dim);">
+        No catalog items match your filters. Try clearing your query or widening the size filter.
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CATEGORIES ==================== -->
+    <section id="view-categories" class="view">
+      <div style="margin-bottom:14px;">
+        <h2 style="margin:0 0 4px;">Browse by Category</h2>
+        <p style="margin:0;color:var(--text-dim);">Click any category to filter sources, pull links, or export a topic dossier as PDF/PNG.</p>
+      </div>
+      <div id="catGrid" class="cat-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: UPDATE CADENCE & FRESHNESS ==================== -->
+    <section id="view-cadence" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0 0 4px;">Live Freshness &amp; Average Update Time</h2>
+          <p style="margin:0;color:var(--text-dim);">Real average days between new upstream snapshots across tracked repositories. Automated CI/CD keeps <code>catalog.yaml</code> synced to the latest verified release.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span id="cadenceCheckedAt" class="chip"></span>
+          <button id="btnLiveSyncCatalog" class="btn btn-sm btn-primary" style="display:none;">Check &amp; Sync Catalog Live</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="cadenceKpis"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:14.5px;">Average Observed Update Interval by Category (days)</h3>
+          <div id="catVelocityChart"></div>
+          <p style="margin:8px 0 0;font-size:11.5px;color:var(--text-muted);">Lower = publisher releases new content more frequently. Computed strictly from multi-snapshot history (no invented averages).</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:14.5px;">Cadence Distribution &amp; Due Soon</h3>
+          <div id="cadenceDistChart" style="margin-bottom:14px;"></div>
+          <h4 style="margin:10px 0 6px;font-size:12.5px;color:var(--text-dim);">Repos Furthest Through Current Update Cycle</h4>
+          <div id="dueSoonList"></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:14.5px;">All Tracked Repositories — Latest Snapshot &amp; Avg Update Interval</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="cadFilterInput" class="input" placeholder="Filter repo…" style="padding:4px 9px;font-size:12.5px;">
+            <select id="cadSourceFilter" class="select" style="padding:4px 9px;font-size:12.5px;">
+              <option value="">All interval sources</option>
+              <option value="observed">Observed history only</option>
+              <option value="stated">Stated cadence estimate</option>
+              <option value="frozen">Frozen / archived</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:520px;overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Category</th>
+                <th>Latest Snapshot</th>
+                <th>Published</th>
+                <th>Age (d)</th>
+                <th>Avg Update Time</th>
+                <th>Snapshots</th>
+                <th>Next Expected</th>
+                <th>Cycle</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="cadenceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FIRST-RUN DRIVE SETUP WIZARD ==================== -->
+    <section id="view-wizard" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0 0 4px;">Portable Drive Setup Wizard</h2>
+          <p style="margin:0;color:var(--text-dim);">Select a drive, pick datasets &amp; an offline AI model that fit, verify exact space, and transfer everything needed to run on <strong>Windows, macOS &amp; Linux</strong> (plus zero-install browser fallback).</p>
+        </div>
+        <button id="btnSkipWizard" class="btn btn-sm" style="display:none;">Browse Catalog Instead</button>
+      </div>
+
+      <div id="wizardFallbackNotice" class="notice-box warn" style="display:none;margin-bottom:14px;">
+        <strong>Planner Mode (Browser Fallback):</strong> You're browsing without the local desktop app running. You can still simulate a drive size, pick items, verify exact fit, and copy the exact CLI command or download an <code>aria2c</code> list. To transfer directly to a USB/SSD with live progress, Windows+Linux staging &amp; plug-in auto-updates, <a href="#" id="lnkWizardGetApp">download the Windows or Linux standalone app</a>.
+      </div>
+
+      <div class="stepper" id="wizardStepper">
+        <div class="step-pill active" data-step="1"><span class="num">1</span> Select Drive</div>
+        <div class="step-pill" data-step="2"><span class="num">2</span> Pick Items &amp; AI</div>
+        <div class="step-pill" data-step="3"><span class="num">3</span> Fit Check &amp; Confirm</div>
+        <div class="step-pill" data-step="4"><span class="num">4</span> Transfer &amp; Notify</div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="wiz-step-1" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;">Step 1 — Select an Available Drive</h3>
+          <button id="btnRefreshDrives" class="btn btn-sm">↻ Refresh Drives</button>
+        </div>
+        <div id="wizDriveGrid" class="drive-grid"></div>
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:8px;">
+          <div style="flex:1;min-width:260px;">
+            <label style="display:block;font-size:12px;color:var(--text-dim);margin-bottom:4px;">Destination folder on drive</label>
+            <input id="wizDestInput" class="input" style="width:100%;" placeholder="e.g. D:\OfflineKnowledgeVault or /media/usb/vault">
+          </div>
+          <div id="wizSimWrap" style="display:none;width:190px;">
+            <label style="display:block;font-size:12px;color:var(--text-dim);margin-bottom:4px;">Simulated Free GB</label>
+            <input id="wizSimGb" class="input" type="number" min="0.5" step="0.5" value="64" style="width:100%;">
+          </div>
+          <button id="btnWizNext1" class="btn btn-primary">Next: Pick Items →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="wiz-step-2" class="card" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;">Step 2 — Choose Storage Kit, Items &amp; Offline AI Model</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="wizDriveTargetTag" class="chip"></span>
+            <button id="btnWizAutoTrim" class="btn btn-sm" style="display:none;">Auto-trim to fit</button>
+          </div>
+        </div>
+
+        <div id="wizKitGrid" class="kit-grid"></div>
+
+        <div class="notice-box" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <label class="filter-check" style="color:var(--text);font-weight:600;">
+              <input type="checkbox" id="wizIncludeRuntimes" checked>
+              Include Windows &amp; Linux portable runtimes (<code>kiwix-tools</code> + <code>llama.cpp</code>, ~89 MB) + SQLite <code>vault.db</code> + launchers (Win/macOS/Linux)
+            </label>
+            <label class="filter-check" style="color:var(--text);">
+              <input type="checkbox" id="wizIncludeMacRuntimes">
+              Also include macOS native runtimes (<code>kiwix-tools</code>, Apple Silicon Metal &amp; Intel <code>llama.cpp</code> + <code>pmtiles</code>, ~75 MB)
+            </label>
+          </div>
+          <span id="wizAiHint" class="chip ai"></span>
+        </div>
+
+        <div id="wizMiniFit" class="fit-banner ok"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
+          <input id="wizItemFilter" class="input" placeholder="Search items to add/remove…" style="flex:1;min-width:200px;">
+          <select id="wizCatFilter" class="select"><option value="">All categories</option></select>
+          <select id="wizItemSort" class="select">
+            <option value="selected">Selected first</option>
+            <option value="size_asc">Smallest first</option>
+            <option value="size_desc">Largest first</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+          <button id="btnWizClearItems" class="btn btn-sm">Clear all</button>
+        </div>
+
+        <div class="wizard-items-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px;"></th>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Snapshot</th>
+                <th>Avg Update</th>
+                <th style="text-align:right;">Size</th>
+              </tr>
+            </thead>
+            <tbody id="wizItemsBody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;margin-top:14px;">
+          <button id="btnWizBack2" class="btn">← Back</button>
+          <button id="btnWizNext2" class="btn btn-primary">Next: Verify Fit →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="wiz-step-3" class="card" style="display:none;">
+        <h3 style="margin:0 0 10px;">Step 3 — Strict Drive Fit Verification &amp; Transfer Options</h3>
+        <div id="wizFitDetail"></div>
+
+        <div class="two-col" style="margin-top:14px;">
+          <div class="card" style="background:var(--bg-elev);">
+            <h4 style="margin:0 0 8px;">Transfer Options</h4>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <label class="filter-check" style="color:var(--text);"><input type="checkbox" id="wizOptAutoUpdate" checked> Auto-sync on reconnect (repair missing, update content, upgrade AI models &amp; pull new repo items within 5% headroom)</label>
+              <label class="filter-check" style="color:var(--text);"><input type="checkbox" id="wizOptVerify" checked> Verify SHA-256 / MD5 checksums on every file</label>
+              <label class="filter-check" style="color:var(--text);"><input type="checkbox" id="wizOptPrune" checked> Remove old superseded snapshots &amp; orphaned .part files automatically</label>
+              <label class="filter-check" style="color:var(--text);"><input type="checkbox" id="wizOptNotify" checked> Send desktop &amp; browser notification when transfer finishes</label>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;">
+                <label for="wizOptMaxGb" style="color:var(--text-dim);">Optional drive allocation cap (GB):</label>
+                <input id="wizOptMaxGb" class="input" type="number" min="1" step="1" placeholder="Auto (5% headroom)" style="width:155px;padding:4px 8px;font-size:12px;">
+              </div>
+            </div>
+          </div>
+          <div class="card" style="background:var(--bg-elev);">
+            <h4 style="margin:0 0 8px;">Substantial Cross-Platform Bundle Included</h4>
+            <ul style="margin:0;padding-left:18px;font-size:12.4px;color:var(--text-dim);line-height:1.7;">
+              <li><code>OKV-START-WINDOWS.cmd</code> &amp; <code>.ps1</code> + Windows <code>kiwix-tools</code> &amp; <code>llama.cpp</code></li>
+              <li><code>OKV-START-MACOS.command</code> + optional macOS Apple Silicon (Metal) &amp; Intel runtimes</li>
+              <li><code>okv-start-linux.sh</code> + Linux <code>kiwix-tools</code> &amp; <code>llama.cpp</code></li>
+              <li><code>ai/run-ai-windows.cmd</code>, <code>ai/run-ai-macos.command</code> &amp; <code>ai/run-ai-linux.sh</code> + selected GGUF model</li>
+              <li><code>vault.db</code> pre-built SQLite FTS5 relational database</li>
+              <li><code>index.html</code> + <code>vault-data.js</code> zero-install browser fallback</li>
+              <li><code>.okv-manifest.json</code> &amp; <code>.okv-state.json</code> for reconnect auto-sync</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="wizFallbackCmdBox" style="display:none;margin-top:12px;">
+          <label style="font-size:12px;color:var(--text-dim);display:block;margin-bottom:4px;">Generated CLI command for your selection:</label>
+          <pre id="wizCliPreview" class="log-box" style="max-height:100px;"></pre>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <button id="btnWizBack3" class="btn">← Adjust Items</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnWizStageOnly" class="btn" title="Copy Windows/Linux launchers, vault.db & browser fallback now without downloading datasets yet">Stage Launchers + DB Only</button>
+            <button id="btnWizDryRun" class="btn">Dry Run</button>
+            <button id="btnWizStart" class="btn btn-success">Start Transfer →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div id="wiz-step-4" class="card" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;" id="wizProgTitle">Transfer in Progress…</h3>
+            <small id="wizProgPhase" style="color:var(--text-dim);">Initializing…</small>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="btnWizCancel" class="btn btn-danger btn-sm">Cancel (Resumable)</button>
+            <button id="btnWizDoneBrowse" class="btn btn-primary btn-sm" style="display:none;">Open Vault Explorer</button>
+          </div>
+        </div>
+
+        <div id="wizCompleteBanner" class="notice-box success" style="display:none;margin-bottom:14px;"></div>
+
+        <div class="progress-big"><div id="wizOverallBar" class="progress-big-fill" style="width:0%;">0%</div></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);margin:6px 0 12px;flex-wrap:wrap;gap:8px;">
+          <span id="wizProgStats">0 / 0 items</span>
+          <span id="wizProgBytes">0 B / 0 B (0 B left)</span>
+          <span id="wizProgSpeed">Speed: — | ETA: —</span>
+        </div>
+
+        <div id="wizCurrentItemBox" style="margin-bottom:12px;display:none;">
+          <div style="font-size:12px;margin-bottom:4px;">Current file: <strong id="wizCurrentName"></strong> <span id="wizCurrentMirror" class="chip" style="display:none;"></span> <span id="wizCurrentPct" style="color:var(--accent);"></span></div>
+          <div class="cycle-bar" style="height:8px;"><div id="wizCurrentBar" class="cycle-fill" style="width:0%;"></div></div>
+        </div>
+
+        <div class="two-col">
+          <div class="table-wrap" style="max-height:260px;overflow-y:auto;">
+            <table>
+              <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+              <tbody id="wizProgItemsBody"></tbody>
+            </table>
+          </div>
+          <div class="log-box" id="wizProgLogs" style="max-height:260px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: DRIVES, AUTO-SYNC & SERVICES ==================== -->
+    <section id="view-drives" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0 0 4px;">Drives, Plug-In Auto-Sync &amp; Local Services</h2>
+          <p style="margin:0;color:var(--text-dim);">When you reconnect a vault drive, OKV detects updated repositories, checks free space, downloads verified snapshots, and rebuilds <code>vault.db</code> + <code>index.html</code>.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnSyncRemote" class="btn btn-sm">↓ Pull Latest Catalog from GitHub</button>
+          <button id="btnRescanVaults" class="btn btn-sm btn-primary">↻ Scan Drives</button>
+        </div>
+      </div>
+
+      <div id="drivesFallbackBox" class="card" style="display:none;text-align:center;padding:34px;">
+        <h3>Local Drive Auto-Sync Requires the Standalone App</h3>
+        <p style="color:var(--text-dim);max-width:560px;margin:8px auto 16px;">Install the lightweight Windows, macOS, or Linux standalone app to automatically detect reconnected USB/SSD vault drives, pull updated upstream snapshots with automatic fast-mirror retry, verify SHA-256 checksums, install the SQLite FTS5 database, and serve ZIM files via <code>kiwix-serve</code>.</p>
+        <button class="btn btn-primary" id="btnDrivesGetApp">Download Win / macOS / Linux App</button>
+      </div>
+
+      <div id="drivesAppContent" style="display:none;">
+        <!-- Live Transfer Monitor (auto-attaches to running or latest transfer on page reload) -->
+        <div id="liveTransferPanel" class="card" style="margin-bottom:14px;display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h3 style="margin:0;">Live Transfer Monitor</h3>
+                <span id="txStatusChip" class="chip warn">running</span>
+                <code id="txJobId" style="font-size:11.5px;color:var(--text-muted);"></code>
+              </div>
+              <div id="txDestLine" style="font-size:12.2px;color:var(--text-dim);margin-top:2px;"></div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btnTxRefresh" class="btn btn-sm" title="Refresh transfer metrics">↻ Refresh</button>
+              <button id="btnTxCancel" class="btn btn-danger btn-sm" style="display:none;">Pause / Cancel (Resumable)</button>
+              <button id="btnTxResume" class="btn btn-success btn-sm" style="display:none;">▶ Resume Transfer</button>
+              <button id="btnTxRetryFailed" class="btn btn-sm btn-primary" style="display:none;">↻ Retry Failed</button>
+            </div>
+          </div>
+
+          <div class="tx-kpi-grid" id="txKpiGrid"></div>
+
+          <div class="tx-bar-dual" title="Overall transfer progress">
+            <div id="txBarDisk" class="tx-seg-disk" style="width:0%;"></div>
+            <div id="txBarSession" class="tx-seg-session" style="width:0%;"></div>
+            <div id="txBarLabel" class="tx-bar-label">0.0%</div>
+          </div>
+          <div class="tx-legend">
+            <span><span style="color:#0284c7;">■</span> Already verified on drive</span>
+            <span><span style="color:#22c55e;">■</span> Downloaded this session</span>
+            <span><span style="color:var(--text-muted);">■</span> Remaining to transfer</span>
+            <span id="txMirrorSwitchCount" style="margin-left:auto;"></span>
+          </div>
+
+          <div id="txActiveCard" class="tx-active-card" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+              <div>
+                <span style="font-size:11px;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Active File</span><br>
+                <strong id="txActiveName"></strong>
+                <span id="txActiveMirror" class="chip" style="margin-left:6px;display:none;"></span>
+              </div>
+              <div style="text-align:right;font-size:12.2px;">
+                <strong id="txActiveSpeed" style="color:var(--accent);">—</strong>
+                <div id="txActiveBytes" style="font-size:11.5px;color:var(--text-dim);"></div>
+              </div>
+            </div>
+            <div class="cycle-bar" style="height:9px;"><div id="txActiveBar" class="cycle-fill" style="width:0%;"></div></div>
+          </div>
+
+          <div id="txSlowMirrorsWrap" style="display:none;margin-bottom:10px;font-size:11.6px;">
+            <span style="color:var(--text-muted);font-weight:700;margin-right:6px;">SLOW / COOLDOWN MIRRORS AVOIDED:</span>
+            <span id="txSlowMirrorsChips" class="chip-row" style="display:inline-flex;"></span>
+          </div>
+
+          <div class="tx-filter-bar">
+            <div class="tx-pills" id="txFilterPills">
+              <button class="tx-pill active" data-tx-filter="all">All</button>
+              <button class="tx-pill" data-tx-filter="active">Active</button>
+              <button class="tx-pill" data-tx-filter="transferred">Transferred</button>
+              <button class="tx-pill" data-tx-filter="remaining">Remaining</button>
+              <button class="tx-pill" data-tx-filter="errors">Errors</button>
+            </div>
+            <input id="txItemSearch" class="input" type="search" placeholder="Filter transfer queue…" style="padding:4px 9px;font-size:12px;min-width:200px;">
+          </div>
+
+          <div class="table-wrap tx-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Transferred</th>
+                  <th style="text-align:right;">Remaining</th>
+                  <th style="text-align:right;">Total</th>
+                  <th>Mirror</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody id="txItemsBody"></tbody>
+            </table>
+          </div>
+
+          <details open style="margin-top:10px;">
+            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--text-dim);margin-bottom:6px;">Live Transfer &amp; Mirror-Retry Log</summary>
+            <div id="txLogsBox" class="log-box" style="max-height:175px;"></div>
+          </details>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 style="margin:0 0 8px;">SQLite FTS5 Database</h3>
+            <p id="dbStatusText" style="margin:0 0 12px;font-size:12.8px;color:var(--text-dim);"></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btnDbBuild" class="btn btn-primary btn-sm">Install / Rebuild vault.db</button>
+              <button id="btnDbRemove" class="btn btn-danger btn-sm">Uninstall DB (Use Direct Search)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Kiwix ZIM Full-Text Server (<code>kiwix-serve</code>)</h3>
+            <p id="kiwixStatusText" style="margin:0 0 12px;font-size:12.8px;color:var(--text-dim);"></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btnKiwixStart" class="btn btn-success btn-sm">Start Kiwix Server</button>
+              <button id="btnKiwixStop" class="btn btn-danger btn-sm" style="display:none;">Stop</button>
+              <a id="lnkKiwixOpen" class="btn btn-sm btn-primary" style="display:none;" target="_blank" rel="noopener">Open Kiwix UI ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3 style="margin:0;">Connected Vault Drives &amp; Update Status</h3>
+            <label class="filter-check" style="color:var(--text);font-weight:600;">
+              <input type="checkbox" id="chkAutoPlugin"> Automatically start updates when a vault drive is plugged in
+            </label>
+          </div>
+          <div id="connectedVaultsList"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <h3 style="margin:0 0 8px;">Background Plug-In Watcher at OS Login</h3>
+          <p style="margin:0 0 10px;font-size:12.6px;color:var(--text-dim);">Optional: install a lightweight background startup task (Windows Startup folder / macOS <code>LaunchAgent</code> / Linux <code>systemd --user</code>) so plugging your drive in triggers automatic update checks even after a reboot.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <button id="btnInstallAutostart" class="btn btn-sm">Install OS Background Watcher</button>
+            <button id="btnShowAutostart" class="btn btn-sm">Preview Script</button>
+          </div>
+          <pre id="autostartPreview" class="log-box" style="display:none;max-height:150px;"></pre>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Recent Transfer Jobs</h3>
+          <div id="recentJobsList" style="font-size:12.6px;color:var(--text-dim);">No transfers yet this session.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: OFFLINE AI ASSISTANT ==================== -->
+    <section id="view-ai" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0 0 4px;">Offline AI Agent (<code>llama.cpp</code> / GGUF + Per-Model Custom Skills)</h2>
+          <p style="margin:0;color:var(--text-dim);">Every dataset provisioned for your chosen AI model has a tailored custom skill fitted to that model's context window &amp; tool protocol, wired to SQLite FTS5, read-only SQL, <code>kiwix-serve</code> ZIM search, local docs &amp; PDF/PNG export.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnOpenSkillsBrowser" class="btn btn-sm btn-primary">Inspect Model Skills (<span id="aiSkillBadgeCount">0</span>)</button>
+          <button id="btnBuildSkillsPack" class="btn btn-sm" style="display:none;">Build SKILL.md Pack</button>
+        </div>
+      </div>
+
+      <div class="notice-box warn" style="margin-bottom:14px;">
+        <strong>Accuracy Notice:</strong> Local AI models can hallucinate. Treat responses as a helper for searching and summarizing — <strong>always verify medical, poison, trauma, water disinfection, pressure-canning, and navigation steps</strong> directly against your bundled encyclopedias and field manuals.
+      </div>
+
+      <div class="chat-layout">
+        <aside class="card" style="display:flex;flex-direction:column;gap:11px;align-self:start;">
+          <h3 style="margin:0;font-size:14.5px;">Model Profile &amp; Skills Scope</h3>
+          <div>
+            <label style="display:block;font-size:11.5px;color:var(--text-dim);margin-bottom:3px;">Active Model Profile (tailors skills &amp; budget)</label>
+            <select id="aiProfileSelect" class="select" style="width:100%;font-size:12.2px;"></select>
+          </div>
+          <div id="aiProfileCard" class="notice-box" style="font-size:11.6px;line-height:1.55;">Loading profile…</div>
+
+          <div style="border-top:1px solid var(--border);padding-top:9px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="font-size:12px;">Pinned Skills (<span id="aiPinnedCount">0</span>)</strong>
+              <button id="btnClearPinnedSkills" class="btn btn-sm btn-ghost" style="display:none;padding:1px 6px;font-size:11px;">Clear</button>
+            </div>
+            <div id="aiPinnedChips" class="chip-row" style="font-size:11px;color:var(--text-muted);">Auto-routed per prompt</div>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:9px;">
+            <strong style="font-size:12px;display:block;margin-bottom:4px;">Local Inference Server</strong>
+            <div id="aiStatusBox" style="font-size:12px;color:var(--text-dim);margin-bottom:6px;">Loading…</div>
+            <select id="aiModelSelect" class="select" style="width:100%;font-size:12px;margin-bottom:6px;"><option value="">No local .gguf detected yet</option></select>
+            <label class="filter-check" style="color:var(--text);font-size:12px;margin-bottom:4px;"><input type="checkbox" id="aiUseRag" checked> Auto-route custom skills &amp; RAG</label>
+            <label class="filter-check" style="color:var(--text);font-size:12px;margin-bottom:8px;"><input type="checkbox" id="aiExecTools" checked> Execute live DB / Kiwix / Export tools</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="aiControlsRow">
+              <button id="btnAiStart" class="btn btn-success btn-sm">Start llama-server</button>
+              <button id="btnAiStop" class="btn btn-danger btn-sm" style="display:none;">Stop</button>
+              <button id="btnAiRefresh" class="btn btn-sm" title="Refresh status">↻</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="card" style="display:flex;flex-direction:column;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
+            <span style="font-size:11px;color:var(--text-muted);font-weight:700;">TRY:</span>
+            <button class="chip" style="cursor:pointer;" data-ai-prompt="How do I purify water and treat wounds? Which compact sources cover it?">Water &amp; first aid</button>
+            <button class="chip" style="cursor:pointer;" data-ai-prompt="What is the average update cadence across tracked repositories?">Update cadence</button>
+            <button class="chip" style="cursor:pointer;" data-ai-prompt="Pull links and checksums for zimgit-water">Pull links &amp; checksum</button>
+            <button class="chip" style="cursor:pointer;" data-ai-prompt="Export a PDF dossier of medical sources">Export medical PDF</button>
+          </div>
+          <div id="chatMessages" class="chat-messages">
+            <div class="msg ai">Ask anything about your offline knowledge vault. I automatically activate the custom skills built for your selected AI model, fit them strictly within its context budget, and execute real local database tools (SQLite FTS5, read-only SQL, <code>kiwix-serve</code> ZIM search, local docs, link extraction &amp; PDF/PNG export).</div>
+          </div>
+          <div class="chat-input-row">
+            <textarea id="chatInput" class="input" placeholder="Ask the offline skill-routed agent… (Ctrl+Enter to send)"></textarea>
+            <button id="btnChatSend" class="btn btn-primary">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: AGENTS, SKILLS, MCP, VISUAL SEARCH & HERMES ==================== -->
+    <section id="view-visual" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0 0 4px;">Agent Souls, Toggleable Skills, MCP Tools &amp; Visual Stack</h2>
+          <p style="margin:0;color:var(--text-dim);">Toggle organized domain <code>SKILL.md</code> packs ON/OFF per agent, spin up specialized sub-agents with scoped <code>SOUL.md</code> &amp; tool allowlists, connect external clients via <strong>MCP stdio</strong>, search offline ZIM &amp; local images, run <strong>Hermes Agent</strong>, and track <strong>PirateFace</strong> + <strong>Field Manuals</strong>.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnProvisionAgents" class="btn btn-sm">Provision Souls, Skills &amp; MCP</button>
+          <button id="btnHermesSetup" class="btn btn-sm">Sync Hermes Config</button>
+          <button id="btnVisualRefresh" class="btn btn-sm btn-primary">↻ Refresh Stack</button>
+        </div>
+      </div>
+
+      <div id="visualStatusBar" class="kpi-grid" style="margin-bottom:14px;"></div>
+
+      <!-- Organized Agent Souls, Modular Skill Toggles, Sub-Agent Spawner & MCP Server -->
+      <div class="two-col" style="margin-bottom:14px;">
+        <!-- Domain-Grouped Toggleable Skill Matrix -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0;font-size:14.5px;">Modular <code>SKILL.md</code> Toggle Matrix</h3>
+              <small id="agentSkillsSummary" style="color:var(--text-muted);">Turn any domain skill ON or OFF dynamically for the selected agent</small>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <label for="agentSkillTarget" style="font-size:11.5px;color:var(--text-dim);">Agent:</label>
+              <select id="agentSkillTarget" class="select" style="font-size:12px;padding:3px 7px;">
+                <option value="coordinator">coordinator (Master)</option>
+              </select>
+            </div>
+          </div>
+          <div id="agentSkillsMatrix" style="max-height:360px;overflow-y:auto;font-size:12px;">
+            <div style="color:var(--text-muted);">Loading organized SKILL.md packs…</div>
+          </div>
+        </div>
+
+        <!-- Specialized Sub-Agent Spawner, SOUL.md Viewer & MCP Config -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:14.5px;">Spin Up Specialized Sub-Agent &amp; <code>SOUL.md</code></h3>
+            <button id="btnCopyMcpConfig" class="btn btn-sm" title="Copy portable mcp-config.json for Hermes / Claude / VSCodium">Copy MCP Config</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <select id="subagentTemplateSelect" class="select" style="flex:1;min-width:170px;font-size:12px;"></select>
+            <input id="subagentNameInput" class="input" placeholder="Optional custom name…" style="flex:1;min-width:130px;font-size:12px;">
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <input id="subagentTaskInput" class="input" placeholder="Focused mission (e.g. 'Configure Home Assistant Zigbee2MQTT & solar inverter YAML')…" style="flex:1;min-width:190px;font-size:12px;">
+            <button id="btnPreviewSoul" class="btn btn-sm">View SOUL.md</button>
+            <button id="btnSpawnSubagent" class="btn btn-sm btn-success">+ Spin Up Sub-Agent</button>
+          </div>
+          <div id="subagentsList" style="max-height:170px;overflow-y:auto;margin-bottom:8px;font-size:11.8px;"></div>
+          <div id="agentDetailOutput" class="notice-box" style="font-size:11.6px;max-height:155px;overflow-y:auto;">
+            7 curated <code>SOUL.md</code> personas (Coordinator, Visual Analyst, Home Automation, Linux Rescue/Sysadmin, Field Ops/GIS/Radio, Creative/CAD/Media, Security/Crypto) + portable zero-dependency <strong>MCP stdio server</strong> (<code>okv mcp</code>).
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:14px;">
+        <!-- Offline Image Search -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:14.5px;">Offline Image Search (Kiwix ZIMs + Local Vault + SigLIP2)</h3>
+            <button id="btnImgIndex" class="btn btn-sm" title="Scan local vault images &amp; index into SQLite FTS5">↻ Index Vault Images</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            <input id="imgSearchInput" class="input" type="search" placeholder="Search offline photos, anatomy, plants, repair diagrams, maps…" style="flex:1;min-width:190px;">
+            <select id="imgSourceFilter" class="select" style="font-size:12px;">
+              <option value="">All sources</option>
+              <option value="kiwix_zim">Kiwix ZIMs</option>
+              <option value="local">Local vault</option>
+              <option value="generated">Generated AI</option>
+              <option value="field_manual">Field manuals</option>
+            </select>
+            <button id="btnImgSearch" class="btn btn-primary btn-sm">Search</button>
+          </div>
+          <div id="imgSearchSummary" style="font-size:11.8px;color:var(--text-dim);margin-bottom:8px;">Enter a query to search offline ZIM illustrations &amp; local images.</div>
+          <div id="imgSearchGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;max-height:380px;overflow-y:auto;"></div>
+        </div>
+
+        <!-- Hermes Agent & Smart Image-Gen Studio -->
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:14.5px;">Hermes Agent &amp; Smart Image-Gen Router (<code>stable-diffusion.cpp</code>)</h3>
+          <textarea id="hermesPromptInput" class="input" rows="3" style="width:100%;margin-bottom:8px;" placeholder="Ask Hermes Agent to search offline images, pick the best image-gen model, generate a local image, or search PirateFace / Field Manuals…"></textarea>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center;">
+            <button id="btnHermesSelectModel" class="btn btn-sm">Pick Best Image Model</button>
+            <button id="btnHermesGenImage" class="btn btn-sm btn-success">Generate Image Offline</button>
+            <button id="btnHermesRun" class="btn btn-sm btn-primary">Run Hermes Agent</button>
+            <label class="filter-check" style="font-size:11.8px;margin-left:auto;"><input type="checkbox" id="chkImgFast"> Prefer speed (low-RAM)</label>
+          </div>
+          <div id="hermesOutputBox" class="notice-box" style="font-size:12px;max-height:330px;overflow-y:auto;">
+            Hermes Agent connects to your local <code>llama-server</code>, automatically selects the optimal installed GGUF image model for each prompt (typography → <code>Qwen-Image-2.1</code>, photorealism/editing → <code>FLUX.3 Klein</code>, fast Apache-2.0 → <code>FLUX.2 Klein</code> / <code>Z-Image-Turbo</code>), and searches offline ZIM &amp; local images.
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:14px;">
+        <!-- PirateFace Live Top Stock & Uncensored -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0;font-size:14.5px;">PirateFace Top Stock &amp; Uncensored GGUFs</h3>
+              <small id="pfMetaLine" style="color:var(--text-muted);">Synced from pirateface.co/models</small>
+            </div>
+            <button id="btnPfRefresh" class="btn btn-sm">↻ Refresh Live</button>
+          </div>
+          <div class="two-col" style="gap:10px;">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:5px;">TOP 5 STOCK GGUFS</div>
+              <div id="pfStockList" style="font-size:11.8px;">Loading…</div>
+            </div>
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--warn,#f59e0b);margin-bottom:5px;">TOP 5 UNCENSORED / ABLITERATED</div>
+              <div id="pfUncensoredList" style="font-size:11.8px;">Loading…</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Field Manual Vault Quick Search -->
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:14.5px;">T.REX ARMS Field Manual Vault Search (6,472 Publications)</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <input id="fmSearchInput" class="input" type="search" placeholder="Search designation or topic (e.g. FM 4-25.11, land navigation, radio, first aid)…" style="flex:1;min-width:190px;">
+            <button id="btnFmSearch" class="btn btn-sm btn-primary">Search Manuals</button>
+          </div>
+          <div id="fmSearchSummary" style="font-size:11.6px;color:var(--text-dim);margin-bottom:6px;">Indexes all 6,472 public-release U.S. military field manuals (ZIM + Markdown + PDF + EPUB + 159k citation graph).</div>
+          <div id="fmSearchResults" style="max-height:250px;overflow-y:auto;font-size:11.8px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footerLeft">Offline Knowledge Vault — MIT scripts &amp; docs; datasets retain their original licenses.</span>
+    <span id="footerRight"></span>
+  </footer>
+
+  <!-- Backdrop -->
+  <div id="backdrop" class="backdrop"></div>
+
+  <!-- Entry Detail Slide-Over Drawer -->
+  <aside id="detailDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3 id="drawerTitle" style="margin:0 0 4px;font-size:16.5px;"></h3>
+        <div id="drawerId" class="entry-id"></div>
+      </div>
+      <button id="btnCloseDrawer" class="btn btn-sm">✕</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- Links Extractor Modal -->
+  <div id="linksModal" class="modal" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;" id="linksModalTitle">Extracted Links</h3>
+      <button class="btn btn-sm" data-close-modal="linksModal">✕</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center;">
+      <select id="linksTypeFilter" class="select" style="font-size:12px;">
+        <option value="">All link types</option>
+        <option value="primary">Primary URLs</option>
+        <option value="latest_download">Latest live URLs</option>
+        <option value="checksum">Checksum sidecars</option>
+        <option value="metalink">Metalinks (.meta4)</option>
+        <option value="torrent">Torrents (.torrent)</option>
+        <option value="repository">Repositories / Models</option>
+        <option value="directory">Directory listings</option>
+      </select>
+      <button id="btnCopyAllLinks" class="btn btn-sm btn-primary">Copy All URLs</button>
+      <button id="btnDownloadLinksTxt" class="btn btn-sm">Download .txt</button>
+      <button id="btnDownloadAria2" class="btn btn-sm">Download aria2c list</button>
+    </div>
+    <textarea id="linksTextarea" class="input" readonly style="width:100%;height:320px;font-family:var(--mono);font-size:11.5px;"></textarea>
+  </div>
+
+  <!-- App Upgrade Invite Modal (Fallback Mode) -->
+  <div id="upgradeModal" class="modal" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;">Install Offline Knowledge Vault App (Windows, macOS &amp; Linux)</h3>
+      <button class="btn btn-sm" data-close-modal="upgradeModal">✕</button>
+    </div>
+    <p style="color:var(--text-dim);margin-top:0;">The browser view stays available anytime as a zero-install fallback. Installing the free standalone app unlocks the full offline toolkit:</p>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table>
+        <thead><tr><th>Capability</th><th>Browser Fallback</th><th>Desktop App + CLI</th></tr></thead>
+        <tbody>
+          <tr><td>Browse categories, filter &amp; search catalog</td><td>✓ Included</td><td>✓ SQLite FTS5 + BM25 + Direct</td></tr>
+          <tr><td>Pull all URLs &amp; export PDF / PNG / SVG / CSV</td><td>✓ Included</td><td>✓ Server + CLI batch export</td></tr>
+          <tr><td>Live freshness &amp; average update cadence charts</td><td>✓ Included</td><td>✓ + Live publisher re-check</td></tr>
+          <tr><td>First-run Drive Wizard with strict fit gate</td><td>Planner only</td><td>✓ Live resumable verified transfers</td></tr>
+          <tr><td>Bundle Windows, macOS &amp; Linux portable launchers &amp; runtimes</td><td>—</td><td>✓ Auto-staged on drive</td></tr>
+          <tr><td>Plug-in drive auto-updater + OS notifications</td><td>—</td><td>✓ Automatic on reconnect</td></tr>
+          <tr><td>Full-text search inside ZIMs (<code>kiwix-serve</code>) &amp; local docs</td><td>—</td><td>✓ One-click local &amp; LAN server</td></tr>
+          <tr><td>Built-in Offline AI assistant (<code>llama.cpp</code> + RAG)</td><td>Retrieval preview</td><td>✓ Local GGUF inference + citations</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <a id="lnkDlWin" class="btn btn-primary" href="https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest" target="_blank" rel="noopener">⬇ Download for Windows (.exe)</a>
+      <a id="lnkDlMac" class="btn btn-primary" href="https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest" target="_blank" rel="noopener">⬇ Download for macOS (arm64)</a>
+      <a id="lnkDlLinux" class="btn btn-primary" href="https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest" target="_blank" rel="noopener">⬇ Download for Linux (x86_64)</a>
+    </div>
+    <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">Or run straight from source with Python 3.10+:</div>
+    <pre class="log-box" style="max-height:95px;">git clone https://github.com/maximusmaximus/offline-knowledge-vault
+cd offline-knowledge-vault
+pip install -r requirements.txt
+python scripts/okv.py serve --wizard</pre>
+  </div>
+
+  <!-- Custom Model Skills Browser Modal -->
+  <div id="skillsModal" class="modal" style="width:min(920px,96vw);" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+      <div>
+        <h3 style="margin:0;" id="skillsModalTitle">Custom Model Skills</h3>
+        <small id="skillsModalSub" style="color:var(--text-dim);"></small>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button id="btnModalBuildSkills" class="btn btn-sm btn-primary" style="display:none;">Write SKILL.md Pack to Disk</button>
+        <button class="btn btn-sm" data-close-modal="skillsModal">✕</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <input id="skillsSearchInput" class="input" placeholder="Search skills by item, trigger, database…" style="flex:1;min-width:200px;font-size:12.5px;">
+      <select id="skillsKindFilter" class="select" style="font-size:12.5px;">
+        <option value="">All kinds</option>
+        <option value="item">Item skills</option>
+        <option value="domain">Domain skills</option>
+        <option value="database">Database skills</option>
+      </select>
+    </div>
+    <div class="skills-split">
+      <div id="skillsListPane" class="table-wrap" style="max-height:430px;overflow-y:auto;"></div>
+      <div id="skillDetailPane" class="card" style="background:var(--bg-input);max-height:430px;overflow-y:auto;font-size:12px;">
+        <p style="color:var(--text-muted);margin:0;">Select any custom skill on the left to inspect its model-fitted prompt, triggers, database/Kiwix tool recipes, SQL query, and full <code>SKILL.md</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Static data bundle (embedded on GitHub Pages & USB fallback; tiny marker when served by local app) -->
+  <script src="vault-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

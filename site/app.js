@@ -1,0 +1,3189 @@
+/* Offline Knowledge Vault — Dual-Mode Cross-Browser UI (ES2020, Zero External Dependencies) */
+(function () {
+  "use strict";
+
+  const RUNTIME_IDS = ["kiwix-tools", "kiwix-tools-windows", "llama-cpp-linux", "llama-cpp-windows"];
+  const MACOS_RUNTIME_IDS = [
+    "kiwix-tools-macos",
+    "llama-cpp-macos-arm64",
+    "llama-cpp-macos-x64",
+    "pmtiles-cli-macos-arm64",
+    "pmtiles-cli-macos-x64",
+  ];
+  const FAT32_MAX = 4 * 1024 * 1024 * 1024 - 1;
+  const BUNDLE_OVERHEAD = 8 * 1024 * 1024;
+  const AI_MODELS = [
+    { id: "llm-gemma4-26b-a4b-gguf", bytes: 16947541728, label: "Gemma 4 26B-A4B MoE (16.95 GB)" },
+    { id: "llm-qwen35-27b-gguf", bytes: 16740812704, label: "Qwen 3.5 27B (16.74 GB)" },
+    { id: "llm-gpt-oss-20b-gguf", bytes: 11624759488, label: "gpt-oss 20B MoE (11.62 GB)" },
+    { id: "llm-gemma4-12b-gguf", bytes: 7121861440, label: "Gemma 4 12B IT (7.12 GB)" },
+    { id: "llm-qwen35-9b-gguf", bytes: 5680522464, label: "Qwen 3.5 9B (5.68 GB)" },
+    { id: "llm-gemma4-e4b-gguf", bytes: 4977171584, label: "Gemma 4 E4B IT (4.98 GB)" },
+    { id: "llm-gemma4-e2b-gguf", bytes: 3106738272, label: "Gemma 4 E2B (3.11 GB)" },
+    { id: "llm-qwen35-4b-gguf", bytes: 2740937888, label: "Qwen 3.5 4B (2.74 GB)" },
+    { id: "llm-qwen35-2b-gguf", bytes: 1280835840, label: "Qwen 3.5 2B (1.28 GB)" },
+    { id: "llm-qwen35-0.8b-gguf", bytes: 532517120, label: "Qwen 3.5 0.8B (533 MB)" },
+    { id: "llm-smollm2-360m-gguf", bytes: 270590880, label: "SmolLM2 360M (271 MB)" },
+    { id: "llm-gemma3-270m-gguf", bytes: 253115424, label: "Gemma 3 270M (253 MB)" },
+  ];
+
+  const S = {
+    appMode: false,
+    boot: null,
+    allItems: [],
+    filteredItems: [],
+    selectedIds: new Set(),
+    activeTab: "search",
+    searchTimer: null,
+    sse: null,
+    // Wizard state
+    wizStep: 1,
+    wizDrives: [],
+    wizSelectedDrive: null,
+    wizDest: "",
+    wizKit: 2,
+    wizIds: new Set(),
+    wizFit: null,
+    wizJobId: null,
+    wizPollTimer: null,
+    // Live Transfer Monitor state (auto-attached across reload & tabs)
+    activeJobId: null,
+    activeJob: null,
+    txFilter: "all",
+    txSearch: "",
+    txPollTimer: null,
+    txLastTableRender: 0,
+    // AI chat & custom skills
+    chatHistory: [],
+    aiProfiles: [],
+    aiActiveProfile: "llm-gemma3-270m-gguf",
+    aiSkillsPack: null,
+    aiPinnedSkills: new Set(),
+    // Links modal cache
+    linksItems: [],
+    // Latest drive reconnect alert
+    lastAlert: null,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) =>
+    String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  function humanBytes(n) {
+    if (n == null || isNaN(n)) return "?";
+    let v = Number(n);
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    for (let i = 0; i < units.length; i++) {
+      if (Math.abs(v) < 1000 || i === units.length - 1) {
+        if (i === 0) return `${Math.round(v)} B`;
+        if (i >= 4) return `${v.toFixed(2)} ${units[i]}`;
+        return `${v.toFixed(v >= 100 ? 1 : v >= 10 ? 1 : 2)} ${units[i]}`;
+      }
+      v /= 1000;
+    }
+    return `${v.toFixed(2)} TB`;
+  }
+
+  function formatEta(sec) {
+    if (sec == null || !isFinite(sec) || sec < 0) return "—";
+    if (sec < 60) return `${Math.round(sec)}s`;
+    if (sec < 3600) return `${Math.floor(sec / 60)}m ${Math.round(sec % 60)}s`;
+    return `${Math.floor(sec / 3600)}h ${Math.floor((sec % 3600) / 60)}m`;
+  }
+
+  function tierLabel(t) {
+    return t < 1000 ? `${t}G` : `${Math.round(t / 1000)}T`;
+  }
+
+  function toast(msg, kind = "") {
+    const stack = $("toastStack");
+    const el = document.createElement("div");
+    el.className = `toast ${kind}`;
+    el.textContent = msg;
+    stack.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transition = "opacity 0.25s";
+      setTimeout(() => el.remove(), 260);
+    }, 4500);
+  }
+
+  async function apiGet(path) {
+    const r = await fetch(path, { cache: "no-store" });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+    return data;
+  }
+
+  async function apiPost(path, body = {}) {
+    const r = await fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+    return data;
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      a.remove();
+    }, 800);
+  }
+
+  function playChime() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [523.25, 659.25, 783.99].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.12 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.12);
+        osc.stop(ctx.currentTime + idx * 0.12 + 0.36);
+      });
+    } catch (_) {}
+  }
+
+  function sendWebNotification(title, body) {
+    try {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body });
+      }
+    } catch (_) {}
+  }
+
+  // -------------------- Initialization --------------------
+
+  async function init() {
+    initTheme();
+    bindEvents();
+
+    // Detect if backed by live local OKV server vs static browser fallback (GitHub Pages or file://)
+    let boot = null;
+    if (window.location.protocol.startsWith("http")) {
+      try {
+        const r = await fetch("/api/bootstrap", { cache: "no-store" });
+        if (r.ok && (r.headers.get("content-type") || "").includes("application/json")) {
+          const parsed = await r.json();
+          if (parsed && parsed.app_mode === true) boot = parsed;
+        }
+      } catch (_) {}
+    }
+
+    if (boot) {
+      S.appMode = true;
+      S.boot = boot;
+      const res = await apiGet("/api/search?limit=1000");
+      S.allItems = res.items || [];
+      setupAppModeUI();
+      connectSSE();
+      attachLatestTransfer();
+    } else {
+      S.appMode = false;
+      let staticData = window.OKV_STATIC_DATA;
+      if (!staticData && window.location.protocol.startsWith("http")) {
+        try {
+          const r = await fetch("data/catalog.json");
+          if (r.ok) staticData = await r.json();
+        } catch (_) {}
+      }
+      if (!staticData) {
+        $("resultsSummary").textContent = "Could not load vault-data.js. Run `okv build-site` or `okv serve`.";
+        return;
+      }
+      S.boot = staticData;
+      S.allItems = staticData.items || [];
+      setupFallbackModeUI();
+    }
+
+    populateFilters();
+    renderSearchKpis();
+    renderCategories();
+    renderCadenceView();
+    if (!S.appMode && S.boot.ai_profiles) populateAiProfiles(S.boot.ai_profiles);
+    await runSearch();
+
+    // Update header & footer metadata
+    const relUrl = S.boot.releases_url || "https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest";
+    $("lnkDlWin").href = relUrl;
+    if ($("lnkDlMac")) $("lnkDlMac").href = relUrl;
+    $("lnkDlLinux").href = relUrl;
+    $("repoLink").href = S.boot.repo_url || "https://github.com/maximusmaximus/offline-knowledge-vault";
+    const checked = S.boot.checked_at ? `Verified ${S.boot.checked_at.slice(0, 10)}` : "";
+    $("brandSub").textContent = `v${S.boot.version || "2.0.0"} · ${S.allItems.length} sources${checked ? " · " + checked : ""}`;
+    $("footerRight").textContent = S.appMode
+      ? `Running locally (${S.boot.platform})${S.boot.lan_ip ? " · LAN: http://" + S.boot.lan_ip + ":" + window.location.port : ""}`
+      : S.boot.is_drive_bundle
+      ? "Offline Portable Drive — Browser Fallback Mode"
+      : "GitHub Pages Live Freshness & Fallback Catalog";
+
+    // Route from hash or auto-launch First-Run Setup Wizard
+    const hash = window.location.hash.replace("#", "");
+    if (["search", "categories", "cadence", "wizard", "drives", "ai"].includes(hash)) {
+      switchTab(hash);
+    } else if (S.appMode && S.boot.first_run) {
+      $("tabBadgeWizard").style.display = "inline";
+      $("btnSkipWizard").style.display = "inline-flex";
+      switchTab("wizard");
+    }
+  }
+
+  function setupAppModeUI() {
+    const pill = $("modePill");
+    pill.className = "mode-pill app";
+    updateDbModePill();
+    $("searchModeSelect").style.display = "inline-block";
+    $("searchModeSelect").value = (S.boot.config && S.boot.config.search_mode) || "auto";
+    $("wrapLocalOnly").style.display = "inline-flex";
+    $("btnDbQuick").style.display = "inline-flex";
+    $("btnLiveSyncCatalog").style.display = "inline-flex";
+    $("drivesAppContent").style.display = "block";
+    $("drivesFallbackBox").style.display = "none";
+    $("upgradeBanner").style.display = "none";
+    $("btnGetApp").style.display = "none";
+
+    // Browser selector
+    const browsers = S.boot.browsers || [];
+    if (browsers.length > 1) {
+      const sel = $("browserSelect");
+      sel.innerHTML = browsers.map((b) => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("");
+      sel.value = (S.boot.config && S.boot.config.preferred_browser) || "default";
+      sel.style.display = "inline-block";
+      $("btnOpenBrowser").style.display = "inline-flex";
+    }
+
+    $("chkAutoPlugin").checked = !(S.boot.config && S.boot.config.auto_update_on_plugin === false);
+    refreshAiStatus();
+  }
+
+  function updateDbModePill() {
+    if (!S.appMode) return;
+    const installed = S.boot && S.boot.db_installed;
+    $("modePillText").textContent = installed ? "APP · SQLite FTS5" : "APP · Direct Search";
+    $("btnDbQuick").textContent = installed ? "Rebuild DB" : "Install DB";
+    $("btnDbQuick").title = installed
+      ? "Rebuild SQLite FTS5 vault.db with latest catalog & local documents"
+      : "Install vault.db for ranked Porter-stemmed FTS5 search, relations & local doc indexing";
+  }
+
+  function setupFallbackModeUI() {
+    const pill = $("modePill");
+    pill.className = "mode-pill fallback";
+    $("modePillText").textContent = S.boot.is_drive_bundle ? "USB FALLBACK" : "BROWSER FALLBACK";
+    pill.addEventListener("click", () => openModal("upgradeModal"));
+    if (!sessionStorage.getItem("okv_dismiss_upgrade")) {
+      $("upgradeBanner").style.display = "block";
+    }
+    $("btnGetApp").style.display = "inline-flex";
+    $("wizardFallbackNotice").style.display = "block";
+    $("wizSimWrap").style.display = "block";
+    $("wizFallbackCmdBox").style.display = "block";
+    $("btnWizStageOnly").style.display = "none";
+    $("btnWizDryRun").style.display = "none";
+    $("btnWizStart").textContent = "Copy CLI Command";
+    $("drivesFallbackBox").style.display = "block";
+    $("drivesAppContent").style.display = "none";
+    $("aiControlsRow").style.display = "none";
+    $("aiStatusBox").innerHTML =
+      `Running in <strong>Browser Fallback Mode</strong>. Chat uses instant client-side catalog retrieval. ` +
+      `<a href="#" id="lnkAiUpgrade">Install the desktop app</a> for local <code>llama.cpp</code> GGUF inference.`;
+    setTimeout(() => {
+      const l = $("lnkAiUpgrade");
+      if (l) l.addEventListener("click", (e) => { e.preventDefault(); openModal("upgradeModal"); });
+    }, 0);
+  }
+
+  function connectSSE() {
+    if (!S.appMode || typeof EventSource === "undefined") return;
+    try {
+      S.sse = new EventSource("/api/events");
+      S.sse.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "transfer_progress" || msg.type === "transfer_complete" || msg.type === "transfer_failed" || msg.type === "transfer_cancelled") {
+            if (msg.job) {
+              if (!S.activeJobId || S.activeJobId === msg.job.id || msg.job.status === "running") {
+                S.activeJobId = msg.job.id;
+                S.activeJob = msg.job;
+                renderLiveTransferMonitor(msg.job, msg.type !== "transfer_progress");
+                ensureTransferPolling(msg.job.status === "running");
+              }
+              if (msg.job.id === S.wizJobId) {
+                renderTransferProgress(msg.job);
+              }
+            }
+            if (msg.type === "transfer_complete") {
+              playChime();
+              sendWebNotification("Offline Knowledge Vault Ready", `Transfer complete to ${msg.job.dest}`);
+              toast(`Transfer complete! Drive ${msg.job.dest} is ready for Windows, macOS & Linux.`, "ok");
+              refreshBootstrapPartial();
+              if (S.activeTab === "drives") refreshDrivesView();
+            } else if (msg.type === "transfer_cancelled" || msg.type === "transfer_failed") {
+              if (S.activeTab === "drives") refreshDrivesView();
+            }
+          } else if (msg.type === "vault_connected") {
+            S.lastAlert = msg;
+            const sp = msg.sync_plan;
+            const c = sp ? sp.counts : null;
+            const totalAct = c ? c.total_actions : ((msg.updates && msg.updates.updates_count) || 0);
+            const strip = $("alertStrip");
+            if (totalAct > 0) {
+              const parts = [];
+              if (c && c.repairs) parts.push(`${c.repairs} missing repair(s)`);
+              if (c && c.updates) parts.push(`${c.updates} update(s)`);
+              if (c && (c.model_upgrades + c.runtimes)) parts.push(`${c.model_upgrades + c.runtimes} AI/runtime upgrade(s)`);
+              if (c && c.new_items) parts.push(`${c.new_items} new repo item(s)`);
+              const summary = parts.length ? parts.join(", ") : `${totalAct} update(s)`;
+              const sizeTxt = sp ? sp.total_download_human : (msg.updates && msg.updates.total_update_human) || "";
+              $("alertStripText").innerHTML = `<strong>Vault Drive Connected:</strong> ${esc(msg.drive_name)} — <strong>${esc(summary)}</strong> (${esc(sizeTxt)}) ready to sync.`;
+              $("btnAlertAction").textContent = "View & Sync";
+              $("btnAlertAction").dataset.alertTarget = "drives";
+              $("tabBadgeUpdates").textContent = String(totalAct);
+              $("tabBadgeUpdates").style.display = "inline";
+              toast(`Vault drive ${msg.drive_name} connected: ${summary}`, "warn");
+              sendWebNotification("OKV Drive Reconnected", `${msg.drive_name}: ${summary}`);
+            } else {
+              $("alertStripText").innerHTML = `<strong>Vault Drive Connected:</strong> ${esc(msg.drive_name)} — all items are verified and up to date!`;
+              $("btnAlertAction").textContent = "View Drives";
+              $("btnAlertAction").dataset.alertTarget = "drives";
+              toast(`Vault drive ${msg.drive_name} connected (up to date)`, "ok");
+            }
+            strip.classList.add("show");
+          } else if (msg.type === "blank_drive_connected") {
+            S.lastAlert = msg;
+            const drv = msg.drive || {};
+            const strip = $("alertStrip");
+            $("alertStripText").innerHTML =
+              `<strong>New Drive Detected:</strong> ${esc(drv.name || drv.path)} (${esc(drv.free_human || "")} free, ${esc(drv.filesystem || "")}) — no OKV vault found. Open the Setup Wizard to configure it (nothing written automatically).`;
+            $("btnAlertAction").textContent = "Set Up This Drive →";
+            $("btnAlertAction").dataset.alertTarget = "wizard";
+            $("btnAlertAction").dataset.blankDrivePath = drv.suggested_vault_path || drv.path || "";
+            strip.classList.add("show");
+            toast(`New blank drive ${drv.name || drv.path} detected — open Setup Wizard to configure`, "ok");
+          } else if (msg.type === "auto_update_started") {
+            S.wizJobId = msg.job_id;
+            S.activeJobId = msg.job_id;
+            toast(`Auto-syncing ${msg.summary || (msg.count + " item(s)")} on ${msg.vault_path}…`, "ok");
+            attachLatestTransfer();
+            refreshDrivesView();
+          }
+        } catch (_) {}
+      };
+    } catch (_) {}
+  }
+
+  async function refreshBootstrapPartial() {
+    if (!S.appMode) return;
+    try {
+      S.boot = await apiGet("/api/bootstrap");
+      updateDbModePill();
+    } catch (_) {}
+  }
+
+  // -------------------- Theme & Tabs --------------------
+
+  function initTheme() {
+    const saved = localStorage.getItem("okv_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", saved);
+    $("btnTheme").textContent = saved === "dark" ? "☀ Light" : "☾ Dark";
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme") || "dark";
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("okv_theme", next);
+    $("btnTheme").textContent = next === "dark" ? "☀ Light" : "☾ Dark";
+  }
+
+  function switchTab(tab) {
+    S.activeTab = tab;
+    document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${tab}`));
+    if (window.location.hash !== `#${tab}`) {
+      history.replaceState(null, "", `#${tab}`);
+    }
+    if (tab === "wizard") initWizard();
+    if (tab === "drives" && S.appMode) refreshDrivesView();
+    if (tab === "ai") refreshAiStatus();
+    if (tab === "visual") refreshVisualHub();
+  }
+
+  // -------------------- Filters & Search --------------------
+
+  function populateFilters() {
+    const cats = S.boot.categories || {};
+    const countBy = (fn) => {
+      const m = new Map();
+      S.allItems.forEach((it) => {
+        const k = fn(it);
+        if (k) m.set(k, (m.get(k) || 0) + 1);
+      });
+      return [...m.entries()].sort((a, b) => b[1] - a[1]);
+    };
+    const fill = (id, defLabel, entries, labelFn) => {
+      const sel = $(id);
+      sel.innerHTML = `<option value="">${esc(defLabel)}</option>` + entries.map(([k, c]) => `<option value="${esc(k)}">${esc(labelFn ? labelFn(k) : k)} (${c})</option>`).join("");
+    };
+    fill("fCategory", "All Categories", countBy((i) => i.category), (k) => cats[k] || k);
+    fill("wizCatFilter", "All categories", countBy((i) => i.category), (k) => cats[k] || k);
+    fill("fFormat", "All Formats", countBy((i) => i.format_norm));
+    fill("fLicense", "All Licenses", countBy((i) => i.license_family));
+    fill("fCadence", "All Cadences", countBy((i) => i.cadence_bucket));
+  }
+
+  function currentFilterParams() {
+    return {
+      q: $("qInput").value.trim(),
+      category: $("fCategory").value,
+      tier: $("fTier").value,
+      format: $("fFormat").value,
+      license: $("fLicense").value,
+      cadence: $("fCadence").value,
+      max_gb: $("fMaxGb").value,
+      sort: $("fSort").value,
+      downloadable_only: $("fDownloadable").checked ? "1" : "",
+      local_only: $("fLocalOnly").checked ? "1" : "",
+      mode: S.appMode ? $("searchModeSelect").value : "static",
+    };
+  }
+
+  async function runSearch() {
+    const p = currentFilterParams();
+    $("qClear").classList.toggle("show", p.q.length > 0);
+    let items = [];
+    let modeLabel = "browser-fallback";
+    let localDocs = [];
+
+    if (S.appMode) {
+      const qs = new URLSearchParams();
+      Object.entries(p).forEach(([k, v]) => { if (v) qs.set(k, v); });
+      qs.set("limit", "1000");
+      try {
+        const res = await apiGet(`/api/search?${qs.toString()}`);
+        items = res.items || [];
+        modeLabel = res.mode || "sqlite-fts5";
+        localDocs = res.local_documents || [];
+      } catch (ex) {
+        toast(`Search error: ${ex.message}`, "err");
+        return;
+      }
+    } else {
+      const terms = p.q ? p.q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+      items = S.allItems
+        .map((it) => {
+          if (p.category && it.category !== p.category) return null;
+          if (p.tier && !(it.tiers || []).includes(Number(p.tier))) return null;
+          if (p.format && it.format_norm !== p.format) return null;
+          if (p.license && it.license_family !== p.license) return null;
+          if (p.cadence && it.cadence_bucket !== p.cadence) return null;
+          if (p.downloadable_only && !it.is_downloadable) return null;
+          if (p.max_gb && (it.effective_bytes == null || it.effective_bytes > Number(p.max_gb) * 1e9)) return null;
+          let score = 0;
+          if (terms.length) {
+            const hayName = (it.name || "").toLowerCase();
+            const hayId = (it.id || "").toLowerCase();
+            const hayMeta = `${it.category_title} ${it.publisher} ${it.format} ${it.license} ${it.notes} ${(it.tags || []).join(" ")}`.toLowerCase();
+            const hayUrls = (it.links || []).map((l) => l.url.toLowerCase()).join(" ");
+            for (const tm of terms) {
+              let h = 0;
+              if (hayId.includes(tm)) h += 12;
+              if (hayName.includes(tm)) h += 10;
+              if (hayMeta.includes(tm)) h += 4;
+              if (hayUrls.includes(tm)) h += 1.5;
+              if (!h) return null;
+              score += h;
+            }
+          }
+          return { it, score };
+        })
+        .filter(Boolean);
+
+      if (p.sort === "name") items.sort((a, b) => a.it.name.localeCompare(b.it.name));
+      else if (p.sort === "size_asc") items.sort((a, b) => (a.it.effective_bytes ?? 1e18) - (b.it.effective_bytes ?? 1e18));
+      else if (p.sort === "size_desc") items.sort((a, b) => (b.it.effective_bytes ?? -1) - (a.it.effective_bytes ?? -1));
+      else if (p.sort === "newest") items.sort((a, b) => (a.it.age_days ?? 1e9) - (b.it.age_days ?? 1e9));
+      else if (p.sort === "fastest") items.sort((a, b) => (a.it.avg_update_days ?? 1e9) - (b.it.avg_update_days ?? 1e9));
+      else if (p.sort === "due") items.sort((a, b) => (b.it.cycle_pct ?? -1) - (a.it.cycle_pct ?? -1));
+      else items.sort((a, b) => b.score - a.score || a.it.category.localeCompare(b.it.category) || a.it.name.localeCompare(b.it.name));
+
+      items = items.map((x) => x.it);
+    }
+
+    S.filteredItems = items;
+    $("tabCountSearch").textContent = String(items.length);
+    const totalB = items.reduce((acc, i) => acc + (i.effective_bytes || 0), 0);
+    const totalLinks = items.reduce((acc, i) => acc + ((i.links && i.links.length) || (i.url ? 1 : 0)), 0);
+    $("resultsSummary").textContent = `${items.length} item${items.length === 1 ? "" : "s"} · ${humanBytes(totalB)} · ${totalLinks} links (${modeLabel})`;
+
+    // Local indexed docs
+    const docBox = $("localDocHits");
+    if (localDocs.length) {
+      docBox.style.display = "block";
+      docBox.innerHTML =
+        `<strong style="font-size:13px;">Local Vault Document Matches (${localDocs.length}):</strong>` +
+        `<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">` +
+        localDocs
+          .slice(0, 8)
+          .map(
+            (d) =>
+              `<div style="font-size:12px;padding:6px 8px;background:var(--bg-elev);border:1px solid var(--border);border-radius:6px;">` +
+              `<code>${esc(d.rel_path)}</code> <span class="chip">${esc(d.doc_type)}</span> ` +
+              `<span style="color:var(--text-dim);margin-left:6px;">${esc(d.snippet || d.excerpt || "")}</span></div>`
+          )
+          .join("") +
+        `</div>`;
+    } else {
+      docBox.style.display = "none";
+    }
+
+    renderResultsGrid(items);
+  }
+
+  function renderSearchKpis() {
+    const ms = S.boot.metrics_summary || {};
+    const totalLinks = S.allItems.reduce((a, i) => a + ((i.links && i.links.length) || 1), 0);
+    const avgObs = ms.observed_avg_days != null ? `${ms.observed_avg_days} d` : "—";
+    const aiCount = S.allItems.filter((i) => i.category === "ai").length;
+    $("searchKpis").innerHTML = `
+      <div class="kpi"><div class="kpi-label">Tracked Sources</div><div class="kpi-value">${S.allItems.length}</div><div class="kpi-sub">${ms.live_ok ?? "—"} live verified · ${ms.live_error ?? 0} errors</div></div>
+      <div class="kpi"><div class="kpi-label">Avg Update Interval</div><div class="kpi-value">${esc(avgObs)}</div><div class="kpi-sub">Observed mean across ${ms.observed_count ?? 0} repos</div></div>
+      <div class="kpi"><div class="kpi-label">Extracted Links</div><div class="kpi-value">${totalLinks.toLocaleString()}</div><div class="kpi-sub">URLs, checksums, metalinks, torrents</div></div>
+      <div class="kpi"><div class="kpi-label">Offline AI &amp; Runtimes</div><div class="kpi-value">${aiCount} models</div><div class="kpi-sub">Fits 2 GB → 4 TB (Win / macOS / Linux)</div></div>
+    `;
+  }
+
+  function renderResultsGrid(items) {
+    const grid = $("resultsGrid");
+    const empty = $("resultsEmpty");
+    if (!items.length) {
+      grid.innerHTML = "";
+      empty.style.display = "block";
+      return;
+    }
+    empty.style.display = "none";
+    grid.innerHTML = items
+      .map((it) => {
+        const checked = S.selectedIds.has(it.id) ? "checked" : "";
+        const selCls = S.selectedIds.has(it.id) ? "selected" : "";
+        const stCls = it.status === "ok" ? "ok" : it.status === "error" ? "err" : "";
+        const tiersHtml = (it.tiers || []).map((t) => `<span class="chip tier">${tierLabel(t)}</span>`).join("");
+        const localHit = it.local && it.local.find((l) => l.exists_on_disk);
+        const linkCnt = (it.links && it.links.length) || (it.url ? 1 : 0);
+        const pct = it.cycle_pct != null ? Math.min(140, it.cycle_pct) : null;
+        const barCls = pct > 110 ? "due" : pct > 80 ? "warn" : "";
+        return `
+        <article class="entry-card ${selCls}" data-cat="${esc(it.category)}" data-id="${esc(it.id)}">
+          <div class="entry-head">
+            <div class="entry-title-wrap">
+              <input type="checkbox" class="entry-chk" data-id="${esc(it.id)}" ${checked} aria-label="Select ${esc(it.name)}" style="margin-top:3px;cursor:pointer;">
+              <div>
+                <div class="entry-title" data-open="${esc(it.id)}">${esc(it.name)}</div>
+                <div class="entry-id">${esc(it.id)} · ${esc(it.category_title || it.category)}</div>
+              </div>
+            </div>
+            <span class="size-pill">${esc(it.size_human || humanBytes(it.effective_bytes))}</span>
+          </div>
+          ${it.notes ? `<p class="entry-notes">${esc(it.notes)}</p>` : ""}
+          <div class="chip-row">
+            <span class="chip ${stCls}">${esc(it.latest_snapshot || it.snapshot_seen || "manual")}</span>
+            <span class="chip" title="Average days between new snapshots">⏱ ${esc(it.avg_label || it.cadence_bucket || "?")}</span>
+            <span class="chip">${esc(it.format_norm || it.format || "?")}</span>
+            ${localHit ? `<span class="chip ok">✓ On drive</span>` : ""}
+            ${it.category === "ai" && it.is_downloadable ? `<span class="chip ai">Direct GGUF</span>` : ""}
+            ${tiersHtml}
+          </div>
+          ${pct != null ? `<div class="cycle-bar" title="Cycle progress: ${it.age_days ?? "?"}d old vs ${it.avg_update_days}d avg (${it.cycle_pct}%)"><div class="cycle-fill ${barCls}" style="width:${Math.min(100, pct)}%"></div></div>` : ""}
+          <div class="entry-foot">
+            <span>${esc(it.license_family || "")} · ${it.latest_date ? esc(it.latest_date) : "no date"}</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm btn-ghost" data-open="${esc(it.id)}">Details &amp; ${linkCnt} link${linkCnt === 1 ? "" : "s"} →</button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
+  function updateSelectionUI() {
+    const n = S.selectedIds.size;
+    $("selCount").textContent = String(n);
+    $("btnClearSelection").style.display = n > 0 ? "inline-flex" : "none";
+    $("btnSendToWizard").style.display = n > 0 ? "inline-flex" : "none";
+  }
+
+  function activeExportItems() {
+    if (S.selectedIds.size > 0) {
+      return S.allItems.filter((i) => S.selectedIds.has(i.id));
+    }
+    return S.filteredItems;
+  }
+
+  // -------------------- Detail Drawer --------------------
+
+  async function openDetail(id) {
+    let it = S.allItems.find((x) => x.id === id);
+    if (S.appMode) {
+      try {
+        it = await apiGet(`/api/entry/${encodeURIComponent(id)}`);
+      } catch (_) {}
+    }
+    if (!it) return;
+    $("drawerTitle").textContent = it.name;
+    $("drawerId").textContent = `${it.id} · ${it.publisher || "Unknown publisher"}`;
+
+    const linksHtml = (it.links || [])
+      .map(
+        (lk) => `
+      <div class="link-item">
+        <div style="min-width:0;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-dim);">${esc(lk.label || lk.link_type)} <span class="chip">${esc(lk.link_type)}</span></div>
+          <a class="url" href="${esc(lk.url)}" target="_blank" rel="noopener">${esc(lk.url)}</a>
+        </div>
+        <button class="btn btn-sm" data-copy-url="${esc(lk.url)}">Copy</button>
+      </div>`
+      )
+      .join("");
+
+    const histHtml =
+      it.history && it.history.length
+        ? `<div class="chip-row">${it.history
+            .map((h) => `<span class="chip">${esc(h.version)}${h.observed_date ? " (" + esc(h.observed_date) + ")" : ""}</span>`)
+            .join("")}</div>`
+        : `<span style="color:var(--text-muted);font-size:12px;">Single snapshot recorded so far. History accumulates automatically with CI runs.</span>`;
+
+    const relsHtml =
+      it.relations && it.relations.length
+        ? `<div style="display:flex;flex-direction:column;gap:6px;">${it.relations
+            .map(
+              (r) => `
+          <div class="link-item" style="cursor:pointer;" data-open="${esc(r.target_id)}">
+            <div>
+              <strong>${esc(r.target_name || r.target_id)}</strong>
+              <div style="font-size:11px;color:var(--text-dim);">${esc(r.relation_type)} — ${esc(r.reason || "")}</div>
+            </div>
+            <span class="chip">Open →</span>
+          </div>`
+            )
+            .join("")}</div>`
+        : `<span style="color:var(--text-muted);font-size:12px;">No linked variants or tools recorded.</span>`;
+
+    $("drawerBody").innerHTML = `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" id="drExportPdf">Export Card PDF</button>
+        <button class="btn btn-sm" id="drExportPng">Export PNG</button>
+        <button class="btn btn-sm" id="drCopyLinks">Copy All Links (${(it.links || []).length})</button>
+        <button class="btn btn-sm" id="drAddWiz">+ Add to Drive Wizard</button>
+      </div>
+      <div class="card" style="background:var(--bg-card);display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;">
+        <div><span style="color:var(--text-muted);display:block;font-size:11px;">CATEGORY</span>${esc(it.category_title || it.category)}</div>
+        <div><span style="color:var(--text-muted);display:block;font-size:11px;">SIZE</span><strong>${esc(it.size_human)}</strong> ${it.size_bytes ? `(${Number(it.size_bytes).toLocaleString()} B)` : ""}</div>
+        <div><span style="color:var(--text-muted);display:block;font-size:11px;">LATEST SNAPSHOT</span>${esc(it.latest_snapshot || it.snapshot_seen || "?")} (${esc(it.latest_date || "n/a")})</div>
+        <div><span style="color:var(--text-muted);display:block;font-size:11px;">AVG UPDATE TIME</span><strong>${esc(it.avg_label || "?")}</strong> (${esc(it.update_interval_source || "n/a")})</div>
+        <div><span style="color:var(--text-muted);display:block;font-size:11px;">NEXT EXPECTED</span>${esc(it.next_expected_date || "—")} ${it.age_days != null ? `(age ${it.age_days} d)` : ""}</div>
+        <div><span style="color:var(--text-muted);display:block;font-size:11px;">FORMAT / CHECK</span>${esc(it.format || "?")} · <code>${esc(it.check_type || "none")}</code></div>
+        <div><span style="color:var(--text-muted);display:block;font-size:11px;">LICENSE</span>${esc(it.license || "?")}</div>
+        <div><span style="color:var(--text-muted);display:block;font-size:11px;">STORAGE KITS</span>${(it.tiers || []).map(tierLabel).join(", ") || "Optional / custom"}</div>
+      </div>
+      ${it.notes ? `<div><h4 style="margin:0 0 4px;">Details &amp; Notes</h4><p style="margin:0;font-size:13px;color:var(--text-dim);">${esc(it.notes)} ${esc(it.size_note || "")}</p></div>` : ""}
+      <div><h4 style="margin:0 0 4px;">Publisher Cadence &amp; Refresh Advice</h4><p style="margin:0;font-size:12.5px;color:var(--text-dim);">${esc(it.cadence || "—")}<br><em>Refresh:</em> ${esc(it.refresh || "—")}</p></div>
+      <div><h4 style="margin:0 0 6px;">Extracted Links (${(it.links || []).length})</h4><div style="display:flex;flex-direction:column;gap:6px;">${linksHtml || "No links"}</div></div>
+      <div><h4 style="margin:0 0 6px;">Observed Snapshot History</h4>${histHtml}</div>
+      <div><h4 style="margin:0 0 6px;">Related Items &amp; Required Tools</h4>${relsHtml}</div>
+      ${it.checksum_desc ? `<div style="font-size:11.8px;color:var(--text-muted);"><strong>Checksum:</strong> ${esc(it.checksum_desc)}</div>` : ""}
+    `;
+
+    $("drExportPdf").onclick = () => triggerExport("pdf", [it], it.name);
+    $("drExportPng").onclick = () => triggerExport("png", [it], it.name);
+    $("drCopyLinks").onclick = () => copyText((it.links || []).map((l) => l.url).join("\n"), "Copied all URLs for " + it.id);
+    $("drAddWiz").onclick = () => {
+      S.wizIds.add(it.id);
+      toast(`Added ${it.id} to Drive Setup Wizard selection`, "ok");
+    };
+
+    $("backdrop").classList.add("show");
+    $("detailDrawer").classList.add("show");
+    $("detailDrawer").setAttribute("aria-hidden", "false");
+  }
+
+  function closeOverlays() {
+    $("backdrop").classList.remove("show");
+    $("detailDrawer").classList.remove("show");
+    $("detailDrawer").setAttribute("aria-hidden", "true");
+    document.querySelectorAll(".modal").forEach((m) => m.classList.remove("show"));
+  }
+
+  function openModal(id) {
+    $("backdrop").classList.add("show");
+    $(id).classList.add("show");
+  }
+
+  async function copyText(txt, okMsg = "Copied to clipboard") {
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast(okMsg, "ok");
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      toast(okMsg, "ok");
+    }
+  }
+
+  // -------------------- Categories View --------------------
+
+  function renderCategories() {
+    const cats = S.boot.categories || {};
+    const mCats = S.boot.metrics_categories || {};
+    const groups = new Map();
+    S.allItems.forEach((it) => {
+      if (!groups.has(it.category)) groups.set(it.category, []);
+      groups.get(it.category).push(it);
+    });
+    const keys = [...Object.keys(cats).filter((k) => groups.has(k)), ...[...groups.keys()].filter((k) => !cats[k])];
+    $("catGrid").innerHTML = keys
+      .map((k) => {
+        const list = groups.get(k);
+        const bytes = list.reduce((a, x) => a + (x.effective_bytes || 0), 0);
+        const cm = mCats[k] || {};
+        const avgObs = cm.observed_avg_days != null ? `${cm.observed_avg_days} d` : cm.combined_avg_days != null ? `~${cm.combined_avg_days} d` : "—";
+        const dlCnt = list.filter((x) => x.is_downloadable).length;
+        return `
+        <div class="cat-card" data-jump-cat="${esc(k)}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="chip">${esc(k)}</span>
+            <span class="size-pill">${list.length} items</span>
+          </div>
+          <h3 style="margin-top:8px;">${esc(cats[k] || k)}</h3>
+          <div class="cat-meta">
+            <div><strong>${esc(humanBytes(bytes))}</strong>Total catalog size</div>
+            <div><strong>${esc(avgObs)}</strong>Avg update interval</div>
+            <div><strong>${dlCnt} / ${list.length}</strong>Auto-downloadable</div>
+            <div><strong>${cm.avg_age_days != null ? cm.avg_age_days + " d" : "—"}</strong>Avg snapshot age</div>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
+
+  // -------------------- Update Cadence & Freshness View --------------------
+
+  function renderCadenceView() {
+    const ms = S.boot.metrics_summary || {};
+    const mCats = S.boot.metrics_categories || {};
+    $("cadenceCheckedAt").textContent = S.boot.checked_at ? `Last CI check: ${S.boot.checked_at.replace("T", " ").slice(0, 19)} UTC` : "Catalog snapshot data";
+
+    $("cadenceKpis").innerHTML = `
+      <div class="kpi"><div class="kpi-label">Live Verified Repos</div><div class="kpi-value">${ms.live_ok ?? 0} / ${ms.total_entries ?? S.allItems.length}</div><div class="kpi-sub">${ms.live_manual ?? 0} manual · ${ms.live_error ?? 0} errors</div></div>
+      <div class="kpi"><div class="kpi-label">Mean Update Time</div><div class="kpi-value">${ms.observed_avg_days != null ? ms.observed_avg_days + " d" : "—"}</div><div class="kpi-sub">Across ${ms.observed_count ?? 0} repos with multi-snapshot history</div></div>
+      <div class="kpi"><div class="kpi-label">Median Update Time</div><div class="kpi-value">${ms.observed_median_days != null ? ms.observed_median_days + " d" : "—"}</div><div class="kpi-sub">Typical interval between releases</div></div>
+      <div class="kpi"><div class="kpi-label">Mean Current Age</div><div class="kpi-value">${ms.avg_age_days != null ? ms.avg_age_days + " d" : "—"}</div><div class="kpi-sub">Days since newest upstream snapshot</div></div>
+    `;
+
+    // Category velocity horizontal bar chart
+    const catRows = Object.entries(mCats)
+      .filter(([, v]) => v.observed_avg_days != null)
+      .sort((a, b) => a[1].observed_avg_days - b[1].observed_avg_days);
+    const maxDays = Math.max(1, ...catRows.map(([, v]) => v.observed_avg_days));
+    $("catVelocityChart").innerHTML = catRows.length
+      ? catRows
+          .map(
+            ([k, v]) => `
+        <div class="chart-bar-row">
+          <span title="${esc(v.observed_count)} of ${v.total} observed" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(v.title || k)} <small style="color:var(--text-muted);">(${v.observed_count})</small></span>
+          <div class="chart-track"><div class="chart-fill" style="width:${Math.max(3, (v.observed_avg_days / maxDays) * 100)}%;"></div></div>
+          <strong style="text-align:right;font-size:12px;">${v.observed_avg_days} d</strong>
+        </div>`
+          )
+          .join("")
+      : `<p style="color:var(--text-muted);">No multi-snapshot history loaded yet.</p>`;
+
+    // Cadence distribution pills
+    const dist = ms.cadence_distribution || {};
+    const distSorted = Object.entries(dist).sort((a, b) => b[1] - a[1]);
+    $("cadenceDistChart").innerHTML = `<div class="chip-row">${distSorted
+      .map(([k, c]) => `<span class="chip"><strong>${esc(k)}</strong>: ${c}</span>`)
+      .join("")}</div>`;
+
+    // Due soon list
+    const due = (ms.due_soon || []).slice(0, 7);
+    $("dueSoonList").innerHTML = due.length
+      ? due
+          .map(
+            (d) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;cursor:pointer;" data-open="${esc(d.id)}">
+          <code>${esc(d.id)}</code>
+          <span style="color:var(--text-dim);">${d.age_days}d / ${d.avg_update_days}d avg · <strong style="color:${d.cycle_pct >= 100 ? "var(--warn)" : "var(--accent)"};">${d.cycle_pct}%</strong></span>
+        </div>`
+          )
+          .join("")
+      : `<span style="color:var(--text-muted);font-size:12px;">No cycle estimates available.</span>`;
+
+    renderCadenceTable();
+  }
+
+  function renderCadenceTable() {
+    const q = ($("cadFilterInput").value || "").toLowerCase().trim();
+    const src = $("cadSourceFilter").value;
+    const rows = S.allItems
+      .filter((it) => {
+        if (src && it.update_interval_source !== src) return false;
+        if (q && !`${it.id} ${it.name} ${it.category}`.toLowerCase().includes(q)) return false;
+        return true;
+      })
+      .sort((a, b) => (a.avg_update_days ?? 1e9) - (b.avg_update_days ?? 1e9));
+
+    $("cadenceTableBody").innerHTML = rows
+      .map((it) => {
+        const stCls = it.status === "ok" ? "ok" : it.status === "error" ? "err" : "";
+        const pct = it.cycle_pct != null ? `${Math.round(it.cycle_pct)}%` : "—";
+        return `
+        <tr style="cursor:pointer;" data-open="${esc(it.id)}">
+          <td><strong>${esc(it.name)}</strong><br><code style="font-size:10.5px;color:var(--text-muted);">${esc(it.id)}</code></td>
+          <td>${esc(it.category)}</td>
+          <td><code>${esc((it.latest_snapshot || it.snapshot_seen || "—").slice(0, 26))}</code></td>
+          <td>${esc(it.latest_date || "—")}</td>
+          <td>${it.age_days != null ? it.age_days : "—"}</td>
+          <td><strong>${esc(it.avg_label || "—")}</strong></td>
+          <td>${it.observed_snapshots || 0}</td>
+          <td>${esc(it.next_expected_date || "—")}</td>
+          <td>${pct}</td>
+          <td><span class="chip ${stCls}">${esc(it.flag || it.status || "ok")}</span></td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  // -------------------- Export Engine (Server + Client-Side Fallback PDF & PNG) --------------------
+
+  function triggerExport(fmt, overrideItems = null, overrideTitle = null) {
+    const items = overrideItems || activeExportItems();
+    if (!items.length) {
+      toast("No items to export.", "warn");
+      return;
+    }
+    const q = $("qInput").value.trim();
+    const title = overrideTitle || "Offline Knowledge Vault — Results Dossier";
+    const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
+
+    // In browser, PNG via high-DPI HTML5 Canvas produces ultra-crisp anti-aliased typography!
+    if (fmt === "png") {
+      renderCanvasPng(items, title, q, `okv-results-${stamp}.png`);
+      toast(`Downloaded crisp PNG image (${items.length} items)`, "ok");
+      return;
+    }
+
+    if (S.appMode) {
+      const qs = new URLSearchParams({ format: fmt, title, q });
+      if (overrideItems || S.selectedIds.size > 0) {
+        qs.set("ids", items.map((i) => i.id).join(","));
+      } else {
+        const p = currentFilterParams();
+        Object.entries(p).forEach(([k, v]) => { if (v && k !== "format") qs.set(k, v); });
+        if (p.format) qs.set("format_filter", p.format);
+      }
+      window.location.href = `/api/export?${qs.toString()}`;
+      toast(`Downloading ${fmt.toUpperCase()} (${items.length} items)…`, "ok");
+      return;
+    }
+
+    // Pure client-side exports in Browser Fallback Mode (zero server needed!)
+    if (fmt === "pdf") {
+      const pdfBytes = buildClientPdf(items, title, q);
+      downloadBlob(new Blob([pdfBytes], { type: "application/pdf" }), `okv-results-${stamp}.pdf`);
+      toast(`Downloaded clickable PDF (${items.length} items)`, "ok");
+    } else if (fmt === "svg") {
+      const svg = buildClientSvg(items, title, q);
+      downloadBlob(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), `okv-results-${stamp}.svg`);
+      toast(`Downloaded SVG image (${items.length} items)`, "ok");
+    } else if (fmt === "csv") {
+      const cols = ["id", "name", "category", "format", "latest_snapshot", "latest_date", "avg_label", "size_human", "license", "url", "notes"];
+      const qcsv = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+      const lines = [cols.join(","), ...items.map((it) => cols.map((c) => qcsv(it[c])).join(","))];
+      downloadBlob(new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" }), `okv-results-${stamp}.csv`);
+    } else if (fmt === "json") {
+      downloadBlob(new Blob([JSON.stringify({ title, query: q, count: items.length, items }, null, 2)], { type: "application/json" }), `okv-results-${stamp}.json`);
+    } else if (fmt === "aria2") {
+      const lines = ["# aria2c download list (run: aria2c -c -s 4 -i file.txt)", ""];
+      items.forEach((it) => {
+        if (!it.is_downloadable) return;
+        const m4 = (it.links || []).find((l) => l.link_type === "metalink");
+        const u = (m4 && m4.url) || it.latest_url || it.url;
+        if (u && u.startsWith("http")) lines.push(u, `  dir=${it.category}`, "");
+      });
+      downloadBlob(new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" }), `okv-aria2-${stamp}.txt`);
+    }
+  }
+
+  function renderCanvasPng(items, title, query, filename) {
+    const shown = items.slice(0, 60);
+    const trunc = items.length - shown.length;
+    const scale = 2;
+    const W = 1200;
+    const pad = 34;
+    const wrap = (txt, maxChars) => {
+      const words = String(txt || "").split(/\s+/).filter(Boolean);
+      const out = [];
+      let line = "";
+      for (const w of words) {
+        if ((line + " " + w).trim().length > maxChars) {
+          if (line) out.push(line);
+          line = w;
+        } else {
+          line = (line + " " + w).trim();
+        }
+      }
+      if (line) out.push(line);
+      return out;
+    };
+    const layouts = shown.map((it, idx) => {
+      const notes = wrap(it.notes || "", 125).slice(0, 2);
+      const links = (it.links || (it.url ? [{ link_type: "url", url: it.url }] : [])).slice(0, 4);
+      const ch = 68 + notes.length * 18 + links.length * 17;
+      return { it, idx: idx + 1, notes, links, ch };
+    });
+    const H = Math.min(16000, 194 + layouts.reduce((a, x) => a + x.ch + 12, 0) + (trunc > 0 ? 44 : 0) + 42);
+    const canvas = document.createElement("canvas");
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#0b1120";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, W, 114);
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillRect(0, 114, W, 4);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "800 24px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+    ctx.fillText(title.slice(0, 66), pad, 44);
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "13px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+    ctx.fillText(`Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC  •  Query: ${query || "All sources"}`, pad, 70);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "12px monospace";
+    ctx.fillText("https://github.com/maximusmaximus/offline-knowledge-vault", pad, 95);
+
+    const totB = items.reduce((a, i) => a + (i.effective_bytes || 0), 0);
+    const totL = items.reduce((a, i) => a + ((i.links && i.links.length) || 1), 0);
+    ctx.fillStyle = "#162238";
+    ctx.strokeStyle = "#243554";
+    ctx.fillRect(pad, 130, W - 2 * pad, 40);
+    ctx.strokeRect(pad, 130, W - 2 * pad, 40);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "600 13px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+    ctx.fillText(`Items: ${items.length}     |     Total Size: ${humanBytes(totB)}     |     Extracted Links: ${totL}     |     Categories: ${new Set(items.map((i) => i.category)).size}`, pad + 18, 155);
+
+    let y = 184;
+    for (const row of layouts) {
+      if (y + row.ch > H - 36) break;
+      ctx.fillStyle = "#15213a";
+      ctx.fillRect(pad, y, W - 2 * pad, row.ch);
+      ctx.strokeStyle = "#243554";
+      ctx.strokeRect(pad, y, W - 2 * pad, row.ch);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(pad, y, 5, row.ch);
+
+      ctx.fillStyle = "#f1f5f9";
+      ctx.font = "700 15px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      ctx.fillText(`${row.idx}. ${row.it.name}`.slice(0, 92), pad + 18, y + 25);
+
+      const szText = row.it.size_human || humanBytes(row.it.effective_bytes);
+      ctx.fillStyle = "#1e3a5f";
+      ctx.fillRect(W - pad - 110, y + 9, 96, 23);
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = "700 11.5px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(szText, W - pad - 62, y + 24);
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "11.5px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      ctx.fillText(
+        `${row.it.id}  •  ${row.it.category_title || row.it.category}  •  ${row.it.format || "?"}  •  Snapshot: ${row.it.latest_snapshot || "?"}  •  Avg update: ${row.it.avg_label || "?"}  •  ${row.it.license || "?"}`.slice(0, 134),
+        pad + 18,
+        y + 45
+      );
+      let ny = y + 64;
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "12px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      row.notes.forEach((nl) => { ctx.fillText(nl, pad + 18, ny); ny += 18; });
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "11px monospace";
+      row.links.forEach((lk) => {
+        const line = `[${String(lk.link_type || "url").toUpperCase()}] ${lk.url}`;
+        ctx.fillText(line.length > 122 ? line.slice(0, 119) + "..." : line, pad + 18, ny);
+        ny += 17;
+      });
+      y += row.ch + 12;
+    }
+    if (trunc > 0) {
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "13px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      ctx.fillText(`… plus ${trunc} additional item(s). Export PDF, CSV, or JSON for the full list.`, pad, y + 20);
+    }
+    ctx.fillStyle = "#64748b";
+    ctx.font = "11px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+    ctx.fillText("Offline Knowledge Vault — High-DPI PNG Results Snapshot", pad, H - 14);
+    canvas.toBlob((blob) => { if (blob) downloadBlob(blob, filename); }, "image/png");
+  }
+
+  function buildClientSvg(items, title, query) {
+    const shown = items.slice(0, 80);
+    const W = 1200, pad = 32;
+    let y = 160;
+    const cards = shown.map((it, idx) => {
+      const links = (it.links || (it.url ? [{ link_type: "url", url: it.url }] : [])).slice(0, 3);
+      const ch = 64 + links.length * 16;
+      const out = `<rect x="${pad}" y="${y}" width="${W - 2 * pad}" height="${ch}" rx="8" fill="#15213a" stroke="#243554"/>
+        <rect x="${pad}" y="${y}" width="4" height="${ch}" fill="#38bdf8"/>
+        <text x="${pad + 16}" y="${y + 24}" fill="#f1f5f9" font-size="14.5" font-weight="700">${esc(`${idx + 1}. ${it.name}`.slice(0, 94))}</text>
+        <text x="${W - pad - 14}" y="${y + 24}" text-anchor="end" fill="#7dd3fc" font-size="12" font-weight="700">${esc(it.size_human)}</text>
+        <text x="${pad + 16}" y="${y + 44}" fill="#94a3b8" font-size="11">${esc(`${it.id} • ${it.category} • ${it.latest_snapshot} • Avg: ${it.avg_label}`.slice(0, 128))}</text>` +
+        links.map((lk, li) => `<a href="${esc(lk.url)}" target="_blank"><text x="${pad + 16}" y="${y + 62 + li * 16}" fill="#38bdf8" font-family="monospace" font-size="10.5">[${esc(lk.link_type)}] ${esc(lk.url.slice(0, 114))}</text></a>`).join("");
+      y += ch + 10;
+      return out;
+    });
+    return `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y + 40}" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+      <rect width="100%" height="100%" fill="#0b1120"/>
+      <rect width="100%" height="104" fill="#0f172a"/><rect y="104" width="100%" height="4" fill="#38bdf8"/>
+      <text x="${pad}" y="44" fill="#f8fafc" font-size="22" font-weight="800">${esc(title)}</text>
+      <text x="${pad}" y="70" fill="#94a3b8" font-size="12.5">Query: ${esc(query || "All")} • Items: ${items.length}</text>
+      ${cards.join("\n")}</svg>`;
+  }
+
+  function buildClientPdf(items, title, query) {
+    // Pure-JS valid PDF 1.4 generator with clickable /URI annotations (used in offline fallback mode)
+    const clean = (s) =>
+      String(s == null ? "" : s)
+        .replace(/[^\x20-\x7e]/g, " ")
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+    const pw = 612, ph = 792, mx = 36, cw = pw - 2 * mx;
+    const pages = [];
+    let ops = [], annots = [], y = ph;
+    const startPage = (first) => {
+      if (ops.length) pages.push({ ops, annots });
+      ops = []; annots = [];
+      if (first) {
+        ops.push(`0.07 0.11 0.18 rg 0 ${ph - 88} ${pw} 88 re f 0.15 0.56 0.89 rg 0 ${ph - 92} ${pw} 4 re f`);
+        ops.push(`1 1 1 rg BT /F2 15 Tf ${mx} ${ph - 38} Td (${clean(title.slice(0, 68))}) Tj ET`);
+        ops.push(`0.8 0.87 0.95 rg BT /F1 8.5 Tf ${mx} ${ph - 58} Td (Items: ${items.length}  |  Total: ${clean(humanBytes(items.reduce((a, i) => a + (i.effective_bytes || 0), 0)))}  |  Query: ${clean(query || "All")}) Tj ET`);
+        y = ph - 110;
+      } else {
+        ops.push(`0.07 0.11 0.18 rg 0 ${ph - 28} ${pw} 28 re f 1 1 1 rg BT /F2 8.5 Tf ${mx} ${ph - 18} Td (${clean(title.slice(0, 72))} (cont.)) Tj ET`);
+        y = ph - 44;
+      }
+    };
+    startPage(true);
+    items.forEach((it, idx) => {
+      const links = (it.links || (it.url ? [{ link_type: "url", url: it.url }] : [])).slice(0, 5);
+      const ch = 40 + links.length * 10;
+      if (y - ch < 44) startPage(false);
+      const by = y - ch;
+      ops.push(`0.97 0.98 1 rg ${mx} ${by} ${cw} ${ch} re f 0.82 0.86 0.92 RG 0.5 w ${mx} ${by} ${cw} ${ch} re S 0.15 0.56 0.89 rg ${mx} ${by} 3 ${ch} re f`);
+      ops.push(`0.07 0.11 0.18 rg BT /F2 9.2 Tf ${mx + 10} ${y - 13} Td (${clean(`${idx + 1}. ${it.name}`.slice(0, 86))}) Tj ET`);
+      ops.push(`0.28 0.36 0.46 rg BT /F1 7.4 Tf ${mx + 10} ${y - 25} Td (${clean(`ID: ${it.id} | ${it.category} | ${it.size_human} | Snap: ${it.latest_snapshot} | Avg: ${it.avg_label}`.slice(0, 110))}) Tj ET`);
+      let ly = y - 36;
+      links.forEach((lk) => {
+        const disp = `[${String(lk.link_type || "url").toUpperCase().slice(0, 10)}] ${lk.url}`;
+        ops.push(`0.08 0.37 0.72 rg BT /F3 6.7 Tf ${mx + 10} ${ly} Td (${clean(disp.slice(0, 108))}) Tj ET`);
+        if (lk.url && lk.url.startsWith("http")) annots.push([mx + 10, ly - 2, mx + 10 + Math.min(cw - 20, disp.length * 4), ly + 7, lk.url]);
+        ly -= 10;
+      });
+      y = by - 6;
+    });
+    pages.push({ ops, annots });
+
+    const objs = [
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>",
+    ];
+    const addObj = (s) => { objs.push(s); return objs.length; };
+    const pids = pages.map((pg, i) => {
+      pg.ops.push(`0.42 0.48 0.56 rg BT /F1 7.5 Tf ${mx} 20 Td (Offline Knowledge Vault -- Page ${i + 1} of ${pages.length}) Tj ET`);
+      const st = pg.ops.join("\n");
+      const sid = addObj(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);
+      const aids = pg.annots.map(([x1, y1, x2, y2, u]) => addObj(`<< /Type /Annot /Subtype /Link /Rect [${x1} ${y1} ${x2} ${y2}] /Border [0 0 0] /A << /Type /Action /S /URI /URI (${clean(u)}) >> >>`));
+      return addObj(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ${sid} 0 R${aids.length ? ` /Annots [${aids.map((a) => a + " 0 R").join(" ")}]` : ""} >>`);
+    });
+    objs[1] = `<< /Type /Pages /Kids [${pids.map((p) => p + " 0 R").join(" ")}] /Count ${pids.length} >>`;
+    let out = "%PDF-1.4\n";
+    const offs = [0];
+    objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+    const xref = out.length;
+    out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.slice(1).map((o) => String(o).padStart(10, "0") + " 00000 n \n").join("");
+    out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+    return new TextEncoder().encode(out);
+  }
+
+  // -------------------- Links Modal --------------------
+
+  function openLinksModal() {
+    S.linksItems = activeExportItems();
+    renderLinksModalText();
+    openModal("linksModal");
+  }
+
+  function renderLinksModalText() {
+    const ftype = $("linksTypeFilter").value;
+    const urls = [];
+    S.linksItems.forEach((it) => {
+      (it.links || []).forEach((lk) => {
+        if (!ftype || lk.link_type === ftype) urls.push(lk.url);
+      });
+    });
+    const unique = [...new Set(urls)];
+    $("linksModalTitle").textContent = `Extracted Links — ${unique.length} unique URLs from ${S.linksItems.length} items`;
+    $("linksTextarea").value = unique.join("\n");
+  }
+
+  // -------------------- First-Run Drive Setup Wizard --------------------
+
+  async function initWizard() {
+    if (S.wizIds.size === 0 && S.boot && S.boot.kits && S.boot.kits.length) {
+      applyWizardKit(2);
+    }
+    await loadWizardDrives();
+    renderWizardKits();
+    setWizardStep(S.wizStep);
+  }
+
+  async function loadWizardDrives() {
+    const grid = $("wizDriveGrid");
+    if (!S.appMode) {
+      grid.innerHTML = [
+        { name: "2 GB USB Stick", gb: 2, fs: "EXFAT" },
+        { name: "64 GB USB / microSD", gb: 64, fs: "EXFAT" },
+        { name: "256 GB Portable SSD", gb: 256, fs: "EXFAT" },
+        { name: "1 TB External SSD", gb: 1000, fs: "EXFAT" },
+        { name: "4 TB Archive Drive", gb: 4000, fs: "NTFS" },
+        { name: "8 TB Expedition Vault", gb: 8000, fs: "EXFAT" },
+      ]
+        .map(
+          (d) => `
+        <div class="drive-card" data-sim-gb="${d.gb}">
+          <strong>${esc(d.name)}</strong>
+          <div style="font-size:12px;color:var(--text-dim);margin-top:4px;">${d.gb} GB decimal free · ${d.fs} (simulated)</div>
+        </div>`
+        )
+        .join("");
+      if (!$("wizDestInput").value) $("wizDestInput").value = "E:\\OfflineKnowledgeVault";
+      return;
+    }
+
+    try {
+      const res = await apiGet("/api/drives");
+      S.wizDrives = res.drives || [];
+      if (!S.wizSelectedDrive && S.wizDrives.length) {
+        S.wizSelectedDrive = S.wizDrives[0];
+        $("wizDestInput").value = S.wizSelectedDrive.suggested_vault_path;
+      }
+      grid.innerHTML = S.wizDrives
+        .map((d, idx) => {
+          const sel = S.wizSelectedDrive && S.wizSelectedDrive.path === d.path ? "selected" : "";
+          const badge = d.removable
+            ? `<span class="chip ok">Removable USB/SD</span>`
+            : d.is_system
+            ? `<span class="chip">System drive</span>`
+            : `<span class="chip tier">Secondary drive</span>`;
+          return `
+          <div class="drive-card ${sel}" data-drive-idx="${idx}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong>${esc(d.name)}</strong>
+              ${badge}
+            </div>
+            <div class="cap-bar"><div class="cap-seg data" style="width:${d.used_pct}%;"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);">
+              <span><strong style="color:var(--text);">${esc(d.free_human)}</strong> free</span>
+              <span>${esc(d.total_human)} total · ${esc(d.filesystem)}</span>
+            </div>
+            ${d.fat32_warning ? `<div class="chip warn" style="margin-top:6px;">⚠ FAT32: max 4 GiB per file</div>` : ""}
+            ${d.ntfs_readonly_warning ? `<div class="chip warn" style="margin-top:6px;">⚠ NTFS is read-only on macOS (use exFAT for RW)</div>` : ""}
+            ${d.existing_vault ? `<div class="chip ok" style="margin-top:6px;">✓ Existing OKV Vault (${d.existing_vault.downloaded_count} items)</div>` : ""}
+          </div>`;
+        })
+        .join("");
+    } catch (ex) {
+      grid.innerHTML = `<div class="notice-box warn">Could not enumerate drives: ${esc(ex.message)}</div>`;
+    }
+  }
+
+  function applyWizardKit(tier) {
+    S.wizKit = tier;
+    const kit = (S.boot.kits || []).find((k) => k.tier === tier);
+    S.wizIds = new Set(kit ? kit.ids : []);
+    if ($("wizIncludeRuntimes").checked) {
+      RUNTIME_IDS.forEach((id) => {
+        if (S.allItems.some((x) => x.id === id)) S.wizIds.add(id);
+      });
+    }
+    renderWizardKits();
+    renderWizardItems();
+    recalcWizardFit();
+  }
+
+  function renderWizardKits() {
+    const freeB = getWizardFreeBytes();
+    $("wizKitGrid").innerHTML = (S.boot.kits || [])
+      .map((k) => {
+        const fits = k.total_bytes <= freeB;
+        const act = S.wizKit === k.tier ? "active" : "";
+        return `
+        <button class="kit-card ${act} ${fits ? "" : "too-big"}" data-wiz-kit="${k.tier}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${esc(k.label)} Kit</strong>
+            <span class="chip ${fits ? "ok" : "err"}">${fits ? "FITS" : "TOO BIG"}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-dim);margin-top:4px;">${k.count} items · <strong>${esc(k.total_human)}</strong></div>
+        </button>`;
+      })
+      .join("");
+  }
+
+  function getWizardFreeBytes() {
+    if (S.appMode && S.wizSelectedDrive) return S.wizSelectedDrive.free_bytes;
+    return Number($("wizSimGb").value || 64) * 1e9;
+  }
+
+  function effectiveWizIds() {
+    const set = new Set(S.wizIds);
+    if ($("wizIncludeRuntimes").checked) {
+      RUNTIME_IDS.forEach((r) => {
+        if (S.allItems.some((x) => x.id === r)) set.add(r);
+      });
+    }
+    if ($("wizIncludeMacRuntimes") && $("wizIncludeMacRuntimes").checked) {
+      MACOS_RUNTIME_IDS.forEach((r) => {
+        if (S.allItems.some((x) => x.id === r)) set.add(r);
+      });
+    }
+    return [...set];
+  }
+
+  function renderWizardItems() {
+    const q = ($("wizItemFilter").value || "").toLowerCase().trim();
+    const cat = $("wizCatFilter").value;
+    const sort = $("wizItemSort").value;
+    const incRt = $("wizIncludeRuntimes").checked;
+    const incMacRt = !!($("wizIncludeMacRuntimes") && $("wizIncludeMacRuntimes").checked);
+
+    const list = S.allItems.filter((it) => {
+      if (cat && it.category !== cat) return false;
+      if (q && !`${it.id} ${it.name} ${it.notes}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    list.sort((a, b) => {
+      if (sort === "selected") {
+        const sa = S.wizIds.has(a.id) ? 0 : 1;
+        const sb = S.wizIds.has(b.id) ? 0 : 1;
+        if (sa !== sb) return sa - sb;
+        return (b.effective_bytes ?? 0) - (a.effective_bytes ?? 0);
+      }
+      if (sort === "size_asc") return (a.effective_bytes ?? 1e18) - (b.effective_bytes ?? 1e18);
+      if (sort === "size_desc") return (b.effective_bytes ?? -1) - (a.effective_bytes ?? -1);
+      return a.name.localeCompare(b.name);
+    });
+
+    $("wizItemsBody").innerHTML = list
+      .map((it) => {
+        const lockedWinLin = incRt && RUNTIME_IDS.includes(it.id);
+        const lockedMac = incMacRt && MACOS_RUNTIME_IDS.includes(it.id);
+        const locked = lockedWinLin || lockedMac;
+        const chk = S.wizIds.has(it.id) || locked ? "checked" : "";
+        return `
+        <tr>
+          <td><input type="checkbox" class="wiz-item-chk" data-id="${esc(it.id)}" ${chk} ${locked ? "disabled title='Required cross-platform runtime'" : ""}></td>
+          <td>
+            <strong>${esc(it.name)}</strong>
+            ${lockedWinLin ? `<span class="chip tier">Win/Linux Runtime</span>` : ""}
+            ${lockedMac ? `<span class="chip tier">macOS Runtime</span>` : ""}
+            ${it.category === "ai" && it.is_downloadable ? `<span class="chip ai">Offline AI</span>` : ""}
+            ${!it.is_downloadable ? `<span class="chip">Manual</span>` : ""}
+            <br><code style="font-size:10.5px;color:var(--text-muted);">${esc(it.id)}</code>
+          </td>
+          <td>${esc(it.category)}</td>
+          <td><code>${esc((it.latest_snapshot || "—").slice(0, 18))}</code></td>
+          <td>${esc(it.avg_label || "—")}</td>
+          <td style="text-align:right;font-weight:700;white-space:nowrap;">${esc(it.size_human)}</td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function computeLocalFit() {
+    const ids = effectiveWizIds();
+    const map = new Map(S.allItems.map((i) => [i.id, i]));
+    const freeB = getWizardFreeBytes();
+    const isFat32 = S.appMode && S.wizSelectedDrive ? !!S.wizSelectedDrive.fat32_warning : false;
+    let total = 0, aiB = 0, rtB = 0;
+    const tooLarge = [];
+    ids.forEach((id) => {
+      const it = map.get(id);
+      if (!it || !it.effective_bytes) return;
+      total += it.effective_bytes;
+      if (it.category === "ai") aiB += it.effective_bytes;
+      if (it.category === "software") rtB += it.effective_bytes;
+      if (isFat32 && it.effective_bytes > FAT32_MAX) tooLarge.push(it);
+    });
+    const net = total + BUNDLE_OVERHEAD;
+    const head = Math.round(net * 0.02);
+    const req = net + head;
+    const rem = freeB - req;
+    const fitsSpace = req <= freeB;
+    const fitsFat32 = tooLarge.length === 0;
+    const reasons = [];
+    if (ids.length === 0) reasons.push("Select at least one item.");
+    if (!fitsSpace) reasons.push(`Exceeds free space by ${humanBytes(req - freeB)} (${humanBytes(req)} needed vs ${humanBytes(freeB)} free).`);
+    if (!fitsFat32) reasons.push(`FAT32 cannot store files > 4 GiB: ${tooLarge.map((x) => x.id).slice(0, 3).join(", ")}. Reformat to exFAT or uncheck.`);
+    const recAi = AI_MODELS.find((m) => m.bytes <= Math.max(0, rem) - 55e6);
+    return {
+      can_proceed: fitsSpace && fitsFat32 && ids.length > 0,
+      fits_space: fitsSpace,
+      fits_fat32: fitsFat32,
+      reasons,
+      item_count: ids.length,
+      drive_free_bytes: freeB,
+      drive_free_human: humanBytes(freeB),
+      selected_total_bytes: total,
+      selected_total_human: humanBytes(total),
+      ai_bytes: aiB,
+      runtime_bytes: rtB,
+      headroom_bytes: head + BUNDLE_OVERHEAD,
+      required_bytes: req,
+      required_human: humanBytes(req),
+      remaining_after_bytes: rem,
+      remaining_after_human: humanBytes(Math.max(0, rem)),
+      usage_pct: freeB > 0 ? Math.round((req / freeB) * 1000) / 10 : 100,
+      fat32_too_large: tooLarge,
+      filesystem: S.wizSelectedDrive ? S.wizSelectedDrive.filesystem : "EXFAT",
+      recommended_ai: recAi || null,
+    };
+  }
+
+  async function recalcWizardFit() {
+    let fit = computeLocalFit();
+    const dest = $("wizDestInput").value.trim();
+    if (S.appMode && dest) {
+      try {
+        fit = await apiPost("/api/drives/fit", {
+          dest,
+          entry_ids: effectiveWizIds(),
+          include_win_linux_runtimes: $("wizIncludeRuntimes").checked,
+          include_macos_runtimes: !!($("wizIncludeMacRuntimes") && $("wizIncludeMacRuntimes").checked),
+        });
+      } catch (_) {}
+    }
+    S.wizFit = fit;
+
+    // Mini banner on step 2
+    const mini = $("wizMiniFit");
+    mini.className = `fit-banner ${fit.can_proceed ? "ok" : "bad"}`;
+    mini.innerHTML = fit.can_proceed
+      ? `<div><strong>✓ FITS ON DRIVE</strong> — ${fit.item_count} items (${esc(fit.required_human)} incl. DB/fallback &amp; headroom) · <strong>${esc(fit.remaining_after_human)}</strong> remains free (${fit.usage_pct}% used).</div>`
+      : `<div><strong>✕ WILL NOT FIT</strong> — ${esc(fit.reasons.join(" "))}</div>`;
+    $("btnWizAutoTrim").style.display = !fit.fits_space ? "inline-flex" : "none";
+    $("wizAiHint").textContent = fit.recommended_ai
+      ? `Space left fits: ${fit.recommended_ai.label}`
+      : fit.ai_bytes > 0
+      ? `AI model selected (${humanBytes(fit.ai_bytes)})`
+      : "Tight space for extra AI";
+
+    // Detailed bar on step 3
+    const freeB = Math.max(1, fit.drive_free_bytes);
+    const dataB = Math.max(0, (fit.selected_total_bytes || 0) - (fit.ai_bytes || 0) - (fit.runtime_bytes || 0));
+    const pData = Math.min(100, (dataB / freeB) * 100);
+    const pAi = Math.min(100 - pData, ((fit.ai_bytes || 0) / freeB) * 100);
+    const pRt = Math.min(100 - pData - pAi, ((fit.runtime_bytes || 0) / freeB) * 100);
+    const pHead = Math.min(100 - pData - pAi - pRt, (((fit.headroom_bytes || 0) + (fit.bundle_overhead_bytes || 0)) / freeB) * 100);
+
+    $("wizFitDetail").innerHTML = `
+      <div class="fit-banner ${fit.can_proceed ? "ok" : "bad"}">
+        <div>
+          <strong style="font-size:15px;">${fit.can_proceed ? "✓ Verified: Selection fits cleanly on destination drive" : "✕ Blocked: Cannot proceed until selection fits"}</strong>
+          <div style="font-size:12.5px;margin-top:3px;">${fit.can_proceed ? `Target: <code>${esc(dest)}</code> (${esc(fit.filesystem)}) — ${esc(fit.remaining_after_human)} stays free.` : esc(fit.reasons.join(" | "))}</div>
+        </div>
+        <span class="size-pill" style="font-size:13px;">${fit.usage_pct}% of free space</span>
+      </div>
+      <div class="cap-bar" style="height:18px;">
+        ${fit.fits_space
+          ? `<div class="cap-seg data" style="width:${pData}%;" title="Knowledge datasets"></div>
+             <div class="cap-seg ai" style="width:${pAi}%;" title="Offline AI models"></div>
+             <div class="cap-seg rt" style="width:${pRt}%;" title="Win/Linux runtimes"></div>
+             <div class="cap-seg head" style="width:${pHead}%;" title="DB, fallback UI & headroom"></div>`
+          : `<div class="cap-seg over" style="width:100%;"></div>`}
+      </div>
+      <div class="chip-row" style="font-size:11.5px;margin-bottom:6px;">
+        <span class="chip"><span style="color:#38bdf8;">■</span> Knowledge Data: ${esc(humanBytes(dataB))}</span>
+        <span class="chip"><span style="color:#a78bfa;">■</span> Offline AI: ${esc(humanBytes(fit.ai_bytes || 0))}</span>
+        <span class="chip"><span style="color:#6366f1;">■</span> Win/Linux Software: ${esc(humanBytes(fit.runtime_bytes || 0))}</span>
+        <span class="chip">DB + Headroom: ${esc(humanBytes((fit.headroom_bytes || 0) + (fit.bundle_overhead_bytes || 0)))}</span>
+        <span class="chip ok">Free Available: ${esc(fit.drive_free_human)}</span>
+      </div>
+    `;
+
+    // Strictly block Start Transfer unless it fits!
+    $("btnWizNext2").disabled = !fit.can_proceed;
+    $("btnWizStart").disabled = S.appMode ? !fit.can_proceed : effectiveWizIds().length === 0;
+
+    if (!S.appMode) {
+      const idsCsv = effectiveWizIds().join(",");
+      $("wizCliPreview").textContent = `python scripts/okv.py download --id "${idsCsv}" --dest "${dest || "E:\\OfflineKnowledgeVault"}" --prune`;
+    }
+  }
+
+  function autoTrimWizardToFit() {
+    const freeB = getWizardFreeBytes();
+    const map = new Map(S.allItems.map((i) => [i.id, i]));
+    const removable = [...S.wizIds]
+      .filter((id) => !RUNTIME_IDS.includes(id))
+      .map((id) => map.get(id))
+      .filter(Boolean)
+      .sort((a, b) => (b.effective_bytes || 0) - (a.effective_bytes || 0));
+    let removed = 0;
+    while (computeLocalFit().required_bytes > freeB && removable.length) {
+      const drop = removable.shift();
+      S.wizIds.delete(drop.id);
+      removed++;
+    }
+    S.wizKit = null;
+    renderWizardKits();
+    renderWizardItems();
+    recalcWizardFit();
+    toast(`Removed ${removed} largest item(s) to fit available drive space.`, "ok");
+  }
+
+  function setWizardStep(step) {
+    S.wizStep = step;
+    [1, 2, 3, 4].forEach((n) => {
+      $(`wiz-step-${n}`).style.display = n === step ? "block" : "none";
+      const pill = document.querySelector(`.step-pill[data-step="${n}"]`);
+      if (pill) {
+        pill.classList.toggle("active", n === step);
+        pill.classList.toggle("done", n < step);
+      }
+    });
+    if (step === 2) {
+      $("wizDriveTargetTag").textContent = `${$("wizDestInput").value.trim() || "Target"} (${humanBytes(getWizardFreeBytes())} free)`;
+      renderWizardKits();
+      renderWizardItems();
+      recalcWizardFit();
+    } else if (step === 3) {
+      recalcWizardFit();
+    }
+  }
+
+  async function startWizardTransfer({ dryRun = false, stageOnly = false } = {}) {
+    if (!S.appMode) {
+      copyText($("wizCliPreview").textContent, "CLI download command copied!");
+      return;
+    }
+    const dest = $("wizDestInput").value.trim();
+    if (!dest) {
+      toast("Enter a destination drive path first.", "warn");
+      return;
+    }
+    if ($("wizOptNotify").checked && "Notification" in window && Notification.permission === "default") {
+      try { await Notification.requestPermission(); } catch (_) {}
+    }
+    try {
+      const maxGbVal = $("wizOptMaxGb") && $("wizOptMaxGb").value ? Number($("wizOptMaxGb").value) : null;
+      const res = await apiPost("/api/transfers/start", {
+        dest,
+        entry_ids: effectiveWizIds(),
+        kit: S.wizKit,
+        include_win_linux_runtimes: $("wizIncludeRuntimes").checked,
+        include_macos_runtimes: !!($("wizIncludeMacRuntimes") && $("wizIncludeMacRuntimes").checked),
+        auto_update: $("wizOptAutoUpdate").checked,
+        verify: $("wizOptVerify").checked,
+        prune: $("wizOptPrune").checked,
+        notify: $("wizOptNotify").checked,
+        max_allocation_gb: maxGbVal && maxGbVal > 0 ? maxGbVal : null,
+        dry_run: dryRun,
+        stage_only: stageOnly,
+      });
+      S.wizJobId = res.job.id;
+      S.activeJobId = res.job.id;
+      S.activeJob = res.job;
+      renderLiveTransferMonitor(res.job, true);
+      ensureTransferPolling(true);
+      setWizardStep(4);
+      renderTransferProgress(res.job);
+      if (S.wizPollTimer) clearInterval(S.wizPollTimer);
+      S.wizPollTimer = setInterval(async () => {
+        if (!S.wizJobId) return;
+        try {
+          const j = await apiGet(`/api/transfers/${S.wizJobId}`);
+          renderTransferProgress(j);
+          if (["completed", "failed", "cancelled"].includes(j.status)) {
+            clearInterval(S.wizPollTimer);
+            S.wizPollTimer = null;
+          }
+        } catch (_) {}
+      }, 1500);
+    } catch (ex) {
+      toast(`Cannot start transfer: ${ex.message}`, "err");
+    }
+  }
+
+  function renderTransferProgress(job) {
+    const pct = Math.max(0, Math.min(100, job.overall_pct || 0));
+    const remB = job.remaining_bytes != null ? job.remaining_bytes : Math.max(0, (job.planned_bytes || 0) - (job.transferred_bytes || 0));
+    const remItems = job.remaining_items != null ? job.remaining_items : Math.max(0, (job.total_items || 0) - (job.completed_items || 0));
+    $("wizOverallBar").style.width = `${pct}%`;
+    $("wizOverallBar").textContent = `${pct.toFixed(1)}%`;
+    $("wizProgPhase").textContent = job.phase || job.status;
+    $("wizProgStats").textContent = `${job.completed_items} / ${job.total_items} items · ${remItems} left (${job.downloaded_items} downloaded, ${job.skipped_items} current, ${job.failed_items} errors)`;
+    $("wizProgBytes").textContent = `${humanBytes(job.transferred_bytes)} / ${humanBytes(job.planned_bytes)} · ${humanBytes(remB)} remaining`;
+    const swTxt = job.mirror_switches ? ` | Mirrors switched: ${job.mirror_switches}` : "";
+    $("wizProgSpeed").textContent = `Speed: ${job.speed_bps > 0 ? humanBytes(job.speed_bps) + "/s" : "—"} | ETA: ${formatEta(job.eta_seconds)}${swTxt}`;
+
+    if (job.current_item && job.status === "running") {
+      $("wizCurrentItemBox").style.display = "block";
+      $("wizCurrentName").textContent = job.current_item;
+      const mEl = $("wizCurrentMirror");
+      if (mEl) {
+        if (job.current_mirror) {
+          mEl.style.display = "inline";
+          mEl.textContent = job.current_mirror;
+        } else {
+          mEl.style.display = "none";
+        }
+      }
+      const itemRem = Math.max(0, (job.current_item_total || 0) - (job.current_item_bytes || 0));
+      $("wizCurrentPct").textContent = `${(job.current_item_pct || 0).toFixed(1)}% (${humanBytes(job.current_item_bytes)} / ${humanBytes(job.current_item_total)}, ${humanBytes(itemRem)} left)`;
+      $("wizCurrentBar").style.width = `${job.current_item_pct || 0}%`;
+    } else {
+      $("wizCurrentItemBox").style.display = "none";
+    }
+
+    $("wizProgItemsBody").innerHTML = (job.items || [])
+      .map((it) => {
+        const cls = it.status === "done" || it.status === "up_to_date" ? "ok" : it.status === "error" ? "err" : it.status === "downloading" ? "warn" : "";
+        return `<tr><td><code>${esc(it.id)}</code></td><td><span class="chip ${cls}">${esc(it.status)}</span></td><td style="font-size:11.5px;color:var(--text-dim);">${esc(it.message || "")}</td></tr>`;
+      })
+      .join("");
+    const logEl = $("wizProgLogs");
+    logEl.textContent = (job.logs || []).join("\n");
+    logEl.scrollTop = logEl.scrollHeight;
+
+    const done = ["completed", "failed", "cancelled"].includes(job.status);
+    $("btnWizCancel").style.display = done ? "none" : "inline-flex";
+    $("btnWizDoneBrowse").style.display = done ? "inline-flex" : "none";
+    const banner = $("wizCompleteBanner");
+    if (job.status === "completed") {
+      $("wizProgTitle").textContent = "✓ Everything Transferred & Ready!";
+      banner.style.display = "block";
+      banner.className = "notice-box success";
+      banner.innerHTML = `<strong>Transfer Complete!</strong> Destination: <code>${esc(job.dest)}</code>. Includes Windows (<code>OKV-START-WINDOWS.cmd</code>), macOS (<code>OKV-START-MACOS.command</code>), Linux (<code>okv-start-linux.sh</code>), SQLite <code>vault.db</code>, and zero-install browser fallback (<code>index.html</code>). Reconnect this drive anytime to automatically receive updated repos. ${job.notification_sent ? "<em>(Desktop notification sent)</em>" : ""}`;
+      $("tabBadgeWizard").style.display = "none";
+    } else if (job.status === "failed") {
+      $("wizProgTitle").textContent = "Transfer Failed";
+      banner.style.display = "block";
+      banner.className = "notice-box warn";
+      banner.textContent = `Error: ${job.error || "Unknown error"}`;
+    } else if (job.status === "cancelled") {
+      $("wizProgTitle").textContent = "Transfer Cancelled (Resumable)";
+      banner.style.display = "block";
+      banner.className = "notice-box warn";
+      banner.textContent = "Partial files (.part) were kept so your next transfer resumes seamlessly.";
+    } else {
+      $("wizProgTitle").textContent = "Transfer in Progress…";
+      banner.style.display = "none";
+    }
+  }
+
+  // -------------------- Live Transfer Monitor (Sticky Mini-Bar + Full Drives Panel) --------------------
+
+  async function attachLatestTransfer() {
+    if (!S.appMode) return;
+    try {
+      const res = await apiGet("/api/transfers");
+      const jobs = res.jobs || [];
+      if (!jobs.length) return;
+      const chosen =
+        (S.activeJobId && jobs.find((j) => j.id === S.activeJobId)) ||
+        jobs.find((j) => j.status === "running") ||
+        jobs[0];
+      if (chosen) {
+        S.activeJobId = chosen.id;
+        S.activeJob = chosen;
+        renderLiveTransferMonitor(chosen, true);
+        ensureTransferPolling(chosen.status === "running");
+      }
+    } catch (_) {}
+  }
+
+  function ensureTransferPolling(shouldPoll) {
+    if (!shouldPoll) {
+      if (S.txPollTimer) {
+        clearInterval(S.txPollTimer);
+        S.txPollTimer = null;
+      }
+      return;
+    }
+    if (S.txPollTimer) return;
+    S.txPollTimer = setInterval(async () => {
+      if (!S.activeJobId) {
+        ensureTransferPolling(false);
+        return;
+      }
+      try {
+        const j = await apiGet(`/api/transfers/${S.activeJobId}`);
+        S.activeJob = j;
+        renderLiveTransferMonitor(j, false);
+        if (j.id === S.wizJobId) renderTransferProgress(j);
+        if (j.status !== "running") {
+          renderLiveTransferMonitor(j, true);
+          ensureTransferPolling(false);
+          if (S.activeTab === "drives") refreshDrivesView();
+        }
+      } catch (_) {}
+    }, 2000);
+  }
+
+  function renderLiveTransferMonitor(job, forceTable = false) {
+    if (!job) return;
+    const isRunning = job.status === "running";
+    const planned = Math.max(job.planned_bytes || 0, job.transferred_bytes || 0);
+    const transferred = job.transferred_bytes || 0;
+    const remBytes = job.remaining_bytes != null ? job.remaining_bytes : Math.max(0, planned - transferred);
+    const remItems = job.remaining_items != null ? job.remaining_items : Math.max(0, (job.total_items || 0) - (job.completed_items || 0));
+    const pct = Math.max(0, Math.min(100, job.overall_pct != null ? job.overall_pct : planned > 0 ? (transferred / planned) * 100 : 0));
+    const speedTxt = job.speed_bps > 0 ? `${humanBytes(job.speed_bps)}/s` : "—";
+    const avgTxt = job.avg_speed_bps > 0 ? `${humanBytes(job.avg_speed_bps)}/s avg` : "";
+    const etaTxt = formatEta(job.eta_seconds);
+
+    // Sticky top mini-bar & nav badge across all tabs
+    const strip = $("liveTransferStrip");
+    const badge = $("tabBadgeTx");
+    if (strip) {
+      if (isRunning) {
+        strip.classList.add("show");
+        const via = job.current_mirror ? ` via <code>${esc(job.current_mirror)}</code>` : "";
+        const cur = job.current_item ? `<strong>${esc(job.current_item)}</strong> (${(job.current_item_pct || 0).toFixed(0)}%)` : esc(job.phase || "syncing");
+        $("liveTransferStripText").innerHTML =
+          `<span class="chip ok">LIVE ${pct.toFixed(1)}%</span> ` +
+          `<span>${cur}${via}</span> ` +
+          `<span style="color:var(--text-dim);">· <strong>${esc(humanBytes(transferred))}</strong> done · <strong>${esc(humanBytes(remBytes))}</strong> left (${remItems} items) · ${esc(speedTxt)} · ETA ${esc(etaTxt)}</span>`;
+        $("liveTransferStripFill").style.width = `${pct}%`;
+      } else {
+        strip.classList.remove("show");
+      }
+    }
+    if (badge) {
+      if (isRunning) {
+        badge.style.display = "inline";
+        badge.textContent = `${pct.toFixed(1)}%`;
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    // Full monitor panel on Drives tab
+    const panel = $("liveTransferPanel");
+    if (!panel) return;
+    panel.style.display = "block";
+    const stCls = job.status === "completed" ? "ok" : job.status === "failed" ? "err" : "warn";
+    const chip = $("txStatusChip");
+    chip.className = `chip ${stCls}`;
+    chip.textContent = `${job.status} · ${pct.toFixed(1)}%`;
+    $("txJobId").textContent = `job ${job.id}`;
+    $("txDestLine").innerHTML = `Destination: <code>${esc(job.dest)}</code> · Phase: <strong>${esc(job.phase || job.status)}</strong>`;
+
+    $("btnTxCancel").style.display = isRunning ? "inline-flex" : "none";
+    $("btnTxResume").style.display = !isRunning && (job.status === "cancelled" || job.status === "failed" || remItems > 0) ? "inline-flex" : "none";
+    $("btnTxRetryFailed").style.display = !isRunning && (job.failed_items || 0) > 0 ? "inline-flex" : "none";
+
+    const onDiskB = job.already_on_disk_bytes || 0;
+    const sessionB = job.session_downloaded_bytes != null ? job.session_downloaded_bytes : Math.max(0, transferred - onDiskB);
+    const diskSub = job.disk_total_bytes
+      ? `${humanBytes(job.disk_used_bytes)} used of ${humanBytes(job.disk_total_bytes)}`
+      : "Destination disk";
+    const diskVal = job.disk_free_bytes != null ? `${humanBytes(job.disk_free_bytes)}` : "—";
+
+    $("txKpiGrid").innerHTML = `
+      <div class="tx-kpi">
+        <div class="tx-kpi-label">Transferred</div>
+        <div class="tx-kpi-val" style="color:var(--success);">${esc(humanBytes(transferred))}</div>
+        <div class="tx-kpi-sub">${pct.toFixed(1)}% of ${esc(humanBytes(planned))} (+${esc(humanBytes(sessionB))} this run)</div>
+      </div>
+      <div class="tx-kpi">
+        <div class="tx-kpi-label">Remaining Left</div>
+        <div class="tx-kpi-val" style="color:var(--accent);">${esc(humanBytes(remBytes))}</div>
+        <div class="tx-kpi-sub">${remItems} of ${job.total_items} item${job.total_items === 1 ? "" : "s"} left${job.deferred_items ? ` · ${job.deferred_items} deferred` : ""}</div>
+      </div>
+      <div class="tx-kpi">
+        <div class="tx-kpi-label">Items Completed</div>
+        <div class="tx-kpi-val">${job.completed_items} / ${job.total_items}</div>
+        <div class="tx-kpi-sub">${job.downloaded_items} new · ${job.skipped_items} verified · ${job.failed_items} errors</div>
+      </div>
+      <div class="tx-kpi">
+        <div class="tx-kpi-label">Speed &amp; ETA</div>
+        <div class="tx-kpi-val">${esc(speedTxt)}</div>
+        <div class="tx-kpi-sub">ETA ${esc(etaTxt)}${avgTxt ? " · " + esc(avgTxt) : ""}</div>
+      </div>
+      <div class="tx-kpi">
+        <div class="tx-kpi-label">Drive Free Space</div>
+        <div class="tx-kpi-val">${esc(diskVal)}</div>
+        <div class="tx-kpi-sub">${esc(diskSub)}</div>
+      </div>
+    `;
+
+    const pctDisk = planned > 0 ? Math.min(100, (onDiskB / planned) * 100) : 0;
+    const pctSess = planned > 0 ? Math.min(100 - pctDisk, (Math.max(0, transferred - onDiskB) / planned) * 100) : pct;
+    $("txBarDisk").style.width = `${pctDisk.toFixed(2)}%`;
+    $("txBarSession").style.width = `${pctSess.toFixed(2)}%`;
+    $("txBarLabel").textContent = `${humanBytes(transferred)} transferred  •  ${humanBytes(remBytes)} remaining  (${pct.toFixed(1)}%)`;
+    $("txMirrorSwitchCount").textContent = `Auto mirror switches: ${job.mirror_switches || 0}`;
+
+    const actCard = $("txActiveCard");
+    if (isRunning && job.current_item) {
+      actCard.style.display = "block";
+      const curObj = (job.items || []).find((x) => x.id === job.current_item);
+      $("txActiveName").textContent = curObj ? `${curObj.name} (${curObj.id})` : job.current_item;
+      const mChip = $("txActiveMirror");
+      if (job.current_mirror) {
+        mChip.style.display = "inline";
+        mChip.textContent = `mirror: ${job.current_mirror}` + (job.current_item_switches ? ` (switch #${job.current_item_switches})` : "");
+      } else {
+        mChip.style.display = "none";
+      }
+      const cDone = job.current_item_bytes || 0;
+      const cTot = job.current_item_total || 0;
+      const cRem = job.current_item_remaining != null ? job.current_item_remaining : Math.max(0, cTot - cDone);
+      const cPct = Math.max(0, Math.min(100, job.current_item_pct || 0));
+      $("txActiveSpeed").textContent = `${cPct.toFixed(1)}% · ${speedTxt}`;
+      $("txActiveBytes").textContent = `${humanBytes(cDone)} done / ${humanBytes(cTot)} total · ${humanBytes(cRem)} left`;
+      $("txActiveBar").style.width = `${cPct}%`;
+    } else {
+      actCard.style.display = "none";
+    }
+
+    const slow = job.slow_mirrors || [];
+    const slowWrap = $("txSlowMirrorsWrap");
+    if (slow.length) {
+      slowWrap.style.display = "block";
+      $("txSlowMirrorsChips").innerHTML = slow
+        .map((m) => {
+          const detail = m.reason === "slow" ? `${humanBytes(m.last_bps)}/s` : m.reason;
+          const mins = Math.max(1, Math.round((m.remaining_seconds || 0) / 60));
+          return `<span class="chip warn" title="Deprioritized for ~${mins} min (strikes: ${m.strikes})">${esc(m.host)} (${esc(detail)})</span>`;
+        })
+        .join("");
+    } else {
+      slowWrap.style.display = "none";
+    }
+
+    // Update filter pill counts + table (throttled during high-rate SSE bursts)
+    const now = Date.now();
+    if (forceTable || now - S.txLastTableRender >= 600) {
+      S.txLastTableRender = now;
+      renderTxItemsTable(job);
+    }
+
+    const logEl = $("txLogsBox");
+    if (logEl) {
+      const atBottom = logEl.scrollHeight - logEl.scrollTop - logEl.clientHeight < 48;
+      logEl.textContent = (job.logs || []).join("\n");
+      if (atBottom || forceTable) logEl.scrollTop = logEl.scrollHeight;
+    }
+  }
+
+  function renderTxItemsTable(job) {
+    const items = job.items || [];
+    const isAct = (s) => s === "downloading" || s === "verifying" || s === "resolving";
+    const isDone = (s) => s === "done" || s === "up_to_date" || s === "warning";
+    const isRem = (s) => s === "queued" || s === "deferred" || isAct(s);
+    const isErr = (s) => s === "error";
+
+    const counts = {
+      all: items.length,
+      active: items.filter((i) => isAct(i.status)).length,
+      transferred: items.filter((i) => isDone(i.status)).length,
+      remaining: items.filter((i) => isRem(i.status)).length,
+      errors: items.filter((i) => isErr(i.status)).length,
+    };
+    const labels = { all: "All", active: "Active", transferred: "Transferred", remaining: "Remaining", errors: "Errors" };
+    document.querySelectorAll("#txFilterPills .tx-pill").forEach((btn) => {
+      const k = btn.dataset.txFilter;
+      btn.classList.toggle("active", k === S.txFilter);
+      btn.textContent = `${labels[k] || k} (${counts[k] ?? 0})`;
+    });
+
+    const q = (S.txSearch || "").toLowerCase().trim();
+    const filtered = items.filter((it) => {
+      if (S.txFilter === "active" && !isAct(it.status)) return false;
+      if (S.txFilter === "transferred" && !isDone(it.status)) return false;
+      if (S.txFilter === "remaining" && !isRem(it.status)) return false;
+      if (S.txFilter === "errors" && !isErr(it.status)) return false;
+      if (q && !`${it.id} ${it.name} ${it.category} ${it.status} ${it.mirror || ""} ${it.message || ""}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    // Float active items to the top in All/Remaining views so current progress is immediately visible
+    const orderRank = (s) => (isAct(s) ? 0 : s === "error" ? 1 : s === "queued" ? 2 : s === "deferred" ? 3 : 4);
+    const ordered = S.txFilter === "all" || S.txFilter === "remaining"
+      ? [...filtered].sort((a, b) => orderRank(a.status) - orderRank(b.status))
+      : filtered;
+
+    $("txItemsBody").innerHTML = ordered.length
+      ? ordered
+          .map((it) => {
+            const cls = isDone(it.status) ? "ok" : isErr(it.status) ? "err" : isAct(it.status) || it.status === "deferred" ? "warn" : "";
+            const tot = it.size_bytes || 0;
+            const tr = it.transferred_bytes != null ? it.transferred_bytes : isDone(it.status) ? tot : 0;
+            const rm = it.remaining_bytes != null ? it.remaining_bytes : Math.max(0, tot - tr);
+            const mir = it.mirror ? `<code style="font-size:10.8px;">${esc(it.mirror)}</code>` : `<span style="color:var(--text-muted);">—</span>`;
+            return `
+            <tr>
+              <td><strong>${esc(it.name)}</strong><br><code style="font-size:10.5px;color:var(--text-muted);">${esc(it.id)} · ${esc(it.category)}</code></td>
+              <td><span class="chip ${cls}">${esc(it.status)}</span></td>
+              <td class="tx-num">${esc(humanBytes(tr))}</td>
+              <td class="tx-num" style="color:${rm > 0 ? "var(--accent)" : "var(--text-muted)"};">${esc(humanBytes(rm))}</td>
+              <td class="tx-num">${esc(humanBytes(tot))}</td>
+              <td>${mir}</td>
+              <td style="font-size:11.4px;color:var(--text-dim);">${esc(it.message || "")}</td>
+            </tr>`;
+          })
+          .join("")
+      : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px;">No items in this filter.</td></tr>`;
+  }
+
+  // -------------------- Drives & Auto-Sync View --------------------
+
+  async function refreshDrivesView() {
+    if (!S.appMode) return;
+    try {
+      const [dbSt, kSt, drRes, jobsRes] = await Promise.all([
+        apiGet("/api/db/status"),
+        apiGet("/api/kiwix/status"),
+        apiGet("/api/drives"),
+        apiGet("/api/transfers"),
+      ]);
+      S.boot.db_installed = dbSt.installed;
+      updateDbModePill();
+      $("dbStatusText").innerHTML = dbSt.installed
+        ? `<strong>Installed</strong> at <code>${esc(dbSt.db_path)}</code> (${humanBytes(dbSt.meta.db_size_bytes)}) · ${dbSt.meta.entry_count} entries, ${dbSt.meta.link_count} links, ${dbSt.meta.relation_count} relations, ${dbSt.meta.skill_count ?? 0} AI skills, ${dbSt.meta.local_doc_count} local docs indexed.`
+        : `<strong>Not installed.</strong> Currently searching <code>catalog.yaml</code> directly. Click below to install SQLite FTS5 <code>vault.db</code> for instant BM25 search, relation graphs, AI skills &amp; local document indexing.`;
+
+      $("kiwixStatusText").innerHTML = kSt.running
+        ? `<strong style="color:var(--success);">Running</strong> on <a href="${esc(kSt.url)}" target="_blank">${esc(kSt.url)}</a> serving ${kSt.zim_count} ZIM file(s).`
+        : `${kSt.installed ? "Binary ready" : "Not installed yet"} · ${kSt.zim_count} <code>.zim</code> file(s) found in active vault.`;
+      $("btnKiwixStop").style.display = kSt.running ? "inline-flex" : "none";
+      $("lnkKiwixOpen").style.display = kSt.running ? "inline-flex" : "none";
+      if (kSt.url) $("lnkKiwixOpen").href = kSt.url;
+
+      const vaults = drRes.connected_vaults || [];
+      const blankDrives = drRes.blank_drives || [];
+      let htmlParts = [];
+      if (!vaults.length) {
+        htmlParts.push(`<div class="notice-box" style="margin-bottom:10px;">No existing OKV vault drives detected yet. Plug in a configured USB/SSD drive or run the <a href="#wizard" id="lnkGoWiz">Drive Setup Wizard</a>.</div>`);
+      } else {
+        const cards = await Promise.all(
+          vaults.map(async (v) => {
+            let plan = null;
+            try { plan = await apiGet(`/api/drives/sync-plan?path=${encodeURIComponent(v.vault_path)}`); } catch (_) {}
+            const c = plan ? plan.counts : null;
+            const b = plan ? plan.budget : null;
+            const totAct = c ? c.total_actions : 0;
+            const capVal = b && b.max_allocation_gb ? b.max_allocation_gb : "";
+            const budgetLine = b
+              ? `Allocation: <strong>${esc(b.usable_free_human)}</strong> usable (${esc(b.free_human)} free − ${esc(b.reserved_headroom_human)} reserve${b.max_allocation_gb ? ` · cap ${b.max_allocation_gb} GB` : ""})`
+              : "";
+            const breakdownChips = c
+              ? `<div class="chip-row" style="margin-top:6px;">
+                  <span class="chip ok">${c.up_to_date} current</span>
+                  ${c.repairs ? `<span class="chip warn">P1: ${c.repairs} missing repair(s)</span>` : ""}
+                  ${c.updates ? `<span class="chip warn">P1: ${c.updates} update(s)</span>` : ""}
+                  ${(c.model_upgrades + c.runtimes) ? `<span class="chip ai">P2: ${c.model_upgrades + c.runtimes} AI/runtime upgrade(s)</span>` : ""}
+                  ${c.new_items ? `<span class="chip tier">P3: ${c.new_items} new repo item(s)</span>` : ""}
+                  ${c.skipped_over_budget ? `<span class="chip">${c.skipped_over_budget} skipped (over cap/space)</span>` : ""}
+                </div>`
+              : "";
+            const previewList = plan && plan.actions && plan.actions.length
+              ? `<div style="margin-top:8px;font-size:11.6px;color:var(--text-dim);">${plan.actions.slice(0, 8).map((a) => `<code>${esc(a.id)}</code> [${esc(a.action)}${a.replaces_id ? " → replaces " + esc(a.replaces_id) : ""}${a.swap_mode === "prune_before_download" ? ", tight-swap" : ""}] (${esc(a.size_human)})`).join(" &nbsp;|&nbsp; ")}${plan.actions.length > 8 ? ` &nbsp;+ ${plan.actions.length - 8} more` : ""}</div>`
+              : "";
+            return `
+            <div class="card" style="background:var(--bg-elev);margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <strong>${esc(v.drive_name || v.vault_path)}</strong> <code>${esc(v.vault_path)}</code>
+                  <div style="font-size:12px;color:var(--text-dim);margin-top:2px;">
+                    ${budgetLine || `${v.downloaded_count} files recorded`}
+                    ${v.last_synced_at ? ` · Last synced: ${esc(v.last_synced_at.slice(0, 16).replace("T", " "))}` : ""}
+                  </div>
+                  ${breakdownChips}
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  ${totAct > 0 ? `<button class="btn btn-sm btn-success" data-smart-sync-vault="${esc(v.vault_path)}">Smart Sync (${totAct} · ${esc(plan.total_download_human)})</button>` : `<span class="chip ok">✓ Reconciled &amp; Up to Date</span>`}
+                  <button class="btn btn-sm" data-verify-vault="${esc(v.vault_path)}">Verify Hashes</button>
+                  <button class="btn btn-sm" data-clean-vault="${esc(v.vault_path)}" title="Remove orphaned .part files &amp; untracked superseded datasets">Clean Orphans</button>
+                  <button class="btn btn-sm" data-stage-vault="${esc(v.vault_path)}">Refresh Win/macOS/Linux Bundle</button>
+                </div>
+              </div>
+              ${previewList}
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid var(--border);font-size:11.6px;color:var(--text-dim);">
+                <span>Per-drive GB cap:</span>
+                <input type="number" min="0" step="1" class="input" data-cap-input="${esc(v.vault_path)}" value="${esc(capVal)}" placeholder="Auto (5% headroom)" style="width:140px;padding:3px 7px;font-size:11.6px;">
+                <button class="btn btn-sm" data-save-cap-vault="${esc(v.vault_path)}">Save Cap</button>
+                <span style="color:var(--text-muted);">Priority: 1) Repairs &amp; Updates → 2) AI Models &amp; Runtimes → 3) New Repo Items</span>
+              </div>
+            </div>`;
+          })
+        );
+        htmlParts.push(cards.join(""));
+      }
+      if (blankDrives.length) {
+        htmlParts.push(
+          blankDrives.map((bd) => `
+            <div class="notice-box" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div><strong>New Blank Drive Detected:</strong> ${esc(bd.name)} (${esc(bd.free_human)} free · ${esc(bd.filesystem)}) — untouched until you set it up.</div>
+              <button class="btn btn-sm btn-primary" data-setup-blank-drive="${esc(bd.suggested_vault_path || bd.path)}">Set Up in Wizard →</button>
+            </div>`).join("")
+        );
+      }
+      $("connectedVaultsList").innerHTML = htmlParts.join("");
+      const l = $("lnkGoWiz");
+      if (l) l.onclick = (e) => { e.preventDefault(); switchTab("wizard"); };
+
+      const jobs = jobsRes.jobs || [];
+      if (jobs.length) {
+        const target =
+          (S.activeJobId && jobs.find((j) => j.id === S.activeJobId)) ||
+          jobs.find((j) => j.status === "running") ||
+          jobs[0];
+        if (target) {
+          S.activeJobId = target.id;
+          S.activeJob = target;
+          renderLiveTransferMonitor(target, true);
+          ensureTransferPolling(target.status === "running");
+        }
+      }
+      $("recentJobsList").innerHTML = jobs.length
+        ? jobs
+            .map((j) => {
+              const remB = j.remaining_bytes != null ? j.remaining_bytes : Math.max(0, (j.planned_bytes || 0) - (j.transferred_bytes || 0));
+              const selCls = j.id === S.activeJobId ? "active" : "";
+              return `<div class="job-row-clickable ${selCls}" data-select-job="${esc(j.id)}">
+                <span><code>${esc(j.id)}</code> → <strong>${esc(j.dest)}</strong> · ${esc(humanBytes(j.transferred_bytes || 0))} done, ${esc(humanBytes(remB))} left (${j.downloaded_items} new, ${j.skipped_items} current, ${j.failed_items} errors)</span>
+                <span class="chip ${j.status === "completed" ? "ok" : j.status === "failed" ? "err" : "warn"}">${esc(j.status)} (${j.overall_pct}%)</span>
+              </div>`;
+            })
+            .join("")
+        : "No transfers yet this session.";
+    } catch (ex) {
+      toast(`Failed to load drives status: ${ex.message}`, "err");
+    }
+  }
+
+  // -------------------- Offline AI Agent & Per-Model Custom Skills --------------------
+
+  function populateAiProfiles(profiles) {
+    S.aiProfiles = profiles || [];
+    const sel = $("aiProfileSelect");
+    if (!sel || !S.aiProfiles.length) return;
+    sel.innerHTML = S.aiProfiles
+      .map((p) => `<option value="${esc(p.id)}">${esc(p.label)} — ${p.total_skill_count ?? p.kit_item_count ?? "?"} skills</option>`)
+      .join("");
+    if (S.aiProfiles.some((p) => p.id === S.aiActiveProfile)) {
+      sel.value = S.aiActiveProfile;
+    } else {
+      S.aiActiveProfile = S.aiProfiles[0].id;
+    }
+    renderAiProfileCard();
+  }
+
+  function renderAiProfileCard() {
+    const p = S.aiProfiles.find((x) => x.id === S.aiActiveProfile);
+    if (!p) return;
+    const totalSk = p.total_skill_count ?? (p.kit_item_count || 0);
+    $("aiSkillBadgeCount").textContent = String(totalSk);
+    $("aiProfileCard").innerHTML = `
+      <div><strong>Tier:</strong> <span class="chip ai">${esc(p.tier.toUpperCase())}</span> &nbsp; <strong>Params:</strong> ${p.params_b}B &nbsp; <strong>RAM:</strong> ~${p.ram_gb} GB</div>
+      <div style="margin-top:4px;"><strong>Context:</strong> ${Number(p.context_tokens).toLocaleString()} tok &nbsp;|&nbsp; <strong>Skill budget:</strong> ${Number(p.skill_budget_chars).toLocaleString()} chars (~${p.estimated_skill_budget_tokens} tok)</div>
+      <div><strong>Tool protocol:</strong> <code>${esc(p.tool_protocol)}</code> &nbsp;|&nbsp; <strong>Max hops:</strong> ${p.max_tool_hops} &nbsp;|&nbsp; <strong>Read-only SQL:</strong> ${p.allow_sql ? "✓ Yes" : "Compact only"}</div>
+      <div style="margin-top:4px;"><strong>Provisioned Skills:</strong> ${p.kit_item_count ?? "?"} item + ${p.domain_skill_count ?? "?"} domain + ${p.database_skill_count ?? "?"} database = <strong>${totalSk}</strong> (${esc(p.kit_label || "kit")})</div>
+      <div style="color:var(--text-muted);margin-top:3px;">${esc(p.description || "")}</div>
+    `;
+  }
+
+  function renderPinnedSkills() {
+    const arr = [...S.aiPinnedSkills];
+    $("aiPinnedCount").textContent = String(arr.length);
+    $("btnClearPinnedSkills").style.display = arr.length ? "inline-flex" : "none";
+    $("aiPinnedChips").innerHTML = arr.length
+      ? arr.map((sid) => `<span class="chip ai" style="cursor:pointer;" data-unpin-skill="${esc(sid)}" title="Click to unpin">${esc(sid)} ×</span>`).join("")
+      : `<span style="color:var(--text-muted);font-size:11.2px;">Auto-routed per prompt</span>`;
+  }
+
+  function buildFallbackSkillsForProfile(prof) {
+    const kit = prof.default_kit;
+    const scoped = kit ? S.allItems.filter((it) => (it.tiers || []).includes(kit) || it.id === prof.id) : S.allItems;
+    const cats = [...new Set(scoped.map((i) => i.category))];
+    const dbs = [
+      { skill_id: "db-sqlite-vault", kind: "database", name: "SQLite FTS5 Vault Database (vault.db)", category: "database", format: "database", safety_level: "standard", triggers: ["sqlite", "fts5", "sql", "search", "cadence"], active_prompt: "Query vault.db via search_vault, get_entry_details, pull_links, get_cadence_metrics" + (prof.allow_sql ? ", query_vault_sql." : ".") },
+      { skill_id: "db-kiwix-zim", kind: "database", name: `Kiwix ZIM Full-Text Search (${scoped.filter((x) => x.format_norm === "zim").length} ZIMs)`, category: "database", format: "database", safety_level: "standard", triggers: ["zim", "kiwix", "article", "wikipedia"], active_prompt: "Search inside downloaded .zim archives via kiwix-serve Xapian index." },
+      { skill_id: "db-local-documents", kind: "database", name: "Local Vault Documents (documents_fts)", category: "database", format: "database", safety_level: "standard", triggers: ["local", "file", "pdf", "markdown"], active_prompt: "Search local .md/.txt/.html/.pdf files on the drive." },
+      { skill_id: "db-export-dossier", kind: "database", name: "Dossier & Link Exporter (PDF / PNG / SVG / aria2)", category: "database", format: "database", safety_level: "standard", triggers: ["export", "pdf", "png", "svg", "links"], active_prompt: "Generate clickable PDF, PNG image, SVG, CSV, JSON or aria2c files." },
+    ];
+    const doms = cats.map((c) => {
+      const cnt = scoped.filter((x) => x.category === c).length;
+      return { skill_id: `domain-${c}`, kind: "domain", name: `${(S.boot.categories && S.boot.categories[c]) || c} Domain Guide (${cnt})`, category: c, format: "domain", safety_level: c === "medical" ? "high" : "standard", triggers: [c], active_prompt: `Domain guide covering ${cnt} ${c} source(s) provisioned for ${prof.label}.` };
+    });
+    const items = scoped.map((it) => ({
+      skill_id: `item-${it.id}`,
+      kind: "item",
+      entry_id: it.id,
+      name: it.name,
+      category: it.category,
+      format: it.format_norm,
+      size_human: it.size_human,
+      snapshot: it.latest_snapshot,
+      safety_level: it.category === "medical" || it.id === "zimgit-water" || it.id === "usda-2015" ? "high" : "standard",
+      triggers: (it.tags || []).slice(0, 10),
+      active_prompt: `[SKILL:${it.id}] ${it.name} (${it.size_human}, ${it.format_norm}, snap ${it.latest_snapshot}, avg ${it.avg_label}). ${it.notes || ""}`,
+    }));
+    return { model_profile: prof, counts: { total: dbs.length + doms.length + items.length, item: items.length, domain: doms.length, database: dbs.length }, skills: [...dbs, ...doms, ...items] };
+  }
+
+  async function openSkillsBrowser() {
+    openModal("skillsModal");
+    $("skillsListPane").innerHTML = `<div style="padding:16px;color:var(--text-dim);">Loading custom skills…</div>`;
+    if (S.appMode) {
+      $("btnModalBuildSkills").style.display = "inline-flex";
+      try {
+        S.aiSkillsPack = await apiGet(`/api/ai/skills?model=${encodeURIComponent(S.aiActiveProfile)}`);
+      } catch (ex) {
+        $("skillsListPane").innerHTML = `<div style="padding:14px;color:var(--danger);">${esc(ex.message)}</div>`;
+        return;
+      }
+    } else {
+      const prof = S.aiProfiles.find((p) => p.id === S.aiActiveProfile) || S.aiProfiles[0];
+      S.aiSkillsPack = buildFallbackSkillsForProfile(prof);
+    }
+    const pk = S.aiSkillsPack;
+    $("skillsModalTitle").textContent = `Custom Skills — ${pk.model_profile.label}`;
+    $("skillsModalSub").textContent = `${pk.counts.total} skills (${pk.counts.item} item + ${pk.counts.domain} domain + ${pk.counts.database} database) · Budget ${pk.model_profile.skill_budget_chars} chars · Protocol: ${pk.model_profile.tool_protocol}`;
+    renderSkillsList();
+  }
+
+  function renderSkillsList() {
+    if (!S.aiSkillsPack) return;
+    const q = ($("skillsSearchInput").value || "").toLowerCase().trim();
+    const kf = $("skillsKindFilter").value;
+    const list = (S.aiSkillsPack.skills || []).filter((s) => {
+      if (kf && s.kind !== kf) return false;
+      if (q && !`${s.skill_id} ${s.name} ${s.category} ${(s.triggers || []).join(" ")}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    $("skillsListPane").innerHTML = list.length
+      ? list
+          .map((s) => {
+            const pinned = S.aiPinnedSkills.has(s.skill_id);
+            const kCls = s.kind === "database" ? "tier" : s.kind === "domain" ? "ok" : "";
+            return `
+            <div class="skill-row" data-inspect-skill="${esc(s.skill_id)}">
+              <div style="min-width:0;">
+                <div><strong>${esc(s.skill_id)}</strong> <span class="chip ${kCls}">${esc(s.kind)}</span>${s.safety_level === "high" ? ` <span class="chip warn">safety</span>` : ""}</div>
+                <div style="font-size:11px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.name)}</div>
+              </div>
+              <button class="btn btn-sm ${pinned ? "btn-primary" : ""}" data-toggle-pin="${esc(s.skill_id)}">${pinned ? "Pinned" : "Pin"}</button>
+            </div>`;
+          })
+          .join("")
+      : `<div style="padding:16px;color:var(--text-muted);">No skills match your filter.</div>`;
+  }
+
+  async function inspectSkillDetail(skillId) {
+    const pane = $("skillDetailPane");
+    document.querySelectorAll(".skill-row").forEach((r) => r.classList.toggle("active", r.dataset.inspectSkill === skillId));
+    let sk = S.aiSkillsPack && S.aiSkillsPack.skills.find((x) => x.skill_id === skillId);
+    if (S.appMode) {
+      try {
+        const res = await apiGet(`/api/ai/skills/${encodeURIComponent(skillId)}?model=${encodeURIComponent(S.aiActiveProfile)}`);
+        sk = res.skill;
+      } catch (_) {}
+    }
+    if (!sk) return;
+    const recipes = (sk.tool_recipes || [])
+      .map((r) => `<li><code>${esc(r.tool)}</code> — ${esc(r.when)}<br><code>${esc(JSON.stringify(r.args || r.command))}</code></li>`)
+      .join("");
+    pane.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+        <div>
+          <strong style="font-size:13.5px;">${esc(sk.name)}</strong><br>
+          <code style="font-size:11px;color:var(--accent);">${esc(sk.skill_id)}</code> · <span class="chip">${esc(sk.kind)}</span> · <span class="chip">${esc(sk.safety_level)}</span>
+        </div>
+        ${sk.entry_id ? `<button class="btn btn-sm" data-open="${esc(sk.entry_id)}">Open Item →</button>` : ""}
+      </div>
+      <div style="margin-bottom:8px;"><strong>Triggers:</strong> <div class="chip-row" style="margin-top:3px;">${(sk.triggers || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>
+      ${sk.safety_note ? `<div class="notice-box ${sk.safety_level === "high" ? "warn" : ""}" style="font-size:11.4px;margin-bottom:8px;">${esc(sk.safety_note)}</div>` : ""}
+      <div style="margin-bottom:8px;"><strong>Active Model-Fitted Prompt (${(sk.active_prompt || "").length} chars):</strong><pre class="log-box" style="margin-top:4px;max-height:140px;">${esc(sk.active_prompt || "")}</pre></div>
+      ${recipes ? `<div style="margin-bottom:8px;"><strong>Executable Tool Recipes:</strong><ul style="margin:4px 0 0;padding-left:16px;font-size:11.3px;">${recipes}</ul></div>` : ""}
+      ${sk.sql_recipe ? `<div style="margin-bottom:8px;"><strong>SQLite Read-Only Recipe:</strong><pre class="log-box" style="margin-top:4px;">${esc(sk.sql_recipe)}</pre></div>` : ""}
+      ${sk.skill_md ? `<details><summary style="cursor:pointer;color:var(--accent);font-weight:600;">View full SKILL.md</summary><pre class="log-box" style="margin-top:6px;max-height:220px;">${esc(sk.skill_md)}</pre></details>` : ""}
+    `;
+  }
+
+  async function refreshAiStatus() {
+    if (!S.appMode) {
+      if (S.boot && S.boot.ai_profiles && !S.aiProfiles.length) {
+        populateAiProfiles(S.boot.ai_profiles);
+      }
+      renderPinnedSkills();
+      return;
+    }
+    $("btnBuildSkillsPack").style.display = "inline-flex";
+    try {
+      const st = await apiGet("/api/ai/status");
+      if (st.profiles && st.profiles.length) populateAiProfiles(st.profiles);
+      renderPinnedSkills();
+      const packCnt = (st.materialized_skill_packs || []).length;
+      $("aiStatusBox").innerHTML = `
+        <div>Engine (<code>llama-server</code>): <strong style="color:${st.llama_server_installed ? "var(--success)" : "var(--warn)"};">${st.llama_server_installed ? "Installed" : "Not downloaded"}</strong></div>
+        <div>Status: <strong style="color:${st.running ? "var(--success)" : "var(--text-dim)"};">${st.running ? "Running" : "Stopped (DB Agent active)"}</strong></div>
+        <div>Ollama: <strong>${st.ollama_available ? "Yes" : "No"}</strong> · Disk skill packs: <strong>${packCnt}</strong></div>
+      `;
+      const sel = $("aiModelSelect");
+      if (st.models && st.models.length) {
+        sel.innerHTML = st.models.map((m) => `<option value="${esc(m.path)}" data-profile="${esc(m.profile_id || "")}">${esc(m.name)} (${esc(m.size_human)} · ${esc(m.tier || m.backend)})</option>`).join("");
+      } else {
+        sel.innerHTML = `<option value="">No .gguf found (skill-routed DB agent active)</option>`;
+      }
+      $("btnAiStop").style.display = st.running ? "inline-flex" : "none";
+    } catch (_) {}
+  }
+
+  async function sendChat(overridePrompt = null) {
+    const input = $("chatInput");
+    const prompt = (overridePrompt != null ? overridePrompt : input.value).trim();
+    if (!prompt) return;
+    input.value = "";
+    appendChatMsg("user", prompt);
+
+    if (!S.appMode) {
+      const prof = S.aiProfiles.find((p) => p.id === S.aiActiveProfile) || { id: "llm-gemma3-270m-gguf", label: "2 GB Kit", default_kit: 2, tier: "tiny", skill_budget_chars: 1800 };
+      const scoped = prof.default_kit ? S.allItems.filter((it) => (it.tiers || []).includes(prof.default_kit) || it.id === prof.id) : S.allItems;
+      const terms = prompt.toLowerCase().split(/\W+/).filter((w) => w.length >= 3);
+      const hits = scoped
+        .map((it) => {
+          const blob = `${it.id} ${it.name} ${it.category} ${it.notes} ${(it.tags || []).join(" ")}`.toLowerCase();
+          const sc = terms.reduce((a, t) => a + (blob.includes(t) ? 1 : 0), 0) + (S.aiPinnedSkills.has(`item-${it.id}`) ? 20 : 0);
+          return { it, sc };
+        })
+        .filter((x) => x.sc > 0)
+        .sort((a, b) => b.sc - a.sc)
+        .slice(0, 6)
+        .map((x) => x.it);
+      const fakeSkills = hits.slice(0, 3).map((h) => ({ skill_id: `item-${h.id}`, kind: "item", score: 10, chars_used: 140 }));
+      const reply = hits.length
+        ? `Browser Fallback Skill Preview (${prof.label} · ${hits.length} scoped matches):\n\n` +
+          hits.map((h) => `• ${h.name} [${h.id}] — ${h.size_human}, snapshot ${h.latest_snapshot} (avg update: ${h.avg_label})`).join("\n") +
+          `\n\nInstall the standalone Windows/Linux app to run full local tool-calling & GGUF inference via llama.cpp.`
+        : `No matches inside ${prof.label} scope. Switch to "Full Catalog Agent" or install the standalone app.`;
+      appendChatMsg("ai", reply, { citations: hits, activated_skills: fakeSkills, model_profile: prof });
+      return;
+    }
+
+    const thinking = appendChatMsg("ai", "Routing custom model skills & executing vault tools…");
+    try {
+      const res = await apiPost("/api/ai/chat", {
+        prompt,
+        history: S.chatHistory.slice(-8),
+        model: $("aiModelSelect").value || null,
+        model_profile: S.aiActiveProfile,
+        pinned_skills: [...S.aiPinnedSkills],
+        use_rag: $("aiUseRag").checked,
+        execute_tools: $("aiExecTools").checked,
+      });
+      thinking.remove();
+      appendChatMsg("ai", res.reply, res);
+      S.chatHistory.push({ role: "user", content: prompt }, { role: "assistant", content: res.reply });
+    } catch (ex) {
+      thinking.textContent = `AI error: ${ex.message}`;
+    }
+  }
+
+  function appendChatMsg(role, text, meta = {}) {
+    const box = $("chatMessages");
+    const div = document.createElement("div");
+    div.className = `msg ${role}`;
+    const body = document.createElement("div");
+    body.textContent = text;
+    div.appendChild(body);
+
+    const exportsList = meta.exports || [];
+    if (exportsList.length) {
+      const eb = document.createElement("div");
+      eb.className = "export-bar";
+      eb.innerHTML = exportsList
+        .map((x) => `<a class="btn btn-sm btn-success" href="${esc(x.download_url)}" download="${esc(x.filename)}">⬇ Download ${esc(x.format.toUpperCase())} (${esc(x.size_human)}, ${x.item_count} items)</a>`)
+        .join("");
+      div.appendChild(eb);
+    }
+
+    const actSkills = meta.activated_skills || [];
+    const tCalls = meta.tool_calls || [];
+    if (actSkills.length || tCalls.length) {
+      const tb = document.createElement("div");
+      tb.className = "trace-bar";
+      const sb = meta.skill_budget;
+      const mp = meta.model_profile;
+      const headLine =
+        `${meta.backend ? `<code>${esc(meta.backend)}</code> · ` : ""}` +
+        `${mp ? `${esc(mp.id)} (${esc(mp.tier)})` : ""}` +
+        `${sb ? ` · budget ${sb.used_chars}/${sb.budget_chars}c (${sb.budget_pct}%)` : ""}`;
+      let html = `<div>${headLine}</div>`;
+      if (actSkills.length) {
+        html += `<details><summary>Activated custom skills (${actSkills.length})</summary>` +
+          actSkills.map((s) => `<div class="trace-item">[${s.score ?? "—"}] <strong>${esc(s.skill_id)}</strong> (${esc(s.kind)}, ${s.chars_used ?? "?"}c)${s.reasons ? " — " + esc(s.reasons.join("; ")) : ""}</div>`).join("") +
+          `</details>`;
+      }
+      if (tCalls.length) {
+        html += `<details><summary>Database tool calls executed (${tCalls.length})</summary>` +
+          tCalls.map((t) => `<div class="trace-item">${t.ok ? "✓" : "✕"} <strong>${esc(t.tool)}</strong>(${esc(JSON.stringify(t.arguments))}) → ${esc(t.preview || t.error || "")} <em>[${t.elapsed_ms} ms]</em></div>`).join("") +
+          `</details>`;
+      }
+      tb.innerHTML = html;
+      div.appendChild(tb);
+    }
+
+    const citations = meta.citations || [];
+    if (citations.length) {
+      const cwrap = document.createElement("div");
+      cwrap.className = "citations";
+      cwrap.innerHTML = citations
+        .map((c) => `<button class="chip" style="cursor:pointer;" data-open="${esc(c.id)}">↗ ${esc(c.id)} (${esc(c.size_human || "")})</button>`)
+        .join("");
+      div.appendChild(cwrap);
+    }
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    return div;
+  }
+
+  // -------------------- Event Bindings --------------------
+
+  function bindEvents() {
+    $("btnTheme").onclick = toggleTheme;
+    $("brandHome").onclick = () => switchTab("search");
+
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    // Global delegated clicks
+    document.addEventListener("click", async (e) => {
+      const openEl = e.target.closest("[data-open]");
+      if (openEl) {
+        openDetail(openEl.dataset.open);
+        return;
+      }
+      const copyEl = e.target.closest("[data-copy-url]");
+      if (copyEl) {
+        copyText(copyEl.dataset.copyUrl, "URL copied");
+        return;
+      }
+      const catEl = e.target.closest("[data-jump-cat]");
+      if (catEl) {
+        $("fCategory").value = catEl.dataset.jumpCat;
+        switchTab("search");
+        runSearch();
+        return;
+      }
+      const expEl = e.target.closest("[data-export]");
+      if (expEl) {
+        triggerExport(expEl.dataset.export);
+        return;
+      }
+      const closeModal = e.target.closest("[data-close-modal]");
+      if (closeModal) {
+        closeOverlays();
+        return;
+      }
+      const drvEl = e.target.closest("[data-drive-idx]");
+      if (drvEl) {
+        S.wizSelectedDrive = S.wizDrives[Number(drvEl.dataset.driveIdx)];
+        $("wizDestInput").value = S.wizSelectedDrive.suggested_vault_path;
+        document.querySelectorAll(".drive-card").forEach((c) => c.classList.remove("selected"));
+        drvEl.classList.add("selected");
+        return;
+      }
+      const simEl = e.target.closest("[data-sim-gb]");
+      if (simEl) {
+        $("wizSimGb").value = simEl.dataset.simGb;
+        document.querySelectorAll(".drive-card").forEach((c) => c.classList.remove("selected"));
+        simEl.classList.add("selected");
+        return;
+      }
+      const kitEl = e.target.closest("[data-wiz-kit]");
+      if (kitEl) {
+        applyWizardKit(Number(kitEl.dataset.wizKit));
+        return;
+      }
+      const smartSyncBtn = e.target.closest("[data-smart-sync-vault]");
+      if (smartSyncBtn) {
+        const vp = smartSyncBtn.dataset.smartSyncVault;
+        try {
+          const res = await apiPost("/api/drives/sync", { path: vp });
+          if (res.up_to_date || !res.job) {
+            toast("Drive is already reconciled & up to date!", "ok");
+          } else {
+            S.activeJobId = res.job.id;
+            S.activeJob = res.job;
+            renderLiveTransferMonitor(res.job, true);
+            ensureTransferPolling(true);
+            toast(`Started smart sync (${res.plan.counts.total_actions} item(s)) on ${vp}`, "ok");
+          }
+          refreshDrivesView();
+        } catch (ex) { toast(ex.message, "err"); }
+        return;
+      }
+      const capBtn = e.target.closest("[data-save-cap-vault]");
+      if (capBtn) {
+        const vp = capBtn.dataset.saveCapVault;
+        const inp = document.querySelector(`[data-cap-input="${CSS.escape(vp)}"]`);
+        const raw = inp ? inp.value.trim() : "";
+        try {
+          await apiPost("/api/drives/settings", { path: vp, max_allocation_gb: raw ? Number(raw) : null });
+          toast(raw ? `Saved ${raw} GB allocation cap for ${vp}` : `Cleared cap (using 5% headroom) for ${vp}`, "ok");
+          refreshDrivesView();
+        } catch (ex) { toast(ex.message, "err"); }
+        return;
+      }
+      const blankBtn = e.target.closest("[data-setup-blank-drive]");
+      if (blankBtn) {
+        const destPath = blankBtn.dataset.setupBlankDrive;
+        switchTab("wizard");
+        setTimeout(() => {
+          if (destPath && $("wizDestInput")) $("wizDestInput").value = destPath;
+        }, 120);
+        return;
+      }
+      const updBtn = e.target.closest("[data-update-vault]");
+      if (updBtn) {
+        const vp = updBtn.dataset.updateVault;
+        const ids = updBtn.dataset.updateIds.split(",").filter(Boolean);
+        try {
+          const res = await apiPost("/api/transfers/start", { dest: vp, entry_ids: ids, include_win_linux_runtimes: false, prune: true, verify: true });
+          S.wizJobId = res.job.id;
+          switchTab("wizard");
+          setWizardStep(4);
+          renderTransferProgress(res.job);
+        } catch (ex) { toast(ex.message, "err"); }
+        return;
+      }
+      const verBtn = e.target.closest("[data-verify-vault]");
+      if (verBtn) {
+        toast("Verifying checksums on drive…");
+        try {
+          const r = await apiPost("/api/drives/verify", { path: verBtn.dataset.verifyVault });
+          toast(r.ok ? `All ${r.checked} file(s) verified OK!` : `${r.bad} of ${r.checked} file(s) failed/missing!`, r.ok ? "ok" : "err");
+        } catch (ex) { toast(ex.message, "err"); }
+        return;
+      }
+      const cleanBtn = e.target.closest("[data-clean-vault]");
+      if (cleanBtn) {
+        toast("Scanning for orphaned .part & superseded files…");
+        try {
+          const r = await apiPost("/api/drives/clean", { path: cleanBtn.dataset.cleanVault });
+          toast(
+            r.removed_count > 0
+              ? `Cleaned ${r.removed_count} orphaned file(s) — ${r.reclaimed_human} reclaimed!`
+              : "Drive is already clean — no orphaned files found.",
+            "ok"
+          );
+          refreshDrivesView();
+        } catch (ex) { toast(ex.message, "err"); }
+        return;
+      }
+      const stgBtn = e.target.closest("[data-stage-vault]");
+      if (stgBtn) {
+        try {
+          await apiPost("/api/drives/stage", { dest: stgBtn.dataset.stageVault });
+          toast("Refreshed Windows, macOS & Linux launchers, vault.db, custom AI skills & browser fallback!", "ok");
+        } catch (ex) { toast(ex.message, "err"); }
+        return;
+      }
+      const txFilterBtn = e.target.closest("[data-tx-filter]");
+      if (txFilterBtn) {
+        S.txFilter = txFilterBtn.dataset.txFilter;
+        if (S.activeJob) renderTxItemsTable(S.activeJob);
+        return;
+      }
+      const selJobEl = e.target.closest("[data-select-job]");
+      if (selJobEl) {
+        try {
+          const j = await apiGet(`/api/transfers/${selJobEl.dataset.selectJob}`);
+          S.activeJobId = j.id;
+          S.activeJob = j;
+          renderLiveTransferMonitor(j, true);
+          document.querySelectorAll("[data-select-job]").forEach((el) => el.classList.toggle("active", el.dataset.selectJob === j.id));
+          ensureTransferPolling(j.status === "running");
+        } catch (ex) { toast(ex.message, "err"); }
+        return;
+      }
+      const pinBtn = e.target.closest("[data-toggle-pin]");
+      if (pinBtn) {
+        e.stopPropagation();
+        const sid = pinBtn.dataset.togglePin;
+        if (S.aiPinnedSkills.has(sid)) S.aiPinnedSkills.delete(sid);
+        else S.aiPinnedSkills.add(sid);
+        renderPinnedSkills();
+        renderSkillsList();
+        return;
+      }
+      const unpinEl = e.target.closest("[data-unpin-skill]");
+      if (unpinEl) {
+        S.aiPinnedSkills.delete(unpinEl.dataset.unpinSkill);
+        renderPinnedSkills();
+        renderSkillsList();
+        return;
+      }
+      const inspEl = e.target.closest("[data-inspect-skill]");
+      if (inspEl) {
+        inspectSkillDetail(inspEl.dataset.inspectSkill);
+        return;
+      }
+      const sampleEl = e.target.closest("[data-ai-prompt]");
+      if (sampleEl) {
+        sendChat(sampleEl.dataset.aiPrompt);
+        return;
+      }
+    });
+
+    // Checkboxes
+    document.addEventListener("change", (e) => {
+      if (e.target.classList.contains("entry-chk")) {
+        const id = e.target.dataset.id;
+        if (e.target.checked) S.selectedIds.add(id);
+        else S.selectedIds.delete(id);
+        const card = e.target.closest(".entry-card");
+        if (card) card.classList.toggle("selected", e.target.checked);
+        updateSelectionUI();
+      } else if (e.target.classList.contains("wiz-item-chk")) {
+        const id = e.target.dataset.id;
+        if (e.target.checked) S.wizIds.add(id);
+        else S.wizIds.delete(id);
+        S.wizKit = null;
+        recalcWizardFit();
+      }
+    });
+
+    // Search inputs
+    $("qInput").addEventListener("input", () => {
+      clearTimeout(S.searchTimer);
+      S.searchTimer = setTimeout(runSearch, 140);
+    });
+    $("qClear").onclick = () => { $("qInput").value = ""; runSearch(); };
+    ["fCategory", "fTier", "fFormat", "fLicense", "fCadence", "fMaxGb", "fSort", "fDownloadable", "fLocalOnly", "searchModeSelect"].forEach((id) => {
+      $(id).addEventListener("change", runSearch);
+    });
+    $("btnResetFilters").onclick = () => {
+      $("qInput").value = "";
+      ["fCategory", "fTier", "fFormat", "fLicense", "fCadence", "fMaxGb"].forEach((id) => { $(id).value = ""; });
+      $("fSort").value = "relevance";
+      $("fDownloadable").checked = false;
+      $("fLocalOnly").checked = false;
+      runSearch();
+    };
+
+    $("btnSelectVisible").onclick = () => {
+      S.filteredItems.forEach((i) => S.selectedIds.add(i.id));
+      renderResultsGrid(S.filteredItems);
+      updateSelectionUI();
+    };
+    $("btnClearSelection").onclick = () => {
+      S.selectedIds.clear();
+      renderResultsGrid(S.filteredItems);
+      updateSelectionUI();
+    };
+    $("btnSendToWizard").onclick = () => {
+      S.wizIds = new Set(S.selectedIds);
+      S.wizKit = null;
+      switchTab("wizard");
+      setWizardStep(2);
+    };
+
+    // Overlays
+    $("backdrop").onclick = closeOverlays;
+    $("btnCloseDrawer").onclick = closeOverlays;
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeOverlays(); });
+
+    // Links modal
+    $("btnPullLinks").onclick = openLinksModal;
+    $("linksTypeFilter").onchange = renderLinksModalText;
+    $("btnCopyAllLinks").onclick = () => copyText($("linksTextarea").value, "Copied extracted URLs!");
+    $("btnDownloadLinksTxt").onclick = () => downloadBlob(new Blob([$("linksTextarea").value], { type: "text/plain" }), "okv-links.txt");
+    $("btnDownloadAria2").onclick = () => triggerExport("aria2", S.linksItems);
+
+    // Upgrade modal & banner
+    $("btnShowUpgradeModal").onclick = () => openModal("upgradeModal");
+    $("btnGetApp").onclick = () => openModal("upgradeModal");
+    $("btnDrivesGetApp").onclick = () => openModal("upgradeModal");
+    $("lnkWizardGetApp").onclick = (e) => { e.preventDefault(); openModal("upgradeModal"); };
+    $("btnDismissUpgrade").onclick = () => {
+      $("upgradeBanner").style.display = "none";
+      sessionStorage.setItem("okv_dismiss_upgrade", "1");
+    };
+
+    // Alert strip
+    $("btnAlertClose").onclick = () => $("alertStrip").classList.remove("show");
+    $("btnAlertAction").onclick = () => {
+      const target = $("btnAlertAction").dataset.alertTarget || "drives";
+      const blankPath = $("btnAlertAction").dataset.blankDrivePath || "";
+      $("alertStrip").classList.remove("show");
+      switchTab(target);
+      if (target === "wizard" && blankPath) {
+        setTimeout(() => {
+          if ($("wizDestInput")) $("wizDestInput").value = blankPath;
+        }, 120);
+      }
+    };
+
+    // Cadence table filters & live sync
+    $("cadFilterInput").oninput = renderCadenceTable;
+    $("cadSourceFilter").onchange = renderCadenceTable;
+    $("btnLiveSyncCatalog").onclick = async () => {
+      const btn = $("btnLiveSyncCatalog");
+      btn.disabled = true;
+      btn.textContent = "Checking all publishers…";
+      try {
+        const r = await apiPost("/api/sync-catalog", { workers: 10 });
+        toast(`Live check complete! ${r.changes.length} repo(s) updated to latest version.`, "ok");
+        location.reload();
+      } catch (ex) {
+        toast(`Live sync failed: ${ex.message}`, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Check & Sync Catalog Live";
+      }
+    };
+
+    // Header browser picker & quick DB install
+    $("btnOpenBrowser").onclick = async () => {
+      const b = $("browserSelect").value;
+      try {
+        await apiPost("/api/open-browser", { browser: b, url: window.location.href });
+        toast(`Opened in ${b}`, "ok");
+      } catch (ex) { toast(ex.message, "err"); }
+    };
+    const buildDbAction = async () => {
+      toast("Building SQLite FTS5 vault.db…");
+      try {
+        const r = await apiPost("/api/db/build", {});
+        S.boot.db_installed = true;
+        updateDbModePill();
+        toast(`vault.db ready (${r.stats.entries} entries, ${r.stats.links} links, ${humanBytes(r.stats.db_size_bytes)})`, "ok");
+        if (S.activeTab === "drives") refreshDrivesView();
+        runSearch();
+      } catch (ex) { toast(ex.message, "err"); }
+    };
+    $("btnDbQuick").onclick = buildDbAction;
+    $("btnDbBuild").onclick = buildDbAction;
+    $("btnDbRemove").onclick = async () => {
+      await apiPost("/api/db/remove", {});
+      S.boot.db_installed = false;
+      updateDbModePill();
+      toast("Removed vault.db. Switched to Direct catalog search.", "warn");
+      refreshDrivesView();
+      runSearch();
+    };
+
+    // Wizard navigation
+    document.querySelectorAll(".step-pill").forEach((p) => {
+      p.onclick = () => {
+        const target = Number(p.dataset.step);
+        if (target < 4 || S.wizJobId) setWizardStep(target);
+      };
+    });
+    $("btnRefreshDrives").onclick = loadWizardDrives;
+    $("btnSkipWizard").onclick = async () => {
+      if (S.appMode) { try { await apiPost("/api/config", { first_run_complete: true }); } catch (_) {} }
+      $("tabBadgeWizard").style.display = "none";
+      switchTab("search");
+    };
+    $("btnWizNext1").onclick = () => setWizardStep(2);
+    $("btnWizBack2").onclick = () => setWizardStep(1);
+    $("btnWizNext2").onclick = () => setWizardStep(3);
+    $("btnWizBack3").onclick = () => setWizardStep(2);
+    $("wizIncludeRuntimes").onchange = () => { renderWizardItems(); recalcWizardFit(); };
+    if ($("wizIncludeMacRuntimes")) $("wizIncludeMacRuntimes").onchange = () => { renderWizardItems(); recalcWizardFit(); };
+    $("wizItemFilter").oninput = renderWizardItems;
+    $("wizCatFilter").onchange = renderWizardItems;
+    $("wizItemSort").onchange = renderWizardItems;
+    $("btnWizClearItems").onclick = () => { S.wizIds.clear(); S.wizKit = null; renderWizardItems(); recalcWizardFit(); };
+    $("btnWizAutoTrim").onclick = autoTrimWizardToFit;
+    $("btnWizStart").onclick = () => startWizardTransfer({});
+    $("btnWizDryRun").onclick = () => startWizardTransfer({ dryRun: true });
+    $("btnWizStageOnly").onclick = () => startWizardTransfer({ stageOnly: true });
+    $("btnWizCancel").onclick = async () => {
+      if (S.wizJobId) {
+        await apiPost(`/api/transfers/${S.wizJobId}/cancel`, {});
+        toast("Cancelling transfer…", "warn");
+      }
+    };
+    $("btnWizDoneBrowse").onclick = () => { switchTab("search"); runSearch(); };
+
+    // Sticky mini transfer bar & live transfer monitor controls
+    if ($("btnMiniBarView")) {
+      $("btnMiniBarView").onclick = () => {
+        switchTab("drives");
+        const p = $("liveTransferPanel");
+        if (p) p.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    }
+    if ($("txItemSearch")) {
+      $("txItemSearch").oninput = () => {
+        S.txSearch = $("txItemSearch").value;
+        if (S.activeJob) renderTxItemsTable(S.activeJob);
+      };
+    }
+    if ($("btnTxRefresh")) {
+      $("btnTxRefresh").onclick = () => attachLatestTransfer();
+    }
+    if ($("btnTxCancel")) {
+      $("btnTxCancel").onclick = async () => {
+        if (!S.activeJobId) return;
+        await apiPost(`/api/transfers/${S.activeJobId}/cancel`, {});
+        toast("Pausing/cancelling transfer… Partial .part files will resume automatically.", "warn");
+      };
+    }
+    if ($("btnTxResume")) {
+      $("btnTxResume").onclick = async () => {
+        if (!S.activeJobId) return;
+        try {
+          const r = await apiPost(`/api/transfers/${S.activeJobId}/resume`, { failed_only: false });
+          S.activeJobId = r.job.id;
+          S.activeJob = r.job;
+          renderLiveTransferMonitor(r.job, true);
+          ensureTransferPolling(true);
+          refreshDrivesView();
+          toast(`Resumed transfer as job ${r.job.id}`, "ok");
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnTxRetryFailed")) {
+      $("btnTxRetryFailed").onclick = async () => {
+        if (!S.activeJobId) return;
+        try {
+          const r = await apiPost(`/api/transfers/${S.activeJobId}/resume`, { failed_only: true });
+          S.activeJobId = r.job.id;
+          S.activeJob = r.job;
+          renderLiveTransferMonitor(r.job, true);
+          ensureTransferPolling(true);
+          refreshDrivesView();
+          toast(`Retrying failed item(s) in job ${r.job.id}`, "ok");
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+
+    // Drives & services
+    $("btnRescanVaults").onclick = refreshDrivesView;
+    $("btnSyncRemote").onclick = async () => {
+      toast("Pulling latest catalog & status from GitHub…");
+      try {
+        const r = await apiPost("/api/drives/sync-remote", {});
+        toast(`Updated: ${r.result.updated.join(", ") || "none"}`, "ok");
+        refreshDrivesView();
+      } catch (ex) { toast(ex.message, "err"); }
+    };
+    $("chkAutoPlugin").onchange = async (e) => {
+      await apiPost("/api/config", { auto_update_on_plugin: e.target.checked });
+      toast(`Auto-update on drive plug-in: ${e.target.checked ? "ON" : "OFF"}`, "ok");
+    };
+    $("btnKiwixStart").onclick = async () => {
+      try { await apiPost("/api/kiwix/start", {}); toast("kiwix-serve started!", "ok"); refreshDrivesView(); }
+      catch (ex) { toast(ex.message, "err"); }
+    };
+    $("btnKiwixStop").onclick = async () => {
+      await apiPost("/api/kiwix/stop", {});
+      toast("kiwix-serve stopped", "warn");
+      refreshDrivesView();
+    };
+    $("btnShowAutostart").onclick = async () => {
+      const info = await apiGet("/api/drives/autostart");
+      const pre = $("autostartPreview");
+      pre.style.display = "block";
+      pre.textContent = `# Target: ${info.target_path}\n# ${info.instructions}\n\n${info.content}`;
+    };
+    $("btnInstallAutostart").onclick = async () => {
+      try {
+        const r = await apiPost("/api/drives/autostart/install", {});
+        toast(`Installed watcher at ${r.installed_path}`, "ok");
+        const pre = $("autostartPreview");
+        pre.style.display = "block";
+        pre.textContent = `Installed: ${r.installed_path}\n${r.instructions}`;
+      } catch (ex) { toast(ex.message, "err"); }
+    };
+
+    // AI controls & custom skills
+    $("aiProfileSelect").onchange = () => {
+      S.aiActiveProfile = $("aiProfileSelect").value;
+      S.aiPinnedSkills.clear();
+      renderAiProfileCard();
+      renderPinnedSkills();
+    };
+    $("aiModelSelect").onchange = () => {
+      const opt = $("aiModelSelect").selectedOptions[0];
+      if (opt && opt.dataset.profile && S.aiProfiles.some((p) => p.id === opt.dataset.profile)) {
+        S.aiActiveProfile = opt.dataset.profile;
+        $("aiProfileSelect").value = S.aiActiveProfile;
+        renderAiProfileCard();
+      }
+    };
+    $("btnOpenSkillsBrowser").onclick = openSkillsBrowser;
+    $("skillsSearchInput").oninput = renderSkillsList;
+    $("skillsKindFilter").onchange = renderSkillsList;
+    $("btnClearPinnedSkills").onclick = () => { S.aiPinnedSkills.clear(); renderPinnedSkills(); renderSkillsList(); };
+    const buildSkillsAction = async () => {
+      toast(`Building SKILL.md pack for ${S.aiActiveProfile}…`);
+      try {
+        const r = await apiPost("/api/ai/skills/build", { model: S.aiActiveProfile });
+        const pk = r.packs[0];
+        toast(`Built ${pk.counts.total} custom skills (${pk.files_written} files) -> ${pk.out_dir}`, "ok");
+        refreshAiStatus();
+      } catch (ex) { toast(ex.message, "err"); }
+    };
+    $("btnBuildSkillsPack").onclick = buildSkillsAction;
+    $("btnModalBuildSkills").onclick = buildSkillsAction;
+    $("btnAiRefresh").onclick = refreshAiStatus;
+    $("btnAiStart").onclick = async () => {
+      toast("Starting local llama-server…");
+      try {
+        await apiPost("/api/ai/start", { model_path: $("aiModelSelect").value || null });
+        toast("Local Offline AI server running!", "ok");
+        refreshAiStatus();
+      } catch (ex) { toast(ex.message, "err"); }
+    };
+    $("btnAiStop").onclick = async () => {
+      await apiPost("/api/ai/stop", {});
+      toast("Offline AI server stopped", "warn");
+      refreshAiStatus();
+    };
+    $("btnChatSend").onclick = () => sendChat();
+    $("chatInput").addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        sendChat();
+      }
+    });
+
+    // Visual Search, Hermes Agent, Image Gen & PirateFace controls
+    if ($("btnVisualRefresh")) $("btnVisualRefresh").onclick = refreshVisualHub;
+    if ($("btnImgSearch")) $("btnImgSearch").onclick = runOfflineImageSearch;
+    if ($("imgSearchInput")) {
+      $("imgSearchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); runOfflineImageSearch(); }
+      });
+    }
+    if ($("btnImgIndex")) {
+      $("btnImgIndex").onclick = async () => {
+        if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+        toast("Indexing local vault images into SQLite FTS5…");
+        try {
+          const r = await apiPost("/api/images/index", { include_kiwix: false });
+          toast(`Indexed ${r.total_images} image(s) (${r.indexed_local} local)`, "ok");
+          refreshVisualHub();
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnHermesSetup")) {
+      $("btnHermesSetup").onclick = async () => {
+        if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+        try {
+          const r = await apiPost("/api/hermes/setup", {});
+          toast(`Hermes Agent configured (${(r.skills || []).length} skills ready)`, "ok");
+          refreshVisualHub();
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnHermesSelectModel")) {
+      $("btnHermesSelectModel").onclick = async () => {
+        if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+        const prompt = ($("hermesPromptInput").value || "").trim() || "detailed technical illustration";
+        const fast = $("chkImgFast") && $("chkImgFast").checked ? "1" : "0";
+        try {
+          const r = await apiGet(`/api/images/select?prompt=${encodeURIComponent(prompt)}&fast=${fast}`);
+          const sel = r.selected;
+          $("hermesOutputBox").innerHTML = `
+            <div><strong>Selected Best Model:</strong> ${esc(sel.name)} <span class="chip ${sel.ready ? "ok" : "warn"}">${sel.ready ? "Ready Offline" : "Missing: " + esc((sel.missing_components || []).join(", "))}</span></div>
+            <div style="margin-top:4px;color:var(--text-dim);"><strong>Score:</strong> ${sel.score} · <strong>Reasons:</strong> ${esc((sel.reasons || []).join("; "))}</div>
+            <div style="margin-top:4px;color:var(--text-dim);"><strong>Host:</strong> ${esc(r.hardware.ram_gb)} GB RAM, ${esc(r.hardware.cpu_threads)} threads, backend <code>${esc(r.hardware.recommended_backend)}</code></div>
+            <pre class="log-box" style="margin-top:6px;max-height:95px;font-size:11px;">${esc((r.command_preview || []).join(" "))}</pre>`;
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnHermesGenImage")) {
+      $("btnHermesGenImage").onclick = async () => {
+        if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+        const prompt = ($("hermesPromptInput").value || "").trim();
+        if (!prompt) { toast("Enter an image prompt first.", "warn"); return; }
+        $("hermesOutputBox").innerHTML = `<em>Generating image offline with stable-diffusion.cpp…</em>`;
+        try {
+          const r = await apiPost("/api/images/generate", { prompt, prefer_speed: !!($("chkImgFast") && $("chkImgFast").checked) });
+          $("hermesOutputBox").innerHTML = `
+            <div><strong>Generated with ${esc(r.model_name)}</strong> (${r.width}×${r.height}, ${esc(r.size_human)})</div>
+            <div style="margin-top:8px;"><img src="${esc(r.url)}" alt="${esc(prompt)}" style="max-width:100%;border-radius:6px;border:1px solid var(--border);"></div>`;
+          toast("Offline image generated & indexed!", "ok");
+        } catch (ex) {
+          $("hermesOutputBox").innerHTML = `<span style="color:var(--danger);">${esc(ex.message)}</span>`;
+        }
+      };
+    }
+    if ($("btnHermesRun")) {
+      $("btnHermesRun").onclick = async () => {
+        if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+        const prompt = ($("hermesPromptInput").value || "").trim();
+        if (!prompt) { toast("Enter a prompt for Hermes Agent.", "warn"); return; }
+        $("hermesOutputBox").innerHTML = `<em>Hermes Agent routing offline image search, image-gen selector &amp; local tools…</em>`;
+        try {
+          const r = await apiPost("/api/hermes/run", { prompt, execute_generation: false });
+          const acts = (r.actions || []).map((a) => `<span class="chip">${esc(a.tool)}</span>`).join(" ");
+          $("hermesOutputBox").innerHTML = `
+            <div style="margin-bottom:6px;">${acts}</div>
+            <div style="white-space:pre-wrap;line-height:1.5;">${esc(r.answer || "")}</div>`;
+          if (r.image_results && r.image_results.images && r.image_results.images.length) {
+            renderImageSearchGrid(r.image_results);
+          }
+        } catch (ex) {
+          $("hermesOutputBox").innerHTML = `<span style="color:var(--danger);">${esc(ex.message)}</span>`;
+        }
+      };
+    }
+    if ($("btnProvisionAgents")) {
+      $("btnProvisionAgents").onclick = async () => {
+        if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+        try {
+          const r = await apiPost("/api/agents/provision", {});
+          toast(`Provisioned ${r.souls_count} SOUL.md personas, ${r.skills_count} modular SKILL.md packs & MCP server!`, "ok");
+          refreshVisualHub();
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("agentSkillTarget")) {
+      $("agentSkillTarget").onchange = () => loadAgentSkills($("agentSkillTarget").value);
+    }
+    if ($("btnPreviewSoul")) {
+      $("btnPreviewSoul").onclick = async () => {
+        if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+        const tid = ($("subagentTemplateSelect") && $("subagentTemplateSelect").value) || "coordinator";
+        try {
+          const r = await apiGet(`/api/agents/soul/${encodeURIComponent(tid)}`);
+          $("agentDetailOutput").innerHTML = `
+            <div style="margin-bottom:5px;"><strong>SOUL.md — ${esc(r.name || tid)}</strong> <span class="chip">${esc(r.role || "")}</span></div>
+            <pre class="log-box" style="max-height:130px;font-size:11px;white-space:pre-wrap;">${esc(r.soul_md || "")}</pre>`;
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnSpawnSubagent")) {
+      $("btnSpawnSubagent").onclick = async () => {
+        if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+        const template = ($("subagentTemplateSelect") && $("subagentTemplateSelect").value) || "home-automation";
+        const name = ($("subagentNameInput") && $("subagentNameInput").value || "").trim() || null;
+        const task = ($("subagentTaskInput") && $("subagentTaskInput").value || "").trim();
+        try {
+          const r = await apiPost("/api/agents/spawn", { template, name, task });
+          const ag = r.agent || r;
+          toast(`Spun up specialized sub-agent: ${ag.name} (${ag.agent_id})`, "ok");
+          if ($("subagentNameInput")) $("subagentNameInput").value = "";
+          $("agentDetailOutput").innerHTML = `
+            <div><strong>Spawned:</strong> <code>${esc(ag.agent_id)}</code> (${esc(ag.name)})</div>
+            <div style="margin-top:4px;color:var(--text-dim);"><strong>Scoped Skills:</strong> ${esc((ag.enabled_skills || []).join(", "))}</div>
+            <div style="margin-top:4px;color:var(--text-dim);"><strong>Tool Allowlist:</strong> ${esc((ag.allowed_tools || []).join(", "))}</div>`;
+          await refreshAgentOrchestrator(ag.agent_id);
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnCopyMcpConfig")) {
+      $("btnCopyMcpConfig").onclick = async () => {
+        if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+        try {
+          const st = await apiGet("/api/agents/status");
+          const cfgText = JSON.stringify(st.mcp_config || {}, null, 2);
+          $("agentDetailOutput").innerHTML = `
+            <div style="margin-bottom:4px;"><strong>Portable MCP stdio Config</strong> (<code>${esc(st.mcp_config_path || "ai/agents/mcp/mcp-config.json")}</code>)</div>
+            <pre class="log-box" style="max-height:130px;font-size:10.8px;">${esc(cfgText)}</pre>`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(cfgText);
+            toast("Copied MCP server config JSON to clipboard!", "ok");
+          } else {
+            toast("Displayed MCP server config JSON below.", "ok");
+          }
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnPfRefresh")) $("btnPfRefresh").onclick = () => loadPirateFace(true);
+    if ($("btnFmSearch")) $("btnFmSearch").onclick = runFieldManualSearch;
+    if ($("fmSearchInput")) {
+      $("fmSearchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); runFieldManualSearch(); }
+      });
+    }
+  }
+
+  async function refreshVisualHub() {
+    if (!S.appMode) {
+      if ($("visualStatusBar")) {
+        $("visualStatusBar").innerHTML = `<div class="notice-box warn" style="grid-column:1/-1;">Browser Fallback Mode: Run the local OKV app to toggle modular <code>SKILL.md</code> packs, spin up specialized <code>SOUL.md</code> sub-agents, use the MCP stdio server, run Offline Image Search &amp; Hermes Agent, and sync PirateFace live.</div>`;
+      }
+      return;
+    }
+    try {
+      const [hSt, imgSt, agSt] = await Promise.all([
+        apiGet("/api/hermes/status"),
+        apiGet("/api/images/models"),
+        apiGet("/api/agents/status").catch(() => null),
+      ]);
+      if ($("visualStatusBar")) {
+        const soulsCnt = agSt ? (agSt.templates || []).length : 0;
+        const skOn = agSt && agSt.skills ? agSt.skills.enabled_count : 0;
+        const skTot = agSt && agSt.skills ? agSt.skills.total : 0;
+        const actSubs = agSt && agSt.subagents ? (agSt.subagents.active_subagents || 0) : 0;
+        const agCard = agSt
+          ? `<div class="kpi"><div class="label">Agent Souls &amp; MCP</div><div class="val">${soulsCnt} Souls · ${skOn}/${skTot} ON</div><div class="sub">${actSubs} active sub-agent(s) · MCP stdio ${agSt.provisioned ? "ready" : "pending"}</div></div>`
+          : "";
+        $("visualStatusBar").innerHTML = `
+          ${agCard}
+          <div class="kpi"><div class="label">Hermes Agent</div><div class="val">${hSt.configured ? "Ready" : "Setup Needed"}</div><div class="sub">${(hSt.skills || []).length} SKILL.md packs · ${hSt.bundled ? "Source bundled" : "Built-in"}</div></div>
+          <div class="kpi"><div class="label">Image-Gen Models</div><div class="val">${imgSt.ready_count} / ${(imgSt.models || []).length}</div><div class="sub">sd-cli: ${imgSt.sd_cli.installed ? esc(imgSt.sd_cli.primary.backend) : "installing"} · ${esc(imgSt.hardware.ram_gb)} GB RAM</div></div>
+          <div class="kpi"><div class="label">Offline Image Search</div><div class="val">${imgSt.siglip2.weights_present ? "SigLIP2 + FTS5" : "FTS5 + Kiwix"}</div><div class="sub">Mode: ${esc(imgSt.siglip2.active_mode)}</div></div>`;
+      }
+      await refreshAgentOrchestrator();
+      loadPirateFace(false);
+    } catch (ex) {
+      toast(`Failed to load Agents & Visual hub: ${ex.message}`, "err");
+    }
+  }
+
+  async function refreshAgentOrchestrator(selectAgentId = null) {
+    if (!S.appMode) return;
+    try {
+      const [agSt, subRes] = await Promise.all([
+        apiGet("/api/agents/status"),
+        apiGet("/api/agents/subagents"),
+      ]);
+      const templates = agSt.templates || [];
+      if ($("subagentTemplateSelect") && templates.length) {
+        const prev = $("subagentTemplateSelect").value;
+        $("subagentTemplateSelect").innerHTML = templates
+          .map((t) => `<option value="${esc(t.id)}">${esc(t.name)} (${(t.default_skills || []).length} skills)</option>`)
+          .join("");
+        if (prev && templates.some((t) => t.id === prev)) $("subagentTemplateSelect").value = prev;
+        else if (templates.some((t) => t.id === "home-automation")) $("subagentTemplateSelect").value = "home-automation";
+      }
+      const subs = (subRes.agents || []).filter((a) => a.agent_id !== "coordinator");
+      if ($("agentSkillTarget")) {
+        const cur = selectAgentId || $("agentSkillTarget").value || "coordinator";
+        const opts = [`<option value="coordinator">coordinator (Master)</option>`];
+        subs.filter((s) => s.status === "active").forEach((s) => {
+          opts.push(`<option value="${esc(s.agent_id)}">${esc(s.name)} [${esc(s.template)}]</option>`);
+        });
+        $("agentSkillTarget").innerHTML = opts.join("");
+        if ([...$("agentSkillTarget").options].some((o) => o.value === cur)) {
+          $("agentSkillTarget").value = cur;
+        }
+      }
+      if ($("subagentsList")) {
+        const activeSubs = subs.filter((s) => s.status === "active");
+        $("subagentsList").innerHTML = activeSubs.length
+          ? activeSubs.map((s) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 6px;border-bottom:1px solid var(--border);background:var(--bg-elev);border-radius:6px;margin-bottom:4px;">
+                <div style="min-width:0;flex:1;">
+                  <div><strong>${esc(s.name)}</strong> <span class="chip ok">${esc(s.template)}</span></div>
+                  <div style="font-size:10.6px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.agent_id)} · ${(s.enabled_skills || []).length} skills · ${(s.allowed_tools || []).length} tools</div>
+                </div>
+                <div style="display:flex;gap:4px;flex-shrink:0;">
+                  <button class="btn btn-sm" data-run-sub="${esc(s.agent_id)}" title="Run task with this specialized sub-agent">Run</button>
+                  <button class="btn btn-sm" data-stop-sub="${esc(s.agent_id)}" title="Stop sub-agent">Stop</button>
+                </div>
+              </div>`).join("")
+          : `<div style="color:var(--text-muted);padding:4px 0;">No specialized sub-agents active yet. Pick a <code>SOUL.md</code> role above and click <strong>+ Spin Up Sub-Agent</strong>.</div>`;
+
+        $("subagentsList").querySelectorAll("[data-run-sub]").forEach((btn) => {
+          btn.onclick = async () => {
+            const aid = btn.getAttribute("data-run-sub");
+            const task = ($("subagentTaskInput") && $("subagentTaskInput").value || "").trim()
+              || window.prompt(`Enter task for sub-agent ${aid}:`, "Summarize your available offline vault resources and tools.");
+            if (!task) return;
+            $("agentDetailOutput").innerHTML = `<em>Running specialized sub-agent <code>${esc(aid)}</code>…</em>`;
+            try {
+              const res = await apiPost("/api/agents/run", { agent_id: aid, prompt: task });
+              $("agentDetailOutput").innerHTML = `
+                <div style="margin-bottom:5px;"><strong>${esc(res.name || aid)}</strong> <span class="chip">${esc(res.backend || "ok")}</span></div>
+                <div style="white-space:pre-wrap;line-height:1.45;">${esc(res.answer || "")}</div>`;
+            } catch (ex) {
+              $("agentDetailOutput").innerHTML = `<span style="color:var(--danger);">${esc(ex.message)}</span>`;
+            }
+          };
+        });
+        $("subagentsList").querySelectorAll("[data-stop-sub]").forEach((btn) => {
+          btn.onclick = async () => {
+            const aid = btn.getAttribute("data-stop-sub");
+            try {
+              await apiPost("/api/agents/stop", { agent_id: aid });
+              toast(`Stopped sub-agent ${aid}`, "warn");
+              refreshAgentOrchestrator("coordinator");
+            } catch (ex) { toast(ex.message, "err"); }
+          };
+        });
+      }
+      await loadAgentSkills(($("agentSkillTarget") && $("agentSkillTarget").value) || "coordinator");
+    } catch (ex) {
+      if ($("agentSkillsMatrix")) $("agentSkillsMatrix").innerHTML = `<span style="color:var(--danger);">${esc(ex.message)}</span>`;
+    }
+  }
+
+  async function loadAgentSkills(agentId = "coordinator") {
+    if (!S.appMode || !$("agentSkillsMatrix")) return;
+    try {
+      const res = await apiGet(`/api/agents/skills?agent_id=${encodeURIComponent(agentId)}`);
+      const skills = res.skills || [];
+      const enabledCnt = skills.filter((s) => s.enabled).length;
+      if ($("agentSkillsSummary")) {
+        $("agentSkillsSummary").textContent = `${enabledCnt} / ${skills.length} modular SKILL.md packs enabled for ${agentId}`;
+      }
+      const byDomain = {};
+      skills.forEach((s) => { (byDomain[s.domain] = byDomain[s.domain] || []).push(s); });
+      const html = Object.entries(byDomain).map(([dom, arr]) => `
+        <div style="margin-bottom:8px;">
+          <div style="font-size:10.8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px;">${esc(dom)}</div>
+          ${arr.map((sk) => `
+            <label style="display:flex;align-items:flex-start;gap:8px;padding:5px 7px;border:1px solid var(--border);border-radius:6px;margin-bottom:4px;cursor:pointer;background:${sk.enabled ? "var(--bg-elev)" : "transparent"};">
+              <input type="checkbox" data-skill-toggle="${esc(sk.id)}" ${sk.enabled ? "checked" : ""} style="margin-top:3px;">
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:600;font-size:12px;">${esc(sk.name)} <code style="font-size:10.2px;color:var(--text-muted);">${esc(sk.id)}</code></div>
+                <div style="font-size:10.8px;color:var(--text-dim);">Tools: ${esc((sk.recommended_tools || []).join(", "))}${(sk.software_ids || []).length ? ` · ${sk.software_ids.length} linked pkg(s)` : ""}</div>
+              </div>
+              <span class="chip ${sk.enabled ? "ok" : ""}" style="font-size:10px;">${sk.enabled ? "ON" : "OFF"}</span>
+            </label>`).join("")}
+        </div>`).join("");
+      $("agentSkillsMatrix").innerHTML = html;
+      $("agentSkillsMatrix").querySelectorAll("[data-skill-toggle]").forEach((cb) => {
+        cb.onchange = async () => {
+          const sid = cb.getAttribute("data-skill-toggle");
+          const on = cb.checked;
+          try {
+            await apiPost("/api/agents/skills/toggle", { skill_id: sid, enabled: on, agent_id: agentId });
+            toast(`Skill ${sid} -> ${on ? "ON" : "OFF"} (${agentId})`, on ? "ok" : "warn");
+            loadAgentSkills(agentId);
+          } catch (ex) {
+            cb.checked = !on;
+            toast(ex.message, "err");
+          }
+        };
+      });
+    } catch (ex) {
+      $("agentSkillsMatrix").innerHTML = `<span style="color:var(--danger);">${esc(ex.message)}</span>`;
+    }
+  }
+
+  async function loadPirateFace(refresh) {
+    if (!S.appMode) return;
+    try {
+      const pf = await apiGet(`/api/pirateface${refresh ? "?refresh=1" : ""}`);
+      if ($("pfMetaLine")) {
+        const tot = pf.totals && pf.totals.listed ? ` · ${Number(pf.totals.listed).toLocaleString()} listed models` : "";
+        $("pfMetaLine").textContent = `Source: ${pf.source || "live"} · Updated ${(pf.fetched_at || "").slice(0, 16).replace("T", " ")}${tot}`;
+      }
+      const renderList = (arr) =>
+        (arr || []).length
+          ? arr.map((m) => `
+              <div style="padding:6px 0;border-bottom:1px solid var(--border);">
+                <div><strong>#${m.rank || "?"}</strong> <a href="${esc(m.pirateface_url || "#")}" target="_blank" rel="noopener">${esc(m.repo_id)}</a></div>
+                <div style="color:var(--text-dim);font-size:11px;">${m.seeders || 0} seeders · ${esc(m.size_human || "?")} · <span class="chip">${esc(m.ram_tier || "?")}</span></div>
+              </div>`).join("")
+          : `<div style="color:var(--text-muted);">No models loaded yet.</div>`;
+      if ($("pfStockList")) $("pfStockList").innerHTML = renderList(pf.stock);
+      if ($("pfUncensoredList")) $("pfUncensoredList").innerHTML = renderList(pf.uncensored);
+      if (refresh) toast("Refreshed PirateFace Top Stock & Uncensored models!", "ok");
+    } catch (ex) {
+      if ($("pfStockList")) $("pfStockList").innerHTML = `<span style="color:var(--danger);">${esc(ex.message)}</span>`;
+    }
+  }
+
+  function renderImageSearchGrid(res) {
+    if ($("imgSearchSummary")) {
+      $("imgSearchSummary").textContent = `${res.count} offline image(s) for "${res.query}" · Indexed total: ${(res.indexed_stats && res.indexed_stats.total_images) || 0} · Kiwix live: ${res.kiwix_live_used ? "yes" : "no"}`;
+    }
+    if (!$("imgSearchGrid")) return;
+    $("imgSearchGrid").innerHTML = (res.images || []).length
+      ? res.images.map((im) => {
+          const isHttp = /^https?:\/\//i.test(im.path_or_url || "");
+          const srcUrl = isHttp ? im.path_or_url : `/api/images/file/${encodeURIComponent(im.path_or_url || "")}`;
+          const linkUrl = im.article_url || srcUrl;
+          return `
+            <a href="${esc(linkUrl)}" target="_blank" rel="noopener" style="display:block;background:var(--bg-elev);border:1px solid var(--border);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;">
+              <div style="height:115px;background:#0b1020;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                <img src="${esc(srcUrl)}" alt="${esc(im.title || "")}" loading="lazy" style="max-width:100%;max-height:115px;object-fit:contain;">
+              </div>
+              <div style="padding:6px 8px;">
+                <div style="font-size:11.6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(im.title || "Image")}</div>
+                <div style="font-size:10.5px;color:var(--text-dim);">${esc(im.source_kind)} ${im.width ? `· ${im.width}×${im.height}` : ""}</div>
+              </div>
+            </a>`;
+        }).join("")
+      : `<div style="color:var(--text-muted);font-size:12px;">No matching offline images found. Try another term or start Kiwix server for live ZIM illustration search.</div>`;
+  }
+
+  async function runOfflineImageSearch() {
+    if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+    const q = ($("imgSearchInput").value || "").trim();
+    const src = $("imgSourceFilter") ? $("imgSourceFilter").value : "";
+    try {
+      const res = await apiGet(`/api/images/search?q=${encodeURIComponent(q)}&source=${encodeURIComponent(src)}&limit=16`);
+      renderImageSearchGrid(res);
+    } catch (ex) { toast(ex.message, "err"); }
+  }
+
+  async function runFieldManualSearch() {
+    if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+    const q = ($("fmSearchInput").value || "").trim();
+    try {
+      const res = await apiGet(`/api/field-manuals/search?q=${encodeURIComponent(q)}&limit=15`);
+      if ($("fmSearchSummary")) {
+        $("fmSearchSummary").textContent = `${res.matched || 0} match(es) across ${(res.total_indexed || 0).toLocaleString()} publications · ZIM: ${res.zim_present ? "ready" : "pending"} · MD ZIP: ${res.md_zip_present ? "ready" : "pending"}`;
+      }
+      if ($("fmSearchResults")) {
+        $("fmSearchResults").innerHTML = (res.results || []).length
+          ? res.results.map((r) => `
+              <div style="padding:6px 0;border-bottom:1px solid var(--border);">
+                <div><strong>${esc(r.designation || r.id)}</strong> <span class="chip">${esc(r.branch || "?")}</span> <span class="chip">${esc(r.edition_date || "")}</span></div>
+                <div>${esc(r.title)}</div>
+                <div style="font-size:10.8px;color:var(--text-muted);">${esc(r.family)} / ${esc(r.group)}</div>
+              </div>`).join("")
+          : `<div style="color:var(--text-muted);">${esc(res.hint || "No matching field manuals.")}</div>`;
+      }
+    } catch (ex) { toast(ex.message, "err"); }
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();

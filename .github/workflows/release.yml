@@ -1,0 +1,95 @@
+name: Release standalone Windows, macOS & Linux apps
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create/update (e.g. v2.0.0)"
+        type: string
+        default: "v2.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.label }} binaries
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: windows-x86_64
+            cli: okv-windows-x86_64.exe
+          - os: ubuntu-latest
+            label: linux-x86_64
+            cli: okv-linux-x86_64
+          - os: macos-latest
+            label: macos-arm64
+            cli: okv-macos-arm64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Build standalone CLI & Desktop App binaries
+        run: python scripts/build_binaries.py
+      - name: Smoke-test standalone binary
+        shell: bash
+        run: |
+          ./dist/${{ matrix.cli }} --version
+          ./dist/${{ matrix.cli }} validate
+          ./dist/${{ matrix.cli }} search "medicine" --direct --limit 3
+          ./dist/${{ matrix.cli }} drives
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaries-${{ matrix.label }}
+          path: dist/*
+
+  publish:
+    name: Assemble portable kit & publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Package cross-platform portable drive starter kit
+        run: |
+          mkdir -p dist release-assets
+          cp artifacts/binaries-windows-x86_64/okv*.exe dist/
+          cp artifacts/binaries-linux-x86_64/okv*linux* dist/
+          cp artifacts/binaries-macos-arm64/okv*macos* dist/
+          chmod +x dist/okv*linux* dist/okv*macos*
+          cp dist/okv* release-assets/
+
+          python3 scripts/okv.py stage --dest portable-kit --kit 2gb
+          (cd portable-kit && zip -r ../release-assets/okv-portable-starter-win-macos-linux.zip .)
+
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          ls -lh release-assets
+      - name: Create / update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            TAG="${{ inputs.tag }}"
+          fi
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Offline Knowledge Vault $TAG" --generate-notes
+          gh release upload "$TAG" release-assets/* --clobber

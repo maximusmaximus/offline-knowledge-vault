@@ -1,0 +1,1453 @@
+"""Unified cross-platform CLI for Offline Knowledge Vault (Windows & Linux).
+
+Preserves 100% compatibility with original `scripts/okv.py` subcommands and adds:
+  serve, wizard, db, search, links, export, drives, watch, stage, ai,
+  sync-catalog, build-site, autostart, validate.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.parse
+from pathlib import Path
+
+from . import (
+    DEFAULT_DB_NAME,
+    KIT_ALIASES,
+    KIT_CAPACITY_BYTES,
+    TIERS,
+    __version__,
+    entry_bytes,
+    find_root,
+    human_bytes,
+    kit_name,
+)
+from .ai_harness import AIHarness, recommend_model_for_bytes
+from .skills import list_model_profiles, route_skills
+from .catalog import (
+    check_entries,
+    fetch_remote_metadata,
+    is_entry_downloadable,
+    load_catalog,
+    load_catalog_doc,
+    load_state,
+    resolve_entry,
+    save_catalog_doc,
+    save_state,
+    select_entries,
+    sync_catalog_from_rows,
+    validate_catalog,
+    write_catalog_md,
+    write_kits_md,
+    write_status_md,
+)
+from .database import VaultDatabase, build_database, direct_search
+from .downloader import (
+    CROSS_PLATFORM_RUNTIME_IDS,
+    TransferManager,
+    cleanup_orphaned_files,
+    extract_runtime_archive,
+    fetch_external,
+    file_hash,
+    have_cmd,
+    prune_entry_stale_parts,
+    published_checksum,
+    stage_portable_bundle,
+    stream_download_resumable,
+)
+from .drives import (
+    DriveWatcher,
+    check_fit,
+    compute_vault_updates,
+    generate_autostart_files,
+    list_drives,
+    path_disk_info,
+    plan_drive_sync,
+    register_known_vault,
+    send_os_notification,
+)
+from .exporters import (
+    export_aria2,
+    export_csv,
+    export_json,
+    export_links_txt,
+    export_markdown,
+    export_pdf,
+    export_png,
+    export_svg,
+)
+from .metrics import compute_metrics, load_history, load_metrics, save_history, save_metrics, update_history
+from .agent_registry import (
+    list_agent_templates,
+    list_modular_skills,
+    list_subagents,
+    provision_agent_workspace,
+    run_specialized_agent,
+    spawn_specialized_agent,
+    stop_subagent,
+    toggle_modular_skill,
+)
+from .hermes import hermes_status, run_hermes_agent_task, search_field_manuals, setup_hermes_agent
+from .mcp_server import run_mcp_stdio
+from .image_search import (
+    discover_image_gen_stack,
+    generate_offline_image,
+    index_vault_images,
+    search_offline_images,
+    select_best_image_model,
+)
+from .pirateface import get_pirateface_models
+from .server import detect_browsers, serve_forever
+from .site_builder import build_static_site
+
+
+def kit_arg(v: str) -> int:
+    key = str(v).lower()
+    if key not in KIT_ALIASES:
+        raise argparse.ArgumentTypeError(f"unknown kit '{v}' (use 2gb, 64, 256, 1tb, 4tb, 8tb)")
+    return KIT_ALIASES[key]
+
+
+def _paths(a: argparse.Namespace) -> dict[str, Path]:
+    root = Path(getattr(a, "root", None) or find_root()).expanduser().resolve()
+    return {
+        "root": root,
+        "catalog": root / "catalog.yaml",
+        "status": root / "status" / "status.json",
+        "history": root / "status" / "history.json",
+        "metrics": root / "status" / "metrics.json",
+        "db": Path(a.db).expanduser() if getattr(a, "db", None) else (root / DEFAULT_DB_NAME),
+    }
+
+
+def _select_or_exit(entries, a):
+    try:
+        return select_entries(entries, getattr(a, "id", None), getattr(a, "tier", None), getattr(a, "category", None))
+    except ValueError as ex:
+        sys.exit(str(ex))
+
+
+def _query_items(a: argparse.Namespace, p: dict[str, Path]) -> dict:
+    db = VaultDatabase(p["db"])
+    use_direct = getattr(a, "direct", False) or not db.exists()
+    q = getattr(a, "query", "") or ""
+    tier = getattr(a, "tier", None)
+    ids = None
+    if getattr(a, "id", None):
+        ids = [x.strip() for chunk in a.id for x in chunk.split(",") if x.strip()]
+    if not use_direct:
+        return db.search(
+            q,
+            category=getattr(a, "category", None),
+            tier=tier,
+            format_norm=getattr(a, "format_filter", None),
+            license_family=getattr(a, "license", None),
+            cadence=getattr(a, "cadence", None),
+            tag=getattr(a, "tag", None),
+            max_gb=getattr(a, "max_gb", None),
+            downloadable_only=getattr(a, "downloadable", False),
+            sort=getattr(a, "sort", "relevance"),
+            limit=getattr(a, "limit", 500),
+            include_links=True,
+            include_relations=getattr(a, "relations", False),
+            ids=ids,
+        )
+    return direct_search(
+        p["catalog"],
+        q,
+        status_file=p["status"],
+        metrics_file=p["metrics"],
+        local_dir=Path(a.local) if getattr(a, "local", None) else None,
+        category=getattr(a, "category", None),
+        tier=tier,
+        format_norm=getattr(a, "format_filter", None),
+        license_family=getattr(a, "license", None),
+        cadence=getattr(a, "cadence", None),
+        tag=getattr(a, "tag", None),
+        max_gb=getattr(a, "max_gb", None),
+        downloadable_only=getattr(a, "downloadable", False),
+        sort=getattr(a, "sort", "relevance"),
+        limit=getattr(a, "limit", 500),
+        ids=ids,
+    )
+
+
+# ----------------------------------------------------------------- subcommands
+
+def cmd_list(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    es = _select_or_exit(load_catalog(p["catalog"]), a)
+    for e in es:
+        if e.get("size_bytes") and (e.get("size_gb") or 0) < 0.5:
+            size = f"{e['size_bytes']/1e6:.1f} MB"
+        elif e.get("size_gb") is not None:
+            size = f"{e['size_gb']:.2f} GB"
+        else:
+            size = "?"
+        print(f"{e['id']:<38} {e['category']:<10} {size:>11}  {str(e.get('snapshot_seen'))[:28]:<28} {e['name']}")
+    print(f"\n{len(es)} entries")
+
+
+def cmd_plan(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    es = _select_or_exit(load_catalog(p["catalog"]), a)
+    total, total_b, unknown, bycat, bycat_b = 0.0, 0.0, [], {}, {}
+    for e in es:
+        s_ = e.get("size_gb")
+        b = entry_bytes(e)
+        if s_ is None and b is None:
+            unknown.append(e["id"])
+            continue
+        if s_ is None and b is not None:
+            s_ = b / 1024**3
+        total += s_ or 0.0
+        total_b += b or 0.0
+        bycat[e["category"]] = bycat.get(e["category"], 0.0) + (s_ or 0.0)
+        bycat_b[e["category"]] = bycat_b.get(e["category"], 0.0) + (b or 0.0)
+    tier = a.tier
+    label = f"{kit_name(tier)} kit" if tier else "selection"
+    print(f"Disk plan for {label}: {len(es)} items")
+    if tier in KIT_CAPACITY_BYTES:
+        cap = KIT_CAPACITY_BYTES[tier]
+        for c, sb in sorted(bycat_b.items(), key=lambda x: -x[1]):
+            print(f"  {c:<12} {sb / 1e9:9.3f} GB  ({sb / 1e6:7.1f} MB)")
+        print(f"  {'TOTAL':<12} {total_b / 1e9:9.3f} GB  ({int(total_b):,} bytes, decimal GB) = {total_b / 1024**3:.3f} GiB")
+        free = cap - total_b
+        print(f"  Capacity of a {kit_name(tier)} drive: {cap / 1e9:.3f} GB -> free after kit: {free / 1e6:.1f} MB ({100 * free / cap:.1f}%)")
+        if a.disk_gb and total_b > a.disk_gb * 1e9:
+            sys.exit(1)
+        if a.verbose:
+            for e in sorted(es, key=lambda x: -(entry_bytes(x) or 0)):
+                b = entry_bytes(e)
+                print(f"    {e['id']:<38} {b / 1e6 if b else 0:9.1f} MB")
+        return
+    for c, s_ in sorted(bycat.items(), key=lambda x: -x[1]):
+        print(f"  {c:<12} {s_:9.1f} GB")
+    print(f"  {'TOTAL':<12} {total:9.1f} GB  (catalog GiB-style sizes; real bytes ~7% higher)")
+    headroom = total * 1.10
+    print(f"  Recommended free space incl. 10% headroom: {headroom:.1f} GB")
+    if unknown:
+        print(f"  Size unknown / app-managed: {', '.join(unknown)}")
+    if a.disk_gb:
+        ok = headroom <= a.disk_gb
+        print(f"  Fits on {a.disk_gb} GB disk: {'YES' if ok else 'NO'}")
+        if not ok:
+            sys.exit(1)
+    if a.verbose:
+        for e in es:
+            print(f"    {e['id']:<38} {e.get('size_gb') or '?':>9}")
+
+
+def cmd_validate(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    entries = load_catalog(p["catalog"])
+    errs = validate_catalog(entries)
+    if errs:
+        for e in errs:
+            print(f"ERROR: {e}", file=sys.stderr)
+        sys.exit(1)
+    print(f"OK: {p['catalog']} validated ({len(entries)} entries, 0 errors)")
+
+
+def cmd_check(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    entries = _select_or_exit(load_catalog(p["catalog"]), a)
+    local_dir = Path(a.local).expanduser() if a.local else None
+    rows = check_entries(entries, local_dir=local_dir, workers=a.workers)
+    for r in rows:
+        if r["status"] == "ok":
+            print(f"{r['id']:<38} {str(r['latest'])[:30]:<30} {str(r.get('date')):<10} {human_bytes(r.get('size')):>9}  {r['flag']}")
+        elif r["status"] == "error":
+            print(f"{r['id']:<38} ERROR {r['error']}")
+        elif a.verbose:
+            print(f"{r['id']:<38} (manual check - see catalog)")
+    ok = sum(r["status"] == "ok" for r in rows)
+    err = sum(r["status"] == "error" for r in rows)
+    print(f"\nresolved {ok}, errors {err}, manual {len(rows) - ok - err}")
+
+    metrics = None
+    if a.history or a.metrics or a.status_md:
+        hpath = Path(a.history) if a.history else p["history"]
+        hist = update_history(load_history(hpath), load_catalog(p["catalog"]), rows)
+        if a.history:
+            save_history(hpath, hist)
+        metrics = compute_metrics(load_catalog(p["catalog"]), rows, hist)
+        if a.metrics:
+            save_metrics(Path(a.metrics), metrics)
+    if a.json:
+        Path(a.json).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.json).write_text(
+            json.dumps({"checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "rows": rows}, indent=1),
+            encoding="utf-8",
+        )
+    if a.status_md:
+        write_status_md(Path(a.status_md), rows, metrics)
+        print(f"wrote {a.status_md}")
+    if a.fail_on_error and err:
+        sys.exit(2)
+
+
+def cmd_sync_catalog(a: argparse.Namespace) -> None:
+    """Check publishers live (or from existing status.json) and auto-update catalog.yaml to latest verified versions."""
+    p = _paths(a)
+    doc = load_catalog_doc(p["catalog"])
+    entries = doc["entries"]
+    if a.from_status:
+        rows = json.loads(Path(a.from_status).read_text(encoding="utf-8"))["rows"]
+    else:
+        rows = check_entries(entries, workers=a.workers)
+    ok = sum(r["status"] == "ok" for r in rows)
+    err = sum(r["status"] == "error" for r in rows)
+
+    new_doc, changes = sync_catalog_from_rows(doc, rows, dry_run=a.dry_run)
+    print(f"Checked {len(rows)} entries ({ok} ok, {err} errors). Verified catalog updates: {len(changes)}")
+    for ch in changes:
+        print(f"  [update] {ch['id']:<34} {ch['old_snapshot']} -> {ch['new_snapshot']}  ({human_bytes(ch.get('size_bytes'))})")
+
+    if not a.dry_run:
+        if changes:
+            errs = validate_catalog(new_doc["entries"])
+            if errs:
+                sys.exit(f"Refusing to save invalid catalog: {errs[0]}")
+            save_catalog_doc(new_doc, p["catalog"])
+            print(f"updated {p['catalog']}")
+        hist = update_history(load_history(p["history"]), new_doc["entries"], rows)
+        save_history(p["history"], hist)
+        metrics = compute_metrics(new_doc["entries"], rows, hist)
+        save_metrics(p["metrics"], metrics)
+        if not a.from_status:
+            p["status"].parent.mkdir(parents=True, exist_ok=True)
+            p["status"].write_text(
+                json.dumps({"checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "rows": rows}, indent=1),
+                encoding="utf-8",
+            )
+        write_status_md(p["root"] / "STATUS.md", rows, metrics)
+        write_catalog_md(new_doc["entries"], p["root"] / "CATALOG.md", metrics)
+        write_kits_md(new_doc["entries"], p["root"] / "KITS.md")
+        print(f"regenerated STATUS.md, CATALOG.md, KITS.md, {p['history'].name}, {p['metrics'].name}")
+        if a.build_site:
+            res = build_static_site(
+                out_dir=p["root"] / "site",
+                catalog_file=p["catalog"],
+                status_file=p["status"],
+                history_file=p["history"],
+                metrics_file=p["metrics"],
+            )
+            print(f"built static site: {res['out_dir']} ({res['items']} entries)")
+        if a.summary_json:
+            Path(a.summary_json).write_text(
+                json.dumps({"updated_count": len(changes), "changes": changes, "ok": ok, "errors": err, "metrics_summary": metrics["summary"]}, indent=2),
+                encoding="utf-8",
+            )
+
+
+def cmd_db(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    if a.action == "build":
+        vdirs = [Path(v).expanduser() for v in (a.vault or [])]
+        stats = build_database(
+            p["db"],
+            catalog_file=p["catalog"],
+            status_file=p["status"],
+            history_file=p["history"],
+            metrics_file=p["metrics"],
+            vault_dirs=vdirs,
+            index_local_docs=not a.no_docs,
+        )
+        print(
+            f"Built SQLite FTS5 database: {stats['db_path']} ({human_bytes(stats['db_size_bytes'])})\n"
+            f"  entries={stats['entries']}  links={stats['links']}  tags={stats['tags']}  "
+            f"relations={stats['relations']}  history={stats['history']}  skills={stats.get('skills', 0)}  "
+            f"local_files={stats['local_files']}  local_docs={stats['local_docs']}"
+        )
+    elif a.action == "status":
+        db = VaultDatabase(p["db"])
+        if not db.exists():
+            print(f"Database not installed at {p['db']} (run `okv db build` to install, or use `okv search --direct`).")
+            return
+        print(json.dumps(db.get_meta(), indent=2))
+    elif a.action == "remove":
+        if p["db"].exists():
+            p["db"].unlink()
+            print(f"Removed {p['db']}. Direct catalog search remains available.")
+        else:
+            print(f"No database at {p['db']}.")
+
+
+def cmd_search(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    res = _query_items(a, p)
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    print(f"Mode: {res['mode']}  |  Matched: {res['total']} (showing {res['returned']}, {human_bytes(res['total_bytes'])})\n")
+    for it in res["items"]:
+        print(f"[{it['id']}] {it['name']}")
+        print(
+            f"  {it['category_title']} | {it['format'] or '?'} | {it['size_human']} | "
+            f"snap: {it['latest_snapshot']} | avg update: {it['avg_label']} | {it['license']}"
+        )
+        if it.get("notes"):
+            print(f"  {it['notes'][:140]}")
+        if a.links:
+            for lk in (it.get("links") or []):
+                print(f"    -> [{lk['link_type']}] {lk['url']}")
+    if res.get("local_documents"):
+        print(f"\nLocal vault document hits ({len(res['local_documents'])}):")
+        for d in res["local_documents"]:
+            print(f"  * {d['rel_path']} ({d['doc_type']}) — {d.get('snippet') or d.get('excerpt','')[:100]}")
+
+
+def cmd_links(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    res = _query_items(a, p)
+    allowed = {x.strip() for x in a.link_type.split(",") if x.strip()} if a.link_type else None
+    items = res["items"]
+    if allowed:
+        for it in items:
+            it["links"] = [lk for lk in (it.get("links") or []) if lk["link_type"] in allowed]
+    if a.format == "raw":
+        data = export_links_txt(items, include_headers=False)
+    elif a.format == "aria2":
+        data = export_aria2(items)
+    elif a.format == "json":
+        flat = [
+            {"entry_id": it["id"], "entry_name": it["name"], **lk}
+            for it in items for lk in (it.get("links") or [])
+        ]
+        data = json.dumps(flat, indent=2).encode("utf-8")
+    else:
+        data = export_links_txt(items, include_headers=True)
+    if a.out:
+        Path(a.out).write_bytes(data)
+        print(f"wrote {a.out} ({len(data):,} bytes)")
+    else:
+        sys.stdout.buffer.write(data)
+
+
+def cmd_export(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    res = _query_items(a, p)
+    items = res["items"]
+    fmt = a.format.lower()
+    title = a.title or "Offline Knowledge Vault — Export Dossier"
+    q = a.query or ""
+    if fmt == "pdf":
+        data = export_pdf(items, title=title, query=q)
+    elif fmt == "png":
+        data = export_png(items, title=title, query=q)
+    elif fmt == "svg":
+        data = export_svg(items, title=title, query=q)
+    elif fmt == "csv":
+        data = export_csv(items)
+    elif fmt == "json":
+        data = export_json(items, title=title, query=q)
+    elif fmt == "md":
+        data = export_markdown(items, title=title, query=q)
+    elif fmt == "txt":
+        data = export_links_txt(items)
+    elif fmt == "aria2":
+        data = export_aria2(items)
+    else:
+        sys.exit(f"unsupported export format: {fmt}")
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(data)
+    print(f"Exported {len(items)} items to {out} ({fmt.upper()}, {human_bytes(len(data))})")
+
+
+def cmd_drives(a: argparse.Namespace) -> None:
+    drives = list_drives()
+    if a.json:
+        print(json.dumps(drives, indent=2))
+        return
+    print(f"{'Drive':<26} {'Type':<10} {'FS':<8} {'Free':>10} {'Total':>10}  Status")
+    print("-" * 82)
+    for d in drives:
+        st = []
+        if d["existing_vault"]:
+            st.append(f"OKV VAULT ({d['existing_vault']['downloaded_count']} items)")
+        if d["fat32_warning"]:
+            st.append("FAT32 (<4GB/file)")
+        if d["is_system"]:
+            st.append("system")
+        print(f"{d['name'][:25]:<26} {d['drive_type']:<10} {d['filesystem']:<8} {d['free_human']:>10} {d['total_human']:>10}  {', '.join(st)}")
+
+
+def cmd_download(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    entries = _select_or_exit(load_catalog(p["catalog"]), a)
+    if not entries:
+        sys.exit("nothing selected: use --tier/--kit and/or --id a,b,c")
+    dest = Path(a.dest).expanduser()
+    if not a.dry_run:
+        dest.mkdir(parents=True, exist_ok=True)
+    state = load_state(dest) if dest.exists() else {}
+
+    if a.with_runtimes:
+        all_map = {e["id"]: e for e in load_catalog(p["catalog"])}
+        have_ids = {e["id"] for e in entries}
+        for rid in CROSS_PLATFORM_RUNTIME_IDS:
+            if rid in all_map and rid not in have_ids:
+                entries.append(all_map[rid])
+
+    fit = check_fit(entries, dest, existing_state=state, include_portable_bundle=not a.no_stage)
+    print(
+        f"Selected {len(entries)} entries ({fit['selected_total_human']}; net transfer {fit['net_transfer_human']}). "
+        f"Free on {dest}: {fit['drive_free_human']} ({fit['filesystem']})"
+    )
+    if not fit["can_proceed"] and not a.dry_run and not a.force:
+        for reason in fit["reasons"]:
+            print(f"  BLOCKED: {reason}", file=sys.stderr)
+        sys.exit("Cannot proceed — selection does not fit on target drive (use --force to override).")
+
+    manual = []
+    downloaded = 0
+    for idx, e in enumerate(entries, 1):
+        if not is_entry_downloadable(e):
+            manual.append(e)
+            continue
+        r = resolve_entry(e)
+        if r["status"] != "ok" or not r.get("url"):
+            print(f"[skip] ({idx}/{len(entries)}) {e['id']}: {r.get('error', 'no url')}")
+            continue
+        ver = str(r["latest"])
+        have_v = state.get(e["id"], {})
+        if have_v.get("version") == ver and (dest / str(have_v.get("file") or "")).exists() and not a.redownload:
+            print(f"[ok]   ({idx}/{len(entries)}) {e['id']} already at {ver}")
+            continue
+        fname = r.get("file_name") or r.get("asset_name") or Path(urllib.parse.urlparse(r["url"]).path).name
+        out = dest / e["category"] / fname
+        print(f"[get]  ({idx}/{len(entries)}) {e['id']} -> {out} ({human_bytes(r.get('size'))}, {ver})")
+        if a.dry_run:
+            continue
+        if a.engine == "python":
+            def _prog(done, tot, bps):
+                pct = (done / tot * 100) if tot else 0
+                rem = f" | {human_bytes(max(0, tot - done))} left" if tot else ""
+                sys.stdout.write(f"\r       {pct:5.1f}%  {human_bytes(done)} / {human_bytes(tot)}{rem}  ({human_bytes(bps)}/s)   ")
+                sys.stdout.flush()
+            stream_download_resumable(
+                r["url"],
+                out,
+                expected_size=r.get("size"),
+                meta4_url=r.get("meta4"),
+                on_progress=_prog,
+                on_event=lambda m: print(f"\n       [mirror] {m}"),
+            )
+            print()
+        else:
+            ctype = (e.get("check") or {}).get("type")
+            cmd = fetch_external(r["url"], out, False, meta4=r.get("meta4") if ctype == "kiwix" else None)
+            print("  $ " + " ".join(cmd))
+
+        rec = {
+            "version": ver,
+            "date": r.get("date"),
+            "file": out.relative_to(dest).as_posix(),
+            "url": r["url"],
+            "size_bytes": out.stat().st_size,
+            "downloaded": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        }
+        if not a.no_verify:
+            pc = published_checksum(r)
+            if pc:
+                algo, want = pc
+                got = file_hash(out, algo)
+                rec[algo] = got
+                rec["verify"] = "ok" if got == want else "FAILED"
+                print(f"  verified {algo}: {rec['verify']}")
+            else:
+                rec["sha256"] = file_hash(out, "sha256")
+                rec["verify"] = "recorded (no published checksum)"
+        extracted = extract_runtime_archive(e["id"], out, dest)
+        if extracted:
+            rec["extracted_to"] = extracted.relative_to(dest).as_posix()
+            print(f"  extracted runtime -> {rec['extracted_to']}")
+        old = have_v.get("file")
+        if a.prune and rec.get("verify") != "FAILED":
+            if old and old != rec["file"] and (dest / old).exists():
+                (dest / old).unlink()
+                print(f"  pruned old snapshot {old}")
+            for sp in prune_entry_stale_parts(dest, out, old_rel=old):
+                print(f"  pruned stale partial {sp['path']} ({human_bytes(sp['size_bytes'])})")
+        state[e["id"]] = rec
+        save_state(dest, state)
+        downloaded += 1
+
+    if not a.dry_run and a.prune:
+        cleaned = cleanup_orphaned_files(dest, dry_run=False, parts_only=False, keep_parts_for_incomplete=False)
+        if cleaned["removed_count"] > 0:
+            print(f"\nCleaned {cleaned['removed_count']} orphaned file(s) ({cleaned['reclaimed_human']} reclaimed).")
+
+    if not a.dry_run and not a.no_stage:
+        print("\nStaging Windows & Linux launchers, SQLite database & browser fallback...")
+        stage_portable_bundle(dest, p["root"], selected_ids=[e["id"] for e in entries], kit=a.tier, auto_update=True)
+        di = path_disk_info(dest)
+        register_known_vault(dest, drive_serial=di.get("drive_serial", ""), label=di.get("drive_label", ""))
+        send_os_notification("Offline Knowledge Vault Ready", f"Finished syncing {downloaded} item(s) to {dest}.")
+        print(f"Done! Drive {dest} is ready for offline use on Windows, Linux, and any web browser.")
+
+    if manual:
+        print("\nManual / app-managed items:")
+        for e in manual:
+            print(f"  - {e['id']}: {e['url']}")
+
+
+def cmd_wizard(a: argparse.Namespace) -> None:
+    if a.web:
+        serve_forever(port=a.port, open_browser=True, browser=a.browser, wizard=True)
+        return
+    p = _paths(a)
+    print(f"=== Offline Knowledge Vault v{__version__} — First-Run Drive Setup Wizard ===\n")
+    drives = list_drives()
+    for i, d in enumerate(drives, 1):
+        tag = " [REMOVABLE]" if d["removable"] else (" [SYSTEM]" if d["is_system"] else "")
+        fat = " [FAT32 <4GB/file]" if d["fat32_warning"] else ""
+        ex = f" [EXISTING VAULT: {d['existing_vault']['downloaded_count']} items]" if d["existing_vault"] else ""
+        print(f"  {i}. {d['name']:<26} {d['free_human']} free / {d['total_human']} ({d['filesystem']}){tag}{fat}{ex}")
+    choice = input("\nSelect drive number (or enter a custom folder path): ").strip()
+    if choice.isdigit() and 1 <= int(choice) <= len(drives):
+        dest = Path(drives[int(choice) - 1]["suggested_vault_path"])
+    elif choice:
+        dest = Path(choice).expanduser()
+    else:
+        sys.exit("Cancelled.")
+    di = path_disk_info(dest)
+    print(f"\nTarget: {dest}  ({di['free_human']} free, {di['filesystem']})")
+
+    all_entries = load_catalog(p["catalog"])
+    print("\nAvailable storage kits (each includes Win/Linux readers + llama.cpp + local AI model):")
+    for t in TIERS:
+        k_items = [e for e in all_entries if t in (e.get("tiers") or [])]
+        tb = sum(entry_bytes(e) or 0 for e in k_items)
+        fits_s = "FITS" if tb <= di["free_bytes"] else "TOO BIG"
+        print(f"  {kit_name(t):<7} ({len(k_items):>3} items, {human_bytes(tb):>9}) -> {fits_s}")
+    k_in = input("\nPick a kit [2gb / 64 / 256 / 1tb / 4tb] (default 2gb): ").strip() or "2gb"
+    tier = kit_arg(k_in)
+    selected = select_entries(all_entries, tier=tier)
+    fit = check_fit(selected, dest, include_portable_bundle=True)
+    print(f"\nFit verification: required {fit['required_human']} vs available {fit['drive_free_human']} ({fit['usage_pct']}%)")
+    if not fit["can_proceed"]:
+        for r in fit["reasons"]:
+            print(f"  ERROR: {r}")
+        sys.exit("Cannot proceed because selection does not fit on the chosen drive.")
+    print(f"  OK — {fit['remaining_after_human']} will remain free after transfer.")
+    rec_ai = recommend_model_for_bytes(fit["remaining_after_bytes"])
+    if rec_ai:
+        print(f"  Tip: remaining space can also fit {rec_ai['label']}.")
+    confirm = input(f"\nStart verified download + Windows/Linux bundle staging to {dest}? [y/N]: ").strip().lower()
+    if confirm != "y":
+        sys.exit("Cancelled.")
+    dl_args = argparse.Namespace(
+        root=str(p["root"]), id=None, tier=tier, category=None, dest=str(dest),
+        dry_run=False, force=False, redownload=False, no_verify=False, prune=True,
+        with_runtimes=True, no_stage=False, engine="python",
+    )
+    cmd_download(dl_args)
+
+
+def _print_sync_plan(plan: dict) -> None:
+    b = plan["budget"]
+    c = plan["counts"]
+    cap_txt = f", cap={b['max_allocation_gb']} GB" if b.get("max_allocation_gb") else ""
+    print(
+        f"Drive budget ({b['filesystem']}): {b['free_human']} free | "
+        f"reserved headroom {b['reserved_headroom_human']} ({b['headroom_pct']*100:.0f}%{cap_txt}) | "
+        f"usable allocation: {b['usable_free_human']}"
+    )
+    print(
+        f"Summary: {c['up_to_date']} current | {c['repairs']} repair(s) | {c['updates']} update(s) | "
+        f"{c['model_upgrades'] + c['runtimes']} AI/runtime upgrade(s) | {c['new_items']} new repo item(s) | "
+        f"{c['skipped_over_budget']} over budget"
+    )
+    for grp, label in (
+        (plan["repairs"], "P1 REPAIR"),
+        (plan["updates"], "P1 UPDATE"),
+        (plan["runtime_additions"], "P2 RUNTIME"),
+        (plan["model_upgrades"], "P2 AI MODEL"),
+        (plan["new_items"], "P3 NEW REPO"),
+    ):
+        for it in grp:
+            swap = f" [{it['swap_mode']}]" if it.get("swap_mode") == "prune_before_download" else ""
+            rep = f" (replaces {it['replaces_id']})" if it.get("replaces_id") else ""
+            print(f"  [{label:11}] {it['id']:28} {it['size_human']:>9}{rep}{swap}")
+    if plan["skipped_over_budget"]:
+        print("Skipped (over drive allocation / FAT32):")
+        for sk in plan["skipped_over_budget"][:10]:
+            print(f"  [SKIP       ] {sk['id']:28} {sk['size_human']:>9}  — {sk['reason']}")
+
+
+def cmd_sync(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    dest = Path(a.dest).expanduser()
+    if not dest.exists():
+        sys.exit(f"Vault directory not found: {dest}")
+    if a.sync_remote:
+        r = fetch_remote_metadata(p["root"])
+        if r["updated"]:
+            print(f"Synced latest catalog/status from GitHub: {', '.join(r['updated'])}")
+    entries = load_catalog(p["catalog"])
+    rows = json.loads(p["status"].read_text(encoding="utf-8")).get("rows", []) if p["status"].exists() else []
+    plan = plan_drive_sync(
+        dest,
+        entries,
+        rows,
+        max_allocation_gb=a.max_gb,
+        include_new_items=False if a.no_new_items else None,
+        upgrade_models=False if a.no_model_upgrades else None,
+    )
+    if a.json:
+        print(json.dumps(plan, indent=2))
+        return
+    _print_sync_plan(plan)
+    if not plan["action_ids"]:
+        print("\nOK: drive is already reconciled and up to date.")
+        return
+    if a.dry_run:
+        print(f"\n[dry-run] Would transfer {len(plan['action_ids'])} item(s) ({plan['total_download_human']}).")
+        return
+    tm = TransferManager(p["root"])
+    job = tm.start_sync_plan(plan, prune=True, verify=not a.no_verify, auto_update=True, notify=True)
+    print(f"\nStarted smart sync job {job['id']} ({len(plan['action_ids'])} item(s), {plan['total_download_human']})...")
+    seen_logs = 0
+    while True:
+        cur = tm.get_job(job["id"])
+        assert cur is not None
+        logs = cur.get("logs") or []
+        for ln in logs[seen_logs:]:
+            print(" ", ln)
+        seen_logs = len(logs)
+        if cur["status"] in ("completed", "failed", "cancelled"):
+            break
+        time.sleep(0.5)
+
+
+def cmd_watch(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    tm = TransferManager(p["root"])
+    print(f"Watching for Offline Knowledge Vault drives (poll={a.interval}s, auto_update={a.auto_update})... Ctrl+C to stop.")
+
+    def _on_blank(drv: dict) -> None:
+        print(f"\n[new-drive] Unconfigured removable drive detected: {drv.get('name')} ({drv.get('free_human')} free)")
+        print("  Run `okv wizard` or open the web app to set up this drive (no files written automatically).")
+        send_os_notification(
+            "New Drive Detected — OKV Setup Wizard",
+            f"{drv.get('name')} ({drv.get('free_human')} free). Open OKV to set up a vault.",
+        )
+
+    def _on_connect(info: dict) -> None:
+        vp = Path(info["vault_path"])
+        print(f"\n[connect] Vault detected: {vp} ({info.get('drive_name', '')})")
+        if a.sync_remote:
+            r = fetch_remote_metadata(p["root"])
+            if r["updated"]:
+                print(f"  synced latest catalog/status from GitHub: {', '.join(r['updated'])}")
+        entries = load_catalog(p["catalog"])
+        rows = json.loads(p["status"].read_text(encoding="utf-8")).get("rows", []) if p["status"].exists() else []
+        plan = plan_drive_sync(vp, entries, rows)
+        _print_sync_plan(plan)
+        cnts = plan["counts"]
+        if cnts["total_actions"] > 0:
+            send_os_notification(
+                "OKV Drive Reconnected",
+                f"{vp}: {cnts['repairs']} repairs, {cnts['updates']} updates, "
+                f"{cnts['model_upgrades'] + cnts['runtimes']} AI/runtime upgrades, {cnts['new_items']} new items ({plan['total_download_human']}).",
+            )
+            if a.auto_update and info.get("auto_update", True) and not tm.has_running_job_for(vp):
+                try:
+                    job = tm.start_sync_plan(plan, prune=True, verify=True, auto_update=True, notify=True)
+                    print(f"  started auto-sync job {job['id']} ({cnts['total_actions']} action(s))...")
+                except Exception as ex:
+                    print(f"  auto-sync skipped: {ex}")
+
+    watcher = DriveWatcher(_on_connect, on_blank_drive_connected=_on_blank, poll_interval=a.interval)
+    watcher.scan_once(fire_initial=a.check_now)
+    watcher.start()
+    try:
+        while True:
+            time.sleep(1)
+    except KeyboardInterrupt:
+        watcher.stop()
+        print("\nWatcher stopped.")
+
+
+def cmd_stage(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    ids = [x.strip() for chunk in (a.id or []) for x in chunk.split(",") if x.strip()] if a.id else None
+    res = stage_portable_bundle(
+        Path(a.dest),
+        p["root"],
+        selected_ids=ids,
+        kit=a.tier,
+        auto_update=not a.no_auto_update,
+        build_db=not a.no_db,
+        build_fallback_ui=not a.no_fallback,
+    )
+    print(f"Staged portable Windows + Linux bundle at {res['dest']}:")
+    for s in res["staged"]:
+        print(f"  + {s}")
+
+
+def cmd_clean(a: argparse.Namespace) -> None:
+    dest = Path(a.dest).expanduser()
+    if not dest.exists():
+        sys.exit(f"Vault directory not found: {dest}")
+    res = cleanup_orphaned_files(
+        dest,
+        dry_run=bool(a.dry_run),
+        parts_only=bool(a.parts_only),
+        prune_unselected=bool(a.prune_unselected),
+        keep_parts_for_incomplete=bool(a.keep_active_parts),
+    )
+    if a.json:
+        print(json.dumps(res, indent=2))
+        return
+    verb = "Would remove" if a.dry_run else "Removed"
+    if not res["removed"]:
+        print(f"OK: no orphaned files found under {dest}.")
+        return
+    for item in res["removed"]:
+        print(f"  [{item['reason']}] {item['path']} ({human_bytes(item['size_bytes'])})")
+    print(f"\n{verb} {res['removed_count']} orphaned file(s) — {res['reclaimed_human']} reclaimed.")
+
+
+def cmd_verify(a: argparse.Namespace) -> None:
+    dest = Path(a.dest).expanduser()
+    state = load_state(dest)
+    bad = 0
+    for k, rec in sorted(state.items()):
+        f = dest / rec["file"]
+        if not f.exists():
+            print(f"[MISSING] {k}: {f}")
+            bad += 1
+            continue
+        algo = "sha256" if "sha256" in rec else ("md5" if "md5" in rec else None)
+        if not algo:
+            print(f"[nohash]  {k}")
+            continue
+        got = file_hash(f, algo)
+        if got == rec[algo]:
+            print(f"[ok]      {k} ({algo})")
+        else:
+            print(f"[BAD]     {k}: {algo} mismatch")
+            bad += 1
+    sys.exit(1 if bad else 0)
+
+
+def cmd_library(a: argparse.Namespace) -> None:
+    dest = Path(a.dest).expanduser()
+    lib = Path(a.out or dest / "library.xml")
+    zims = sorted(dest.rglob("*.zim"))
+    if not zims:
+        sys.exit(f"no .zim files under {dest}")
+    km = shutil.which("kiwix-manage")
+    if not km:
+        os_dir = "windows" if sys.platform == "win32" else "linux"
+        exe = "kiwix-manage.exe" if sys.platform == "win32" else "kiwix-manage"
+        for c in (dest / "runtime" / os_dir).rglob(exe):
+            km = str(c)
+            break
+    if not km:
+        print("kiwix-manage not found. Install kiwix-tools, then run:")
+        for z in zims:
+            print(f"  kiwix-manage {lib} add {z}")
+        return
+    if lib.exists():
+        lib.unlink()
+    for z in zims:
+        subprocess.run([km, str(lib), "add", str(z)], check=True)
+    print(f"wrote {lib} with {len(zims)} ZIMs. Serve with:\n  kiwix-serve --port 8080 --library {lib}")
+
+
+def cmd_ai(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    vp = Path(a.vault).expanduser() if a.vault else None
+    harness = AIHarness(p["root"], vp, port=a.port)
+    if a.action == "status":
+        print(json.dumps(harness.status(), indent=2))
+    elif a.action == "recommend":
+        rec = recommend_model_for_bytes(int(a.free_gb * 1e9))
+        print(json.dumps(rec, indent=2) if rec else "No compact GGUF model fits in that space (minimum ~310 MB incl. runtime).")
+    elif a.action == "start":
+        print(json.dumps(harness.start(a.model, ctx_size=a.ctx), indent=2))
+    elif a.action == "stop":
+        print(json.dumps(harness.stop(), indent=2))
+    elif a.action == "chat":
+        db = VaultDatabase(p["db"])
+        pinned = [x.strip() for chunk in (a.skill or []) for x in chunk.split(",") if x.strip()] if a.skill else None
+        if a.prompt:
+            res = harness.chat(
+                a.prompt,
+                model=a.model,
+                model_profile=a.profile,
+                kit=a.tier,
+                pinned_skills=pinned,
+                use_rag=not a.no_rag,
+                db=db if db.exists() else None,
+                catalog_file=p["catalog"],
+                status_file=p["status"],
+                metrics_file=p["metrics"],
+            )
+            if a.json:
+                print(json.dumps(res, indent=2, ensure_ascii=False))
+                return
+            mp = res.get("model_profile") or {}
+            sb = res.get("skill_budget") or {}
+            print(f"[{res['backend']} | {mp.get('id','?')} ({mp.get('tier','?')}) | skills={len(res.get('activated_skills',[]))} ({sb.get('used_chars',0)}/{sb.get('budget_chars',0)} chars) | tools={len(res.get('tool_calls',[]))}]")
+            if a.show_trace:
+                for sk in res.get("activated_skills", []):
+                    print(f"  skill: {sk['skill_id']} ({sk['kind']}, score={sk['score']})")
+                for tc in res.get("tool_calls", []):
+                    print(f"  tool:  {tc['tool']}({tc['arguments']}) -> {'ok' if tc['ok'] else 'err'} [{tc['elapsed_ms']} ms] {tc['preview']}")
+            print(f"\n{res['reply']}")
+            return
+        print("Offline Knowledge Vault Skill-Routed AI Chat (type 'exit' to quit)\n")
+        hist = []
+        while True:
+            try:
+                q = input("you> ").strip()
+            except (EOFError, KeyboardInterrupt):
+                break
+            if not q or q.lower() in ("exit", "quit"):
+                break
+            res = harness.chat(
+                q, history=hist, model=a.model, model_profile=a.profile, kit=a.tier,
+                pinned_skills=pinned, use_rag=not a.no_rag,
+                db=db if db.exists() else None, catalog_file=p["catalog"],
+                status_file=p["status"], metrics_file=p["metrics"],
+            )
+            print(f"\nai ({res['backend']}, {len(res.get('activated_skills',[]))} skills, {len(res.get('tool_calls',[]))} tools)> {res['reply']}\n")
+            hist += [{"role": "user", "content": q}, {"role": "assistant", "content": res["reply"]}]
+
+
+def cmd_skills(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    vp = Path(a.vault).expanduser() if a.vault else None
+    harness = AIHarness(p["root"], vp)
+    if a.action == "profiles":
+        profs = list_model_profiles(load_catalog(p["catalog"]), vault_dir=vp)
+        if a.json:
+            print(json.dumps(profs, indent=2))
+            return
+        print(f"{'Model ID':<26} {'Tier':<9} {'Kit':<7} {'Items':>5} {'Skills':>6} {'Budget':>8} {'Protocol':<13} SQL")
+        print("-" * 88)
+        for pr in profs:
+            print(
+                f"{pr['id']:<26} {pr['tier']:<9} {pr.get('kit_label','?'):<7} "
+                f"{pr.get('kit_item_count',0):>5} {pr.get('total_skill_count',0):>6} "
+                f"{pr['skill_budget_chars']:>6} c {pr['tool_protocol']:<13} {'yes' if pr['allow_sql'] else 'no'}"
+            )
+    elif a.action == "list":
+        pack = harness.get_skill_pack(model_ref=a.model, kit=a.tier, catalog_file=p["catalog"], status_file=p["status"], metrics_file=p["metrics"])
+        sks = [s for s in pack["skills"] if (not a.kind or s["kind"] == a.kind) and (not a.category or s["category"] == a.category)]
+        if a.json:
+            print(json.dumps({"model_profile": pack["model_profile"], "counts": pack["counts"], "skills": sks}, indent=2))
+            return
+        print(f"Model: {pack['model_profile']['label']} ({pack['model_profile']['tier']}, budget {pack['model_profile']['skill_budget_chars']} chars)")
+        print(f"Total: {pack['counts']['total']} skills ({pack['counts']['item']} item + {pack['counts']['domain']} domain + {pack['counts']['database']} database)\n")
+        for s in sks:
+            print(f"  {s['skill_id']:<42} {s['kind']:<9} {s['category']:<11} {s['safety_level']:<8} {len(s['active_prompt']):>4}c  {s['name'][:46]}")
+    elif a.action == "show":
+        if not a.target:
+            sys.exit("Usage: okv skills show <skill_id_or_entry_id> [--model <id>]")
+        pack = harness.get_skill_pack(model_ref=a.model, kit=a.tier, catalog_file=p["catalog"], status_file=p["status"], metrics_file=p["metrics"])
+        hit = next((s for s in pack["skills"] if s["skill_id"] == a.target or s.get("entry_id") == a.target), None)
+        if not hit:
+            sys.exit(f"Skill '{a.target}' not found in scope for {pack['model_profile']['id']}")
+        if a.json:
+            print(json.dumps(hit, indent=2, ensure_ascii=False))
+        else:
+            print(hit["skill_md"])
+    elif a.action == "match":
+        if not a.target:
+            sys.exit("Usage: okv skills match \"<prompt>\" [--model <id>]")
+        pack = harness.get_skill_pack(model_ref=a.model, kit=a.tier, catalog_file=p["catalog"], status_file=p["status"], metrics_file=p["metrics"])
+        r = route_skills(pack, a.target)
+        if a.json:
+            print(json.dumps(r, indent=2, ensure_ascii=False))
+            return
+        print(f"Model: {r['model_id']} ({r['model_tier']}) | Budget used: {r['used_chars']} / {r['budget_chars']} chars ({r['budget_pct']}%, ~{r['estimated_tokens']} tok)")
+        for sk in r["activated_skills"]:
+            print(f"  [{sk['score']:5.1f}] {sk['skill_id']:<38} ({sk['kind']}, {sk['chars_used']}c)  {'; '.join(sk['reasons'])}")
+        if r["recommended_tools"]:
+            print("Recommended pre-routed tools:")
+            for tc in r["recommended_tools"]:
+                print(f"  -> {tc['name']}({json.dumps(tc['arguments'])})")
+        if r["safety_warnings"]:
+            for sw in r["safety_warnings"]:
+                print(f"  ! {sw}")
+    elif a.action == "build":
+        out = Path(a.out).expanduser() if a.out else None
+        built = harness.build_skills_to_disk(model_ref=a.model, all_models=a.all_models, kit=a.tier, out_root=out)
+        for b in built:
+            print(
+                f"Built skill pack for {b['model_id']} ({b['model_tier']}): "
+                f"{b['counts']['total']} skills ({b['counts']['item']} item, {b['counts']['domain']} domain, {b['counts']['database']} db) -> {b['out_dir']}"
+            )
+
+
+def cmd_serve(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    if a.list_browsers:
+        for b in detect_browsers():
+            print(f"  {b['id']:<12} {b['name']:<26} {b['path']}")
+        return
+    serve_forever(
+        root=p["root"],
+        vault_dir=Path(a.vault).expanduser() if a.vault else None,
+        host=a.host,
+        port=a.port,
+        lan=a.lan,
+        open_browser=not a.no_open,
+        browser=a.browser,
+        wizard=a.wizard,
+    )
+
+
+def cmd_build_site(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    out = Path(a.out) if a.out else (p["root"] / "site")
+    res = build_static_site(
+        out_dir=out,
+        catalog_file=p["catalog"],
+        status_file=p["status"],
+        history_file=p["history"],
+        metrics_file=p["metrics"],
+        local_vault_dir=Path(a.local).expanduser() if a.local else None,
+    )
+    print(f"Built static site at {res['out_dir']} ({res['items']} items, vault-data.js = {human_bytes(res['vault_data_js_bytes'])})")
+
+
+def cmd_catalog_md(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    metrics = load_metrics(p["metrics"]) if p["metrics"].exists() else None
+    es = load_catalog(p["catalog"])
+    out = Path(a.out) if a.out else (p["root"] / "CATALOG.md")
+    write_catalog_md(es, out, metrics)
+    print(f"wrote {out} ({len(es)} entries)")
+
+
+def cmd_kits_md(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    es = load_catalog(p["catalog"])
+    out = Path(a.out) if a.out else (p["root"] / "KITS.md")
+    write_kits_md(es, out)
+    print(f"wrote {out}")
+
+
+def cmd_pirateface(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    data = get_pirateface_models(stock_n=a.top, uncensored_n=a.top, refresh=a.refresh, root=p["root"])
+    if a.json:
+        print(json.dumps(data, indent=2, ensure_ascii=False))
+        return
+    print(f"PirateFace Tracker ({data.get('source', 'live')} · {data.get('fetched_at', '?')})")
+    if a.track in ("all", "stock"):
+        print("\nTop Stock GGUFs:")
+        for it in data.get("stock", []):
+            print(f"  #{it.get('rank', '?')} [{it.get('seeders', 0):3d} seeders] {it['repo_id']}  ({it.get('size_human', '?')} · {it.get('ram_tier', '?')})")
+    if a.track in ("all", "uncensored"):
+        print("\nTop Uncensored / Abliterated GGUFs:")
+        for it in data.get("uncensored", []):
+            print(f"  #{it.get('rank', '?')} [{it.get('seeders', 0):3d} seeders] {it['repo_id']}  ({it.get('size_human', '?')} · {it.get('ram_tier', '?')})")
+
+
+def cmd_image_search(a: argparse.Namespace) -> None:
+    vp = Path(a.vault).expanduser().resolve() if a.vault else None
+    kiwix_url = f"http://127.0.0.1:{a.kiwix_port}"
+    if a.index:
+        if not vp:
+            sys.exit("--vault is required with --index")
+        res = index_vault_images(vp, kiwix_url=kiwix_url)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    res = search_offline_images(a.query or "", vault_dir=vp, kiwix_url=kiwix_url, source=a.source or None, book=a.book or None, limit=a.limit)
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    print(f"Offline Image Search: {res['count']} result(s) (mode={res['siglip2']['active_mode']}, kiwix_live={res['kiwix_live_used']})")
+    for im in res["images"]:
+        dims = f"{im.get('width', 0)}x{im.get('height', 0)}" if im.get("width") else "?"
+        print(f"  [{im['source_kind']:10s}] {im['title'][:52]:52s} ({dims}) -> {im['path_or_url']}")
+
+
+def cmd_image_gen(a: argparse.Namespace) -> None:
+    vp = Path(a.vault).expanduser().resolve() if a.vault else None
+    if a.list_models:
+        st = discover_image_gen_stack(vp)
+        print(json.dumps(st, indent=2, ensure_ascii=False))
+        return
+    if a.select_only or not vp:
+        sel = select_best_image_model(a.prompt or "", vault_dir=vp, style=a.style or None, prefer_speed=a.fast)
+        print(json.dumps(sel, indent=2, ensure_ascii=False))
+        return
+    res = generate_offline_image(
+        a.prompt,
+        vault_dir=vp,
+        model_id=a.model or None,
+        style=a.style or None,
+        width=a.width,
+        height=a.height,
+        steps=a.steps or None,
+        prefer_speed=a.fast,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+
+
+def cmd_hermes(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    vp = Path(a.vault).expanduser().resolve() if a.vault else None
+    if a.setup:
+        if not vp:
+            sys.exit("--vault is required for `okv hermes --setup`")
+        print(json.dumps(setup_hermes_agent(vp), indent=2, ensure_ascii=False))
+        return
+    if a.status or not a.prompt:
+        print(json.dumps(hermes_status(vp), indent=2, ensure_ascii=False))
+        return
+    harness = AIHarness(p["root"], vp)
+    db = VaultDatabase(p["db"])
+    res = run_hermes_agent_task(
+        a.prompt,
+        vault_dir=vp,
+        ai_harness=harness,
+        db=db if db.exists() else None,
+        catalog_file=p["catalog"],
+        status_file=p["status"],
+        metrics_file=p["metrics"],
+        execute_generation=a.generate,
+    )
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+    else:
+        print(res["answer"])
+
+
+def cmd_field_manuals(a: argparse.Namespace) -> None:
+    vp = Path(a.vault).expanduser().resolve() if a.vault else None
+    res = search_field_manuals(a.query or "", vp, branch=a.branch or None, family=a.family or None, limit=a.limit)
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    print(f"Field Manual Vault: {res.get('matched', 0)} match(es) across {res.get('total_indexed', 0)} publications (ZIM={res.get('zim_present')})")
+    for r in res.get("results", []):
+        print(f"  {r['designation']:18s} ({r['edition_date']:7s}) {r['title'][:64]}  [{r['family']}]")
+
+
+def cmd_agents(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    vp = Path(a.vault).expanduser().resolve() if a.vault else None
+    act = a.action
+    if act == "templates":
+        print(json.dumps(list_agent_templates(), indent=2, ensure_ascii=False))
+        return
+    if not vp:
+        sys.exit("--vault is required for `okv agents`")
+    if act == "provision":
+        print(json.dumps(provision_agent_workspace(vp), indent=2, ensure_ascii=False))
+    elif act == "skills":
+        res = list_modular_skills(vp, agent_id=a.agent, domain=a.domain or None, enabled_only=a.enabled_only)
+        if a.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return
+        print(f"Agent '{res['agent_id']}': {res['enabled_count']}/{res['total']} skills ON")
+        for sk in res["skills"]:
+            mark = "[ON ]" if sk["enabled"] else "[off]"
+            print(f"  {mark} [{sk['domain']:15s}] {sk['id']:26s} — {sk['name']}")
+    elif act == "toggle":
+        sk_id = a.skill or a.target
+        if not sk_id:
+            sys.exit("--skill <id> (or positional skill_id) is required for `okv agents toggle`")
+        en = not a.off
+        print(json.dumps(toggle_modular_skill(vp, sk_id, en, agent_id=a.agent), indent=2, ensure_ascii=False))
+    elif act == "spawn":
+        sk_list = [x.strip() for x in a.skill.split(",") if x.strip()] if a.skill else None
+        tmpl = a.target if (a.target and a.template == "home-automation") else a.template
+        print(json.dumps(spawn_specialized_agent(vp, template=tmpl, name=a.name or None, task=a.prompt or "", skills=sk_list), indent=2, ensure_ascii=False))
+    elif act == "list":
+        print(json.dumps(list_subagents(vp), indent=2, ensure_ascii=False))
+    elif act == "stop":
+        aid = a.target or a.agent
+        print(json.dumps(stop_subagent(vp, aid), indent=2, ensure_ascii=False))
+    elif act == "run":
+        harness = AIHarness(p["root"], vp)
+        db = VaultDatabase(p["db"])
+        res = run_specialized_agent(
+            vp, a.agent, a.prompt or "",
+            ai_harness=harness, db=db if db.exists() else None,
+            catalog_file=p["catalog"], status_file=p["status"], metrics_file=p["metrics"],
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False) if a.json else res.get("answer", ""))
+
+
+def cmd_mcp(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    vp = Path(a.vault).expanduser().resolve() if a.vault else None
+    run_mcp_stdio(vault_dir=vp, root=p["root"], ai_port=a.ai_port, kiwix_port=a.kiwix_port)
+
+
+def cmd_autostart(a: argparse.Namespace) -> None:
+    exe = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" -m okv.cli'
+    info = generate_autostart_files(exe)
+    if a.action == "install":
+        tp = Path(info["target_path"])
+        tp.parent.mkdir(parents=True, exist_ok=True)
+        tp.write_text(info["content"], encoding="utf-8")
+        print(f"Installed autostart watcher at: {tp}\n{info['instructions']}")
+    else:
+        print(f"Target: {info['target_path']}\n{info['instructions']}\n\n{info['content']}")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="okv",
+        description=f"Offline Knowledge Vault v{__version__} — cross-platform CLI, database, AI harness & web app.",
+    )
+    p.add_argument("--version", action="version", version=f"okv {__version__}")
+    p.add_argument("--root", help="override OKV root directory containing catalog.yaml")
+    p.add_argument("--db", help="override SQLite vault.db path")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def add_db_opt(sp):
+        sp.add_argument("--db", default=argparse.SUPPRESS, help="override SQLite vault.db path")
+        sp.add_argument("--root", default=argparse.SUPPRESS, help="override OKV root directory")
+
+    def add_sel(sp):
+        sp.add_argument("--id", action="append", help="entry id(s), comma separated; repeatable")
+        sp.add_argument("--tier", "--kit", dest="tier", type=kit_arg, metavar="KIT", help="2gb, 64, 256, 1tb, 4tb")
+        sp.add_argument("--category", help="filter by category slug")
+
+    def add_query(sp):
+        add_sel(sp)
+        add_db_opt(sp)
+        sp.add_argument("query", nargs="?", default="", help="search text (supports quotes & AND/OR/NOT in SQLite FTS5 mode)")
+        sp.add_argument("--direct", action="store_true", help="search catalog directly without installing/using vault.db")
+        sp.add_argument("--format-filter", dest="format_filter", help="normalized format (zim, gguf, pmtiles, osm.pbf, pdf...)")
+        sp.add_argument("--license", help="license family filter")
+        sp.add_argument("--cadence", help="cadence bucket filter (Daily, Weekly, Monthly, Quarterly, FROZEN...)")
+        sp.add_argument("--tag", help="tag filter")
+        sp.add_argument("--max-gb", type=float, help="maximum size in decimal GB")
+        sp.add_argument("--downloadable", action="store_true", help="only auto-downloadable entries")
+        sp.add_argument("--sort", default="relevance", choices=["relevance", "name", "size_asc", "size_desc", "newest", "oldest", "fastest", "due"])
+        sp.add_argument("--limit", type=int, default=200)
+        sp.add_argument("--local", help="vault directory to check local download status")
+
+    s = sub.add_parser("list", help="list catalog entries"); add_sel(s); s.set_defaults(fn=cmd_list)
+    s = sub.add_parser("plan", help="disk-usage planner"); add_sel(s)
+    s.add_argument("--disk-gb", type=float); s.add_argument("-v", "--verbose", action="store_true"); s.set_defaults(fn=cmd_plan)
+    s = sub.add_parser("validate", help="validate catalog.yaml schema"); s.set_defaults(fn=cmd_validate)
+
+    s = sub.add_parser("check", help="resolve newest live snapshots"); add_sel(s)
+    s.add_argument("--local", help="vault directory")
+    s.add_argument("--json"); s.add_argument("--status-md"); s.add_argument("--history"); s.add_argument("--metrics")
+    s.add_argument("--workers", type=int, default=8); s.add_argument("--fail-on-error", action="store_true")
+    s.add_argument("-v", "--verbose", action="store_true"); s.set_defaults(fn=cmd_check)
+
+    s = sub.add_parser("sync-catalog", help="auto-update catalog.yaml to verified latest upstream snapshots")
+    s.add_argument("--workers", type=int, default=8); s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--from-status", help="use an existing status.json instead of live HTTP checks")
+    s.add_argument("--build-site", action="store_true", help="also rebuild static GitHub Pages site/")
+    s.add_argument("--summary-json", help="write sync summary JSON"); s.set_defaults(fn=cmd_sync_catalog)
+
+    s = sub.add_parser("db", help="manage SQLite FTS5 vault database"); add_db_opt(s)
+    s.add_argument("action", choices=["build", "status", "remove"])
+    s.add_argument("--vault", action="append", help="vault directory to index local files & docs")
+    s.add_argument("--no-docs", action="store_true", help="skip local document text indexing"); s.set_defaults(fn=cmd_db)
+
+    s = sub.add_parser("search", help="search vault via SQLite FTS5 or --direct no-DB mode"); add_query(s)
+    s.add_argument("--links", action="store_true", help="print all extracted URLs per item")
+    s.add_argument("--relations", action="store_true", help="include cross-item relations in JSON")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_search)
+
+    s = sub.add_parser("links", help="pull all matching links across catalog entries"); add_query(s)
+    s.add_argument("--link-type", help="comma-separated link types (primary,checksum,metalink,torrent,repository,directory)")
+    s.add_argument("--format", default="txt", choices=["txt", "raw", "json", "aria2"])
+    s.add_argument("--out", "-o", help="output file path"); s.set_defaults(fn=cmd_links)
+
+    s = sub.add_parser("export", help="export search results to PDF, PNG image, SVG, CSV, JSON, Markdown, TXT, or aria2"); add_query(s)
+    s.add_argument("--format", "-f", required=True, choices=["pdf", "png", "svg", "csv", "json", "md", "txt", "aria2"])
+    s.add_argument("--out", "-o", required=True, help="output file path")
+    s.add_argument("--title", help="report header title"); s.set_defaults(fn=cmd_export)
+
+    s = sub.add_parser("drives", help="list available Windows/Linux drives & existing vaults")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_drives)
+
+    s = sub.add_parser("download", help="download verified entries & stage Win/Linux portable runtime"); add_sel(s)
+    s.add_argument("--dest", required=True); s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--force", action="store_true"); s.add_argument("--redownload", action="store_true")
+    s.add_argument("--no-verify", action="store_true"); s.add_argument("--prune", action="store_true")
+    s.add_argument("--with-runtimes", action="store_true", help="also include Windows & Linux kiwix-tools + llama.cpp")
+    s.add_argument("--no-stage", action="store_true", help="skip staging Win/Linux launchers, vault.db & fallback UI")
+    s.add_argument("--engine", default="auto", choices=["auto", "python"]); s.set_defaults(fn=cmd_download)
+
+    s = sub.add_parser("wizard", help="guided first-run drive setup wizard (terminal or --web)")
+    s.add_argument("--web", action="store_true", help="open Setup Wizard in your web browser")
+    s.add_argument("--port", type=int, default=8765); s.add_argument("--browser"); s.set_defaults(fn=cmd_wizard)
+
+    s = sub.add_parser("watch", help="watch for reconnected OKV drives (smart auto-sync) & new blank drives")
+    s.add_argument("--interval", type=float, default=4.0)
+    s.add_argument("--auto-update", action="store_true", help="automatically repair, update, upgrade models & pull new repo items on plug-in")
+    s.add_argument("--sync-remote", action="store_true", help="fetch latest catalog/status from GitHub when drive connects")
+    s.add_argument("--check-now", action="store_true", help="also evaluate already-mounted vaults at startup")
+    s.set_defaults(fn=cmd_watch)
+
+    s = sub.add_parser("sync", help="smart capacity-aware reconcile for any vault drive (repair missing, update, upgrade AI models, pull new repo items)")
+    s.add_argument("--dest", required=True, help="vault directory to synchronize")
+    s.add_argument("--dry-run", action="store_true", help="preview prioritized sync plan without downloading")
+    s.add_argument("--max-gb", type=float, help="override per-drive maximum allocation cap in GB")
+    s.add_argument("--no-new-items", action="store_true", help="do not pull newly added repo items")
+    s.add_argument("--no-model-upgrades", action="store_true", help="do not replace or add newer AI models")
+    s.add_argument("--no-verify", action="store_true", help="skip hash verification")
+    s.add_argument("--sync-remote", action="store_true", help="refresh catalog/status from GitHub before planning")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_sync)
+
+    s = sub.add_parser("stage", help="stage portable Win/Linux launchers, SQLite DB & browser fallback onto a drive"); add_sel(s)
+    s.add_argument("--dest", required=True)
+    s.add_argument("--no-db", action="store_true"); s.add_argument("--no-fallback", action="store_true")
+    s.add_argument("--no-auto-update", action="store_true"); s.set_defaults(fn=cmd_stage)
+
+    s = sub.add_parser("verify", help="re-hash local files in a vault"); s.add_argument("--dest", required=True); s.set_defaults(fn=cmd_verify)
+    s = sub.add_parser("clean", help="remove orphaned .part/.tmp files and untracked/superseded dataset archives in a vault")
+    s.add_argument("--dest", required=True, help="vault directory to clean")
+    s.add_argument("--dry-run", action="store_true", help="list orphaned files without deleting them")
+    s.add_argument("--parts-only", action="store_true", help="only remove orphaned .part/.tmp/.aria2 files")
+    s.add_argument("--prune-unselected", action="store_true", help="also delete files whose IDs were removed from .okv-manifest.json")
+    s.add_argument("--keep-active-parts", action="store_true", help="keep .part files for incomplete non-superseded items")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_clean)
+    s = sub.add_parser("library", help="build Kiwix library.xml for *.zim files"); s.add_argument("--dest", required=True); s.add_argument("--out"); s.set_defaults(fn=cmd_library)
+
+    s = sub.add_parser("ai", help="offline AI agent harness (llama.cpp GGUF / Ollama + per-model custom skills & DB tools)"); add_db_opt(s)
+    s.add_argument("action", choices=["status", "start", "stop", "chat", "recommend"])
+    s.add_argument("--vault", help="vault directory holding ai/*.gguf & runtime/")
+    s.add_argument("--model", help="path to .gguf file or ollama://<tag>")
+    s.add_argument("--profile", "--model-profile", dest="profile", help="catalog model profile id (e.g. llm-gemma3-270m-gguf, llm-qwen35-2b-gguf)")
+    s.add_argument("--tier", "--kit", dest="tier", type=kit_arg, metavar="KIT", help="override kit scope (2gb, 64, 256, 1tb, 4tb)")
+    s.add_argument("--skill", action="append", help="pin skill_id/entry_id(s), comma separated")
+    s.add_argument("--prompt", "-p", help="single prompt for `ai chat`")
+    s.add_argument("--show-trace", action="store_true", help="print activated skills & executed tool calls")
+    s.add_argument("--json", action="store_true", help="output full JSON trace for `ai chat`")
+    s.add_argument("--port", type=int, default=8089); s.add_argument("--ctx", type=int, default=4096)
+    s.add_argument("--free-gb", type=float, default=1.0, help="free GB for `ai recommend`")
+    s.add_argument("--no-rag", action="store_true", help="disable vault RAG & tool pre-routing"); s.set_defaults(fn=cmd_ai)
+
+    s = sub.add_parser("skills", help="inspect, route & build custom per-model agent SKILL.md packs"); add_db_opt(s)
+    s.add_argument("action", choices=["profiles", "list", "show", "match", "build"])
+    s.add_argument("target", nargs="?", default="", help="skill_id/entry_id (for show) or prompt text (for match)")
+    s.add_argument("--model", help="model profile id or .gguf filename (default: llm-gemma3-270m-gguf)")
+    s.add_argument("--tier", "--kit", dest="tier", type=kit_arg, metavar="KIT", help="override kit scope")
+    s.add_argument("--vault", help="vault directory to scope skills to installed/manifest items")
+    s.add_argument("--kind", choices=["item", "domain", "database"], help="filter skill kind")
+    s.add_argument("--category", help="filter skill category")
+    s.add_argument("--all-models", action="store_true", help="build SKILL.md packs for every catalog AI model")
+    s.add_argument("--out", "-o", help="output directory for `skills build`")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_skills)
+
+    s = sub.add_parser("serve", help="launch web app server & open in your chosen browser"); add_db_opt(s)
+    s.add_argument("--vault", help="active vault directory")
+    s.add_argument("--host", default="127.0.0.1"); s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--lan", action="store_true", help="listen on 0.0.0.0 for LAN access from phones/tablets")
+    s.add_argument("--no-open", action="store_true", help="do not open browser automatically")
+    s.add_argument("--browser", help="preferred browser id (default, chrome, edge, firefox, brave, chromium...)")
+    s.add_argument("--list-browsers", action="store_true", help="list detected browsers and exit")
+    s.add_argument("--wizard", action="store_true", help="open directly to the First-Run Drive Setup Wizard")
+    s.set_defaults(fn=cmd_serve)
+
+    s = sub.add_parser("build-site", help="generate static GitHub Pages & zero-install browser fallback site")
+    s.add_argument("--out", help="output directory (default: site/)")
+    s.add_argument("--local", help="optional vault directory to embed local install badges"); s.set_defaults(fn=cmd_build_site)
+
+    s = sub.add_parser("catalog-md", help="regenerate CATALOG.md"); s.add_argument("--out"); s.set_defaults(fn=cmd_catalog_md)
+    s = sub.add_parser("kits-md", help="regenerate KITS.md"); s.add_argument("--out"); s.set_defaults(fn=cmd_kits_md)
+
+    s = sub.add_parser("autostart", help="show or install OS background USB drive auto-sync service")
+    s.add_argument("action", choices=["show", "install"]); s.set_defaults(fn=cmd_autostart)
+
+    s = sub.add_parser("pirateface", help="track top stock & uncensored GGUF models from pirateface.co/models")
+    s.add_argument("--track", choices=["all", "stock", "uncensored"], default="all")
+    s.add_argument("--top", type=int, default=5)
+    s.add_argument("--refresh", action="store_true", help="fetch live data from pirateface.co API")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_pirateface)
+
+    s = sub.add_parser("image-search", help="offline image search across local media, generated images & Kiwix ZIM illustrations")
+    s.add_argument("query", nargs="?", default="", help="search query")
+    s.add_argument("--vault", help="active vault directory")
+    s.add_argument("--index", action="store_true", help="scan & index vault images into SQLite FTS5")
+    s.add_argument("--source", help="filter by source kind (local, kiwix_zim, generated, field_manual)")
+    s.add_argument("--book", help="filter by ZIM book prefix")
+    s.add_argument("--limit", type=int, default=12)
+    s.add_argument("--kiwix-port", type=int, default=8080)
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_image_search)
+
+    s = sub.add_parser("image-gen", help="smart local image-gen model router & offline stable-diffusion.cpp generator")
+    s.add_argument("prompt", nargs="?", default="", help="image generation prompt")
+    s.add_argument("--vault", help="active vault directory")
+    s.add_argument("--model", help="explicit model id (img-flux3-klein, img-flux2-klein-4b, img-z-image-turbo, img-qwen-image-21-turbo)")
+    s.add_argument("--style", help="optional style hint")
+    s.add_argument("--width", type=int, default=512); s.add_argument("--height", type=int, default=512)
+    s.add_argument("--steps", type=int, default=0)
+    s.add_argument("--fast", action="store_true", help="prefer fastest low-RAM model")
+    s.add_argument("--select-only", action="store_true", help="only choose best model & print command without generating")
+    s.add_argument("--list-models", action="store_true", help="inspect hardware, sd-cli & installed image models")
+    s.set_defaults(fn=cmd_image_gen)
+
+    s = sub.add_parser("hermes", help="Hermes Agent offline setup, status & image-search/gen workflow runner"); add_db_opt(s)
+    s.add_argument("prompt", nargs="?", default="", help="task prompt for Hermes Agent")
+    s.add_argument("--vault", help="active vault directory")
+    s.add_argument("--setup", action="store_true", help="provision Hermes Agent config, SKILL.md packs, tool bridge & launchers")
+    s.add_argument("--status", action="store_true", help="show Hermes Agent & image stack readiness")
+    s.add_argument("--generate", action="store_true", help="allow Hermes Agent to execute offline sd-cli image generation")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_hermes)
+
+    s = sub.add_parser("field-manuals", help="search 6,472 U.S. military publications in the T.REX ARMS Field Manual Vault")
+    s.add_argument("query", nargs="?", default="", help="designation or topic")
+    s.add_argument("--vault", required=True, help="vault directory")
+    s.add_argument("--branch", help="filter by branch (army, usmc, af, navy, joint)")
+    s.add_argument("--family", help="filter by manual family")
+    s.add_argument("--limit", type=int, default=12)
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_field_manuals)
+
+    s = sub.add_parser("agents", help="manage SOUL.md personas, toggle modular skills ON/OFF & spin up specialized sub-agents"); add_db_opt(s)
+    s.add_argument("action", choices=["provision", "skills", "toggle", "templates", "spawn", "list", "run", "stop"])
+    s.add_argument("target", nargs="?", help="optional positional skill_id (toggle), template (spawn), or agent_id (stop)")
+    s.add_argument("--vault", help="active vault directory")
+    s.add_argument("--agent", default="coordinator", help="target agent_id (default: coordinator)")
+    s.add_argument("--skill", help="skill_id to toggle, or comma-separated skill_ids when spawning")
+    s.add_argument("--on", action="store_true", help="turn skill ON when using `agents toggle` (default)")
+    s.add_argument("--off", action="store_true", help="turn skill OFF when using `agents toggle`")
+    s.add_argument("--domain", help="filter skills by domain")
+    s.add_argument("--enabled-only", action="store_true", help="only list enabled skills")
+    s.add_argument("--template", default="home-automation", help="SOUL.md template for `agents spawn`")
+    s.add_argument("--name", help="custom name for spawned sub-agent")
+    s.add_argument("--prompt", "-p", help="task or prompt for `agents spawn` / `agents run`")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_agents)
+
+    s = sub.add_parser("mcp", help="run zero-dependency Model Context Protocol (MCP) JSON-RPC 2.0 stdio server")
+    s.add_argument("--vault", help="active vault directory")
+    s.add_argument("--ai-port", type=int, default=8089)
+    s.add_argument("--kiwix-port", type=int, default=8080)
+    s.set_defaults(fn=cmd_mcp)
+
+    return p
+
+
+def main(argv: list[str] | None = None) -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    main()
