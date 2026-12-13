@@ -615,15 +615,16 @@ entries:
   category: reference
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_maxi_2026-09.zim
+  url: https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_maxi_2026-12.zim
   check:
     type: kiwix
     dir: wikivoyage
     prefix: wikivoyage_en_all_maxi
-  snapshot_seen: 2026-09
+  snapshot_seen: 2026-12
   size_gb: 1.0
   previous_snapshots_seen:
   - 2026-06
+  - 2026-09
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -635,7 +636,7 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
 - id: wikibooks-en-nopic
   name: Wikibooks English (open textbooks & manuals), no images
   category: education
@@ -957,14 +958,16 @@ entries:
   check:
     type: http
     url: https://dumps.wikimedia.org/wikidatawiki/entities/latest-truthy.nt.bz2
-  snapshot_seen: file dated 2026-12-04
-  size_gb: 43.81
+  snapshot_seen: '2026-12-11'
+  size_gb: 40.8
   cadence: Weekly
   refresh: Optional
   checksum: sums in dated dir
   license: CC0 1.0
   tiers: []
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - file dated 2026-12-04
 - id: osm-planet-pbf
   name: OpenStreetMap full planet (PBF)
   category: maps
@@ -998,7 +1001,7 @@ entries:
   check:
     type: geofabrik
     region: north-america
-  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  snapshot_seen: '2026-12-12T21:21:21Z'
   size_gb: 18.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1009,7 +1012,9 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - daily build of 2026-12-07 (data to ~21:21 UTC)
 - id: geofabrik-us
   name: Geofabrik OSM extract - United States (PBF)
   category: maps
@@ -1019,7 +1024,7 @@ entries:
   check:
     type: geofabrik
     region: us
-  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  snapshot_seen: '2026-12-12T21:21:21Z'
   size_gb: 11.5
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1027,7 +1032,9 @@ entries:
   license: ODbL 1.0
   tiers: []
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - daily build of 2026-12-07 (data to ~21:21 UTC)
 - id: geofabrik-europe
   name: Geofabrik OSM extract - Europe (PBF)
   category: maps
@@ -1037,7 +1044,7 @@ entries:
   check:
     type: geofabrik
     region: europe
-  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  snapshot_seen: '2026-12-12T21:21:21Z'
   size_gb: 33.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1046,7 +1053,9 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - daily build of 2026-12-07 (data to ~21:21 UTC)
 - id: geofabrik-asia
   name: Geofabrik OSM extract - Asia (PBF)
   category: maps
@@ -1056,7 +1065,7 @@ entries:
   check:
     type: geofabrik
     region: asia
-  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  snapshot_seen: '2026-12-12T21:21:21Z'
   size_gb: 15.4
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1065,7 +1074,9 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - daily build of 2026-12-07 (data to ~21:21 UTC)
 - id: geofabrik-africa
   name: Geofabrik OSM extract - Africa (PBF)
   category: maps
@@ -1075,7 +1086,7 @@ entries:
   check:
     type: geofabrik
     region: africa
-  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  snapshot_seen: '2026-12-12T21:21:21Z'
   size_gb: 7.4
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1084,7 +1095,9 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - daily build of 2026-12-07 (data to ~21:21 UTC)
 - id: geofabrik-south-america
   name: Geofabrik OSM extract - South America (PBF)
   category: maps
@@ -1094,7 +1107,7 @@ entries:
   check:
     type: geofabrik
     region: south-america
-  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  snapshot_seen: '2026-12-12T21:21:21Z'
   size_gb: 3.9
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1103,7 +1116,9 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - daily build of 2026-12-07 (data to ~21:21 UTC)
 - id: geofabrik-australia-oceania
   name: Geofabrik OSM extract - Australia-Oceania (PBF)
   category: maps
@@ -1113,7 +1128,7 @@ entries:
   check:
     type: geofabrik
     region: australia-oceania
-  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  snapshot_seen: '2026-12-12T21:21:21Z'
   size_gb: 1.5
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1122,7 +1137,9 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - daily build of 2026-12-07 (data to ~21:21 UTC)
 - id: geofabrik-central-america
   name: Geofabrik OSM extract - Central America (PBF)
   category: maps
@@ -1132,7 +1149,7 @@ entries:
   check:
     type: geofabrik
     region: central-america
-  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  snapshot_seen: '2026-12-12T21:21:21Z'
   size_gb: 0.76
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1141,7 +1158,9 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - daily build of 2026-12-07 (data to ~21:21 UTC)
 - id: geofabrik-california
   name: Geofabrik OSM extract - California (example US state) (PBF)
   category: maps
@@ -1151,7 +1170,7 @@ entries:
   check:
     type: geofabrik
     region: us/california
-  snapshot_seen: daily build of 2026-12-07 (data to ~21:21 UTC)
+  snapshot_seen: '2026-12-12T21:21:21Z'
   size_gb: 1.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1160,17 +1179,19 @@ entries:
   tiers:
   - 64
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - daily build of 2026-12-07 (data to ~21:21 UTC)
 - id: protomaps-planet
   name: Protomaps basemap - whole planet vector tiles (PMTiles, z0-15)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/YYYYMMDD.pmtiles
+  url: https://build.protomaps.com/20261213.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261207 (basemap v4.15.2)
-  size_gb: 140.22
+  snapshot_seen: 20261213 (v4.15.2)
+  size_gb: 130.8
   cadence: Daily builds; bucket retains every build from the past week plus the latest build of each patch version
   refresh: Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).
   checksum: BLAKE3 (b3sum) and md5 published in https://build-metadata.protomaps.dev/builds.json
@@ -1180,16 +1201,28 @@ entries:
   - 4000
   - 8000
   cadence_source: https://docs.protomaps.com/basemaps/downloads
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - 20261207 (basemap v4.15.2)
+  - '20260720'
+  - '20260722'
+  - '20260811'
+  - '20261207'
+  - '20261208'
+  - '20261209'
+  - '20261210'
+  - '20261211'
+  - '20261212'
+  - '20261213'
 - id: protomaps-region-extract
   name: Protomaps regional extract (your area, via pmtiles extract)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: pmtiles extract https://build.protomaps.com/<latest>.pmtiles region.pmtiles --bbox=...
+  url: https://build.protomaps.com/20261213.pmtiles
   check:
     type: protomaps
-  snapshot_seen: '20261207'
+  snapshot_seen: 20261213 (v4.15.2)
   size_gb: 5
   size_note: Depends on bbox/maxzoom; 5 GB is a planning placeholder for a US state to z15 (unverified estimate)
   cadence: Daily (source builds)
@@ -1199,7 +1232,18 @@ entries:
   tiers:
   - 64
   - 256
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - '20261207'
+  - '20260720'
+  - '20260722'
+  - '20260811'
+  - '20261208'
+  - '20261209'
+  - '20261210'
+  - '20261211'
+  - '20261212'
+  - '20261213'
 - id: mapterhorn-terrain
   name: Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12)
   category: maps
@@ -1291,8 +1335,8 @@ entries:
   check:
     type: http
     url: https://download.geonames.org/export/dump/allCountries.zip
-  snapshot_seen: 2026-12-08 03:48 (server time)
-  size_gb: 0.4
+  snapshot_seen: '2026-12-13'
+  size_gb: 0.394
   cadence: Daily (files regenerated daily; daily modification files provided)
   refresh: Every 6-12 months
   checksum: none
@@ -1303,7 +1347,9 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geonames.org/export/dump/readme.txt
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - 2026-12-08 03:48 (server time)
 - id: photon-planet
   name: Photon geocoder planet database (ready-to-run search index for OSM)
   category: maps
@@ -1313,8 +1359,8 @@ entries:
   check:
     type: http
     url: https://download1.graphhopper.com/public/photon-db-planet-1.0-latest.tar.bz2
-  snapshot_seen: 2026-12-01 (1.x DB)
-  size_gb: 63.5
+  snapshot_seen: '2026-12-08'
+  size_gb: 59.2
   cadence: Recurring rebuilds (1.x DB 2026-12-01, master 2026-12-03); exact schedule not stated - unverified
   refresh: Every 6 months, matching your Photon major version (1.3.0 latest release)
   checksum: .md5 sidecar
@@ -1323,7 +1369,9 @@ entries:
   - 4000
   - 8000
   notes: Regional DB dumps exist per continent on the same page; supports EN/DE/FR + local names only.
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  previous_snapshots_seen:
+  - 2026-12-01 (1.x DB)
 - id: osm-routing-osrm-valhalla-graphhopper
   name: Offline routing engines (OSRM / Valhalla / GraphHopper) - build from a Geofabrik extract
   category: maps
@@ -1418,7 +1466,7 @@ entries:
   check:
     type: http
     url: https://charts.noaa.gov/ENCs/All_ENCs.zip
-  snapshot_seen: '2026-12-08'
+  snapshot_seen: '2026-12-12'
   size_gb: 0.744
   cadence: Continuously corrected; bundle regenerated daily (One Day / One Week / Ten Days update zips also offered)
   refresh: Before any voyage; not for navigation once outdated
@@ -1430,9 +1478,10 @@ entries:
   - 4000
   - 8000
   cadence_source: https://charts.noaa.gov/ENCs/ENCs.shtml
-  verified_on: '2026-12-08'
+  verified_on: '2026-12-13'
   previous_snapshots_seen:
   - 2026-12-07 05:49
+  - '2026-12-08'
 - id: faa-vfr-charts
   name: FAA VFR sectional / terminal area charts (GeoTIFF)
   category: maps
@@ -4131,16 +4180,17 @@ entries:
   category: reference
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_nopic_2026-09.zim
+  url: https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_nopic_2026-12.zim
   check:
     type: kiwix
     dir: wikivoyage
     prefix: wikivoyage_en_all_nopic
-  snapshot_seen: 2026-09
-  size_gb: 0.254
-  size_bytes: 272495142
+  snapshot_seen: 2026-12
+  size_gb: 0.26
+  size_bytes: 278921216
   previous_snapshots_seen:
   - 2026-06
+  - 2026-09
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -4148,8 +4198,8 @@ entries:
   license: CC BY-SA 4.0 (Wikimedia content)
   tiers:
   - 2
-  verified_on: '2026-12-07'
-  sizes_rechecked_on: '2026-12-07'
+  verified_on: '2026-12-13'
+  sizes_rechecked_on: '2026-12-13'
 - id: scoutwiki-en
   name: ScoutWiki English (scouting, camping & outdoor skills)
   category: survival
@@ -4326,15 +4376,15 @@ entries:
   category: software
   publisher: ggml-org
   format: zip
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13070/llama-b13070-bin-win-cpu-x64.zip
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-cpu-x64.zip
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-win-cpu-x64\.zip$
     include_prerelease: true
-  snapshot_seen: b13070
+  snapshot_seen: b13171
   size_gb: 0.024
-  size_bytes: 25642368
+  size_bytes: 25741203
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4346,23 +4396,34 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-08'
-  sizes_rechecked_on: '2026-12-08'
+  verified_on: '2026-12-13'
+  sizes_rechecked_on: '2026-12-13'
   notes: Zero-install portable Windows CPU inference runtime for every GGUF model. Auto-extracted into runtime/windows/llama.cpp.
+  previous_snapshots_seen:
+  - b13070
+  - b13122
+  - b13129
+  - b13132
+  - b13141
+  - b13144
+  - b13145
+  - b13146
+  - b13159
+  - b13170
 - id: llama-cpp-linux
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13070/llama-b13070-bin-ubuntu-x64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-ubuntu-x64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-ubuntu-x64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13070
+  snapshot_seen: b13171
   size_gb: 0.022
-  size_bytes: 23831609
+  size_bytes: 23947989
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4374,9 +4435,20 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-08'
-  sizes_rechecked_on: '2026-12-08'
+  verified_on: '2026-12-13'
+  sizes_rechecked_on: '2026-12-13'
   notes: Portable Linux x64 CPU inference runtime for every GGUF model. Auto-extracted into runtime/linux/llama.cpp.
+  previous_snapshots_seen:
+  - b13070
+  - b13122
+  - b13129
+  - b13132
+  - b13141
+  - b13144
+  - b13145
+  - b13146
+  - b13159
+  - b13170
 - id: kiwix-tools-macos
   name: kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2)
   category: software
@@ -4411,15 +4483,15 @@ entries:
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13098/llama-b13098-bin-macos-arm64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-macos-arm64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-macos-arm64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13098
+  snapshot_seen: b13171
   size_gb: 0.016
-  size_bytes: 17239529
+  size_bytes: 17281988
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4430,23 +4502,34 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-09'
-  sizes_rechecked_on: '2026-12-09'
+  verified_on: '2026-12-13'
+  sizes_rechecked_on: '2026-12-13'
   notes: Portable macOS arm64 inference runtime with Metal GPU acceleration for Apple Silicon (M1–M4). Auto-extracted into runtime/macos/llama.cpp-arm64.
+  previous_snapshots_seen:
+  - b13098
+  - b13122
+  - b13129
+  - b13132
+  - b13141
+  - b13144
+  - b13145
+  - b13146
+  - b13159
+  - b13170
 - id: llama-cpp-macos-x64
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13098/llama-b13098-bin-macos-x64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-macos-x64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-macos-x64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13098
+  snapshot_seen: b13171
   size_gb: 0.012
-  size_bytes: 12819701
+  size_bytes: 12864698
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4457,9 +4540,20 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-09'
-  sizes_rechecked_on: '2026-12-09'
+  verified_on: '2026-12-13'
+  sizes_rechecked_on: '2026-12-13'
   notes: Portable macOS Intel x86_64 inference runtime for GGUF models. Auto-extracted into runtime/macos/llama.cpp-x64.
+  previous_snapshots_seen:
+  - b13098
+  - b13122
+  - b13129
+  - b13132
+  - b13141
+  - b13144
+  - b13145
+  - b13146
+  - b13159
+  - b13170
 - id: pmtiles-cli-macos-arm64
   name: pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles
   category: software
@@ -5509,11 +5603,11 @@ entries:
 - id: sd-cpp-windows-vulkan
   name: stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU)
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1239-786ac39/sd-master-786ac39-bin-win-vulkan-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1242-627d257/sd-master-627d257-bin-win-vulkan-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 32666632
+  size_bytes: 32688058
   size_gb: 0.03
-  snapshot_seen: master-1239-786ac39
+  snapshot_seen: master-1242-627d257
   verified_on: '2026-12-13'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
@@ -5528,7 +5622,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-vulkan-x64\.zip$
   previous_snapshots_seen:
-  - master-1239
   - master-1230-f9130f4
   - master-1231-d813f43
   - master-1232-f02e588
@@ -5538,15 +5631,18 @@ entries:
   - master-1236-da52b0f
   - master-1237-98f6b26
   - master-1238-7561dcc
+  - master-1239-786ac39
+  - master-1240-798002c
+  - master-1241-e751716
   sizes_rechecked_on: '2026-12-13'
 - id: sd-cpp-windows-cpu
   name: stable-diffusion.cpp — Windows x64 CPU Fallback
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1239-786ac39/sd-master-786ac39-bin-win-cpu-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1242-627d257/sd-master-627d257-bin-win-cpu-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 20634230
+  size_bytes: 20654672
   size_gb: 0.019
-  snapshot_seen: master-1239-786ac39
+  snapshot_seen: master-1242-627d257
   verified_on: '2026-12-13'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
@@ -5561,7 +5657,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-cpu-x64\.zip$
   previous_snapshots_seen:
-  - master-1239
   - master-1230-f9130f4
   - master-1231-d813f43
   - master-1232-f02e588
@@ -5571,15 +5666,18 @@ entries:
   - master-1236-da52b0f
   - master-1237-98f6b26
   - master-1238-7561dcc
+  - master-1239-786ac39
+  - master-1240-798002c
+  - master-1241-e751716
   sizes_rechecked_on: '2026-12-13'
 - id: sd-cpp-windows-cuda12
   name: stable-diffusion.cpp — Windows x64 NVIDIA CUDA 12
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1239-786ac39/sd-master-786ac39-bin-win-cuda12-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1242-627d257/sd-master-627d257-bin-win-cuda12-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 443918864
+  size_bytes: 443898607
   size_gb: 0.413
-  snapshot_seen: master-1239-786ac39
+  snapshot_seen: master-1242-627d257
   verified_on: '2026-12-13'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
@@ -5593,7 +5691,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-cuda12-x64\.zip$
   previous_snapshots_seen:
-  - master-1239
   - master-1230-f9130f4
   - master-1231-d813f43
   - master-1232-f02e588
@@ -5603,15 +5700,18 @@ entries:
   - master-1236-da52b0f
   - master-1237-98f6b26
   - master-1238-7561dcc
+  - master-1239-786ac39
+  - master-1240-798002c
+  - master-1241-e751716
   sizes_rechecked_on: '2026-12-13'
 - id: sd-cpp-linux-vulkan
   name: stable-diffusion.cpp — Linux x86_64 Vulkan
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1239-786ac39/sd-master-786ac39-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1242-627d257/sd-master-627d257-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
   format: ZIP (Linux binary)
-  size_bytes: 45964339
+  size_bytes: 45989785
   size_gb: 0.043
-  snapshot_seen: master-1239-786ac39
+  snapshot_seen: master-1242-627d257
   verified_on: '2026-12-13'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
@@ -5626,7 +5726,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-Linux-Ubuntu-.*-x86_64-vulkan\.zip$
   previous_snapshots_seen:
-  - master-1239
   - master-1230-f9130f4
   - master-1231-d813f43
   - master-1232-f02e588
@@ -5636,15 +5735,18 @@ entries:
   - master-1236-da52b0f
   - master-1237-98f6b26
   - master-1238-7561dcc
+  - master-1239-786ac39
+  - master-1240-798002c
+  - master-1241-e751716
   sizes_rechecked_on: '2026-12-13'
 - id: sd-cpp-macos-arm64
   name: stable-diffusion.cpp — macOS Apple Silicon (Metal arm64)
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1239-786ac39/sd-master-786ac39-bin-Darwin-macOS-26.7.3-arm64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1242-627d257/sd-master-627d257-bin-Darwin-macOS-26.7.3-arm64.zip
   format: ZIP (macOS binary)
-  size_bytes: 48556144
+  size_bytes: 48615155
   size_gb: 0.045
-  snapshot_seen: master-1239-786ac39
+  snapshot_seen: master-1242-627d257
   verified_on: '2026-12-13'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
@@ -5659,7 +5761,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-Darwin-macOS-.*-arm64\.zip$
   previous_snapshots_seen:
-  - master-1239
   - master-1230-f9130f4
   - master-1231-d813f43
   - master-1232-f02e588
@@ -5669,6 +5770,9 @@ entries:
   - master-1236-da52b0f
   - master-1237-98f6b26
   - master-1238-7561dcc
+  - master-1239-786ac39
+  - master-1240-798002c
+  - master-1241-e751716
   sizes_rechecked_on: '2026-12-13'
 - id: flux2-vae-safetensors
   name: FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated)

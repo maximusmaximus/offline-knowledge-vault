@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**22 items, 1.895 GB** (1,895,244,215 bytes, decimal GB = 1.765 GiB). A 2 GB drive (2.0 GB decimal) keeps **104.8 MB (5.2%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**22 items, 1.902 GB** (1,901,885,504 bytes, decimal GB = 1.771 GiB). A 2 GB drive (2.0 GB decimal) keeps **98.1 MB (4.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -21,11 +21,11 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 | `military-medicine` | FAS military medicine manuals | 65.5 MB | medical |
 | `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
 | `wikipedia-en-top-mini` | Wikipedia English - top ~50k articles, intro + infobox only (mini) | 296.9 MB | reference |
-| `wikivoyage-en-nopic` | Wikivoyage English (travel guide), no images | 272.5 MB | reference |
+| `wikivoyage-en-nopic` | Wikivoyage English (travel guide), no images | 278.9 MB | reference |
 | `kiwix-android-apk` | Kiwix for Android APK - universal (reads every ZIM on a phone/tablet) | 98.7 MB | software |
 | `organic-maps-apk` | Organic Maps Android APK (offline maps, search, routing) | 66.1 MB | software |
-| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.6 MB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.8 MB | software |
+| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.7 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.9 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.3 MB | software |
 | `zimgit-food-preparation` | Food preparation & preservation collection (zimgit) | 97.7 MB | survival |
@@ -71,16 +71,16 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 | `world-factbook` | CIA World Factbook - final edition (discontinued 4 Feb 2026) | 0.38 GB | reference |
 | `stellarium` | Stellarium planetarium + star catalogs | 0.50 GB | science |
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
-| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.6 MB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.8 MB | software |
+| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.7 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.9 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.3 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
-| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.2 MB | software |
+| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.3 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
-| `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.8 MB | software |
+| `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.9 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.8 MB | software |
 | `ifixit` | iFixit repair guides (English) | 3.30 GB | survival |
 | `ready-gov` | Ready.gov (FEMA emergency preparedness) | 1.90 GB | survival |
@@ -154,7 +154,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `noaa-enc` | NOAA Electronic Navigational Charts - all US ENCs (S-57) | 0.74 GB | maps |
 | `natural-earth-vector` | Natural Earth vector (all scales, all themes) | 0.59 GB | maps |
 | `openstreetmap-wiki` | OpenStreetMap Wiki (mapping/tagging docs) | 0.50 GB | maps |
-| `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.40 GB | maps |
+| `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.39 GB | maps |
 | `natural-earth-quickstart` | Natural Earth quick start kit (incl. raster shaded relief) | 0.22 GB | maps |
 | `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.10 GB | medical |
 | `medlineplus` | MedlinePlus (US NLM consumer health) | 1.80 GB | medical |
@@ -174,16 +174,16 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `stellarium` | Stellarium planetarium + star catalogs | 0.50 GB | science |
 | `debian-dvd-iso` | Debian install ISO (netinst + DVD-1) | 4.00 GB | software |
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
-| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.6 MB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.8 MB | software |
+| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.7 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.9 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.3 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
-| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.2 MB | software |
+| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.3 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
-| `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.8 MB | software |
+| `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.9 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.8 MB | software |
 | `armypubs` | US Army publications (field manuals, ATPs, TMs - public release) | 7.70 GB | survival |
 | `ifixit` | iFixit repair guides (English) | 3.30 GB | survival |
@@ -236,7 +236,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 
 Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-planet vector basemap, continent-scale OSM data, and the full offline AI model suite.
 
-**165 items, 839.7 GB** (catalog sizes; leave 10% headroom for updates).
+**165 items, 830.3 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -270,14 +270,14 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `wiktionary-en` | Wiktionary English (dictionary + thesaurus, all languages defined in English) | 14.00 GB | language |
 | `argos-translate` | Argos Translate offline translation models (~100 language pairs) | 1.00 GB | language |
 | `wiktionary-en-simple` | Simple English Wiktionary | 0.03 GB | language |
-| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 140.22 GB | maps |
+| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 130.80 GB | maps |
 | `geofabrik-north-america` | Geofabrik OSM extract - North America (PBF) | 18.20 GB | maps |
 | `organic-maps` | Organic Maps app + offline regions (phone/desktop) | 2.00 GB | maps |
 | `osmand-maps` | OsmAnd app + offline maps (.obf), contour lines, Wikipedia/Wikivoyage plugins | 1.00 GB | maps |
 | `noaa-enc` | NOAA Electronic Navigational Charts - all US ENCs (S-57) | 0.74 GB | maps |
 | `natural-earth-vector` | Natural Earth vector (all scales, all themes) | 0.59 GB | maps |
 | `openstreetmap-wiki` | OpenStreetMap Wiki (mapping/tagging docs) | 0.50 GB | maps |
-| `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.40 GB | maps |
+| `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.39 GB | maps |
 | `natural-earth-quickstart` | Natural Earth quick start kit (incl. raster shaded relief) | 0.22 GB | maps |
 | `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.10 GB | medical |
 | `medlineplus` | MedlinePlus (US NLM consumer health) | 1.80 GB | medical |
@@ -322,8 +322,8 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
 | `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
-| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.6 MB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.8 MB | software |
+| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.7 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.9 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
 | `sqlitebrowser-windows` | DB Browser for SQLite — Windows (x64 MSI) | 19.9 MB | software |
@@ -331,13 +331,13 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
-| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.2 MB | software |
+| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.3 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `keepassdx-android-apk` | KeePassDX Libre — Android Offline Password Vault APK | 16.4 MB | software |
 | `syncthing-windows` | Syncthing Peer-to-Peer LAN Folder Sync — Windows (amd64 ZIP) | 14.6 MB | software |
 | `veracrypt-linux-appimage` | VeraCrypt Disk & Container Encryption — Linux (x86_64 AppImage) | 13.8 MB | software |
 | `syncthing-linux` | Syncthing Peer-to-Peer LAN Folder Sync — Linux (amd64 TAR.GZ) | 14.4 MB | software |
-| `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.8 MB | software |
+| `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.9 MB | software |
 | `fdroid-android-apk` | F-Droid Open-Source Android App Store Client APK | 12.8 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.8 MB | software |
 | `sumatrapdf-windows` | SumatraPDF Fast Offline PDF/EPUB/DjVu Reader — Windows (x64) | 11.1 MB | software |
@@ -410,7 +410,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**259 items, 2599.3 GB** (catalog sizes; leave 10% headroom for updates).
+**259 items, 2585.6 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -466,16 +466,16 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `argos-translate` | Argos Translate offline translation models (~100 language pairs) | 1.00 GB | language |
 | `wiktionary-en-simple` | Simple English Wiktionary | 0.03 GB | language |
 | `mapterhorn-terrain` | Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12) | 355.58 GB | maps |
-| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 140.22 GB | maps |
+| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 130.80 GB | maps |
 | `osm-planet-pbf` | OpenStreetMap full planet (PBF) | 96.21 GB | maps |
-| `photon-planet` | Photon geocoder planet database (ready-to-run search index for OSM) | 63.50 GB | maps |
+| `photon-planet` | Photon geocoder planet database (ready-to-run search index for OSM) | 59.20 GB | maps |
 | `geofabrik-north-america` | Geofabrik OSM extract - North America (PBF) | 18.20 GB | maps |
 | `organic-maps` | Organic Maps app + offline regions (phone/desktop) | 2.00 GB | maps |
 | `osmand-maps` | OsmAnd app + offline maps (.obf), contour lines, Wikipedia/Wikivoyage plugins | 1.00 GB | maps |
 | `noaa-enc` | NOAA Electronic Navigational Charts - all US ENCs (S-57) | 0.74 GB | maps |
 | `natural-earth-vector` | Natural Earth vector (all scales, all themes) | 0.59 GB | maps |
 | `openstreetmap-wiki` | OpenStreetMap Wiki (mapping/tagging docs) | 0.50 GB | maps |
-| `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.40 GB | maps |
+| `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.39 GB | maps |
 | `natural-earth-quickstart` | Natural Earth quick start kit (incl. raster shaded relief) | 0.22 GB | maps |
 | `borden-institute-medical` | Borden Institute — U.S. Army Emergency Trauma, Surgery & Clinical Textbooks (ZIM) | 5.70 GB | medical |
 | `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.10 GB | medical |
@@ -578,24 +578,24 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 32.7 MB | software |
 | `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
-| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.6 MB | software |
+| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.7 MB | software |
 | `handbrake-windows` | HandBrake Video Transcoder — Windows (x64 Installer) | 25.3 MB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.8 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.9 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
-| `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 20.6 MB | software |
+| `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 20.7 MB | software |
 | `sqlitebrowser-windows` | DB Browser for SQLite — Windows (x64 MSI) | 19.9 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.3 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
-| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.2 MB | software |
+| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.3 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `keepassdx-android-apk` | KeePassDX Libre — Android Offline Password Vault APK | 16.4 MB | software |
 | `syncthing-windows` | Syncthing Peer-to-Peer LAN Folder Sync — Windows (amd64 ZIP) | 14.6 MB | software |
 | `veracrypt-linux-appimage` | VeraCrypt Disk & Container Encryption — Linux (x86_64 AppImage) | 13.8 MB | software |
 | `syncthing-linux` | Syncthing Peer-to-Peer LAN Folder Sync — Linux (amd64 TAR.GZ) | 14.4 MB | software |
-| `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.8 MB | software |
+| `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.9 MB | software |
 | `fdroid-android-apk` | F-Droid Open-Source Android App Store Client APK | 12.8 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.8 MB | software |
 | `sumatrapdf-windows` | SumatraPDF Fast Offline PDF/EPUB/DjVu Reader — Windows (x64) | 11.1 MB | software |
@@ -678,7 +678,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**323 items, 6744.8 GB** (catalog sizes; leave 10% headroom for updates).
+**323 items, 6731.1 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -750,9 +750,9 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `wiktionary-en-simple` | Simple English Wiktionary | 0.03 GB | language |
 | `mapterhorn-terrain` | Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12) | 355.58 GB | maps |
 | `usgs-topo-quads` | USGS US Topo & Historical Topographic Quadrangle Maps (GeoPDF / GeoTIFF) | 250.00 GB | maps |
-| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 140.22 GB | maps |
+| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 130.80 GB | maps |
 | `osm-planet-pbf` | OpenStreetMap full planet (PBF) | 96.21 GB | maps |
-| `photon-planet` | Photon geocoder planet database (ready-to-run search index for OSM) | 63.50 GB | maps |
+| `photon-planet` | Photon geocoder planet database (ready-to-run search index for OSM) | 59.20 GB | maps |
 | `geofabrik-europe` | Geofabrik OSM extract - Europe (PBF) | 33.20 GB | maps |
 | `geofabrik-north-america` | Geofabrik OSM extract - North America (PBF) | 18.20 GB | maps |
 | `geofabrik-asia` | Geofabrik OSM extract - Asia (PBF) | 15.40 GB | maps |
@@ -766,7 +766,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `noaa-enc` | NOAA Electronic Navigational Charts - all US ENCs (S-57) | 0.74 GB | maps |
 | `natural-earth-vector` | Natural Earth vector (all scales, all themes) | 0.59 GB | maps |
 | `openstreetmap-wiki` | OpenStreetMap Wiki (mapping/tagging docs) | 0.50 GB | maps |
-| `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.40 GB | maps |
+| `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.39 GB | maps |
 | `natural-earth-quickstart` | Natural Earth quick start kit (incl. raster shaded relief) | 0.22 GB | maps |
 | `osm-routing-osrm-valhalla-graphhopper` | Offline routing engines (OSRM / Valhalla / GraphHopper) - build from a Geofabrik extract | app-managed / varies | maps |
 | `comaps` | CoMaps app + offline regions (community fork of Organic Maps) | app-managed / varies | maps |
@@ -901,27 +901,27 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 32.7 MB | software |
 | `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
-| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.6 MB | software |
+| `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.7 MB | software |
 | `handbrake-windows` | HandBrake Video Transcoder — Windows (x64 Installer) | 25.3 MB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.8 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.9 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
 | `chirp-radio-reference` | CHIRP Amateur/GMRS Radio Programming Tool (Reference Link) | 0.02 GB | software |
-| `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 20.6 MB | software |
+| `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 20.7 MB | software |
 | `ventoy-linux` | Ventoy Multi-Boot USB Creator — Linux | 20.3 MB | software |
 | `sqlitebrowser-windows` | DB Browser for SQLite — Windows (x64 MSI) | 19.9 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.3 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
-| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.2 MB | software |
+| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.3 MB | software |
 | `ventoy-windows` | Ventoy Multi-Boot USB Creator — Windows | 16.6 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `keepassdx-android-apk` | KeePassDX Libre — Android Offline Password Vault APK | 16.4 MB | software |
 | `syncthing-windows` | Syncthing Peer-to-Peer LAN Folder Sync — Windows (amd64 ZIP) | 14.6 MB | software |
 | `veracrypt-linux-appimage` | VeraCrypt Disk & Container Encryption — Linux (x86_64 AppImage) | 13.8 MB | software |
 | `syncthing-linux` | Syncthing Peer-to-Peer LAN Folder Sync — Linux (amd64 TAR.GZ) | 14.4 MB | software |
-| `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.8 MB | software |
+| `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.9 MB | software |
 | `fdroid-android-apk` | F-Droid Open-Source Android App Store Client APK | 12.8 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.8 MB | software |
 | `sumatrapdf-windows` | SumatraPDF Fast Offline PDF/EPUB/DjVu Reader — Windows (x64) | 11.1 MB | software |
