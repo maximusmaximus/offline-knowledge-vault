@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T20:13:33+00:00",
+  "checked_at": "2026-12-13T21:47:30+00:00",
   "rows": [
     {
       "id": "wikipedia-en-maxi",
@@ -9310,6 +9310,522 @@
       "status": "ok",
       "age_days": null,
       "flag": "NEWER than catalog"
+    },
+    {
+      "id": "orcaslicer-windows",
+      "name": "OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP)",
+      "category": "software",
+      "cadence": "Periodic releases",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "v2.5.3",
+      "date": "2026-11-28",
+      "size": 202093883,
+      "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Windows_V2.5.3_x64_portable.zip",
+      "asset_name": "OrcaSlicer_Windows_V2.5.3_x64_portable.zip",
+      "release_url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3",
+      "history": [
+        "v2.4.1",
+        "v2.4.2",
+        "v2.5.0",
+        "v2.5.1",
+        "v2.5.2",
+        "v2.5.3"
+      ],
+      "history_dates": [
+        {
+          "version": "v2.4.1",
+          "date": "2026-06-28",
+          "size": 171316990
+        },
+        {
+          "version": "v2.4.2",
+          "date": "2026-07-07",
+          "size": 171367668
+        },
+        {
+          "version": "v2.5.0",
+          "date": "2026-11-07",
+          "size": 217711758
+        },
+        {
+          "version": "v2.5.1",
+          "date": "2026-11-14",
+          "size": 201859696
+        },
+        {
+          "version": "v2.5.2",
+          "date": "2026-11-21",
+          "size": 201919243
+        },
+        {
+          "version": "v2.5.3",
+          "date": "2026-11-28",
+          "size": 202093883
+        }
+      ],
+      "status": "ok",
+      "age_days": 15,
+      "flag": "NEWER than catalog"
+    },
+    {
+      "id": "orcaslicer-linux-appimage",
+      "name": "OrcaSlicer 3D Printer Slicer — Linux (x86_64 AppImage)",
+      "category": "software",
+      "cadence": "Periodic releases",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "v2.5.3",
+      "date": "2026-11-28",
+      "size": 201165304,
+      "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage",
+      "asset_name": "OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage",
+      "release_url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3",
+      "history": [
+        "v2.3.2",
+        "v2.4.0",
+        "v2.4.1",
+        "v2.4.2",
+        "v2.5.0",
+        "v2.5.1",
+        "v2.5.2",
+        "v2.5.3"
+      ],
+      "history_dates": [
+        {
+          "version": "v2.3.2",
+          "date": "2026-03-23",
+          "size": 124672504
+        },
+        {
+          "version": "v2.4.0",
+          "date": "2026-06-20",
+          "size": 137632248
+        },
+        {
+          "version": "v2.4.1",
+          "date": "2026-06-28",
+          "size": 137726456
+        },
+        {
+          "version": "v2.4.2",
+          "date": "2026-07-07",
+          "size": 137759224
+        },
+        {
+          "version": "v2.5.0",
+          "date": "2026-11-07",
+          "size": 214571512
+        },
+        {
+          "version": "v2.5.1",
+          "date": "2026-11-14",
+          "size": 201116152
+        },
+        {
+          "version": "v2.5.2",
+          "date": "2026-11-21",
+          "size": 201034232
+        },
+        {
+          "version": "v2.5.3",
+          "date": "2026-11-28",
+          "size": 201165304
+        }
+      ],
+      "status": "ok",
+      "age_days": 15,
+      "flag": "NEWER than catalog"
+    },
+    {
+      "id": "orcaslicer-macos",
+      "name": "OrcaSlicer 3D Printer Slicer — macOS (Universal DMG)",
+      "category": "software",
+      "cadence": "Periodic releases",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "v2.5.3",
+      "date": "2026-11-28",
+      "size": 364915932,
+      "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Mac_universal_V2.5.3.dmg",
+      "asset_name": "OrcaSlicer_Mac_universal_V2.5.3.dmg",
+      "release_url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3",
+      "history": [
+        "v2.3.2",
+        "v2.4.0",
+        "v2.4.1",
+        "v2.4.2",
+        "v2.5.0",
+        "v2.5.1",
+        "v2.5.2",
+        "v2.5.3"
+      ],
+      "history_dates": [
+        {
+          "version": "v2.3.2",
+          "date": "2026-03-23",
+          "size": 224627467
+        },
+        {
+          "version": "v2.4.0",
+          "date": "2026-06-20",
+          "size": 244891152
+        },
+        {
+          "version": "v2.4.1",
+          "date": "2026-06-28",
+          "size": 246406048
+        },
+        {
+          "version": "v2.4.2",
+          "date": "2026-07-07",
+          "size": 246088803
+        },
+        {
+          "version": "v2.5.0",
+          "date": "2026-11-07",
+          "size": 385107099
+        },
+        {
+          "version": "v2.5.1",
+          "date": "2026-11-14",
+          "size": 364654009
+        },
+        {
+          "version": "v2.5.2",
+          "date": "2026-11-21",
+          "size": 359667480
+        },
+        {
+          "version": "v2.5.3",
+          "date": "2026-11-28",
+          "size": 364915932
+        }
+      ],
+      "status": "ok",
+      "age_days": 15,
+      "flag": "NEWER than catalog"
+    },
+    {
+      "id": "prusaslicer-windows",
+      "name": "PrusaSlicer 3D Printer Slicer — Windows (x64 Setup)",
+      "category": "software",
+      "cadence": "Periodic releases",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "version_2.9.8",
+      "date": "2026-12-10",
+      "size": 96720288,
+      "url": "https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.9.8/PrusaSlicer-2.9.8-setup.exe",
+      "asset_name": "PrusaSlicer-2.9.8-setup.exe",
+      "release_url": "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.8",
+      "history": [
+        "version_2.9.4",
+        "version_2.9.5",
+        "version_2.9.6",
+        "version_2.9.7",
+        "version_2.9.8"
+      ],
+      "history_dates": [
+        {
+          "version": "version_2.9.4",
+          "date": "2025-11-07",
+          "size": 93972104
+        },
+        {
+          "version": "version_2.9.5",
+          "date": "2026-05-19",
+          "size": 95259568
+        },
+        {
+          "version": "version_2.9.6",
+          "date": "2026-06-25",
+          "size": 96706936
+        },
+        {
+          "version": "version_2.9.7",
+          "date": "2026-11-02",
+          "size": 96710992
+        },
+        {
+          "version": "version_2.9.8",
+          "date": "2026-12-10",
+          "size": 96720288
+        }
+      ],
+      "status": "ok",
+      "age_days": 3,
+      "flag": "NEWER than catalog"
+    },
+    {
+      "id": "prusaslicer-macos",
+      "name": "PrusaSlicer 3D Printer Slicer — macOS (Universal DMG)",
+      "category": "software",
+      "cadence": "Periodic releases",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "version_2.9.8",
+      "date": "2026-12-10",
+      "size": 153916373,
+      "url": "https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.9.8/PrusaSlicer-2.9.8.dmg",
+      "asset_name": "PrusaSlicer-2.9.8.dmg",
+      "release_url": "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.8",
+      "history": [
+        "version_2.9.4",
+        "version_2.9.5",
+        "version_2.9.6",
+        "version_2.9.7",
+        "version_2.9.8"
+      ],
+      "history_dates": [
+        {
+          "version": "version_2.9.4",
+          "date": "2025-11-07",
+          "size": 139267797
+        },
+        {
+          "version": "version_2.9.5",
+          "date": "2026-05-19",
+          "size": 140677239
+        },
+        {
+          "version": "version_2.9.6",
+          "date": "2026-06-25",
+          "size": 142444072
+        },
+        {
+          "version": "version_2.9.7",
+          "date": "2026-11-02",
+          "size": 142446004
+        },
+        {
+          "version": "version_2.9.8",
+          "date": "2026-12-10",
+          "size": 153916373
+        }
+      ],
+      "status": "ok",
+      "age_days": 3,
+      "flag": "NEWER than catalog"
+    },
+    {
+      "id": "3d-thingi10k-stl",
+      "name": "Thingi10K — 10,000 3D-Printable STL Meshes Archive (Hugging Face)",
+      "category": "software",
+      "cadence": "Periodic dataset updates",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "2026-08-12 (2d5d3b2f3cd3)",
+      "date": "2026-08-12",
+      "size": 9616033688,
+      "url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/main/Thingi10K.tar.gz?download=true",
+      "file_name": "Thingi10K.tar.gz",
+      "model_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K",
+      "sha256": "9d943391eed4e53cc9aec084ca57bf805731fb5b8ebf3b3ea814377771d2be71",
+      "status": "ok",
+      "age_days": 123,
+      "flag": "NEWER than catalog"
+    },
+    {
+      "id": "3d-thingi10k-renderings",
+      "name": "Thingi10K — Preview PNG Renderings for All 10,000 3D Models",
+      "category": "software",
+      "cadence": "Periodic dataset updates",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "2026-08-12 (2d5d3b2f3cd3)",
+      "date": "2026-08-12",
+      "size": 815598080,
+      "url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/main/Thingi10K_renderings.tar.gz?download=true",
+      "file_name": "Thingi10K_renderings.tar.gz",
+      "model_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K",
+      "sha256": "3bcbc8168aea8ac0b29e7e9aa5029fdefe84f99cd1bb768074ac02d9a6793db5",
+      "status": "ok",
+      "age_days": 123,
+      "flag": "NEWER than catalog"
+    },
+    {
+      "id": "3d-bosl2-openscad",
+      "name": "BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners)",
+      "category": "software",
+      "cadence": "Biweekly releases",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "v2.0.791",
+      "date": "2026-12-06",
+      "size": null,
+      "url": "https://github.com/BelfrySCAD/BOSL2/releases/tag/v2.0.791",
+      "history": [
+        "v2.0.762",
+        "v2.0.766",
+        "v2.0.769",
+        "v2.0.774",
+        "v2.0.779",
+        "v2.0.782",
+        "v2.0.785",
+        "v2.0.787",
+        "v2.0.788",
+        "v2.0.791"
+      ],
+      "history_dates": [
+        {
+          "version": "v2.0.762",
+          "date": "2026-09-27"
+        },
+        {
+          "version": "v2.0.766",
+          "date": "2026-10-04"
+        },
+        {
+          "version": "v2.0.769",
+          "date": "2026-10-11"
+        },
+        {
+          "version": "v2.0.774",
+          "date": "2026-10-18"
+        },
+        {
+          "version": "v2.0.779",
+          "date": "2026-10-25"
+        },
+        {
+          "version": "v2.0.782",
+          "date": "2026-11-01"
+        },
+        {
+          "version": "v2.0.785",
+          "date": "2026-11-08"
+        },
+        {
+          "version": "v2.0.787",
+          "date": "2026-11-15"
+        },
+        {
+          "version": "v2.0.788",
+          "date": "2026-11-22"
+        },
+        {
+          "version": "v2.0.791",
+          "date": "2026-12-06"
+        }
+      ],
+      "status": "ok",
+      "age_days": 7,
+      "flag": "NEWER than catalog"
+    },
+    {
+      "id": "3d-gridfinity-openscad",
+      "name": "Gridfinity Extended — Parametric Modular Storage & Workshop Organizers",
+      "category": "software",
+      "cadence": "Periodic commits",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "?",
+      "date": null,
+      "size": null,
+      "url": "https://github.com/ostat/gridfinity_extended_openscad/archive/refs/heads/main.zip",
+      "status": "ok",
+      "age_days": null,
+      "flag": ""
+    },
+    {
+      "id": "3d-kicad-packages3d",
+      "name": "KiCad Official 3D Electronic Component Models (STEP / WRL Library)",
+      "category": "software",
+      "cadence": "Monthly point releases",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "?",
+      "date": null,
+      "size": null,
+      "url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/archive/10.0.9/kicad-packages3D-10.0.9.tar.gz",
+      "status": "ok",
+      "age_days": null,
+      "flag": ""
+    },
+    {
+      "id": "3d-voron2-printer",
+      "name": "Voron 2.4 Open-Source CoreXY 3D Printer Full CAD, STLs & BOM",
+      "category": "software",
+      "cadence": "Periodic releases",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "Voron2.4",
+      "date": null,
+      "size": null,
+      "url": "https://github.com/VoronDesign/Voron-2/archive/refs/heads/Voron2.4.zip",
+      "status": "ok",
+      "age_days": null,
+      "flag": ""
+    },
+    {
+      "id": "3d-nasa-resources",
+      "name": "NASA 3D Resources — Public-Domain Spacecraft, Rovers, Tools & Terrain (STL/OBJ/GLB)",
+      "category": "software",
+      "cadence": "Periodic updates",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "?",
+      "date": null,
+      "size": null,
+      "url": "https://github.com/nasa/NASA-3D-Resources/archive/refs/heads/master.zip",
+      "status": "ok",
+      "age_days": null,
+      "flag": ""
+    },
+    {
+      "id": "3d-freecad-library",
+      "name": "FreeCAD Community Parts Library (Mechanical, Structural, Fasteners & Plumbing CAD)",
+      "category": "software",
+      "cadence": "Continuous commits",
+      "refresh": "Auto-tracked",
+      "catalog_snapshot": "latest",
+      "verified_on": "2026-12-13",
+      "latest": "?",
+      "date": null,
+      "size": null,
+      "url": "https://github.com/FreeCAD/FreeCAD-library/archive/refs/heads/master.zip",
+      "status": "ok",
+      "age_days": null,
+      "flag": ""
+    },
+    {
+      "id": "3d-polyhaven-cc0-models",
+      "name": "Poly Haven 3D Models — 522+ Studio-Grade CC0 Public-Domain Assets (API Sync)",
+      "category": "software",
+      "status": "manual",
+      "latest": "latest",
+      "date": "2026-12-13",
+      "size": 21474836480,
+      "url": "https://api.polyhaven.com/assets?t=models",
+      "tiers": [
+        8000
+      ]
+    },
+    {
+      "id": "3d-objaverse-subset",
+      "name": "Objaverse Curated 3D Objects Subset (Hugging Face Creative Commons GLB)",
+      "category": "software",
+      "status": "manual",
+      "latest": "latest",
+      "date": "2026-12-13",
+      "size": 107374182400,
+      "url": "https://huggingface.co/datasets/allenai/objaverse",
+      "tiers": [
+        8000
+      ]
     }
   ]
 }

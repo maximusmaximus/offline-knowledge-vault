@@ -228,6 +228,7 @@ You are an **Offline Field Operations, Radio Communications, Cartography & Refer
         "role": "Offline 3D CAD, PCB Design, Media Production, eBooks & Office Specialist",
         "default_skills": [
             "okv-cad-electronics",
+            "okv-3d-printing",
             "okv-media-studio",
             "okv-office-ebooks",
             "okv-image-search",
@@ -456,9 +457,25 @@ MODULAR_SKILLS: list[dict[str, Any]] = [
         "domain": "engineering",
         "default_enabled": False,
         "recommended_tools": ["search_vault", "search_kiwix_zims", "search_offline_images"],
-        "triggers": ["freecad", "kicad", "openscad", "cad", "pcb", "schematic", "3d print", "stl", "circuit", "mechanical"],
-        "software_ids": ["freecad-windows", "freecad-linux-appimage", "freecad-macos-arm64", "kicad-windows", "openscad-windows", "openscad-linux-appimage", "se-electronics", "se-engineering", "ifixit"],
-        "instructions": "Design mechanical replacement parts in FreeCAD or parametric OpenSCAD scripts, build & verify PCB schematics in KiCad, and cross-reference electronics/engineering ZIMs & iFixit repair teardowns.",
+        "triggers": ["freecad", "kicad", "openscad", "cad", "pcb", "schematic", "circuit", "mechanical"],
+        "software_ids": ["freecad-windows", "freecad-linux-appimage", "freecad-macos-arm64", "kicad-windows", "3d-kicad-packages3d", "openscad-windows", "openscad-linux-appimage", "se-electronics", "se-engineering", "ifixit"],
+        "instructions": "Design mechanical replacement parts in FreeCAD or parametric OpenSCAD scripts, build & verify PCB schematics in KiCad (with bundled KiCad 3D component STEP models), and cross-reference electronics/engineering ZIMs & iFixit repair teardowns.",
+    },
+    {
+        "id": "okv-3d-printing",
+        "name": "Offline 3D Model Libraries, Parametric Parts & Slicing (Thingi10K, BOSL2, OrcaSlicer)",
+        "domain": "engineering",
+        "default_enabled": True,
+        "recommended_tools": ["search_vault", "search_offline_images", "pull_links", "search_kiwix_zims"],
+        "triggers": ["3d print", "3d model", "stl", "step", "3mf", "gcode", "slicer", "orcaslicer", "prusaslicer", "thingi10k", "bosl2", "gridfinity", "voron", "poly haven", "objaverse"],
+        "software_ids": [
+            "3d-thingi10k-stl", "3d-thingi10k-renderings", "3d-bosl2-openscad", "3d-gridfinity-openscad",
+            "3d-kicad-packages3d", "3d-freecad-library", "3d-nasa-resources", "3d-voron2-printer",
+            "3d-polyhaven-cc0-models", "3d-objaverse-subset",
+            "orcaslicer-windows", "orcaslicer-linux-appimage", "orcaslicer-macos",
+            "prusaslicer-windows", "prusaslicer-macos",
+        ],
+        "instructions": "Find offline 3D-printable STL/STEP models across Thingi10K (10,000 meshes + preview renders), FreeCAD-library, NASA 3D Resources, Voron 2.4, KiCad 3D packages, Poly Haven CC0 & Objaverse; write parametric OpenSCAD scripts using BOSL2 (gears, threads, fasteners, hinges, brackets) and Gridfinity Extended; and slice STL/STEP/3MF parts to G-code offline via OrcaSlicer or PrusaSlicer.",
     },
     # --- SECURITY ---
     {

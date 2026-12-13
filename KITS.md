@@ -236,7 +236,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 
 Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-planet vector basemap, continent-scale OSM data, and the full offline AI model suite.
 
-**161 items, 839.4 GB** (catalog sizes; leave 10% headroom for updates).
+**165 items, 839.7 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -303,21 +303,24 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 342.2 MB | software |
 | `tinycore-coreplus-iso` | Tiny Core Linux CorePlus ISO (Ultra-Tiny RAM-Bootable Linux) | 287.3 MB | software |
 | `ffmpeg-windows` | FFmpeg Static GPL Builds — Windows (x64 ZIP) | 206.2 MB | software |
+| `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 202.1 MB | software |
 | `librera-android-apk` | Librera Reader FOSS — Android Universal APK (PDF/EPUB/DjVu) | 128.4 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
+| `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
 | `git-windows` | Git for Windows (64-bit Installer + Git Bash) | 75.2 MB | software |
 | `keepassxc-windows` | KeePassXC Offline Password Manager — Windows (x64 MSI) | 69.4 MB | software |
 | `sdrplusplus-android-apk` | SDR++ Software Defined Radio — Android APK (USB-OTG RTL-SDR) | 63.8 MB | software |
 | `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 55.1 MB | software |
-| `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 0.05 GB | software |
 | `keepassxc-linux-appimage` | KeePassXC Offline Password Manager — Linux (x86_64 AppImage) | 52.1 MB | software |
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
 | `vlc-android-apk` | VLC Media Player — Android (arm64-v8a APK) | 49.6 MB | software |
+| `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 46.3 MB | software |
 | `gpg4win-windows` | Gpg4win (GnuPG + Kleopatra OpenPGP) — Windows | 44.8 MB | software |
 | `veracrypt-windows` | VeraCrypt Disk & Container Encryption — Windows (Setup EXE) | 44.5 MB | software |
 | `meshtastic-android-apk` | Meshtastic Off-Grid LoRa Mesh Messenger — Android FOSS APK | 41.8 MB | software |
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
+| `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.6 MB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.8 MB | software |
@@ -338,6 +341,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `fdroid-android-apk` | F-Droid Open-Source Android App Store Client APK | 12.8 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.8 MB | software |
 | `sumatrapdf-windows` | SumatraPDF Fast Offline PDF/EPUB/DjVu Reader — Windows (x64) | 11.1 MB | software |
+| `3d-gridfinity-openscad` | Gridfinity Extended — Parametric Modular Storage & Workshop Organizers | 0.01 GB | software |
 | `sdrplusplus-windows` | SDR++ Cross-Platform Software Defined Radio — Windows (x64 ZIP) | 8.5 MB | software |
 | `multipar-windows` | MultiPar PAR2 Archive Repair & Bit-Rot Recovery — Windows | 2.9 MB | software |
 | `sdrplusplus-linux` | SDR++ Cross-Platform Software Defined Radio — Linux (Debian amd64 DEB) | 2.2 MB | software |
@@ -406,7 +410,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**249 items, 2587.5 GB** (catalog sizes; leave 10% headroom for updates).
+**259 items, 2599.3 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -494,6 +498,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `apod` | NASA Astronomy Picture of the Day archive | 16.00 GB | science |
 | `wikispecies` | Wikispecies (taxonomy of life), no images | 1.60 GB | science |
 | `stellarium` | Stellarium planetarium + star catalogs | 0.50 GB | science |
+| `3d-thingi10k-stl` | Thingi10K — 10,000 3D-Printable STL Meshes Archive (Hugging Face) | 8.96 GB | software |
 | `ubuntu-2604-desktop-iso` | Ubuntu 26.04 LTS Desktop Live/Install ISO (amd64) | 6.04 GB | software |
 | `xubuntu-2604-iso` | Xubuntu 26.04 LTS (Lightweight Xfce Desktop ISO, amd64) | 4.83 GB | software |
 | `debian-dvd-iso` | Debian install ISO (netinst + DVD-1) | 4.00 GB | software |
@@ -505,8 +510,10 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `void-linux-xfce-iso` | Void Linux Xfce Live ISO (x86_64 · Non-Systemd Lightweight) | 1.35 GB | software |
 | `systemrescue-iso` | SystemRescue Live Recovery ISO (amd64) | 1.34 GB | software |
 | `archlinux-iso` | Arch Linux Live/Install ISO (x86_64) | 1.24 GB | software |
+| `3d-kicad-packages3d` | KiCad Official 3D Electronic Component Models (STEP / WRL Library) | 1.10 GB | software |
 | `minicpm-o-45-vision-mmproj` | MiniCPM-o 4.5 Vision Projector (MiniCPM-o-4_5-vision-F16.gguf) | 1.02 GB | software |
 | `kicad-windows` | KiCad PCB Schematic & Layout EDA Suite — Windows (x64) | 0.91 GB | software |
+| `3d-thingi10k-renderings` | Thingi10K — Preview PNG Renderings for All 10,000 3D Models | 0.76 GB | software |
 | `freecad-linux-appimage` | FreeCAD Parametric 3D CAD Modeler — Linux (x86_64 AppImage) | 0.71 GB | software |
 | `qgis-windows` | QGIS Geographic Information System — Windows (x64 MSI) | 0.59 GB | software |
 | `freecad-macos-arm64` | FreeCAD Parametric 3D CAD Modeler — macOS (Apple Silicon DMG) | 0.56 GB | software |
@@ -519,6 +526,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `blender-windows` | Blender 5.3 3D Creation Suite — Windows (x64 MSI) | 383.6 MB | software |
 | `libreoffice-windows` | LibreOffice Full Office Suite — Windows (x64 MSI) | 376.3 MB | software |
 | `joplin-windows` | Joplin Offline Markdown Note-Taking — Windows (Setup EXE) | 368.9 MB | software |
+| `orcaslicer-macos` | OrcaSlicer 3D Printer Slicer — macOS (Universal DMG) | 364.9 MB | software |
 | `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 342.2 MB | software |
 | `flux2-vae-safetensors` | FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated) | 336.2 MB | software |
 | `z-image-vae-safetensors` | Z-Image-Turbo / FLUX.1 Shared VAE (ae.safetensors · Ungated) | 335.3 MB | software |
@@ -531,15 +539,19 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `joplin-macos-arm64` | Joplin Offline Markdown Note-Taking — macOS (Apple Silicon DMG) | 212.1 MB | software |
 | `joplin-linux-appimage` | Joplin Offline Markdown Note-Taking — Linux (AppImage) | 207.4 MB | software |
 | `ffmpeg-windows` | FFmpeg Static GPL Builds — Windows (x64 ZIP) | 206.2 MB | software |
+| `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 202.1 MB | software |
+| `orcaslicer-linux-appimage` | OrcaSlicer 3D Printer Slicer — Linux (x86_64 AppImage) | 201.2 MB | software |
 | `vscodium-linux` | VSCodium Telemetry-Free Code Editor — Linux (x86_64 AppImage) | 194.7 MB | software |
 | `obs-studio-windows` | OBS Studio Screen Recording & Capture — Windows (x64 Installer) | 193.8 MB | software |
 | `gimp-windows` | GIMP 3.2 GNU Image Manipulation Program — Windows (x64) | 185.8 MB | software |
 | `vscodium-windows` | VSCodium Telemetry-Free Code Editor — Windows (x64 MSI) | 186.1 MB | software |
+| `prusaslicer-macos` | PrusaSlicer 3D Printer Slicer — macOS (Universal DMG) | 153.9 MB | software |
 | `kdenlive-windows` | Kdenlive Non-Linear Video Editor — Windows (Standalone EXE) | 134.7 MB | software |
 | `librera-android-apk` | Librera Reader FOSS — Android Universal APK (PDF/EPUB/DjVu) | 128.4 MB | software |
 | `hermes-agent-src` | Hermes Agent (NousResearch/hermes-agent · Autonomous Agent Framework) | 117.0 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
 | `wireshark-windows` | Wireshark Network Protocol Analyzer — Windows (x64 Installer) | 98.6 MB | software |
+| `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `audacity-macos` | Audacity Multi-Track Audio Editor — macOS (Universal DMG) | 92.0 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
 | `thunderbird-windows` | Mozilla Thunderbird Offline Email & Calendar — Windows (x64) | 90.0 MB | software |
@@ -550,7 +562,6 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `sdrplusplus-android-apk` | SDR++ Software Defined Radio — Android APK (USB-OTG RTL-SDR) | 63.8 MB | software |
 | `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 55.1 MB | software |
 | `home-assistant-core` | Home Assistant Core — Source & Release Tracker | 0.05 GB | software |
-| `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 0.05 GB | software |
 | `keepassxc-linux-appimage` | KeePassXC Offline Password Manager — Linux (x86_64 AppImage) | 52.1 MB | software |
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
 | `vlc-android-apk` | VLC Media Player — Android (arm64-v8a APK) | 49.6 MB | software |
@@ -558,12 +569,14 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 48.6 MB | software |
 | `keepassxc-macos-arm64` | KeePassXC Offline Password Manager — macOS (Apple Silicon DMG) | 47.3 MB | software |
 | `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 46.0 MB | software |
+| `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 46.3 MB | software |
 | `gpg4win-windows` | Gpg4win (GnuPG + Kleopatra OpenPGP) — Windows | 44.8 MB | software |
 | `veracrypt-windows` | VeraCrypt Disk & Container Encryption — Windows (Setup EXE) | 44.5 MB | software |
 | `meshtastic-android-apk` | Meshtastic Off-Grid LoRa Mesh Messenger — Android FOSS APK | 41.8 MB | software |
 | `openscad-linux-appimage` | OpenSCAD Scriptable Solid 3D CAD — Linux (x86_64 AppImage) | 40.8 MB | software |
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
 | `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 32.7 MB | software |
+| `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.6 MB | software |
 | `handbrake-windows` | HandBrake Video Transcoder — Windows (x64 Installer) | 25.3 MB | software |
@@ -586,6 +599,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `fdroid-android-apk` | F-Droid Open-Source Android App Store Client APK | 12.8 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.8 MB | software |
 | `sumatrapdf-windows` | SumatraPDF Fast Offline PDF/EPUB/DjVu Reader — Windows (x64) | 11.1 MB | software |
+| `3d-gridfinity-openscad` | Gridfinity Extended — Parametric Modular Storage & Workshop Organizers | 0.01 GB | software |
 | `sdrplusplus-windows` | SDR++ Cross-Platform Software Defined Radio — Windows (x64 ZIP) | 8.5 MB | software |
 | `multipar-windows` | MultiPar PAR2 Archive Repair & Bit-Rot Recovery — Windows | 2.9 MB | software |
 | `aria2-windows` | aria2c Multi-Protocol Downloader & BitTorrent Engine — Windows x64 | 2.5 MB | software |
@@ -664,7 +678,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**308 items, 6600.8 GB** (catalog sizes; leave 10% headroom for updates).
+**323 items, 6744.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -791,9 +805,14 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `se-astronomy` | Stack Exchange — astronomy.stackexchange.com (ZIM) | 197.0 MB | science |
 | `se-earthscience` | Stack Exchange — earthscience.stackexchange.com (ZIM) | 133.0 MB | science |
 | `debian-mirror` | Debian package mirror (amd64 + all + source) for offline installs | 1394.00 GB | software |
+| `3d-objaverse-subset` | Objaverse Curated 3D Objects Subset (Hugging Face Creative Commons GLB) | 100.00 GB | software |
+| `3d-polyhaven-cc0-models` | Poly Haven 3D Models — 522+ Studio-Grade CC0 Public-Domain Assets (API Sync) | 20.00 GB | software |
+| `3d-thingi10k-stl` | Thingi10K — 10,000 3D-Printable STL Meshes Archive (Hugging Face) | 8.96 GB | software |
 | `ubuntu-2404-desktop-iso` | Ubuntu 24.04 LTS Desktop Live/Install ISO (amd64) | 6.20 GB | software |
 | `ubuntu-2604-desktop-iso` | Ubuntu 26.04 LTS Desktop Live/Install ISO (amd64) | 6.04 GB | software |
+| `3d-freecad-library` | FreeCAD Community Parts Library (Mechanical, Structural, Fasteners & Plumbing CAD) | 5.35 GB | software |
 | `xubuntu-2604-iso` | Xubuntu 26.04 LTS (Lightweight Xfce Desktop ISO, amd64) | 4.83 GB | software |
+| `3d-nasa-resources` | NASA 3D Resources — Public-Domain Spacecraft, Rovers, Tools & Terrain (STL/OBJ/GLB) | 4.80 GB | software |
 | `debian-dvd-iso` | Debian install ISO (netinst + DVD-1) | 4.00 GB | software |
 | `ubuntu-2404-server-iso` | Ubuntu 24.04 LTS Live Server ISO (amd64) | 3.80 GB | software |
 | `lubuntu-2604-iso` | Lubuntu 26.04 LTS (Ultra-Light LXQt Desktop ISO, amd64) | 3.66 GB | software |
@@ -801,14 +820,17 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `linuxmint-xfce-iso` | Linux Mint 22.3 Xfce Edition (64-bit Live ISO) | 2.83 GB | software |
 | `ubuntu-2604-server-iso` | Ubuntu 26.04 LTS Live Server ISO (amd64) | 2.73 GB | software |
 | `mxlinux-xfce-iso` | MX Linux Xfce (64-bit Live ISO) | 2.30 GB | software |
+| `3d-voron2-printer` | Voron 2.4 Open-Source CoreXY 3D Printer Full CAD, STLs & BOM | 2.10 GB | software |
 | `antix-linux-iso` | antiX Linux Full (64-bit Ultra-Light Live ISO) | 1.80 GB | software |
 | `tails-iso` | Tails Portable Amnesic Live Linux ISO (amd64) | 1.77 GB | software |
 | `alpine-extended-iso` | Alpine Linux Extended ISO (x86_64 · Offline Rescue & Router OS) | 1.47 GB | software |
 | `void-linux-xfce-iso` | Void Linux Xfce Live ISO (x86_64 · Non-Systemd Lightweight) | 1.35 GB | software |
 | `systemrescue-iso` | SystemRescue Live Recovery ISO (amd64) | 1.34 GB | software |
 | `archlinux-iso` | Arch Linux Live/Install ISO (x86_64) | 1.24 GB | software |
+| `3d-kicad-packages3d` | KiCad Official 3D Electronic Component Models (STEP / WRL Library) | 1.10 GB | software |
 | `minicpm-o-45-vision-mmproj` | MiniCPM-o 4.5 Vision Projector (MiniCPM-o-4_5-vision-F16.gguf) | 1.02 GB | software |
 | `kicad-windows` | KiCad PCB Schematic & Layout EDA Suite — Windows (x64) | 0.91 GB | software |
+| `3d-thingi10k-renderings` | Thingi10K — Preview PNG Renderings for All 10,000 3D Models | 0.76 GB | software |
 | `freecad-linux-appimage` | FreeCAD Parametric 3D CAD Modeler — Linux (x86_64 AppImage) | 0.71 GB | software |
 | `qgis-windows` | QGIS Geographic Information System — Windows (x64 MSI) | 0.59 GB | software |
 | `freecad-macos-arm64` | FreeCAD Parametric 3D CAD Modeler — macOS (Apple Silicon DMG) | 0.56 GB | software |
@@ -823,6 +845,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `blender-windows` | Blender 5.3 3D Creation Suite — Windows (x64 MSI) | 383.6 MB | software |
 | `libreoffice-windows` | LibreOffice Full Office Suite — Windows (x64 MSI) | 376.3 MB | software |
 | `joplin-windows` | Joplin Offline Markdown Note-Taking — Windows (Setup EXE) | 368.9 MB | software |
+| `orcaslicer-macos` | OrcaSlicer 3D Printer Slicer — macOS (Universal DMG) | 364.9 MB | software |
 | `blender-macos-arm64` | Blender 5.3 3D Creation Suite — macOS (Apple Silicon DMG) | 359.9 MB | software |
 | `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 342.2 MB | software |
 | `flux2-vae-safetensors` | FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated) | 336.2 MB | software |
@@ -838,16 +861,20 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `obs-studio-macos` | OBS Studio Screen Recording & Capture — macOS (Apple Silicon DMG) | 209.6 MB | software |
 | `joplin-linux-appimage` | Joplin Offline Markdown Note-Taking — Linux (AppImage) | 207.4 MB | software |
 | `ffmpeg-windows` | FFmpeg Static GPL Builds — Windows (x64 ZIP) | 206.2 MB | software |
+| `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 202.1 MB | software |
+| `orcaslicer-linux-appimage` | OrcaSlicer 3D Printer Slicer — Linux (x86_64 AppImage) | 201.2 MB | software |
 | `vscodium-linux` | VSCodium Telemetry-Free Code Editor — Linux (x86_64 AppImage) | 194.7 MB | software |
 | `obs-studio-windows` | OBS Studio Screen Recording & Capture — Windows (x64 Installer) | 193.8 MB | software |
 | `gimp-windows` | GIMP 3.2 GNU Image Manipulation Program — Windows (x64) | 185.8 MB | software |
 | `vscodium-windows` | VSCodium Telemetry-Free Code Editor — Windows (x64 MSI) | 186.1 MB | software |
+| `prusaslicer-macos` | PrusaSlicer 3D Printer Slicer — macOS (Universal DMG) | 153.9 MB | software |
 | `kdenlive-windows` | Kdenlive Non-Linear Video Editor — Windows (Standalone EXE) | 134.7 MB | software |
 | `librera-android-apk` | Librera Reader FOSS — Android Universal APK (PDF/EPUB/DjVu) | 128.4 MB | software |
 | `inkscape-windows` | Inkscape Vector Graphics Editor — Windows (Reference Link) | 0.12 GB | software |
 | `hermes-agent-src` | Hermes Agent (NousResearch/hermes-agent · Autonomous Agent Framework) | 117.0 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
 | `wireshark-windows` | Wireshark Network Protocol Analyzer — Windows (x64 Installer) | 98.6 MB | software |
+| `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `audacity-macos` | Audacity Multi-Track Audio Editor — macOS (Universal DMG) | 92.0 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
 | `thunderbird-windows` | Mozilla Thunderbird Offline Email & Calendar — Windows (x64) | 90.0 MB | software |
@@ -858,7 +885,6 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `sdrplusplus-android-apk` | SDR++ Software Defined Radio — Android APK (USB-OTG RTL-SDR) | 63.8 MB | software |
 | `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 55.1 MB | software |
 | `home-assistant-core` | Home Assistant Core — Source & Release Tracker | 0.05 GB | software |
-| `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 0.05 GB | software |
 | `keepassxc-linux-appimage` | KeePassXC Offline Password Manager — Linux (x86_64 AppImage) | 52.1 MB | software |
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
 | `vlc-android-apk` | VLC Media Player — Android (arm64-v8a APK) | 49.6 MB | software |
@@ -866,12 +892,14 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 48.6 MB | software |
 | `keepassxc-macos-arm64` | KeePassXC Offline Password Manager — macOS (Apple Silicon DMG) | 47.3 MB | software |
 | `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 46.0 MB | software |
+| `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 46.3 MB | software |
 | `gpg4win-windows` | Gpg4win (GnuPG + Kleopatra OpenPGP) — Windows | 44.8 MB | software |
 | `veracrypt-windows` | VeraCrypt Disk & Container Encryption — Windows (Setup EXE) | 44.5 MB | software |
 | `meshtastic-android-apk` | Meshtastic Off-Grid LoRa Mesh Messenger — Android FOSS APK | 41.8 MB | software |
 | `openscad-linux-appimage` | OpenSCAD Scriptable Solid 3D CAD — Linux (x86_64 AppImage) | 40.8 MB | software |
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
 | `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 32.7 MB | software |
+| `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.6 MB | software |
 | `handbrake-windows` | HandBrake Video Transcoder — Windows (x64 Installer) | 25.3 MB | software |
@@ -897,6 +925,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `fdroid-android-apk` | F-Droid Open-Source Android App Store Client APK | 12.8 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.8 MB | software |
 | `sumatrapdf-windows` | SumatraPDF Fast Offline PDF/EPUB/DjVu Reader — Windows (x64) | 11.1 MB | software |
+| `3d-gridfinity-openscad` | Gridfinity Extended — Parametric Modular Storage & Workshop Organizers | 0.01 GB | software |
 | `sdrplusplus-windows` | SDR++ Cross-Platform Software Defined Radio — Windows (x64 ZIP) | 8.5 MB | software |
 | `multipar-windows` | MultiPar PAR2 Archive Repair & Bit-Rot Recovery — Windows | 2.9 MB | software |
 | `aria2-windows` | aria2c Multi-Protocol Downloader & BitTorrent Engine — Windows x64 | 2.5 MB | software |

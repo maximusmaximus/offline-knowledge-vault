@@ -199,16 +199,20 @@ class TestOfflineImageSearchAndModelRouter(unittest.TestCase):
             self.assertTrue(stack["sd_cli"]["installed"])
             self.assertEqual(stack["ready_count"], 4)
 
-            sel_text = select_best_image_model("poster with bold typography saying WATER FILTER DIAGRAM", vault_dir=vp)
-            self.assertEqual(sel_text["selected"]["id"], "img-qwen-image-21-turbo")
-            self.assertTrue(sel_text["selected"]["ready"])
+            from unittest.mock import patch
 
-            sel_edit = select_best_image_model("edit lighting on reference photo", vault_dir=vp, reference_image="ref.png")
-            self.assertEqual(sel_edit["selected"]["id"], "img-flux3-klein")
-            self.assertIn("-r", sel_edit["command_preview"])
+            fake_hw = {"ram_gb": 32.0, "vram_gb": 12.0, "cpu_threads": 16, "recommended_backend": "vulkan", "gpu_name": "Test GPU"}
+            with patch("okv.image_search.detect_image_hardware", return_value=fake_hw):
+                sel_text = select_best_image_model("poster with bold typography saying WATER FILTER DIAGRAM", vault_dir=vp)
+                self.assertEqual(sel_text["selected"]["id"], "img-qwen-image-21-turbo")
+                self.assertTrue(sel_text["selected"]["ready"])
 
-            sel_fast = select_best_image_model("photorealistic cabin in mountains", vault_dir=vp, prefer_speed=True)
-            self.assertIn(sel_fast["selected"]["id"], ("img-flux2-klein-4b", "img-flux3-klein"))
+                sel_edit = select_best_image_model("edit lighting on reference photo", vault_dir=vp, reference_image="ref.png")
+                self.assertEqual(sel_edit["selected"]["id"], "img-flux3-klein")
+                self.assertIn("-r", sel_edit["command_preview"])
+
+                sel_fast = select_best_image_model("photorealistic cabin in mountains", vault_dir=vp, prefer_speed=True)
+                self.assertIn(sel_fast["selected"]["id"], ("img-flux2-klein-4b", "img-flux3-klein"))
 
 
 class TestHermesAgentFieldManualsAndServerEndpoints(unittest.TestCase):

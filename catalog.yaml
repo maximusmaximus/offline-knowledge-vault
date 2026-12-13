@@ -8311,4 +8311,319 @@ entries:
   verified_on: '2026-12-13'
   notes: Full Linux terminal, Python, SSH & CLI automation environment on Android devices (official GitHub universal APK).
   size_bytes: 117775723
+- id: orcaslicer-windows
+  name: OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP)
+  category: software
+  publisher: OrcaSlicer
+  format: ZIP
+  url: https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Windows_V2.5.3_x64_portable.zip
+  check:
+    type: github_release_asset
+    repo: OrcaSlicer/OrcaSlicer
+    asset_regex: ^OrcaSlicer_Windows_V[\d.]+_x64_portable\.zip$
+  snapshot_seen: v2.5.3
+  size_gb: 0.188
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: AGPL-3.0
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Top open-source FDM 3D printer slicer with built-in calibration, Voron/Bambu/Prusa/Creality profiles & 100% offline G-code generation.
+  size_bytes: 202093883
+- id: orcaslicer-linux-appimage
+  name: OrcaSlicer 3D Printer Slicer — Linux (x86_64 AppImage)
+  category: software
+  publisher: OrcaSlicer
+  format: AppImage
+  url: https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage
+  check:
+    type: github_release_asset
+    repo: OrcaSlicer/OrcaSlicer
+    asset_regex: ^OrcaSlicer_Linux_AppImage_Ubuntu2404_V[\d.]+\.AppImage$
+  snapshot_seen: v2.5.3
+  size_gb: 0.187
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: AGPL-3.0
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Portable Linux AppImage of OrcaSlicer for offline STL/STEP/3MF slicing.
+  size_bytes: 201165304
+- id: orcaslicer-macos
+  name: OrcaSlicer 3D Printer Slicer — macOS (Universal DMG)
+  category: software
+  publisher: OrcaSlicer
+  format: DMG
+  url: https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Mac_universal_V2.5.3.dmg
+  check:
+    type: github_release_asset
+    repo: OrcaSlicer/OrcaSlicer
+    asset_regex: ^OrcaSlicer_Mac_universal_V[\d.]+\.dmg$
+  snapshot_seen: v2.5.3
+  size_gb: 0.34
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: AGPL-3.0
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Universal macOS build of OrcaSlicer.
+  size_bytes: 364915932
+- id: prusaslicer-windows
+  name: PrusaSlicer 3D Printer Slicer — Windows (x64 Setup)
+  category: software
+  publisher: Prusa Research
+  format: EXE
+  url: https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.9.8/PrusaSlicer-2.9.8-setup.exe
+  check:
+    type: github_release_asset
+    repo: prusa3d/PrusaSlicer
+    asset_regex: ^PrusaSlicer-[\d.]+-setup\.exe$
+  snapshot_seen: version_2.9.8
+  size_gb: 0.09
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: AGPL-3.0
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Battle-tested open-source FDM & SLA resin slicer for offline 3D printing.
+  size_bytes: 96720288
+- id: prusaslicer-macos
+  name: PrusaSlicer 3D Printer Slicer — macOS (Universal DMG)
+  category: software
+  publisher: Prusa Research
+  format: DMG
+  url: https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.9.8/PrusaSlicer-2.9.8.dmg
+  check:
+    type: github_release_asset
+    repo: prusa3d/PrusaSlicer
+    asset_regex: ^PrusaSlicer-[\d.]+\.dmg$
+  snapshot_seen: version_2.9.8
+  size_gb: 0.143
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: AGPL-3.0
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Universal macOS build of PrusaSlicer.
+  size_bytes: 153916373
+- id: 3d-thingi10k-stl
+  name: Thingi10K — 10,000 3D-Printable STL Meshes Archive (Hugging Face)
+  category: software
+  publisher: Thingi10K / Hugging Face
+  format: TAR.GZ
+  url: https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/main/Thingi10K.tar.gz?download=true
+  check:
+    type: huggingface
+    repo: Thingi10K/Thingi10K
+    repo_type: dataset
+    file: Thingi10K.tar.gz
+  snapshot_seen: 2026-08-12 (2d5d3b2f3cd3)
+  size_gb: 8.956
+  cadence: Periodic dataset updates
+  refresh: Auto-tracked
+  checksum: Hugging Face Git LFS SHA-256
+  license: CC / Open Academic
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: 10,000 real 3D-printable STL models curated from Thingiverse with rich geometric & tag metadata in a single SHA-256-verified archive.
+  size_bytes: 9616033688
+- id: 3d-thingi10k-renderings
+  name: Thingi10K — Preview PNG Renderings for All 10,000 3D Models
+  category: software
+  publisher: Thingi10K / Hugging Face
+  format: TAR.GZ
+  url: https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/main/Thingi10K_renderings.tar.gz?download=true
+  check:
+    type: huggingface
+    repo: Thingi10K/Thingi10K
+    repo_type: dataset
+    file: Thingi10K_renderings.tar.gz
+  snapshot_seen: 2026-08-12 (2d5d3b2f3cd3)
+  size_gb: 0.76
+  cadence: Periodic dataset updates
+  refresh: Auto-tracked
+  checksum: Hugging Face Git LFS SHA-256
+  license: CC / Open Academic
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Pre-rendered preview images for every Thingi10K 3D model so you can visually browse & search printable STLs offline via OKV Image Search.
+  size_bytes: 815598080
+- id: 3d-bosl2-openscad
+  name: BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners)
+  category: software
+  publisher: BelfrySCAD
+  format: ZIP
+  url: https://github.com/BelfrySCAD/BOSL2/releases
+  check:
+    type: github_release
+    repo: BelfrySCAD/BOSL2
+  snapshot_seen: v2.0.791
+  size_gb: 0.03
+  cadence: Biweekly releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: BSD-2-Clause
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Premier OpenSCAD library generating custom metric/imperial bolts, nuts, gears, hinges, pipe fittings, brackets, springs & bearings offline.
+- id: 3d-gridfinity-openscad
+  name: Gridfinity Extended — Parametric Modular Storage & Workshop Organizers
+  category: software
+  publisher: Gridfinity Extended
+  format: ZIP
+  url: https://github.com/ostat/gridfinity_extended_openscad/archive/refs/heads/main.zip
+  check:
+    type: http
+    url: https://github.com/ostat/gridfinity_extended_openscad/archive/refs/heads/main.zip
+  snapshot_seen: latest
+  size_gb: 0.01
+  cadence: Periodic commits
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: MIT
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Parametric OpenSCAD generator for Gridfinity tool bins, baseplates, dividers & hardware trays.
+- id: 3d-kicad-packages3d
+  name: KiCad Official 3D Electronic Component Models (STEP / WRL Library)
+  category: software
+  publisher: KiCad
+  format: TAR.GZ
+  url: https://gitlab.com/kicad/libraries/kicad-packages3D/-/archive/10.0.9/kicad-packages3D-10.0.9.tar.gz
+  check:
+    type: http
+    url: https://gitlab.com/kicad/libraries/kicad-packages3D/-/archive/10.0.9/kicad-packages3D-10.0.9.tar.gz
+  snapshot_seen: latest
+  size_gb: 1.1
+  cadence: Monthly point releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: CC-BY-SA-4.0
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Thousands of exact 3D STEP/VRML electronic component packages matching KiCad 10.0.9 for offline PCB & enclosure design.
+- id: 3d-voron2-printer
+  name: Voron 2.4 Open-Source CoreXY 3D Printer Full CAD, STLs & BOM
+  category: software
+  publisher: Voron Design
+  format: ZIP
+  url: https://github.com/VoronDesign/Voron-2/archive/refs/heads/Voron2.4.zip
+  check:
+    type: http
+    url: https://github.com/VoronDesign/Voron-2/archive/refs/heads/Voron2.4.zip
+  snapshot_seen: Voron2.4
+  size_gb: 2.1
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: GPL-3.0
+  tiers:
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Complete open-source Voron 2.4 3D printer STLs, STEP assemblies, manuals & BOM to build or repair a high-speed printer offline.
+- id: 3d-nasa-resources
+  name: NASA 3D Resources — Public-Domain Spacecraft, Rovers, Tools & Terrain (STL/OBJ/GLB)
+  category: software
+  publisher: NASA
+  format: ZIP
+  url: https://github.com/nasa/NASA-3D-Resources/archive/refs/heads/master.zip
+  check:
+    type: http
+    url: https://github.com/nasa/NASA-3D-Resources/archive/refs/heads/master.zip
+  snapshot_seen: latest
+  size_gb: 4.8
+  cadence: Periodic updates
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: Public Domain (NASA)
+  tiers:
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Official NASA 3D-printable spacecraft, Mars rovers, EVA tools, lunar/Martian topography & scientific instruments.
+- id: 3d-freecad-library
+  name: FreeCAD Community Parts Library (Mechanical, Structural, Fasteners & Plumbing CAD)
+  category: software
+  publisher: FreeCAD Community
+  format: ZIP
+  url: https://github.com/FreeCAD/FreeCAD-library/archive/refs/heads/master.zip
+  check:
+    type: http
+    url: https://github.com/FreeCAD/FreeCAD-library/archive/refs/heads/master.zip
+  snapshot_seen: latest
+  size_gb: 5.35
+  cadence: Continuous commits
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / Git LFS
+  license: LGPL / CC
+  tiers:
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Huge community-maintained repository of reusable mechanical, electrical, architectural, piping & hardware .FCStd/.STEP/.STL parts.
+- id: 3d-polyhaven-cc0-models
+  name: Poly Haven 3D Models — 522+ Studio-Grade CC0 Public-Domain Assets (API Sync)
+  category: software
+  publisher: Poly Haven
+  format: GLB / BLEND (API)
+  url: https://api.polyhaven.com/assets?t=models
+  check:
+    type: none
+  snapshot_seen: latest
+  size_gb: 20.0
+  cadence: Weekly new assets
+  refresh: API bulk sync
+  checksum: Upstream SHA-256 / Git LFS
+  license: CC0 (Public Domain)
+  tiers:
+  - 8000
+  verified_on: '2026-12-13'
+  notes: 522+ CC0 3D models (tools, furniture, props, architecture, nature) with PBR textures pulled via the free Poly Haven JSON API (1K-2K bundle
+    ~20 GB).
+- id: 3d-objaverse-subset
+  name: Objaverse Curated 3D Objects Subset (Hugging Face Creative Commons GLB)
+  category: software
+  publisher: AllenAI
+  format: GLB (HF Dataset)
+  url: https://huggingface.co/datasets/allenai/objaverse
+  check:
+    type: none
+  snapshot_seen: latest
+  size_gb: 100.0
+  cadence: Periodic dataset updates
+  refresh: huggingface_hub snapshot_download
+  checksum: Upstream SHA-256 / Git LFS
+  license: Creative Commons
+  tiers:
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Curated 100 GB offline slice of AllenAI Objaverse (800,000+ Creative Commons 3D models) for Blender, CAD reference & offline visual/3D
+    AI.
 last_auto_synced_on: '2026-12-13'

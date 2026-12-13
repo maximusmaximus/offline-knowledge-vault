@@ -242,6 +242,18 @@ class TestSoftwareLinuxHomeAssistantCatalog(unittest.TestCase):
             "vscodium-windows",
             "7zip-windows",
             "rufus-windows",
+            "orcaslicer-windows",
+            "prusaslicer-windows",
+            "3d-thingi10k-stl",
+            "3d-thingi10k-renderings",
+            "3d-bosl2-openscad",
+            "3d-gridfinity-openscad",
+            "3d-kicad-packages3d",
+            "3d-freecad-library",
+            "3d-nasa-resources",
+            "3d-voron2-printer",
+            "3d-polyhaven-cc0-models",
+            "3d-objaverse-subset",
         ):
             self.assertIn(must_have, by_id)
             self.assertEqual(by_id[must_have]["category"], "software")

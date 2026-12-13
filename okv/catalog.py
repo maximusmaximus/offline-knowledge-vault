@@ -658,13 +658,16 @@ def r_github_release_asset(c: dict) -> dict:
 
 
 def r_huggingface(c: dict) -> dict:
-    """Resolve a direct-downloadable file (e.g., GGUF model, VAE, ONNX) from Hugging Face Hub with LFS sha256."""
+    """Resolve a direct-downloadable file (GGUF, VAE, ONNX, or dataset tarball) from Hugging Face Hub with LFS sha256."""
     repo = c["repo"]
     rev = c.get("revision", "main")
-    info = json.loads(_get_text(f"https://huggingface.co/api/models/{repo}"))
+    is_dataset = str(c.get("repo_type") or "model").lower() == "dataset"
+    api_base = f"https://huggingface.co/api/{'datasets' if is_dataset else 'models'}/{repo}"
+    web_base = f"https://huggingface.co/{'datasets/' if is_dataset else ''}{repo}"
+    info = json.loads(_get_text(api_base))
     want_file = c.get("file")
     need_recursive = bool(c.get("recursive")) or bool(want_file and "/" in str(want_file))
-    tree_url = f"https://huggingface.co/api/models/{repo}/tree/{rev}" + ("?recursive=true" if need_recursive else "")
+    tree_url = f"{api_base}/tree/{rev}" + ("?recursive=true" if need_recursive else "")
     tree = json.loads(_get_text(tree_url))
     rx = re.compile(c["file_regex"]) if c.get("file_regex") else None
     hit = None
@@ -685,14 +688,14 @@ def r_huggingface(c: dict) -> dict:
     mod = (info.get("lastModified") or "")[:10] or None
     commit = (info.get("sha") or "")[:12]
     ver = f"{mod} ({commit})" if (mod and commit) else (commit or mod or "main")
-    dl_url = f"https://huggingface.co/{repo}/resolve/{rev}/{urllib.parse.quote(fname)}?download=true"
+    dl_url = f"{web_base}/resolve/{rev}/{urllib.parse.quote(fname)}?download=true"
     out: dict[str, Any] = dict(
         latest=ver,
         date=mod,
         size=int(size) if size is not None else None,
         url=dl_url,
         file_name=Path(fname).name,
-        model_url=f"https://huggingface.co/{repo}",
+        model_url=web_base,
     )
     if sha256 and len(sha256) == 64:
         out["sha256"] = sha256.lower()
@@ -983,7 +986,7 @@ def sync_catalog_from_rows(
             "archive_org",
         ):
             e["url"] = r["url"]
-        if r_size and r_size > 0:
+        if r_size and r_size > 0 and eid != "protomaps-region-extract":
             if e.get("size_bytes") is not None or 2 in (e.get("tiers") or []) or ctype in ("github_release_asset", "huggingface", "omaps"):
                 e["size_bytes"] = int(r_size)
                 e["sizes_rechecked_on"] = today_str

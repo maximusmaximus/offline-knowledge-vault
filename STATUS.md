@@ -1,9 +1,9 @@
 # Freshness & Update Cadence Status
 
-_Generated 2026-12-13 20:18 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
+_Generated 2026-12-13 21:47 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
 
-- Entries checked live: **337** resolved, **0** errors, **27** manual (app-managed or no machine-readable listing).
-- Entries newer than `catalog.yaml` at check time: **104** (auto-synced to `catalog.yaml` by CI when verified).
+- Entries checked live: **350** resolved, **0** errors, **29** manual (app-managed or no machine-readable listing).
+- Entries newer than `catalog.yaml` at check time: **111** (auto-synced to `catalog.yaml` by CI when verified).
 - Observed update velocity (**188** repos with multi-snapshot history): mean **125.0 days**, median **86.0 days** between new releases.
 
 Columns: **Age** = days since newest published snapshot. **Avg update** = observed mean days between snapshots (marked `obs`, `n` intervals) or stated publisher cadence (`est`) when only 1 snapshot has been observed so far.
@@ -20,7 +20,7 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | Medical | 15 | 12 | 176.3 d | 265.9 d |
 | Practical, survival & repair | 28 | 20 | 155.4 d | 259.5 d |
 | Q&A, programming & sysadmin | 45 | 42 | 160.8 d | 69.3 d |
-| Software you need offline | 117 | 23 | 49.4 d | 114.6 d |
+| Software you need offline | 132 | 23 | 49.4 d | 103.1 d |
 | Offline AI & harnesses | 37 | 18 | 108.2 d | 149.5 d |
 | Science | 12 | 7 | 73.7 d | 65.1 d |
 
@@ -107,7 +107,6 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `sdrplusplus-windows` | latest | nightly |  | 8.5 MB |
 | `sdrplusplus-linux` | latest | nightly |  | 2.2 MB |
 | `sdrplusplus-android-apk` | latest | nightly |  | 63.8 MB |
-| `vlc-windows` | latest | vlc-3.0.24-win64.exe |  | ? |
 | `vlc-android-apk` | latest | VLC-Android-3.7.2-arm64-v8a.apk | 2026-10-14 | 49.6 MB |
 | `gimp-windows` | latest | gimp-3.2.8-setup.exe | 2026-11-03 | 185.8 MB |
 | `blender-windows` | latest | blender-5.3.1-windows-x64.msi | 2026-12-08 | 383.6 MB |
@@ -132,6 +131,14 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `rufus-windows` | latest | v4.16 |  | 2.0 MB |
 | `wireshark-windows` | latest | Wireshark-5.0.0-x64.exe | 2026-12-02 | 98.6 MB |
 | `termux-android-apk` | latest | v0.118.3 |  | 117.8 MB |
+| `orcaslicer-windows` | latest | v2.5.3 | 2026-11-28 | 202.1 MB |
+| `orcaslicer-linux-appimage` | latest | v2.5.3 | 2026-11-28 | 201.2 MB |
+| `orcaslicer-macos` | latest | v2.5.3 | 2026-11-28 | 364.9 MB |
+| `prusaslicer-windows` | latest | version_2.9.8 | 2026-12-10 | 96.7 MB |
+| `prusaslicer-macos` | latest | version_2.9.8 | 2026-12-10 | 153.9 MB |
+| `3d-thingi10k-stl` | latest | 2026-08-12 (2d5d3b2f3cd3) | 2026-08-12 | 9.6 GB |
+| `3d-thingi10k-renderings` | latest | 2026-08-12 (2d5d3b2f3cd3) | 2026-08-12 | 815.6 MB |
+| `3d-bosl2-openscad` | latest | v2.0.791 | 2026-12-06 | ? |
 
 ## Encyclopedias & reference
 
@@ -462,7 +469,7 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `sdrplusplus-linux` | nightly |  |  | ~1 d (est) | 2.2 MB | Continuous | NEWER than catalog |
 | `sdrplusplus-android-apk` | nightly |  |  | ~1 d (est) | 63.8 MB | Continuous | NEWER than catalog |
 | `chirp-radio-reference` | None (catalog) | - | - | ~7.0 d (est) | - | Unknown | manual |
-| `vlc-windows` | vlc-3.0.24-win64.exe |  |  | ~120 d (~3.9 mo) (est) | ? | Periodic | NEWER than catalog |
+| `vlc-windows` | vlc-3.0.24-win64.exe | 2026-09-21 | 83 | ~120 d (~3.9 mo) (est) | 46.3 MB | Periodic | ok |
 | `vlc-android-apk` | VLC-Android-3.7.2-arm64-v8a.apk | 2026-10-14 | 60 | ~120 d (~3.9 mo) (est) | 49.6 MB | Periodic | NEWER than catalog |
 | `ffmpeg-windows` | latest |  |  | ~1 d (est) | 206.2 MB | Daily | ok |
 | `ffmpeg-linux` | latest |  |  | ~1 d (est) | 64.8 MB | Daily | ok |
@@ -492,6 +499,21 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `testdisk-windows` | 2024-02-02 | 2024-02-02 | 1045 | ~120 d (~3.9 mo) (est) | 27.4 MB | Periodic | ok |
 | `wireshark-windows` | Wireshark-5.0.0-x64.exe | 2026-12-02 | 11 | ~30 d (est) | 98.6 MB | Monthly | NEWER than catalog |
 | `termux-android-apk` | v0.118.3 |  |  | ~120 d (~3.9 mo) (est) | 117.8 MB | Periodic | NEWER than catalog |
+| `orcaslicer-windows` | v2.5.3 | 2026-11-28 | 15 | ~120 d (~3.9 mo) (est) | 202.1 MB | Periodic | NEWER than catalog |
+| `orcaslicer-linux-appimage` | v2.5.3 | 2026-11-28 | 15 | ~120 d (~3.9 mo) (est) | 201.2 MB | Periodic | NEWER than catalog |
+| `orcaslicer-macos` | v2.5.3 | 2026-11-28 | 15 | ~120 d (~3.9 mo) (est) | 364.9 MB | Periodic | NEWER than catalog |
+| `prusaslicer-windows` | version_2.9.8 | 2026-12-10 | 3 | ~120 d (~3.9 mo) (est) | 96.7 MB | Periodic | NEWER than catalog |
+| `prusaslicer-macos` | version_2.9.8 | 2026-12-10 | 3 | ~120 d (~3.9 mo) (est) | 153.9 MB | Periodic | NEWER than catalog |
+| `3d-thingi10k-stl` | 2026-08-12 (2d5d3b2f3cd3) | 2026-08-12 | 123 | ~120 d (~3.9 mo) (est) | 9.6 GB | Periodic | NEWER than catalog |
+| `3d-thingi10k-renderings` | 2026-08-12 (2d5d3b2f3cd3) | 2026-08-12 | 123 | ~120 d (~3.9 mo) (est) | 815.6 MB | Periodic | NEWER than catalog |
+| `3d-bosl2-openscad` | v2.0.791 | 2026-12-06 | 7 | ~14 d (est) | ? | Biweekly | NEWER than catalog |
+| `3d-gridfinity-openscad` | ? |  |  | ~120 d (~3.9 mo) (est) | ? | Periodic | ok |
+| `3d-kicad-packages3d` | ? |  |  | ~30 d (est) | ? | Monthly | ok |
+| `3d-voron2-printer` | Voron2.4 |  |  | ~120 d (~3.9 mo) (est) | ? | Periodic | ok |
+| `3d-nasa-resources` | ? |  |  | ~120 d (~3.9 mo) (est) | ? | Periodic | ok |
+| `3d-freecad-library` | ? |  |  | ~1 d (est) | ? | Continuous | ok |
+| `3d-polyhaven-cc0-models` | None (catalog) | - | - | ~7.0 d (est) | - | Unknown | manual |
+| `3d-objaverse-subset` | None (catalog) | - | - | ~120 d (~3.9 mo) (est) | - | Unknown | manual |
 
 ## Offline AI & harnesses
 
