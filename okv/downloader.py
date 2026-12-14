@@ -69,7 +69,7 @@ MACOS_RUNTIME_IDS = (
     "pmtiles-cli-macos-x64",
 )
 
-DEFAULT_MIN_MIRROR_SPEED_BPS = 10_000_000.0  # 10 MB/s sustained floor before probing a faster mirror (falls back to fastest if none qualify)
+DEFAULT_MIN_MIRROR_SPEED_BPS = 6_000_000.0   # 6 MB/s sustained floor before probing a faster mirror (falls back to fastest if none qualify)
 DEFAULT_DEFER_SLOW_BPS = 1_000_000.0         # 1 MB/s floor below which queued items with no faster mirror are deferred to the end
 DEFAULT_SLOW_GRACE_SECONDS = 14.0            # TCP warmup window before judging mirror throughput
 DEFAULT_SPEED_WINDOW_SECONDS = 12.0          # Rolling throughput window
@@ -385,6 +385,7 @@ def stream_download_resumable(
     has_explicit_alts = len(unique_candidates) > 1
     tried_slow_hosts: dict[str, float] = {}
     tried_no_range_hosts: set[str] = set()
+    exhausted_redirect_urls: set[str] = set()
     attempted_urls_count: dict[str, int] = {}
     last_redirect_host = ""
     same_redirect_hits = 0
@@ -398,14 +399,17 @@ def stream_download_resumable(
             raise InterruptedError("Download cancelled by user")
 
         ranked = tracker.rank_urls(unique_candidates)
-        # Prefer URLs whose host was neither flagged slow nor non-Range during this file transfer
+        # Prefer URLs whose host was neither flagged slow, non-Range, nor a dead-end redirector to slow mirrors
         fresh = [
             u for u in ranked
-            if _url_host(u) not in tried_slow_hosts and _url_host(u) not in tried_no_range_hosts
+            if _url_host(u) not in tried_slow_hosts
+            and _url_host(u) not in tried_no_range_hosts
+            and u not in exhausted_redirect_urls
         ]
-        # Allow finishing on the single fastest mirror once all candidates were evaluated slow (or defer if below `defer_below_bps`)
+        # Allow finishing on the single fastest observed mirror once all candidates were evaluated slow
+        # or max_mirror_switches is reached (or defer if even the fastest mirror is below `defer_below_bps`).
         relaxed_speed_pass = False
-        if fresh and not force_relaxed:
+        if fresh and not force_relaxed and mirror_switches < max_mirror_switches:
             # Among fresh candidates, pick the earliest with the lowest local attempt count
             fresh.sort(key=lambda u: attempted_urls_count.get(u, 0))
             target_url = fresh[0]
@@ -413,6 +417,9 @@ def stream_download_resumable(
         else:
             range_ok = [u for u in ranked if _url_host(u) not in tried_no_range_hosts]
             pool = range_ok if range_ok else ranked
+            non_exhausted = [u for u in pool if u not in exhausted_redirect_urls]
+            if non_exhausted:
+                pool = non_exhausted
             if tried_slow_hosts:
                 pool = sorted(pool, key=lambda u: (-tried_slow_hosts.get(_url_host(u), -1.0), attempted_urls_count.get(u, 0)))
                 best_host, best_bps = max(tried_slow_hosts.items(), key=lambda kv: kv[1])
@@ -462,14 +469,20 @@ def stream_download_resumable(
                         last_redirect_host = active_host
                         same_redirect_hits = 1
                     known_bps = tracker.last_bps(active_host)
-                    if same_redirect_hits >= 2 and not has_explicit_alts:
-                        force_relaxed = True
-                        if known_bps is not None:
-                            tried_slow_hosts.setdefault(active_host, known_bps)
-                        continue
-                    mirror_switches += 1
                     if known_bps is not None:
                         tried_slow_hosts.setdefault(active_host, known_bps)
+                    if same_redirect_hits >= 2:
+                        if has_explicit_alts:
+                            exhausted_redirect_urls.add(target_url)
+                        else:
+                            force_relaxed = True
+                        continue
+                    # If this redirector just sent us to a host already evaluated slow from explicit Metalink mirrors,
+                    # retire the redirector immediately after 1 hit so we switch to the fastest direct mirror instead of looping.
+                    if has_explicit_alts and active_host in tried_slow_hosts and any(_url_host(u) == active_host for u in unique_candidates):
+                        exhausted_redirect_urls.add(target_url)
+                        continue
+                    mirror_switches += 1
                     if on_event:
                         on_event(f"skipping penalized redirect mirror {active_host} (switch #{mirror_switches})")
                     if on_mirror:

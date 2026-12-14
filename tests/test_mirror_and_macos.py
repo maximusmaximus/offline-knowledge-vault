@@ -415,6 +415,88 @@ class MirrorRetryTests(unittest.TestCase):
             srv_src.shutdown(); srv_src.server_close()
             srv_dst.shutdown(); srv_dst.server_close()
 
+    def test_redirector_exhaustion_picks_fastest_direct_mirror(self):
+        """Regression: GeoIP redirector -> slow mirror must retire & pick the fastest evaluated direct mirror."""
+        payload = os.urandom(384 * 1024)
+        hits = {"med": 0, "crawl": 0, "redir": 0}
+
+        def _make_handler(key: str, delay_per_8k: float):
+            class H(BaseHTTPRequestHandler):
+                def log_message(self, *a):
+                    pass
+                def do_GET(self):
+                    hits[key] += 1
+                    rng = self.headers.get("Range") or ""
+                    start = 0
+                    if rng.startswith("bytes="):
+                        start = int(rng.split("=")[1].split("-")[0])
+                        body = payload[start:]
+                        self.send_response(206)
+                        self.send_header("Content-Range", f"bytes {start}-{len(payload)-1}/{len(payload)}")
+                    else:
+                        body = payload
+                        self.send_response(200)
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    pos = 0
+                    try:
+                        while pos < len(body):
+                            self.wfile.write(body[pos : pos + 8192])
+                            self.wfile.flush()
+                            pos += 8192
+                            time.sleep(delay_per_8k)
+                    except OSError:
+                        pass
+            return H
+
+        # Medium mirror (~400 KB/s, below 2 MB/s threshold) vs Crawl mirror (~40 KB/s)
+        srv_med, port_med = _start_mock_server(_make_handler("med", 0.018))
+        srv_crawl, port_crawl = _start_mock_server(_make_handler("crawl", 0.18))
+
+        class BadGeoRedirect(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                hits["redir"] += 1
+                self.send_response(302)
+                self.send_header("Location", f"http://127.0.0.1:{port_crawl}/file.zim")
+                self.end_headers()
+
+        srv_redir, port_redir = _start_mock_server(BadGeoRedirect)
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "file.zim"
+                events: list[str] = []
+                sz = downloader.stream_download_resumable(
+                    f"http://localhost:{port_redir}/file.zim",
+                    out,
+                    expected_size=len(payload),
+                    mirror_urls=[
+                        f"http://127.0.0.1:{port_crawl}/file.zim",
+                        f"http://127.0.0.1:{port_med}/file.zim",
+                    ],
+                    mirror_tracker=downloader.MirrorHealthTracker(),
+                    min_speed_bps=2_000_000.0,
+                    defer_below_bps=0.0,
+                    slow_grace_seconds=0.25,
+                    speed_window_seconds=0.35,
+                    min_switch_remaining_bytes=16 * 1024,
+                    on_event=events.append,
+                )
+                self.assertEqual(sz, len(payload))
+                self.assertEqual(out.read_bytes(), payload)
+                # Must finish on the faster direct mirror (`med`) and NEVER get stuck looping on `redir`/`crawl`!
+                self.assertLessEqual(hits["redir"], 2, f"Redirector hit too many times: {hits}")
+                self.assertGreaterEqual(hits["med"], 2, f"Expected fallback to fastest direct mirror `med`: {hits}, events={events}")
+                self.assertTrue(
+                    any(f"127.0.0.1:{port_med}" in ev and "continuing on fastest" in ev for ev in events),
+                    f"Expected fastest direct mirror selection log, got: {events}",
+                )
+        finally:
+            srv_med.shutdown(); srv_med.server_close()
+            srv_crawl.shutdown(); srv_crawl.server_close()
+            srv_redir.shutdown(); srv_redir.server_close()
+
     def test_prune_entry_stale_parts_and_cleanup_orphaned_files(self):
         with tempfile.TemporaryDirectory() as td:
             vault = Path(td)
