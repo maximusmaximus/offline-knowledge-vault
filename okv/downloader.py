@@ -36,6 +36,7 @@ from . import (
     is_frozen,
 )
 from .catalog import (
+    get_ssl_context,
     http,
     is_entry_downloadable,
     load_catalog,
@@ -91,7 +92,7 @@ def fetch_metalink_mirrors(meta4_url: str, *, timeout: int = 15) -> list[str]:
         return []
     try:
         req = urllib.request.Request(meta4_url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
             raw = resp.read(2 * 1024 * 1024).decode("utf-8", "replace")
         root = ET.fromstring(raw)
     except Exception:
@@ -450,7 +451,7 @@ def stream_download_resumable(
         active_host = _url_host(target_url)
         try:
             req = urllib.request.Request(target_url, headers=hdrs)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
                 final_url = resp.geturl() if hasattr(resp, "geturl") else target_url
                 final_host = _url_host(final_url) or active_host
                 redirected = final_host != active_host

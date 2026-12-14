@@ -9,6 +9,7 @@ import json
 import os
 import re
 import socket
+import ssl
 import sys
 import threading
 import time
@@ -92,6 +93,38 @@ def clear_http_cache() -> None:
         _gh_api_rate_limited = False
 
 
+_SSL_CTX: ssl.SSLContext | None = None
+_SSL_LOCK = threading.Lock()
+
+
+def get_ssl_context() -> ssl.SSLContext:
+    """Return a strict TLS context enriched with OS intermediate CA certs on Windows.
+
+    Python's default `ssl.create_default_context()` on Windows loads only the `ROOT` store and
+    omits Windows's `CA` intermediate store, causing strict verification failures on legitimate
+    servers (e.g. `ftp.gwdg.de` for Geofabrik Europe/North America) that rely on AIA / OS intermediates.
+    """
+    global _SSL_CTX
+    if _SSL_CTX is not None:
+        return _SSL_CTX
+    with _SSL_LOCK:
+        if _SSL_CTX is not None:
+            return _SSL_CTX
+        ctx = ssl.create_default_context()
+        if sys.platform == "win32" and hasattr(ssl, "enum_certificates"):
+            try:
+                for cert, enc, _trust in ssl.enum_certificates("CA"):
+                    if enc == "x509_asn":
+                        try:
+                            ctx.load_verify_locations(cadata=cert)
+                        except Exception:
+                            pass
+            except Exception:
+                pass
+        _SSL_CTX = ctx
+        return ctx
+
+
 def http(url: str, *, data_range: str | None = None, timeout: int = 60, retries: int = 3):
     """Fetch URL with retry, GitHub/HF auth token support, and optional range header."""
     hdrs = {"User-Agent": UA}
@@ -102,10 +135,11 @@ def http(url: str, *, data_range: str | None = None, timeout: int = 60, retries:
     if "huggingface.co" in url and os.environ.get("HF_TOKEN"):
         hdrs["Authorization"] = "Bearer " + os.environ["HF_TOKEN"]
     last: Exception | None = None
+    ssl_ctx = get_ssl_context()
     for i in range(retries):
         try:
             req = urllib.request.Request(url, headers=hdrs)
-            resp = urllib.request.urlopen(req, timeout=timeout)
+            resp = urllib.request.urlopen(req, timeout=timeout, context=ssl_ctx)
             body = resp.read() if not data_range else resp.read(1)
             return resp, body
         except urllib.error.HTTPError as e:
