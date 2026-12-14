@@ -259,15 +259,35 @@ def _fast_list_zims(vault_dir: Path | None) -> list[Path]:
     return found
 
 
+def _norm_match_path(raw: str) -> str:
+    if not raw:
+        return ""
+    try:
+        resolved = str(Path(raw).expanduser().resolve()).lower()
+    except Exception:
+        resolved = str(raw).lower()
+    if resolved == "/":
+        return "/"
+    return resolved.rstrip("\\/")
+
+
+def _path_matches_mount(vp_str: str, dp: str) -> bool:
+    if not dp:
+        return False
+    if dp == "/":
+        return vp_str.startswith("/")
+    return vp_str == dp or vp_str.startswith(dp + os.sep) or vp_str.startswith(dp + "/") or vp_str.startswith(dp + "\\")
+
+
 def _fast_detect_fs(vp: Path, os_key: str, drives_override: list[dict[str, Any]] | None) -> dict[str, Any]:
     """Detect mount filesystem quickly (<1 ms via Win32 GetVolumeInformationW on Windows)."""
     if drives_override is not None:
-        vp_str = str(vp).lower()
+        vp_str = _norm_match_path(str(vp))
         matched = None
         for d in drives_override:
-            dp = str(d.get("path") or "").lower()
-            if dp and vp_str.startswith(dp.rstrip("\\/")):
-                if matched is None or len(dp) > len(str(matched.get("path") or "")):
+            dp = _norm_match_path(str(d.get("path") or ""))
+            if _path_matches_mount(vp_str, dp):
+                if matched is None or len(dp) > len(_norm_match_path(str(matched.get("path") or ""))):
                     matched = d
         if matched:
             return {
@@ -299,12 +319,12 @@ def _fast_detect_fs(vp: Path, os_key: str, drives_override: list[dict[str, Any]]
             pass
     try:
         drvs = list_drives()
-        vp_str = str(vp).lower()
+        vp_str = _norm_match_path(str(vp))
         matched = None
         for d in drvs:
-            dp = str(d.get("path") or "").lower()
-            if dp and vp_str.startswith(dp.rstrip("\\/")):
-                if matched is None or len(dp) > len(str(matched.get("path") or "")):
+            dp = _norm_match_path(str(d.get("path") or ""))
+            if _path_matches_mount(vp_str, dp):
+                if matched is None or len(dp) > len(_norm_match_path(str(matched.get("path") or ""))):
                     matched = d
         if matched:
             return {
