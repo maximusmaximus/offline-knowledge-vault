@@ -131,7 +131,8 @@ class TestPerModelCustomSkills(unittest.TestCase):
         try:
             pack = build_skill_pack(self.entries, model_ref="llm-gemma3-270m-gguf", status_rows=self.status_rows, metrics=self.metrics)
             out = materialize_skill_pack(pack, tmp / "gemma270m")
-            self.assertEqual(out["counts"]["item"], 22)
+            want_2gb = sum(1 for e in self.entries if 2 in (e.get("tiers") or []))
+            self.assertEqual(out["counts"]["item"], want_2gb)
             self.assertTrue((tmp / "gemma270m" / "MANIFEST.json").exists())
             self.assertTrue((tmp / "gemma270m" / "SYSTEM_PROMPT.md").exists())
             self.assertTrue((tmp / "gemma270m" / "items" / "zimgit-water" / "SKILL.md").exists())
@@ -334,6 +335,7 @@ class TestAgentToolsMockServersAndSecurity(unittest.TestCase):
     def test_e2e_server_ai_skills_and_export_endpoints(self):
         srv, state, port = create_server(root=ROOT, vault_dir=self.vault, db_path=self.db_path, port=18781, start_watcher=False)
         state.ai.exports_dir = self.tmp / "srv_exports"
+        state.ai.port = 18089  # Avoid colliding with any live user llama-server on 8089
         t = threading.Thread(target=srv.serve_forever, daemon=True)
         t.start()
         try:
@@ -342,7 +344,8 @@ class TestAgentToolsMockServersAndSecurity(unittest.TestCase):
             self.assertGreaterEqual(len(profs["profiles"]), 14)
 
             sk = json.loads(urllib.request.urlopen(f"{base}/api/ai/skills?model=llm-gemma3-270m-gguf", timeout=5).read())
-            self.assertEqual(sk["counts"]["item"], 22)
+            want_2gb = sum(1 for e in load_catalog(ROOT / "catalog.yaml") if 2 in (e.get("tiers") or []))
+            self.assertEqual(sk["counts"]["item"], want_2gb)
 
             one = json.loads(urllib.request.urlopen(f"{base}/api/ai/skills/item-zimgit-water?model=llm-gemma3-270m-gguf", timeout=5).read())
             self.assertEqual(one["skill"]["entry_id"], "zimgit-water")
