@@ -1335,7 +1335,7 @@ entries:
   check:
     type: http
     url: https://download.geonames.org/export/dump/allCountries.zip
-  snapshot_seen: '2026-12-13'
+  snapshot_seen: '2026-12-14'
   size_gb: 0.394
   cadence: Daily (files regenerated daily; daily modification files provided)
   refresh: Every 6-12 months
@@ -1347,9 +1347,10 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geonames.org/export/dump/readme.txt
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-14'
   previous_snapshots_seen:
   - 2026-12-08 03:48 (server time)
+  - '2026-12-13'
 - id: photon-planet
   name: Photon geocoder planet database (ready-to-run search index for OSM)
   category: maps
@@ -5603,12 +5604,12 @@ entries:
 - id: sd-cpp-windows-vulkan
   name: stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU)
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1242-627d257/sd-master-627d257-bin-win-vulkan-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1243-999f489/sd-master-999f489-bin-win-vulkan-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 32688058
+  size_bytes: 32687484
   size_gb: 0.03
-  snapshot_seen: master-1242-627d257
-  verified_on: '2026-12-13'
+  snapshot_seen: master-1243-999f489
+  verified_on: '2026-12-14'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5622,7 +5623,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-vulkan-x64\.zip$
   previous_snapshots_seen:
-  - master-1230-f9130f4
   - master-1231-d813f43
   - master-1232-f02e588
   - master-1233-571e42f
@@ -5634,16 +5634,17 @@ entries:
   - master-1239-786ac39
   - master-1240-798002c
   - master-1241-e751716
-  sizes_rechecked_on: '2026-12-13'
+  - master-1242-627d257
+  sizes_rechecked_on: '2026-12-14'
 - id: sd-cpp-windows-cpu
   name: stable-diffusion.cpp — Windows x64 CPU Fallback
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1242-627d257/sd-master-627d257-bin-win-cpu-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1243-999f489/sd-master-999f489-bin-win-cpu-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 20654672
+  size_bytes: 20654050
   size_gb: 0.019
-  snapshot_seen: master-1242-627d257
-  verified_on: '2026-12-13'
+  snapshot_seen: master-1243-999f489
+  verified_on: '2026-12-14'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5657,7 +5658,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-cpu-x64\.zip$
   previous_snapshots_seen:
-  - master-1230-f9130f4
   - master-1231-d813f43
   - master-1232-f02e588
   - master-1233-571e42f
@@ -5669,16 +5669,17 @@ entries:
   - master-1239-786ac39
   - master-1240-798002c
   - master-1241-e751716
-  sizes_rechecked_on: '2026-12-13'
+  - master-1242-627d257
+  sizes_rechecked_on: '2026-12-14'
 - id: sd-cpp-windows-cuda12
   name: stable-diffusion.cpp — Windows x64 NVIDIA CUDA 12
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1242-627d257/sd-master-627d257-bin-win-cuda12-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1243-999f489/sd-master-999f489-bin-win-cuda12-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 443898607
+  size_bytes: 443909745
   size_gb: 0.413
-  snapshot_seen: master-1242-627d257
-  verified_on: '2026-12-13'
+  snapshot_seen: master-1243-999f489
+  verified_on: '2026-12-14'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5691,7 +5692,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-cuda12-x64\.zip$
   previous_snapshots_seen:
-  - master-1230-f9130f4
   - master-1231-d813f43
   - master-1232-f02e588
   - master-1233-571e42f
@@ -5703,16 +5703,17 @@ entries:
   - master-1239-786ac39
   - master-1240-798002c
   - master-1241-e751716
-  sizes_rechecked_on: '2026-12-13'
+  - master-1242-627d257
+  sizes_rechecked_on: '2026-12-14'
 - id: sd-cpp-linux-vulkan
   name: stable-diffusion.cpp — Linux x86_64 Vulkan
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1242-627d257/sd-master-627d257-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1243-999f489/sd-master-999f489-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
   format: ZIP (Linux binary)
-  size_bytes: 45989785
+  size_bytes: 45989683
   size_gb: 0.043
-  snapshot_seen: master-1242-627d257
-  verified_on: '2026-12-13'
+  snapshot_seen: master-1243-999f489
+  verified_on: '2026-12-14'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5726,7 +5727,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-Linux-Ubuntu-.*-x86_64-vulkan\.zip$
   previous_snapshots_seen:
-  - master-1230-f9130f4
   - master-1231-d813f43
   - master-1232-f02e588
   - master-1233-571e42f
@@ -5738,16 +5738,17 @@ entries:
   - master-1239-786ac39
   - master-1240-798002c
   - master-1241-e751716
-  sizes_rechecked_on: '2026-12-13'
+  - master-1242-627d257
+  sizes_rechecked_on: '2026-12-14'
 - id: sd-cpp-macos-arm64
   name: stable-diffusion.cpp — macOS Apple Silicon (Metal arm64)
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1242-627d257/sd-master-627d257-bin-Darwin-macOS-26.7.3-arm64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1243-999f489/sd-master-999f489-bin-Darwin-macOS-26.7.3-arm64.zip
   format: ZIP (macOS binary)
-  size_bytes: 48615155
+  size_bytes: 48616028
   size_gb: 0.045
-  snapshot_seen: master-1242-627d257
-  verified_on: '2026-12-13'
+  snapshot_seen: master-1243-999f489
+  verified_on: '2026-12-14'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5761,7 +5762,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-Darwin-macOS-.*-arm64\.zip$
   previous_snapshots_seen:
-  - master-1230-f9130f4
   - master-1231-d813f43
   - master-1232-f02e588
   - master-1233-571e42f
@@ -5773,7 +5773,8 @@ entries:
   - master-1239-786ac39
   - master-1240-798002c
   - master-1241-e751716
-  sizes_rechecked_on: '2026-12-13'
+  - master-1242-627d257
+  sizes_rechecked_on: '2026-12-14'
 - id: flux2-vae-safetensors
   name: FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated)
   category: software
@@ -8755,7 +8756,8 @@ entries:
   - 4000
   - 8000
   verified_on: '2026-12-13'
-  notes: Native Android 8.0-16+ universal companion APK. Auto-detects plugged-in USB-C OKV drives, queries vault.db via native SQLite3 FTS5, serves the Web UI locally or over Wi-Fi hotspot LAN, scores phone-sized GGUFs, opens ZIMs/PDFs/images & installs bundled companion APKs in 1 tap.
+  notes: Native Android 8.0-16+ universal companion APK. Auto-detects plugged-in USB-C OKV drives, queries vault.db via native SQLite3 FTS5, serves
+    the Web UI locally or over Wi-Fi hotspot LAN, scores phone-sized GGUFs, opens ZIMs/PDFs/images & installs bundled companion APKs in 1 tap.
 - id: pocketpal-ai-apk
   name: PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama)
   category: software
@@ -8779,7 +8781,8 @@ entries:
   - 4000
   - 8000
   verified_on: '2026-12-13'
-  notes: Open-source Android local GGUF runner that loads Gemma 3/4, Qwen 3.5 & Llama .gguf weights directly from your connected USB-C drive with zero internet.
+  notes: Open-source Android local GGUF runner that loads Gemma 3/4, Qwen 3.5 & Llama .gguf weights directly from your connected USB-C drive with
+    zero internet.
 - id: maid-ai-apk
   name: Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat)
   category: software
@@ -8804,5 +8807,6 @@ entries:
   - 4000
   - 8000
   verified_on: '2026-12-13'
-  notes: Compact open-source llama.cpp Android chat APK (arm64-v8a with optional Qualcomm Hexagon NPU acceleration) for running phone-sized GGUF models off the vault drive.
-last_auto_synced_on: '2026-12-13'
+  notes: Compact open-source llama.cpp Android chat APK (arm64-v8a with optional Qualcomm Hexagon NPU acceleration) for running phone-sized GGUF
+    models off the vault drive.
+last_auto_synced_on: '2026-12-14'

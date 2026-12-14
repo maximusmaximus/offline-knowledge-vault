@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-13T21:53:31+00:00",
+ "updated_at": "2026-12-14T05:10:54+00:00",
  "entries": {
   "3d-bosl2-openscad": [
    {
@@ -1305,6 +1305,13 @@
   ],
   "firefox-esr-windows": [
    {
+    "version": "Firefox Setup 153.9.0esr.exe",
+    "date": "2026-12-08",
+    "exact_date": true,
+    "size": 90174512,
+    "source": "live"
+   },
+   {
     "version": "Firefox%20Setup%20153.9.0esr.exe",
     "date": "2026-12-08",
     "exact_date": true,
@@ -1433,6 +1440,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-13T21:20:59Z",
+    "date": "2026-12-13",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-asia": [
@@ -1453,6 +1467,13 @@
    {
     "version": "2026-12-12T21:21:21Z",
     "date": "2026-12-12",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-13T21:20:59Z",
+    "date": "2026-12-13",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1479,6 +1500,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-13T21:20:59Z",
+    "date": "2026-12-13",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-california": [
@@ -1499,6 +1527,13 @@
    {
     "version": "2026-12-12T21:21:21Z",
     "date": "2026-12-12",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-13T21:20:59Z",
+    "date": "2026-12-13",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1525,6 +1560,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-13T21:20:59Z",
+    "date": "2026-12-13",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-europe": [
@@ -1545,6 +1587,13 @@
    {
     "version": "2026-12-12T21:21:21Z",
     "date": "2026-12-12",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-13T21:20:59Z",
+    "date": "2026-12-13",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1571,6 +1620,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-13T21:20:59Z",
+    "date": "2026-12-13",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-south-america": [
@@ -1591,6 +1647,13 @@
    {
     "version": "2026-12-12T21:21:21Z",
     "date": "2026-12-12",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-13T21:20:59Z",
+    "date": "2026-12-13",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1617,6 +1680,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-13T21:20:59Z",
+    "date": "2026-12-13",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geonames": [
@@ -1639,6 +1709,13 @@
     "date": "2026-12-13",
     "exact_date": true,
     "size": 422598535,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-14",
+    "date": "2026-12-14",
+    "exact_date": true,
+    "size": 422599957,
     "source": "live"
    }
   ],
@@ -4842,6 +4919,78 @@
     "source": "history_label"
    }
   ],
+  "maid-ai-apk": [
+   {
+    "version": "1.2.9",
+    "date": "2024-07-06",
+    "exact_date": true,
+    "size": 24009929,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.0.0",
+    "date": "2025-02-20",
+    "exact_date": true,
+    "size": 23131147,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.0.1",
+    "date": "2025-02-24",
+    "exact_date": true,
+    "size": 23424860,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.0.2",
+    "date": "2025-03-07",
+    "exact_date": true,
+    "size": 23423647,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.0.3",
+    "date": "2025-03-19",
+    "exact_date": true,
+    "size": 23724073,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.0.4",
+    "date": "2025-04-01",
+    "exact_date": true,
+    "size": 24016262,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.0.5",
+    "date": "2025-04-07",
+    "exact_date": true,
+    "size": 24213074,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.0.6",
+    "date": "2025-04-18",
+    "exact_date": true,
+    "size": 24914472,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.0.7",
+    "date": "2025-04-25",
+    "exact_date": true,
+    "size": 24983933,
+    "source": "history_exact"
+   },
+   {
+    "version": "v3.0.0",
+    "date": "2026-03-10",
+    "exact_date": true,
+    "size": 93340327,
+    "source": "history_exact"
+   }
+  ],
   "mankier": [
    {
     "version": "2026-07",
@@ -5341,6 +5490,15 @@
     "date": "2026-10-12",
     "exact_date": true,
     "size": 1288490188,
+    "source": "history_exact"
+   }
+  ],
+  "okv-android-apk": [
+   {
+    "version": "v2.0.0",
+    "date": "2026-12-14",
+    "exact_date": true,
+    "size": 45675,
     "source": "history_exact"
    }
   ],
@@ -6947,7 +7105,114 @@
     "source": "history_exact"
    }
   ],
+  "pocketpal-ai-apk": [
+   {
+    "version": "v1.18.0",
+    "date": "2026-09-25",
+    "exact_date": true,
+    "size": 226492233,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.19.0",
+    "date": "2026-10-04",
+    "exact_date": true,
+    "size": 236912472,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.20.0",
+    "date": "2026-10-14",
+    "exact_date": true,
+    "size": 241605880,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.20.1",
+    "date": "2026-10-19",
+    "exact_date": true,
+    "size": 241717836,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.21.0",
+    "date": "2026-10-23",
+    "exact_date": true,
+    "size": 265188568,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.21.1",
+    "date": "2026-10-25",
+    "exact_date": true,
+    "size": 266916019,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.21.2",
+    "date": "2026-10-26",
+    "exact_date": true,
+    "size": 266916019,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.21.4",
+    "date": "2026-10-28",
+    "exact_date": true,
+    "size": 266926991,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.22.0",
+    "date": "2026-10-30",
+    "exact_date": true,
+    "size": 275953055,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.22.1",
+    "date": "2026-11-05",
+    "exact_date": true,
+    "size": 275960507,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.23.0",
+    "date": "2026-11-10",
+    "exact_date": true,
+    "size": 276050667,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.24.0",
+    "date": "2026-11-17",
+    "exact_date": true,
+    "size": 295190260,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.25.0",
+    "date": "2026-12-01",
+    "exact_date": true,
+    "size": 304898776,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.25.1",
+    "date": "2026-12-02",
+    "exact_date": true,
+    "size": 304898776,
+    "source": "history_exact"
+   }
+  ],
   "protomaps-planet": [
+   {
+    "version": "20260507",
+    "date": "2026-05-07",
+    "exact_date": true,
+    "size": 135525204784,
+    "source": "history_exact"
+   },
    {
     "version": "20260519",
     "date": "2026-05-19",
@@ -7069,6 +7334,13 @@
    }
   ],
   "protomaps-region-extract": [
+   {
+    "version": "20260507",
+    "date": "2026-05-07",
+    "exact_date": true,
+    "size": 135525204784,
+    "source": "history_exact"
+   },
    {
     "version": "20260519",
     "date": "2026-05-19",
@@ -7319,6 +7591,13 @@
    {
     "version": "2026-11-21",
     "date": "2026-11-21",
+    "exact_date": true,
+    "size": 630345728,
+    "source": "live"
+   },
+   {
+    "version": "2026-11-23",
+    "date": "2026-11-23",
     "exact_date": true,
     "size": 630345728,
     "source": "live"
@@ -7646,6 +7925,13 @@
     "exact_date": true,
     "size": 45989785,
     "source": "history_exact"
+   },
+   {
+    "version": "master-1243-999f489",
+    "date": "2026-12-13",
+    "exact_date": true,
+    "size": 45989683,
+    "source": "history_exact"
    }
   ],
   "sd-cpp-macos-arm64": [
@@ -7780,6 +8066,13 @@
     "date": "2026-12-13",
     "exact_date": true,
     "size": 48615155,
+    "source": "history_exact"
+   },
+   {
+    "version": "master-1243-999f489",
+    "date": "2026-12-13",
+    "exact_date": true,
+    "size": 48616028,
     "source": "history_exact"
    }
   ],
@@ -7916,6 +8209,13 @@
     "exact_date": true,
     "size": 20654672,
     "source": "history_exact"
+   },
+   {
+    "version": "master-1243-999f489",
+    "date": "2026-12-13",
+    "exact_date": true,
+    "size": 20654050,
+    "source": "history_exact"
    }
   ],
   "sd-cpp-windows-cuda12": [
@@ -8051,6 +8351,13 @@
     "exact_date": true,
     "size": 443898607,
     "source": "history_exact"
+   },
+   {
+    "version": "master-1243-999f489",
+    "date": "2026-12-13",
+    "exact_date": true,
+    "size": 443909745,
+    "source": "history_exact"
    }
   ],
   "sd-cpp-windows-vulkan": [
@@ -8185,6 +8492,13 @@
     "date": "2026-12-13",
     "exact_date": true,
     "size": 32688058,
+    "source": "history_exact"
+   },
+   {
+    "version": "master-1243-999f489",
+    "date": "2026-12-13",
+    "exact_date": true,
+    "size": 32687484,
     "source": "history_exact"
    }
   ],
@@ -9065,6 +9379,13 @@
    }
   ],
   "thunderbird-windows": [
+   {
+    "version": "Thunderbird Setup 162.0.exe",
+    "date": "2026-12-08",
+    "exact_date": true,
+    "size": 90004424,
+    "source": "live"
+   },
    {
     "version": "Thunderbird%20Setup%20162.0.exe",
     "date": "2026-12-08",
