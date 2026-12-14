@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14T05:10:54+00:00",
+ "checked_at": "2026-12-14T19:50:20+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -934,16 +934,10 @@
    "checksum_url": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_maxi_2026-12.zim.sha256",
    "meta4": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_maxi_2026-12.zim.meta4",
    "history": [
-    "2026-06",
     "2026-09",
     "2026-12"
    ],
    "history_dates": [
-    {
-     "version": "2026-06",
-     "date": "2026-06-15",
-     "size": 1181116006
-    },
     {
      "version": "2026-09",
      "date": "2026-09-18",
@@ -1417,8 +1411,8 @@
    "latest": "2026-12-13T21:20:59Z",
    "date": "2026-12-13",
    "size": null,
-   "url": "https://download.geofabrik.de/north-america/north-america-261213.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/north-america/north-america-261213.osm.pbf.md5",
+   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf",
+   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
    "flag": ""
@@ -1451,8 +1445,8 @@
    "latest": "2026-12-13T21:20:59Z",
    "date": "2026-12-13",
    "size": null,
-   "url": "https://download.geofabrik.de/europe/europe-261213.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/europe/europe-261213.osm.pbf.md5",
+   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf",
+   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
    "flag": ""
@@ -1567,13 +1561,12 @@
    "refresh": "Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).",
    "catalog_snapshot": "20261213 (v4.15.2)",
    "verified_on": "2026-12-13",
-   "latest": "20261213 (v4.15.2)",
-   "date": "2026-12-13",
-   "size": 140392643522,
-   "url": "https://build.protomaps.com/20261213.pmtiles",
-   "b3sum": "45880a1e6e9bc5aa6c437cf130519793ec647d181c48e79a87d3834372c9d89d",
+   "latest": "20261214 (v4.15.2)",
+   "date": "2026-12-14",
+   "size": 140414102821,
+   "url": "https://build.protomaps.com/20261214.pmtiles",
+   "b3sum": "9b568a18a5e8198240c721215b9bfdab0688da2c386baa31c09d58663722d4ad",
    "history": [
-    "20260507",
     "20260519",
     "20260527",
     "20260707",
@@ -1586,14 +1579,10 @@
     "20261210",
     "20261211",
     "20261212",
-    "20261213"
+    "20261213",
+    "20261214"
    ],
    "history_dates": [
-    {
-     "version": "20260507",
-     "date": "2026-05-07",
-     "size": 135525204784
-    },
     {
      "version": "20260519",
      "date": "2026-05-19",
@@ -1658,11 +1647,16 @@
      "version": "20261213",
      "date": "2026-12-13",
      "size": 140392643522
+    },
+    {
+     "version": "20261214",
+     "date": "2026-12-14",
+     "size": 140414102821
     }
    ],
    "status": "ok",
-   "age_days": 1,
-   "flag": ""
+   "age_days": 0,
+   "flag": "updated since catalog"
   },
   {
    "id": "protomaps-region-extract",
@@ -1672,13 +1666,12 @@
    "refresh": "Every 3-6 months",
    "catalog_snapshot": "20261213 (v4.15.2)",
    "verified_on": "2026-12-13",
-   "latest": "20261213 (v4.15.2)",
-   "date": "2026-12-13",
-   "size": 140392643522,
-   "url": "https://build.protomaps.com/20261213.pmtiles",
-   "b3sum": "45880a1e6e9bc5aa6c437cf130519793ec647d181c48e79a87d3834372c9d89d",
+   "latest": "20261214 (v4.15.2)",
+   "date": "2026-12-14",
+   "size": 140414102821,
+   "url": "https://build.protomaps.com/20261214.pmtiles",
+   "b3sum": "9b568a18a5e8198240c721215b9bfdab0688da2c386baa31c09d58663722d4ad",
    "history": [
-    "20260507",
     "20260519",
     "20260527",
     "20260707",
@@ -1691,14 +1684,10 @@
     "20261210",
     "20261211",
     "20261212",
-    "20261213"
+    "20261213",
+    "20261214"
    ],
    "history_dates": [
-    {
-     "version": "20260507",
-     "date": "2026-05-07",
-     "size": 135525204784
-    },
     {
      "version": "20260519",
      "date": "2026-05-19",
@@ -1763,11 +1752,16 @@
      "version": "20261213",
      "date": "2026-12-13",
      "size": 140392643522
+    },
+    {
+     "version": "20261214",
+     "date": "2026-12-14",
+     "size": 140414102821
     }
    ],
    "status": "ok",
-   "age_days": 1,
-   "flag": ""
+   "age_days": 0,
+   "flag": "updated since catalog"
   },
   {
    "id": "mapterhorn-terrain",
@@ -1839,8 +1833,8 @@
    "category": "maps",
    "cadence": "Daily (files regenerated daily; daily modification files provided)",
    "refresh": "Every 6-12 months",
-   "catalog_snapshot": "2026-12-13",
-   "verified_on": "2026-12-13",
+   "catalog_snapshot": "2026-12-14",
+   "verified_on": "2026-12-14",
    "latest": "2026-12-14",
    "date": "2026-12-14",
    "size": 422599957,
@@ -2044,13 +2038,13 @@
    "refresh": "Before any voyage; not for navigation once outdated",
    "catalog_snapshot": "2026-12-12",
    "verified_on": "2026-12-13",
-   "latest": "2026-12-12",
-   "date": "2026-12-12",
+   "latest": "2026-12-14",
+   "date": "2026-12-14",
    "size": 798753848,
    "url": "https://charts.noaa.gov/ENCs/All_ENCs.zip",
    "file_name": "All_ENCs.zip",
    "status": "ok",
-   "age_days": 2,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -3581,15 +3575,16 @@
    "refresh": "Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync",
    "catalog_snapshot": "2025-12",
    "verified_on": "2026-12-07",
-   "latest": "2025-12",
-   "date": "2025-12-23",
-   "size": 3543348019,
-   "url": "https://download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim",
-   "checksum_url": "https://download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim.sha256",
-   "meta4": "https://download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim.meta4",
+   "latest": "2026-12",
+   "date": "2026-12-14",
+   "size": 4294967296,
+   "url": "https://download.kiwix.org/zim/ifixit/ifixit_en_all_2026-12.zim",
+   "checksum_url": "https://download.kiwix.org/zim/ifixit/ifixit_en_all_2026-12.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/ifixit/ifixit_en_all_2026-12.zim.meta4",
    "history": [
     "2025-06",
-    "2025-12"
+    "2025-12",
+    "2026-12"
    ],
    "history_dates": [
     {
@@ -3601,11 +3596,16 @@
      "version": "2025-12",
      "date": "2025-12-23",
      "size": 3543348019
+    },
+    {
+     "version": "2026-12",
+     "date": "2026-12-14",
+     "size": 4294967296
     }
    ],
    "status": "ok",
-   "age_days": 356,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "gardenology",
@@ -5923,20 +5923,16 @@
    "refresh": "Before going offline; copy the .mwm into the phone's Organic Maps folder or just download it in the app",
    "catalog_snapshot": "map data version 261206 (file dated 2026-12-07)",
    "verified_on": "2026-12-07",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 74306094,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_Sacramento_Sacramento.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 74371510,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_Sacramento_Sacramento.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -5944,11 +5940,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "kiwix-tools-windows",
@@ -6091,18 +6091,13 @@
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
    "catalog_snapshot": "b13171",
    "verified_on": "2026-12-13",
-   "latest": "b13171",
-   "date": "2026-12-11",
-   "size": 25741203,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-cpu-x64.zip",
-   "asset_name": "llama-b13171-bin-win-cpu-x64.zip",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+   "latest": "b13269",
+   "date": "2026-12-14",
+   "size": 27236400,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13269/llama-b13269-bin-win-cpu-x64.zip",
+   "asset_name": "llama-b13269-bin-win-cpu-x64.zip",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13269",
    "history": [
-    "b13107",
-    "b13111",
-    "b13115",
-    "b13120",
-    "b13121",
     "b13122",
     "b13129",
     "b13132",
@@ -6112,34 +6107,14 @@
     "b13146",
     "b13159",
     "b13170",
-    "b13171"
+    "b13171",
+    "b13263",
+    "b13264",
+    "b13265",
+    "b13267",
+    "b13269"
    ],
    "history_dates": [
-    {
-     "version": "b13107",
-     "date": "2026-12-09",
-     "size": 25663909
-    },
-    {
-     "version": "b13111",
-     "date": "2026-12-09",
-     "size": 25666435
-    },
-    {
-     "version": "b13115",
-     "date": "2026-12-09",
-     "size": 25667108
-    },
-    {
-     "version": "b13120",
-     "date": "2026-12-09",
-     "size": 25667147
-    },
-    {
-     "version": "b13121",
-     "date": "2026-12-09",
-     "size": 25667231
-    },
     {
      "version": "b13122",
      "date": "2026-12-09",
@@ -6189,11 +6164,36 @@
      "version": "b13171",
      "date": "2026-12-11",
      "size": 25741203
+    },
+    {
+     "version": "b13263",
+     "date": "2026-12-14",
+     "size": 27232571
+    },
+    {
+     "version": "b13264",
+     "date": "2026-12-14",
+     "size": 27232410
+    },
+    {
+     "version": "b13265",
+     "date": "2026-12-14",
+     "size": 27233898
+    },
+    {
+     "version": "b13267",
+     "date": "2026-12-14",
+     "size": 27237007
+    },
+    {
+     "version": "b13269",
+     "date": "2026-12-14",
+     "size": 27236400
     }
    ],
    "status": "ok",
-   "age_days": 3,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "llama-cpp-linux",
@@ -6203,18 +6203,13 @@
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
    "catalog_snapshot": "b13171",
    "verified_on": "2026-12-13",
-   "latest": "b13171",
-   "date": "2026-12-11",
-   "size": 23947989,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-ubuntu-x64.tar.gz",
-   "asset_name": "llama-b13171-bin-ubuntu-x64.tar.gz",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+   "latest": "b13269",
+   "date": "2026-12-14",
+   "size": 24235618,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13269/llama-b13269-bin-ubuntu-x64.tar.gz",
+   "asset_name": "llama-b13269-bin-ubuntu-x64.tar.gz",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13269",
    "history": [
-    "b13107",
-    "b13111",
-    "b13115",
-    "b13120",
-    "b13121",
     "b13122",
     "b13129",
     "b13132",
@@ -6224,34 +6219,14 @@
     "b13146",
     "b13159",
     "b13170",
-    "b13171"
+    "b13171",
+    "b13263",
+    "b13264",
+    "b13265",
+    "b13267",
+    "b13269"
    ],
    "history_dates": [
-    {
-     "version": "b13107",
-     "date": "2026-12-09",
-     "size": 23858361
-    },
-    {
-     "version": "b13111",
-     "date": "2026-12-09",
-     "size": 23860888
-    },
-    {
-     "version": "b13115",
-     "date": "2026-12-09",
-     "size": 23860200
-    },
-    {
-     "version": "b13120",
-     "date": "2026-12-09",
-     "size": 23860232
-    },
-    {
-     "version": "b13121",
-     "date": "2026-12-09",
-     "size": 23859582
-    },
     {
      "version": "b13122",
      "date": "2026-12-09",
@@ -6301,11 +6276,36 @@
      "version": "b13171",
      "date": "2026-12-11",
      "size": 23947989
+    },
+    {
+     "version": "b13263",
+     "date": "2026-12-14",
+     "size": 24229115
+    },
+    {
+     "version": "b13264",
+     "date": "2026-12-14",
+     "size": 24229012
+    },
+    {
+     "version": "b13265",
+     "date": "2026-12-14",
+     "size": 24235363
+    },
+    {
+     "version": "b13267",
+     "date": "2026-12-14",
+     "size": 24236685
+    },
+    {
+     "version": "b13269",
+     "date": "2026-12-14",
+     "size": 24235618
     }
    ],
    "status": "ok",
-   "age_days": 3,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "kiwix-tools-macos",
@@ -6341,18 +6341,13 @@
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
    "catalog_snapshot": "b13171",
    "verified_on": "2026-12-13",
-   "latest": "b13171",
-   "date": "2026-12-11",
-   "size": 17281988,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-macos-arm64.tar.gz",
-   "asset_name": "llama-b13171-bin-macos-arm64.tar.gz",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+   "latest": "b13269",
+   "date": "2026-12-14",
+   "size": 17542085,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13269/llama-b13269-bin-macos-arm64.tar.gz",
+   "asset_name": "llama-b13269-bin-macos-arm64.tar.gz",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13269",
    "history": [
-    "b13107",
-    "b13111",
-    "b13115",
-    "b13120",
-    "b13121",
     "b13122",
     "b13129",
     "b13132",
@@ -6362,34 +6357,14 @@
     "b13146",
     "b13159",
     "b13170",
-    "b13171"
+    "b13171",
+    "b13263",
+    "b13264",
+    "b13265",
+    "b13267",
+    "b13269"
    ],
    "history_dates": [
-    {
-     "version": "b13107",
-     "date": "2026-12-09",
-     "size": 17258172
-    },
-    {
-     "version": "b13111",
-     "date": "2026-12-09",
-     "size": 17259457
-    },
-    {
-     "version": "b13115",
-     "date": "2026-12-09",
-     "size": 17259766
-    },
-    {
-     "version": "b13120",
-     "date": "2026-12-09",
-     "size": 17259864
-    },
-    {
-     "version": "b13121",
-     "date": "2026-12-09",
-     "size": 17259943
-    },
     {
      "version": "b13122",
      "date": "2026-12-09",
@@ -6439,11 +6414,36 @@
      "version": "b13171",
      "date": "2026-12-11",
      "size": 17281988
+    },
+    {
+     "version": "b13263",
+     "date": "2026-12-14",
+     "size": 17537202
+    },
+    {
+     "version": "b13264",
+     "date": "2026-12-14",
+     "size": 17537345
+    },
+    {
+     "version": "b13265",
+     "date": "2026-12-14",
+     "size": 17539600
+    },
+    {
+     "version": "b13267",
+     "date": "2026-12-14",
+     "size": 17542556
+    },
+    {
+     "version": "b13269",
+     "date": "2026-12-14",
+     "size": 17542085
     }
    ],
    "status": "ok",
-   "age_days": 3,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "llama-cpp-macos-x64",
@@ -6460,11 +6460,6 @@
    "asset_name": "llama-b13171-bin-macos-x64.tar.gz",
    "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
    "history": [
-    "b13107",
-    "b13111",
-    "b13115",
-    "b13120",
-    "b13121",
     "b13122",
     "b13129",
     "b13132",
@@ -6477,31 +6472,6 @@
     "b13171"
    ],
    "history_dates": [
-    {
-     "version": "b13107",
-     "date": "2026-12-09",
-     "size": 12837903
-    },
-    {
-     "version": "b13111",
-     "date": "2026-12-09",
-     "size": 12838348
-    },
-    {
-     "version": "b13115",
-     "date": "2026-12-09",
-     "size": 12838676
-    },
-    {
-     "version": "b13120",
-     "date": "2026-12-09",
-     "size": 12838584
-    },
-    {
-     "version": "b13121",
-     "date": "2026-12-09",
-     "size": 12838651
-    },
     {
      "version": "b13122",
      "date": "2026-12-09",
@@ -7017,20 +6987,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 45500852,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_Bakersfield_Bakersfield.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 45463108,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_Bakersfield_Bakersfield.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7038,11 +7004,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-lancaster",
@@ -7052,20 +7022,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 57731043,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_Bakersfield_Lancaster.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 57674595,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_Bakersfield_Lancaster.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7073,11 +7039,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-chico",
@@ -7087,20 +7057,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 45711853,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_Chico.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 45726437,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_Chico.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7108,11 +7074,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-la-north",
@@ -7122,20 +7092,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 84641286,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_LA%20North.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 84448622,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_LA%20North.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7143,11 +7109,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-la",
@@ -7157,20 +7127,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 295540009,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_LA.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 294806344,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_LA.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7178,11 +7144,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-redding",
@@ -7192,20 +7162,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 53424465,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_Redding.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 53383865,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_Redding.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7213,11 +7179,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-fresno",
@@ -7227,20 +7197,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 58770356,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_Sacramento_Fresno.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 58812700,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_Sacramento_Fresno.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7248,11 +7214,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-stockton",
@@ -7262,20 +7232,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 66669843,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_Sacramento_Stockton.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 66717451,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_Sacramento_Stockton.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7283,11 +7249,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-san-diego",
@@ -7297,20 +7267,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 110244552,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_San%20Diego.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 110190016,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_San%20Diego.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7318,11 +7284,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-bay-palo-alto",
@@ -7332,20 +7302,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 212391846,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_Santa_Clara_Palo%20Alto.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 212255886,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_Santa_Clara_Palo%20Alto.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7353,11 +7319,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-santa-cruz",
@@ -7367,20 +7337,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261206",
    "verified_on": "2026-12-08",
-   "latest": "map data 261206",
-   "date": "2026-12-06",
-   "size": 35707747,
-   "url": "https://omaps.webfreak.org/maps/261206/US_California_Santa_Clara_Santa%20Cruz.mwm",
+   "latest": "map data 261214",
+   "date": "2026-12-14",
+   "size": 35665275,
+   "url": "https://omaps.webfreak.org/maps/261214/US_California_Santa_Clara_Santa%20Cruz.mwm",
    "history": [
-    "map data 261110",
     "map data 261202",
-    "map data 261206"
+    "map data 261206",
+    "map data 261214"
    ],
    "history_dates": [
-    {
-     "version": "map data 261110",
-     "date": "2026-11-10"
-    },
     {
      "version": "map data 261202",
      "date": "2026-12-02"
@@ -7388,11 +7354,15 @@
     {
      "version": "map data 261206",
      "date": "2026-12-06"
+    },
+    {
+     "version": "map data 261214",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "trex-field-manual-vault-zim",
@@ -7480,7 +7450,7 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen4-35B-A3B-GGUF",
    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
-   "seeders": 189,
+   "seeders": 119,
    "magnet": "magnet:?xt=urn:btih:235f158a6f230d3447e7b7563e952997c712fccb&xt=urn:btmh:12209c770b7552f2467ec226a9ed9322bb1ef2cd80ca50268a5377634e11ef8bd4b9&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3ef64303abd0e81681d257437fc35d1ab0d49519%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3ef64303abd0e81681d257437fc35d1ab0d49519/",
    "status": "ok",
@@ -7583,8 +7553,8 @@
    "refresh": "Auto-tracked via pirateface.co API + Hugging Face LFS SHA-256",
    "catalog_snapshot": "2026-12",
    "verified_on": "2026-12-13",
-   "latest": "2026-12-10 (30af1f5812a3)",
-   "date": "2026-12-10",
+   "latest": "2026-12-14 (2e6b4ff97f7d)",
+   "date": "2026-12-14",
    "size": 15079901152,
    "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-AD-IQ4_XS.gguf?download=true",
    "file_name": "Inkling-2-Mini-Uncensored-AD-IQ4_XS.gguf",
@@ -7593,11 +7563,11 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
    "sha256": "a502159b19bc58ad4b06ad4976676de5b16f1cbbe11c99640adf7816faafab06",
-   "seeders": 21,
+   "seeders": 27,
    "magnet": "magnet:?xt=urn:btih:c224ddbc265b4be59216cf9712625704b3367810&xt=urn:btmh:12200ed38e40f148c1c7fd18084c570f850fc3cc58f2c37e5bf254f0ff9412d69430&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2FAtomicChat%2FInkling-2-Mini-Uncensored-GGUF%2F8aa839e973c8447a9c594d329efd04c74d8db5ef%2F",
    "webseed": "https://pirateface.co/api/ws/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/8aa839e973c8447a9c594d329efd04c74d8db5ef/",
    "status": "ok",
-   "age_days": 4,
+   "age_days": 0,
    "flag": "NEWER than catalog"
   },
   {
@@ -7640,7 +7610,7 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
    "sha256": "240b1703458982eb4f2d64096093481401e650a5f0ecb78c6678d33df50d870f",
-   "seeders": 11,
+   "seeders": 12,
    "magnet": "magnet:?xt=urn:btih:30cdb8c0f582fdf3501bfb20abc67b7ed0393698&xt=urn:btmh:1220b00994c4a023b3493f544ecb95b45abf7b6cc39fea497c991f0a9af52391c6b2&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fbullerwins%2FHuihui-gemma-4-26B-A4B-it-abliterated-GGUF%2F60f5df7ccfde03291d895e3b689072073cfe9e6a%2F",
    "webseed": "https://pirateface.co/api/ws/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/60f5df7ccfde03291d895e3b689072073cfe9e6a/",
    "status": "ok",
@@ -7851,14 +7821,15 @@
    "refresh": "Auto-checked via GitHub Releases",
    "catalog_snapshot": "v1.0.3",
    "verified_on": "2026-12-13",
-   "latest": "v1.0.3",
-   "date": "2026-12-12",
+   "latest": "v1.0.4",
+   "date": "2026-12-14",
    "size": null,
-   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4",
    "history": [
     "v1.0.1",
     "v1.0.2",
-    "v1.0.3"
+    "v1.0.3",
+    "v1.0.4"
    ],
    "history_dates": [
     {
@@ -7872,11 +7843,15 @@
     {
      "version": "v1.0.3",
      "date": "2026-12-12"
+    },
+    {
+     "version": "v1.0.4",
+     "date": "2026-12-14"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "sd-cpp-windows-vulkan",
@@ -7884,18 +7859,15 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1242-627d257",
-   "verified_on": "2026-12-13",
-   "latest": "master-1243-999f489",
-   "date": "2026-12-13",
-   "size": 32687484,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1243-999f489/sd-master-999f489-bin-win-vulkan-x64.zip",
-   "asset_name": "sd-master-999f489-bin-win-vulkan-x64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1243-999f489",
+   "catalog_snapshot": "master-1243-999f489",
+   "verified_on": "2026-12-14",
+   "latest": "master-1247-bb5af6a",
+   "date": "2026-12-14",
+   "size": 32690540,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1247-bb5af6a/sd-master-bb5af6a-bin-win-vulkan-x64.zip",
+   "asset_name": "sd-master-bb5af6a-bin-win-vulkan-x64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1247-bb5af6a",
    "history": [
-    "master-1229-86b6201",
-    "master-1230-f9130f4",
-    "master-1231-d813f43",
     "master-1232-f02e588",
     "master-1233-571e42f",
     "master-1234-066b4a5",
@@ -7907,24 +7879,12 @@
     "master-1240-798002c",
     "master-1241-e751716",
     "master-1242-627d257",
-    "master-1243-999f489"
+    "master-1243-999f489",
+    "master-1244-40ed8c4",
+    "master-1245-42c0a99",
+    "master-1247-bb5af6a"
    ],
    "history_dates": [
-    {
-     "version": "master-1229-86b6201",
-     "date": "2026-12-12",
-     "size": 32654329
-    },
-    {
-     "version": "master-1230-f9130f4",
-     "date": "2026-12-12",
-     "size": 32657304
-    },
-    {
-     "version": "master-1231-d813f43",
-     "date": "2026-12-12",
-     "size": 32655841
-    },
     {
      "version": "master-1232-f02e588",
      "date": "2026-12-12",
@@ -7984,10 +7944,25 @@
      "version": "master-1243-999f489",
      "date": "2026-12-13",
      "size": 32687484
+    },
+    {
+     "version": "master-1244-40ed8c4",
+     "date": "2026-12-14",
+     "size": 32688873
+    },
+    {
+     "version": "master-1245-42c0a99",
+     "date": "2026-12-14",
+     "size": 32692538
+    },
+    {
+     "version": "master-1247-bb5af6a",
+     "date": "2026-12-14",
+     "size": 32690540
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": "NEWER than catalog"
   },
   {
@@ -7996,18 +7971,15 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1242-627d257",
-   "verified_on": "2026-12-13",
-   "latest": "master-1243-999f489",
-   "date": "2026-12-13",
-   "size": 20654050,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1243-999f489/sd-master-999f489-bin-win-cpu-x64.zip",
-   "asset_name": "sd-master-999f489-bin-win-cpu-x64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1243-999f489",
+   "catalog_snapshot": "master-1243-999f489",
+   "verified_on": "2026-12-14",
+   "latest": "master-1247-bb5af6a",
+   "date": "2026-12-14",
+   "size": 20659824,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1247-bb5af6a/sd-master-bb5af6a-bin-win-cpu-x64.zip",
+   "asset_name": "sd-master-bb5af6a-bin-win-cpu-x64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1247-bb5af6a",
    "history": [
-    "master-1229-86b6201",
-    "master-1230-f9130f4",
-    "master-1231-d813f43",
     "master-1232-f02e588",
     "master-1233-571e42f",
     "master-1234-066b4a5",
@@ -8019,24 +7991,12 @@
     "master-1240-798002c",
     "master-1241-e751716",
     "master-1242-627d257",
-    "master-1243-999f489"
+    "master-1243-999f489",
+    "master-1244-40ed8c4",
+    "master-1245-42c0a99",
+    "master-1247-bb5af6a"
    ],
    "history_dates": [
-    {
-     "version": "master-1229-86b6201",
-     "date": "2026-12-12",
-     "size": 20622673
-    },
-    {
-     "version": "master-1230-f9130f4",
-     "date": "2026-12-12",
-     "size": 20620384
-    },
-    {
-     "version": "master-1231-d813f43",
-     "date": "2026-12-12",
-     "size": 20624013
-    },
     {
      "version": "master-1232-f02e588",
      "date": "2026-12-12",
@@ -8096,10 +8056,25 @@
      "version": "master-1243-999f489",
      "date": "2026-12-13",
      "size": 20654050
+    },
+    {
+     "version": "master-1244-40ed8c4",
+     "date": "2026-12-14",
+     "size": 20652848
+    },
+    {
+     "version": "master-1245-42c0a99",
+     "date": "2026-12-14",
+     "size": 20658811
+    },
+    {
+     "version": "master-1247-bb5af6a",
+     "date": "2026-12-14",
+     "size": 20659824
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": "NEWER than catalog"
   },
   {
@@ -8108,18 +8083,15 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1242-627d257",
-   "verified_on": "2026-12-13",
-   "latest": "master-1243-999f489",
-   "date": "2026-12-13",
-   "size": 443909745,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1243-999f489/sd-master-999f489-bin-win-cuda12-x64.zip",
-   "asset_name": "sd-master-999f489-bin-win-cuda12-x64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1243-999f489",
+   "catalog_snapshot": "master-1243-999f489",
+   "verified_on": "2026-12-14",
+   "latest": "master-1247-bb5af6a",
+   "date": "2026-12-14",
+   "size": 443914093,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1247-bb5af6a/sd-master-bb5af6a-bin-win-cuda12-x64.zip",
+   "asset_name": "sd-master-bb5af6a-bin-win-cuda12-x64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1247-bb5af6a",
    "history": [
-    "master-1229-86b6201",
-    "master-1230-f9130f4",
-    "master-1231-d813f43",
     "master-1232-f02e588",
     "master-1233-571e42f",
     "master-1234-066b4a5",
@@ -8131,24 +8103,12 @@
     "master-1240-798002c",
     "master-1241-e751716",
     "master-1242-627d257",
-    "master-1243-999f489"
+    "master-1243-999f489",
+    "master-1244-40ed8c4",
+    "master-1245-42c0a99",
+    "master-1247-bb5af6a"
    ],
    "history_dates": [
-    {
-     "version": "master-1229-86b6201",
-     "date": "2026-12-12",
-     "size": 441770092
-    },
-    {
-     "version": "master-1230-f9130f4",
-     "date": "2026-12-12",
-     "size": 441894330
-    },
-    {
-     "version": "master-1231-d813f43",
-     "date": "2026-12-12",
-     "size": 443909112
-    },
     {
      "version": "master-1232-f02e588",
      "date": "2026-12-12",
@@ -8208,10 +8168,25 @@
      "version": "master-1243-999f489",
      "date": "2026-12-13",
      "size": 443909745
+    },
+    {
+     "version": "master-1244-40ed8c4",
+     "date": "2026-12-14",
+     "size": 443909840
+    },
+    {
+     "version": "master-1245-42c0a99",
+     "date": "2026-12-14",
+     "size": 443913768
+    },
+    {
+     "version": "master-1247-bb5af6a",
+     "date": "2026-12-14",
+     "size": 443914093
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": "NEWER than catalog"
   },
   {
@@ -8220,18 +8195,15 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1242-627d257",
-   "verified_on": "2026-12-13",
-   "latest": "master-1243-999f489",
-   "date": "2026-12-13",
-   "size": 45989683,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1243-999f489/sd-master-999f489-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
-   "asset_name": "sd-master-999f489-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1243-999f489",
+   "catalog_snapshot": "master-1243-999f489",
+   "verified_on": "2026-12-14",
+   "latest": "master-1247-bb5af6a",
+   "date": "2026-12-14",
+   "size": 45991965,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1247-bb5af6a/sd-master-bb5af6a-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+   "asset_name": "sd-master-bb5af6a-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1247-bb5af6a",
    "history": [
-    "master-1229-86b6201",
-    "master-1230-f9130f4",
-    "master-1231-d813f43",
     "master-1232-f02e588",
     "master-1233-571e42f",
     "master-1234-066b4a5",
@@ -8243,24 +8215,12 @@
     "master-1240-798002c",
     "master-1241-e751716",
     "master-1242-627d257",
-    "master-1243-999f489"
+    "master-1243-999f489",
+    "master-1244-40ed8c4",
+    "master-1245-42c0a99",
+    "master-1247-bb5af6a"
    ],
    "history_dates": [
-    {
-     "version": "master-1229-86b6201",
-     "date": "2026-12-12",
-     "size": 45942331
-    },
-    {
-     "version": "master-1230-f9130f4",
-     "date": "2026-12-12",
-     "size": 45944903
-    },
-    {
-     "version": "master-1231-d813f43",
-     "date": "2026-12-12",
-     "size": 45950819
-    },
     {
      "version": "master-1232-f02e588",
      "date": "2026-12-12",
@@ -8320,10 +8280,25 @@
      "version": "master-1243-999f489",
      "date": "2026-12-13",
      "size": 45989683
+    },
+    {
+     "version": "master-1244-40ed8c4",
+     "date": "2026-12-14",
+     "size": 45990919
+    },
+    {
+     "version": "master-1245-42c0a99",
+     "date": "2026-12-14",
+     "size": 45992423
+    },
+    {
+     "version": "master-1247-bb5af6a",
+     "date": "2026-12-14",
+     "size": 45991965
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": "NEWER than catalog"
   },
   {
@@ -8332,18 +8307,15 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1242-627d257",
-   "verified_on": "2026-12-13",
-   "latest": "master-1243-999f489",
-   "date": "2026-12-13",
-   "size": 48616028,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1243-999f489/sd-master-999f489-bin-Darwin-macOS-26.7.3-arm64.zip",
-   "asset_name": "sd-master-999f489-bin-Darwin-macOS-26.7.3-arm64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1243-999f489",
+   "catalog_snapshot": "master-1243-999f489",
+   "verified_on": "2026-12-14",
+   "latest": "master-1247-bb5af6a",
+   "date": "2026-12-14",
+   "size": 48617939,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1247-bb5af6a/sd-master-bb5af6a-bin-Darwin-macOS-26.7.3-arm64.zip",
+   "asset_name": "sd-master-bb5af6a-bin-Darwin-macOS-26.7.3-arm64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1247-bb5af6a",
    "history": [
-    "master-1229-86b6201",
-    "master-1230-f9130f4",
-    "master-1231-d813f43",
     "master-1232-f02e588",
     "master-1233-571e42f",
     "master-1234-066b4a5",
@@ -8355,24 +8327,12 @@
     "master-1240-798002c",
     "master-1241-e751716",
     "master-1242-627d257",
-    "master-1243-999f489"
+    "master-1243-999f489",
+    "master-1244-40ed8c4",
+    "master-1245-42c0a99",
+    "master-1247-bb5af6a"
    ],
    "history_dates": [
-    {
-     "version": "master-1229-86b6201",
-     "date": "2026-12-12",
-     "size": 48522497
-    },
-    {
-     "version": "master-1230-f9130f4",
-     "date": "2026-12-12",
-     "size": 48523307
-    },
-    {
-     "version": "master-1231-d813f43",
-     "date": "2026-12-12",
-     "size": 48532919
-    },
     {
      "version": "master-1232-f02e588",
      "date": "2026-12-12",
@@ -8432,10 +8392,25 @@
      "version": "master-1243-999f489",
      "date": "2026-12-13",
      "size": 48616028
+    },
+    {
+     "version": "master-1244-40ed8c4",
+     "date": "2026-12-14",
+     "size": 48612015
+    },
+    {
+     "version": "master-1245-42c0a99",
+     "date": "2026-12-14",
+     "size": 48616541
+    },
+    {
+     "version": "master-1247-bb5af6a",
+     "date": "2026-12-14",
+     "size": 48617939
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": "NEWER than catalog"
   },
   {
@@ -11338,8 +11313,8 @@
    "catalog_snapshot": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
    "verified_on": "2026-12-13",
    "latest": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
-   "date": "2026-12-12",
-   "size": 974011872,
+   "date": null,
+   "size": null,
    "url": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
    "history": [
     "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-8.0.9-x86_64.exe",
@@ -11364,7 +11339,7 @@
     "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe"
    ],
    "status": "ok",
-   "age_days": 2,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -11375,13 +11350,13 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "2026-11-21",
    "verified_on": "2026-12-13",
-   "latest": "2026-11-23",
-   "date": "2026-11-23",
+   "latest": "2026-11-21",
+   "date": "2026-11-21",
    "size": 630345728,
    "url": "https://download.qgis.org/downloads/QGIS-OSGeo4W-4.4.0-1.msi",
    "file_name": "QGIS-OSGeo4W-4.4.0-1.msi",
    "status": "ok",
-   "age_days": 21,
+   "age_days": 23,
    "flag": ""
   },
   {
@@ -11614,8 +11589,8 @@
    "catalog_snapshot": "latest",
    "verified_on": "2026-12-13",
    "latest": "latest",
-   "date": "2026-12-13",
-   "size": 206206768,
+   "date": "2026-12-14",
+   "size": 206210778,
    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
    "asset_name": "ffmpeg-master-latest-win64-gpl.zip",
    "release_url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest",
@@ -11625,12 +11600,12 @@
    "history_dates": [
     {
      "version": "latest",
-     "date": "2026-12-13",
-     "size": 206206768
+     "date": "2026-12-14",
+     "size": 206210778
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -11642,8 +11617,8 @@
    "catalog_snapshot": "latest",
    "verified_on": "2026-12-13",
    "latest": "latest",
-   "date": "2026-12-13",
-   "size": 64813172,
+   "date": "2026-12-14",
+   "size": 64749212,
    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz",
    "asset_name": "ffmpeg-master-latest-linux64-gpl.tar.xz",
    "release_url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest",
@@ -11653,12 +11628,12 @@
    "history_dates": [
     {
      "version": "latest",
-     "date": "2026-12-13",
-     "size": 64813172
+     "date": "2026-12-14",
+     "size": 64749212
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -13098,19 +13073,20 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "v2.5.3",
    "verified_on": "2026-12-13",
-   "latest": "v2.5.3",
-   "date": "2026-11-28",
-   "size": 202093883,
-   "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Windows_V2.5.3_x64_portable.zip",
-   "asset_name": "OrcaSlicer_Windows_V2.5.3_x64_portable.zip",
-   "release_url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3",
+   "latest": "v2.5.4",
+   "date": "2026-12-14",
+   "size": 202134508,
+   "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Windows_V2.5.4_x64_portable.zip",
+   "asset_name": "OrcaSlicer_Windows_V2.5.4_x64_portable.zip",
+   "release_url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.4",
    "history": [
     "v2.4.1",
     "v2.4.2",
     "v2.5.0",
     "v2.5.1",
     "v2.5.2",
-    "v2.5.3"
+    "v2.5.3",
+    "v2.5.4"
    ],
    "history_dates": [
     {
@@ -13142,11 +13118,16 @@
      "version": "v2.5.3",
      "date": "2026-11-28",
      "size": 202093883
+    },
+    {
+     "version": "v2.5.4",
+     "date": "2026-12-14",
+     "size": 202134508
     }
    ],
    "status": "ok",
-   "age_days": 16,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "orcaslicer-linux-appimage",
@@ -13156,12 +13137,12 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "v2.5.3",
    "verified_on": "2026-12-13",
-   "latest": "v2.5.3",
-   "date": "2026-11-28",
-   "size": 201165304,
-   "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage",
-   "asset_name": "OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage",
-   "release_url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3",
+   "latest": "v2.5.4",
+   "date": "2026-12-14",
+   "size": 201214456,
+   "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.4.AppImage",
+   "asset_name": "OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.4.AppImage",
+   "release_url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.4",
    "history": [
     "v2.3.2",
     "v2.4.0",
@@ -13170,7 +13151,8 @@
     "v2.5.0",
     "v2.5.1",
     "v2.5.2",
-    "v2.5.3"
+    "v2.5.3",
+    "v2.5.4"
    ],
    "history_dates": [
     {
@@ -13212,11 +13194,16 @@
      "version": "v2.5.3",
      "date": "2026-11-28",
      "size": 201165304
+    },
+    {
+     "version": "v2.5.4",
+     "date": "2026-12-14",
+     "size": 201214456
     }
    ],
    "status": "ok",
-   "age_days": 16,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "orcaslicer-macos",
@@ -13226,12 +13213,12 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "v2.5.3",
    "verified_on": "2026-12-13",
-   "latest": "v2.5.3",
-   "date": "2026-11-28",
-   "size": 364915932,
-   "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Mac_universal_V2.5.3.dmg",
-   "asset_name": "OrcaSlicer_Mac_universal_V2.5.3.dmg",
-   "release_url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3",
+   "latest": "v2.5.4",
+   "date": "2026-12-14",
+   "size": 359720947,
+   "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Mac_universal_V2.5.4.dmg",
+   "asset_name": "OrcaSlicer_Mac_universal_V2.5.4.dmg",
+   "release_url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.4",
    "history": [
     "v2.3.2",
     "v2.4.0",
@@ -13240,7 +13227,8 @@
     "v2.5.0",
     "v2.5.1",
     "v2.5.2",
-    "v2.5.3"
+    "v2.5.3",
+    "v2.5.4"
    ],
    "history_dates": [
     {
@@ -13282,11 +13270,16 @@
      "version": "v2.5.3",
      "date": "2026-11-28",
      "size": 364915932
+    },
+    {
+     "version": "v2.5.4",
+     "date": "2026-12-14",
+     "size": 359720947
     }
    ],
    "status": "ok",
-   "age_days": 16,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "prusaslicer-windows",

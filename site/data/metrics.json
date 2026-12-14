@@ -1,14 +1,14 @@
 {
  "summary": {
-  "generated_at": "2026-12-14T05:10:54+00:00",
+  "generated_at": "2026-12-14T19:50:20+00:00",
   "total_entries": 382,
   "live_ok": 353,
   "live_error": 0,
   "live_manual": 29,
   "observed_count": 254,
-  "observed_avg_days": 103.1,
+  "observed_avg_days": 103.3,
   "observed_median_days": 72.4,
-  "avg_age_days": 152.7,
+  "avg_age_days": 151.2,
   "cadence_distribution": {
    "Quarterly": 131,
    "FROZEN": 1,
@@ -30,53 +30,53 @@
   },
   "fastest_observed": [
    {
-    "id": "llama-cpp-windows",
-    "avg_update_days": 1.0,
-    "intervals": 4
-   },
-   {
-    "id": "llama-cpp-linux",
-    "avg_update_days": 1.0,
-    "intervals": 4
-   },
-   {
-    "id": "llama-cpp-macos-arm64",
-    "avg_update_days": 1.0,
-    "intervals": 3
-   },
-   {
     "id": "llama-cpp-macos-x64",
     "avg_update_days": 1.0,
     "intervals": 3
    },
    {
-    "id": "hermes-agent-src",
-    "avg_update_days": 1.0,
-    "intervals": 1
-   },
-   {
     "id": "sd-cpp-windows-vulkan",
     "avg_update_days": 1.0,
-    "intervals": 2
+    "intervals": 3
    },
    {
     "id": "sd-cpp-windows-cpu",
     "avg_update_days": 1.0,
-    "intervals": 2
+    "intervals": 3
    },
    {
     "id": "sd-cpp-windows-cuda12",
     "avg_update_days": 1.0,
-    "intervals": 2
+    "intervals": 3
    },
    {
     "id": "sd-cpp-linux-vulkan",
     "avg_update_days": 1.0,
-    "intervals": 2
+    "intervals": 3
    },
    {
     "id": "sd-cpp-macos-arm64",
     "avg_update_days": 1.0,
+    "intervals": 3
+   },
+   {
+    "id": "llama-cpp-windows",
+    "avg_update_days": 1.4,
+    "intervals": 5
+   },
+   {
+    "id": "llama-cpp-linux",
+    "avg_update_days": 1.4,
+    "intervals": 5
+   },
+   {
+    "id": "llama-cpp-macos-arm64",
+    "avg_update_days": 1.5,
+    "intervals": 4
+   },
+   {
+    "id": "hermes-agent-src",
+    "avg_update_days": 1.5,
     "intervals": 2
    }
   ],
@@ -132,10 +132,10 @@
    },
    {
     "id": "qgis-windows",
-    "cycle_pct": 1050.0,
-    "age_days": 21,
+    "cycle_pct": 1150.0,
+    "age_days": 23,
     "avg_update_days": 2.0,
-    "next_expected_date": "2026-11-25"
+    "next_expected_date": "2026-11-23"
    },
    {
     "id": "sqlitebrowser-windows",
@@ -190,10 +190,10 @@
    "title": "Maps & geodata",
    "total": 39,
    "observed_count": 31,
-   "observed_avg_days": 12.7,
-   "observed_median_days": 8.7,
-   "combined_avg_days": 16.5,
-   "avg_age_days": 102.5
+   "observed_avg_days": 12.4,
+   "observed_median_days": 8.5,
+   "combined_avg_days": 16.3,
+   "avg_age_days": 99.8
   },
   "books": {
    "title": "Books & literature",
@@ -226,10 +226,10 @@
    "title": "Practical, survival & repair",
    "total": 28,
    "observed_count": 20,
-   "observed_avg_days": 150.7,
+   "observed_avg_days": 155.1,
    "observed_median_days": 96.0,
-   "combined_avg_days": 136.8,
-   "avg_age_days": 264.6
+   "combined_avg_days": 139.9,
+   "avg_age_days": 251.9
   },
   "tech": {
    "title": "Q&A, programming & sysadmin",
@@ -244,19 +244,19 @@
    "title": "Software you need offline",
    "total": 135,
    "observed_count": 68,
-   "observed_avg_days": 58.2,
-   "observed_median_days": 33.7,
+   "observed_avg_days": 58.1,
+   "observed_median_days": 33.1,
    "combined_avg_days": 68.1,
-   "avg_age_days": 161.4
+   "avg_age_days": 160.9
   },
   "ai": {
    "title": "Offline AI & harnesses",
    "total": 37,
    "observed_count": 18,
-   "observed_avg_days": 108.2,
+   "observed_avg_days": 108.0,
    "observed_median_days": 41.5,
-   "combined_avg_days": 108.2,
-   "avg_age_days": 152.2
+   "combined_avg_days": 108.0,
+   "avg_age_days": 152.1
   },
   "science": {
    "title": "Science",
@@ -1621,13 +1621,13 @@
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 15.7,
+   "avg_update_days": 14.7,
    "median_update_days": 2.0,
    "min_interval_days": 1,
    "max_interval_days": 118,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 15,
-   "observed_intervals": 14,
+   "observed_snapshots": 16,
+   "observed_intervals": 15,
    "intervals_days": [
     12,
     8,
@@ -1642,10 +1642,10 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "snapshot_dates": [
-    "2026-05-07",
     "2026-05-19",
     "2026-05-27",
     "2026-07-07",
@@ -1659,26 +1659,27 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 1,
+   "latest_date": "2026-12-14",
+   "age_days": 0,
    "next_expected_date": "2026-12-29",
-   "cycle_pct": 6.4,
-   "avg_label": "16 d (obs, 14)"
+   "cycle_pct": 0.0,
+   "avg_label": "15 d (obs, 15)"
   },
   "protomaps-region-extract": {
    "id": "protomaps-region-extract",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 15.7,
+   "avg_update_days": 14.7,
    "median_update_days": 2.0,
    "min_interval_days": 1,
    "max_interval_days": 118,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 15,
-   "observed_intervals": 14,
+   "observed_snapshots": 16,
+   "observed_intervals": 15,
    "intervals_days": [
     12,
     8,
@@ -1693,10 +1694,10 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "snapshot_dates": [
-    "2026-05-07",
     "2026-05-19",
     "2026-05-27",
     "2026-07-07",
@@ -1710,13 +1711,14 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 1,
+   "latest_date": "2026-12-14",
+   "age_days": 0,
    "next_expected_date": "2026-12-29",
-   "cycle_pct": 6.4,
-   "avg_label": "16 d (obs, 14)"
+   "cycle_pct": 0.0,
+   "avg_label": "15 d (obs, 15)"
   },
   "mapterhorn-terrain": {
    "id": "mapterhorn-terrain",
@@ -1989,27 +1991,29 @@
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 2.5,
-   "median_update_days": 2.5,
+   "avg_update_days": 2.3,
+   "median_update_days": 2.0,
    "min_interval_days": 1,
    "max_interval_days": 4,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     1,
-    4
+    4,
+    2
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-08",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-12",
-   "age_days": 2,
-   "next_expected_date": "2026-12-14",
-   "cycle_pct": 80.0,
-   "avg_label": "2.5 d (obs, 2)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-16",
+   "cycle_pct": 0.0,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "faa-vfr-charts": {
    "id": "faa-vfr-charts",
@@ -3205,25 +3209,27 @@
    "category": "survival",
    "cadence_bucket": "Quarterly",
    "source": "observed",
-   "avg_update_days": 180.0,
-   "median_update_days": 180.0,
+   "avg_update_days": 268.0,
+   "median_update_days": 268.0,
    "min_interval_days": 180,
-   "max_interval_days": 180,
+   "max_interval_days": 356,
    "expected_interval_days": 91.25,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    180
+    180,
+    356
    ],
    "snapshot_dates": [
     "2025-06-26",
-    "2025-12-23"
+    "2025-12-23",
+    "2026-12-14"
    ],
-   "latest_date": "2025-12-23",
-   "age_days": 356,
-   "next_expected_date": "2026-06-21",
-   "cycle_pct": 197.8,
-   "avg_label": "180 d (~5.9 mo) (obs, 1)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2027-09-08",
+   "cycle_pct": 0.0,
+   "avg_label": "268 d (~8.8 mo) (obs, 2)"
   },
   "gardenology": {
    "id": "gardenology",
@@ -4953,27 +4959,31 @@
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 13.0,
-   "median_update_days": 13.0,
-   "min_interval_days": 4,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
+   "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
-    4
+    4,
+    1,
+    7
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-19",
-   "cycle_pct": 61.5,
-   "avg_label": "13 d (obs, 2)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "kiwix-tools-windows": {
    "id": "kiwix-tools-windows",
@@ -5053,62 +5063,66 @@
    "category": "software",
    "cadence_bucket": "Continuous",
    "source": "observed",
-   "avg_update_days": 1.0,
+   "avg_update_days": 1.4,
    "median_update_days": 1.0,
    "min_interval_days": 1,
-   "max_interval_days": 1,
+   "max_interval_days": 3,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 5,
-   "observed_intervals": 4,
+   "observed_snapshots": 6,
+   "observed_intervals": 5,
    "intervals_days": [
     1,
     1,
     1,
-    1
+    1,
+    3
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-11",
-   "age_days": 3,
-   "next_expected_date": "2026-12-12",
-   "cycle_pct": 300.0,
-   "avg_label": "1 d (obs, 4)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-15",
+   "cycle_pct": 0.0,
+   "avg_label": "1 d (obs, 5)"
   },
   "llama-cpp-linux": {
    "id": "llama-cpp-linux",
    "category": "software",
    "cadence_bucket": "Continuous",
    "source": "observed",
-   "avg_update_days": 1.0,
+   "avg_update_days": 1.4,
    "median_update_days": 1.0,
    "min_interval_days": 1,
-   "max_interval_days": 1,
+   "max_interval_days": 3,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 5,
-   "observed_intervals": 4,
+   "observed_snapshots": 6,
+   "observed_intervals": 5,
    "intervals_days": [
     1,
     1,
     1,
-    1
+    1,
+    3
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-11",
-   "age_days": 3,
-   "next_expected_date": "2026-12-12",
-   "cycle_pct": 300.0,
-   "avg_label": "1 d (obs, 4)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-15",
+   "cycle_pct": 0.0,
+   "avg_label": "1 d (obs, 5)"
   },
   "kiwix-tools-macos": {
    "id": "kiwix-tools-macos",
@@ -5137,29 +5151,31 @@
    "category": "software",
    "cadence_bucket": "Continuous",
    "source": "observed",
-   "avg_update_days": 1.0,
+   "avg_update_days": 1.5,
    "median_update_days": 1.0,
    "min_interval_days": 1,
-   "max_interval_days": 1,
+   "max_interval_days": 3,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     1,
     1,
-    1
+    1,
+    3
    ],
    "snapshot_dates": [
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-11",
-   "age_days": 3,
-   "next_expected_date": "2026-12-12",
-   "cycle_pct": 300.0,
-   "avg_label": "1 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-16",
+   "cycle_pct": 0.0,
+   "avg_label": "1.5 d (obs, 4)"
   },
   "llama-cpp-macos-x64": {
    "id": "llama-cpp-macos-x64",
@@ -5561,319 +5577,341 @@
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "omaps-ca-lancaster": {
    "id": "omaps-ca-lancaster",
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "omaps-ca-chico": {
    "id": "omaps-ca-chico",
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "omaps-ca-la-north": {
    "id": "omaps-ca-la-north",
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "omaps-ca-la": {
    "id": "omaps-ca-la",
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "omaps-ca-redding": {
    "id": "omaps-ca-redding",
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "omaps-ca-fresno": {
    "id": "omaps-ca-fresno",
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "omaps-ca-stockton": {
    "id": "omaps-ca-stockton",
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "omaps-ca-san-diego": {
    "id": "omaps-ca-san-diego",
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "omaps-ca-bay-palo-alto": {
    "id": "omaps-ca-bay-palo-alto",
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "omaps-ca-santa-cruz": {
    "id": "omaps-ca-santa-cruz",
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 8.7,
-   "median_update_days": 3.0,
+   "avg_update_days": 8.5,
+   "median_update_days": 5.5,
    "min_interval_days": 1,
    "max_interval_days": 22,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     22,
     3,
-    1
+    1,
+    8
    ],
    "snapshot_dates": [
     "2026-11-10",
     "2026-12-02",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-06",
-   "age_days": 8,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 92.0,
-   "avg_label": "8.7 d (obs, 3)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-22",
+   "cycle_pct": 0.0,
+   "avg_label": "8.5 d (obs, 4)"
   },
   "trex-field-manual-vault-zim": {
    "id": "trex-field-manual-vault-zim",
@@ -6096,25 +6134,27 @@
    "category": "ai",
    "cadence_bucket": "Live PirateFace leaderbo",
    "source": "observed",
-   "avg_update_days": 5.0,
-   "median_update_days": 5.0,
-   "min_interval_days": 5,
-   "max_interval_days": 5,
+   "avg_update_days": 2.5,
+   "median_update_days": 2.5,
+   "min_interval_days": 1,
+   "max_interval_days": 4,
    "expected_interval_days": null,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    5
+    4,
+    1
    ],
    "snapshot_dates": [
     "2026-12-10",
+    "2026-12-14",
     "2026-12-15"
    ],
-   "latest_date": "2026-12-10",
-   "age_days": 4,
-   "next_expected_date": "2026-12-15",
-   "cycle_pct": 80.0,
-   "avg_label": "5.0 d (obs, 1)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-16",
+   "cycle_pct": 0.0,
+   "avg_label": "2.5 d (obs, 2)"
   },
   "llm-pf-ornith15-35b-abliterated-gguf": {
    "id": "llm-pf-ornith15-35b-abliterated-gguf",
@@ -6421,25 +6461,27 @@
    "category": "software",
    "cadence_bucket": "Frequent GitHub releases",
    "source": "observed",
-   "avg_update_days": 1.0,
-   "median_update_days": 1.0,
+   "avg_update_days": 1.5,
+   "median_update_days": 1.5,
    "min_interval_days": 1,
-   "max_interval_days": 1,
+   "max_interval_days": 2,
    "expected_interval_days": null,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    1
+    1,
+    2
    ],
    "snapshot_dates": [
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-12",
-   "age_days": 2,
-   "next_expected_date": "2026-12-13",
-   "cycle_pct": 200.0,
-   "avg_label": "1 d (obs, 1)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-16",
+   "cycle_pct": 0.0,
+   "avg_label": "1.5 d (obs, 2)"
   },
   "sd-cpp-windows-vulkan": {
    "id": "sd-cpp-windows-vulkan",
@@ -6451,22 +6493,24 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
+    1,
     1,
     1
    ],
    "snapshot_dates": [
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 1,
-   "next_expected_date": "2026-12-14",
-   "cycle_pct": 100.0,
-   "avg_label": "1 d (obs, 2)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-15",
+   "cycle_pct": 0.0,
+   "avg_label": "1 d (obs, 3)"
   },
   "sd-cpp-windows-cpu": {
    "id": "sd-cpp-windows-cpu",
@@ -6478,22 +6522,24 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
+    1,
     1,
     1
    ],
    "snapshot_dates": [
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 1,
-   "next_expected_date": "2026-12-14",
-   "cycle_pct": 100.0,
-   "avg_label": "1 d (obs, 2)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-15",
+   "cycle_pct": 0.0,
+   "avg_label": "1 d (obs, 3)"
   },
   "sd-cpp-windows-cuda12": {
    "id": "sd-cpp-windows-cuda12",
@@ -6505,22 +6551,24 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
+    1,
     1,
     1
    ],
    "snapshot_dates": [
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 1,
-   "next_expected_date": "2026-12-14",
-   "cycle_pct": 100.0,
-   "avg_label": "1 d (obs, 2)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-15",
+   "cycle_pct": 0.0,
+   "avg_label": "1 d (obs, 3)"
   },
   "sd-cpp-linux-vulkan": {
    "id": "sd-cpp-linux-vulkan",
@@ -6532,22 +6580,24 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
+    1,
     1,
     1
    ],
    "snapshot_dates": [
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 1,
-   "next_expected_date": "2026-12-14",
-   "cycle_pct": 100.0,
-   "avg_label": "1 d (obs, 2)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-15",
+   "cycle_pct": 0.0,
+   "avg_label": "1 d (obs, 3)"
   },
   "sd-cpp-macos-arm64": {
    "id": "sd-cpp-macos-arm64",
@@ -6559,22 +6609,24 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
+    1,
     1,
     1
    ],
    "snapshot_dates": [
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 1,
-   "next_expected_date": "2026-12-14",
-   "cycle_pct": 100.0,
-   "avg_label": "1 d (obs, 2)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-15",
+   "cycle_pct": 0.0,
+   "avg_label": "1 d (obs, 3)"
   },
   "flux2-vae-safetensors": {
    "id": "flux2-vae-safetensors",
@@ -8779,10 +8831,10 @@
     "2026-11-21",
     "2026-11-23"
    ],
-   "latest_date": "2026-11-23",
-   "age_days": 21,
-   "next_expected_date": "2026-11-25",
-   "cycle_pct": 1050.0,
+   "latest_date": "2026-11-21",
+   "age_days": 23,
+   "next_expected_date": "2026-11-23",
+   "cycle_pct": 1150.0,
    "avg_label": "2.0 d (obs, 1)"
   },
   "openscad-windows": {
@@ -8984,12 +9036,12 @@
    "observed_intervals": 0,
    "intervals_days": [],
    "snapshot_dates": [
-    "2026-12-13"
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 1,
-   "next_expected_date": "2026-12-14",
-   "cycle_pct": 100.0,
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-15",
+   "cycle_pct": 0.0,
    "avg_label": "~1 d (est)"
   },
   "ffmpeg-linux": {
@@ -9006,12 +9058,12 @@
    "observed_intervals": 0,
    "intervals_days": [],
    "snapshot_dates": [
-    "2026-12-13"
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 1,
-   "next_expected_date": "2026-12-14",
-   "cycle_pct": 100.0,
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2026-12-15",
+   "cycle_pct": 0.0,
    "avg_label": "~1 d (est)"
   },
   "gimp-windows": {
@@ -9865,19 +9917,20 @@
    "category": "software",
    "cadence_bucket": "Periodic",
    "source": "observed",
-   "avg_update_days": 30.6,
-   "median_update_days": 7.0,
+   "avg_update_days": 28.2,
+   "median_update_days": 8.0,
    "min_interval_days": 7,
    "max_interval_days": 123,
    "expected_interval_days": 120.0,
-   "observed_snapshots": 6,
-   "observed_intervals": 5,
+   "observed_snapshots": 7,
+   "observed_intervals": 6,
    "intervals_days": [
     9,
     123,
     7,
     7,
-    7
+    7,
+    16
    ],
    "snapshot_dates": [
     "2026-06-28",
@@ -9885,26 +9938,27 @@
     "2026-11-07",
     "2026-11-14",
     "2026-11-21",
-    "2026-11-28"
+    "2026-11-28",
+    "2026-12-14"
    ],
-   "latest_date": "2026-11-28",
-   "age_days": 16,
-   "next_expected_date": "2026-12-29",
-   "cycle_pct": 52.3,
-   "avg_label": "31 d (obs, 5)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2027-01-11",
+   "cycle_pct": 0.0,
+   "avg_label": "28 d (obs, 6)"
   },
   "orcaslicer-linux-appimage": {
    "id": "orcaslicer-linux-appimage",
    "category": "software",
    "cadence_bucket": "Periodic",
    "source": "observed",
-   "avg_update_days": 35.7,
-   "median_update_days": 8.0,
+   "avg_update_days": 33.2,
+   "median_update_days": 8.5,
    "min_interval_days": 7,
    "max_interval_days": 123,
    "expected_interval_days": 120.0,
-   "observed_snapshots": 8,
-   "observed_intervals": 7,
+   "observed_snapshots": 9,
+   "observed_intervals": 8,
    "intervals_days": [
     89,
     8,
@@ -9912,7 +9966,8 @@
     123,
     7,
     7,
-    7
+    7,
+    16
    ],
    "snapshot_dates": [
     "2026-03-23",
@@ -9922,26 +9977,27 @@
     "2026-11-07",
     "2026-11-14",
     "2026-11-21",
-    "2026-11-28"
+    "2026-11-28",
+    "2026-12-14"
    ],
-   "latest_date": "2026-11-28",
-   "age_days": 16,
-   "next_expected_date": "2027-01-03",
-   "cycle_pct": 44.8,
-   "avg_label": "36 d (obs, 7)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2027-01-16",
+   "cycle_pct": 0.0,
+   "avg_label": "33 d (obs, 8)"
   },
   "orcaslicer-macos": {
    "id": "orcaslicer-macos",
    "category": "software",
    "cadence_bucket": "Periodic",
    "source": "observed",
-   "avg_update_days": 35.7,
-   "median_update_days": 8.0,
+   "avg_update_days": 33.2,
+   "median_update_days": 8.5,
    "min_interval_days": 7,
    "max_interval_days": 123,
    "expected_interval_days": 120.0,
-   "observed_snapshots": 8,
-   "observed_intervals": 7,
+   "observed_snapshots": 9,
+   "observed_intervals": 8,
    "intervals_days": [
     89,
     8,
@@ -9949,7 +10005,8 @@
     123,
     7,
     7,
-    7
+    7,
+    16
    ],
    "snapshot_dates": [
     "2026-03-23",
@@ -9959,13 +10016,14 @@
     "2026-11-07",
     "2026-11-14",
     "2026-11-21",
-    "2026-11-28"
+    "2026-11-28",
+    "2026-12-14"
    ],
-   "latest_date": "2026-11-28",
-   "age_days": 16,
-   "next_expected_date": "2027-01-03",
-   "cycle_pct": 44.8,
-   "avg_label": "36 d (obs, 7)"
+   "latest_date": "2026-12-14",
+   "age_days": 0,
+   "next_expected_date": "2027-01-16",
+   "cycle_pct": 0.0,
+   "avg_label": "33 d (obs, 8)"
   },
   "prusaslicer-windows": {
    "id": "prusaslicer-windows",
