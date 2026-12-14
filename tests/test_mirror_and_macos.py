@@ -357,7 +357,7 @@ class MirrorRetryTests(unittest.TestCase):
                     sz = downloader.stream_download_resumable(
                         f"http://127.0.0.1:{port_src}/archive/refs/heads/main.zip",
                         out,
-                        expected_size=None,
+                        expected_size=len(payload) * 2,  # Larger rough catalog estimate than real chunked ZIP body
                         mirror_tracker=downloader.MirrorHealthTracker(),
                         min_speed_bps=10_000_000.0,
                         defer_below_bps=0.0,

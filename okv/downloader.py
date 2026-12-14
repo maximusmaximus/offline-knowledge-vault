@@ -454,10 +454,17 @@ def stream_download_resumable(
                     on_mirror(active_host, mirror_switches)
 
                 status = getattr(resp, "status", 200)
+                exact_total: int | None = None
                 if status == 206:
                     mode = "ab"
                     cr = resp.headers.get("Content-Range") or ""
-                    total = int(cr.split("/")[-1]) if "/" in cr and cr.split("/")[-1].isdigit() else expected_size
+                    if "/" in cr and cr.split("/")[-1].isdigit():
+                        exact_total = int(cr.split("/")[-1])
+                    else:
+                        cl2 = resp.headers.get("Content-Length")
+                        if cl2 and cl2.isdigit():
+                            exact_total = existing + int(cl2)
+                    total = exact_total if exact_total is not None else expected_size
                     done = existing
                 else:
                     # Do not wipe a sizable partial file when another candidate mirror may honor HTTP Range.
@@ -472,7 +479,8 @@ def stream_download_resumable(
                         raise _RangeUnsupportedError(active_host)
                     mode = "wb"
                     cl = resp.headers.get("Content-Length")
-                    total = int(cl) if cl and cl.isdigit() else expected_size
+                    exact_total = int(cl) if cl and cl.isdigit() else None
+                    total = exact_total if exact_total is not None else expected_size
                     done = 0
 
                 if on_event and existing > 0 and status == 206 and attempt == 0:
@@ -540,9 +548,10 @@ def stream_download_resumable(
                                     fh.flush()
                                     raise DeferredSlowDownload(active_host, rolling_bps)
 
-                # Guard against silent truncated HTTP body before replacing final file
-                if total is not None and done < total:
-                    raise IOError(f"truncated stream from {active_host} ({done}/{total} bytes)")
+                # Guard against silent truncated HTTP body using authoritative Content-Length / Content-Range only
+                # (never fail a valid chunked stream simply because catalog size_gb estimate was larger).
+                if exact_total is not None and done < exact_total:
+                    raise IOError(f"truncated stream from {active_host} ({done}/{exact_total} bytes)")
 
                 if bytes_this_run >= 1024 * 1024:
                     avg_run_bps = bytes_this_run / max(0.1, time.monotonic() - t_start)
