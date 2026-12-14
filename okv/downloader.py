@@ -460,12 +460,15 @@ def stream_download_resumable(
                     total = int(cr.split("/")[-1]) if "/" in cr and cr.split("/")[-1].isdigit() else expected_size
                     done = existing
                 else:
-                    # Do not wipe a sizable partial file when another candidate mirror may honor HTTP Range
+                    # Do not wipe a sizable partial file when another candidate mirror may honor HTTP Range.
+                    # If a redirector keeps sending us back to the SAME non-Range host (e.g. github.com -> codeload.github.com),
+                    # fall through to a clean full download instead of looping on _RangeUnsupportedError.
                     other_range_alts = [
                         u for u in unique_candidates
                         if u != target_url and _url_host(u) not in tried_no_range_hosts and _url_host(u) != active_host
                     ]
-                    if existing >= PRESERVE_PART_MIN_BYTES and (other_range_alts or (redirected and mirror_switches < max_mirror_switches)):
+                    can_try_other_redirect = redirected and active_host not in tried_no_range_hosts and mirror_switches < max_mirror_switches
+                    if existing >= PRESERVE_PART_MIN_BYTES and (other_range_alts or can_try_other_redirect):
                         raise _RangeUnsupportedError(active_host)
                     mode = "wb"
                     cl = resp.headers.get("Content-Length")
@@ -484,9 +487,16 @@ def stream_download_resumable(
                 window_bytes = 0
                 bytes_this_run = 0
                 last_cb = 0.0
+                # Never abort a single-host non-Range / chunked dynamic archive stream (e.g. GitHub codeload zips)
+                # for speed, since it has no alternate mirrors and cannot resume from partial bytes.
+                is_resumable_or_multi = has_explicit_alts or (
+                    active_host not in tried_no_range_hosts
+                    and (status == 206 or bool(resp.headers.get("Content-Length")) or str(resp.headers.get("Accept-Ranges") or "").lower() == "bytes")
+                )
                 check_slow = (
                     min_speed_bps > 0
                     and not relaxed_speed_pass
+                    and is_resumable_or_multi
                     and (can_switch_on_slow or redirected)
                     and mirror_switches < max_mirror_switches
                     and (total is None or (total - done) >= min_switch_remaining_bytes)
@@ -665,6 +675,12 @@ def extract_runtime_archive(entry_id: str, archive_path: Path, dest_vault: Path)
         "pmtiles-cli-windows": ("windows", "pmtiles"),
         "pmtiles-cli-macos-arm64": ("macos", "pmtiles-arm64"),
         "pmtiles-cli-macos-x64": ("macos", "pmtiles-x64"),
+        "aria2-windows": ("windows", "aria2"),
+        "sd-cpp-windows-vulkan": ("windows", "sd.cpp"),
+        "sd-cpp-windows-cpu": ("windows", "sd.cpp-cpu"),
+        "sd-cpp-windows-cuda12": ("windows", "sd.cpp-cuda12"),
+        "sd-cpp-linux-vulkan": ("linux", "sd.cpp"),
+        "sd-cpp-macos-arm64": ("macos", "sd.cpp-arm64"),
     }
     spec = mapping.get(entry_id)
     if not spec or not archive_path.exists():
@@ -1442,8 +1458,6 @@ Upstream project: {REPO_URL}
         "drive_serial": dinfo.get("drive_serial", ""),
         "drive_label": dinfo.get("drive_label", ""),
     }
-    save_manifest(dest, manifest)
-    staged.append(".okv-manifest.json")
 
     # 8. Build SQLite FTS5 database right on the drive
     db_stats = None
@@ -1523,6 +1537,10 @@ Upstream project: {REPO_URL}
                     pass
             if lib.exists():
                 staged.append("library.xml")
+
+    # Save .okv-manifest.json last so DriveWatcher only observes a fully staged vault
+    save_manifest(dest, manifest)
+    staged.append(".okv-manifest.json")
 
     return {"dest": str(dest), "staged": staged, "db": db_stats, "manifest": manifest}
 
@@ -1851,7 +1869,14 @@ class TransferManager:
             if r.get("status") == "ok" and r.get("url"):
                 return r
             err = str(r.get("error") or "")
-            if not any(tok in err for tok in ("429", "502", "503", "504", "timed out", "Timeout", "Temporary failure")):
+            if not any(
+                tok in err
+                for tok in (
+                    "429", "502", "503", "504", "timed out", "Timeout",
+                    "Temporary failure", "CERTIFICATE_VERIFY_FAILED",
+                    "ConnectionReset", "RemoteDisconnected", "EOFError", "URLError",
+                )
+            ):
                 return r
             if cancel_evt.wait(2.5 * (attempt + 1)):
                 raise InterruptedError("Cancelled by user")

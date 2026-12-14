@@ -1096,6 +1096,9 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     return
                 if path == "/api/transfers/start":
                     dest = Path(body["dest"]).expanduser()
+                    if state.transfers.has_running_job_for(dest):
+                        self._send_json({"error": f"A transfer is already running on {dest}"}, 409)
+                        return
                     ids = list(body.get("entry_ids") or [])
                     job = state.transfers.start_transfer(
                         dest=dest,

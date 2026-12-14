@@ -312,6 +312,67 @@ class MirrorRetryTests(unittest.TestCase):
         finally:
             srv.shutdown(); srv.server_close()
 
+    def test_redirected_non_range_single_host_completes_cleanly(self):
+        """Regression for github.com -> codeload.github.com dynamic ZIPs with no Range/Content-Length."""
+        payload = os.urandom(128 * 1024)
+
+        class DynamicZipHost(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                # Always return 200 OK without Content-Length (ignores Range like codeload.github.com)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/zip")
+                self.end_headers()
+                pos = 0
+                try:
+                    while pos < len(payload):
+                        self.wfile.write(payload[pos : pos + 8192])
+                        self.wfile.flush()
+                        pos += 8192
+                        time.sleep(0.01)
+                except OSError:
+                    pass
+
+        srv_dst, port_dst = _start_mock_server(DynamicZipHost)
+
+        class Redirector(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                self.send_response(302)
+                self.send_header("Location", f"http://localhost:{port_dst}/repo-main.zip")
+                self.end_headers()
+
+        srv_src, port_src = _start_mock_server(Redirector)
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "repo-main.zip"
+                # Seed an existing large .part file (> PRESERVE_PART_MIN_BYTES overridden to 16 KB)
+                part = out.with_name("repo-main.zip.part")
+                part.write_bytes(b"Z" * 32_768)
+                orig_min = downloader.PRESERVE_PART_MIN_BYTES
+                downloader.PRESERVE_PART_MIN_BYTES = 16_384
+                try:
+                    sz = downloader.stream_download_resumable(
+                        f"http://127.0.0.1:{port_src}/archive/refs/heads/main.zip",
+                        out,
+                        expected_size=None,
+                        mirror_tracker=downloader.MirrorHealthTracker(),
+                        min_speed_bps=10_000_000.0,
+                        defer_below_bps=0.0,
+                        slow_grace_seconds=0.05,
+                        speed_window_seconds=0.1,
+                        min_switch_remaining_bytes=16 * 1024,
+                    )
+                finally:
+                    downloader.PRESERVE_PART_MIN_BYTES = orig_min
+                self.assertEqual(sz, len(payload))
+                self.assertEqual(out.read_bytes(), payload)
+        finally:
+            srv_src.shutdown(); srv_src.server_close()
+            srv_dst.shutdown(); srv_dst.server_close()
+
     def test_prune_entry_stale_parts_and_cleanup_orphaned_files(self):
         with tempfile.TemporaryDirectory() as td:
             vault = Path(td)
