@@ -246,8 +246,8 @@
             <div class="ov-step-num">3</div>
             <h4>Run Offline Anywhere</h4>
             <ul class="ov-bullets">
-              <li>Double-click <code>OKV-START-WINDOWS.cmd</code>, <code>OKV-START-MACOS.command</code>, or run <code>bash okv-start-linux.sh</code>.</li>
-              <li>On locked-down PCs, just open <code>index.html</code> right off the drive—zero install required.</li>
+              <li><strong>PC / Mac / Linux:</strong> Run <code>OKV-START-WINDOWS.cmd</code>, <code>OKV-START-MACOS.command</code>, or <code>bash okv-start-linux.sh</code>.</li>
+              <li><strong>Android USB-C:</strong> Tap <code>OKV-ANDROID.apk</code> right off the drive for native SQLite FTS5 search, 1-tap Kiwix/PocketPal AI installs &amp; Wi-Fi hotspot sharing (or open <code>index.html</code> on any locked-down PC).</li>
             </ul>
           </div>
           <div class="ov-card">
@@ -1112,6 +1112,18 @@ python scripts/okv.py serve --wizard</pre>
           <div style="color:var(--text-muted);font-size:12.5px;">Ready. Click <strong>Install Selected &amp; Start Agent</strong> or <strong>Dry-Run Preview</strong> to execute and inspect full step-by-step installation diagnostics here.</div>
         </div>
       </div>
+
+      <!-- Android USB-C Companion APK & Mobile Readiness -->
+      <div class="onb-step-head" style="margin-top:18px;">
+        <span class="ov-step-num" style="margin:0;">📱</span>
+        <div>
+          <h3>Android USB-C Companion APK (<code>OKV-ANDROID.apk</code>) &amp; Mobile Apps on Drive</h3>
+          <small id="onbAndroidSummary" style="color:var(--text-dim);">Checking Android APK, Termux launcher, companion APKs &amp; phone-sized GGUFs…</small>
+        </div>
+      </div>
+      <div class="card">
+        <div id="onbAndroidBody" style="font-size:12.4px;color:var(--text-dim);">Loading Android USB-C companion readiness…</div>
+      </div>
     </section>
   </main>
 
@@ -1162,7 +1174,7 @@ python scripts/okv.py serve --wizard</pre>
   <!-- App Upgrade Invite Modal (Fallback Mode) -->
   <div id="upgradeModal" class="modal" role="dialog" aria-modal="true">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="margin:0;">Install Offline Knowledge Vault App (Windows, macOS &amp; Linux)</h3>
+      <h3 style="margin:0;">Install Offline Knowledge Vault App (Windows, macOS, Linux &amp; Android)</h3>
       <button class="btn btn-sm" data-close-modal="upgradeModal">✕</button>
     </div>
     <p style="color:var(--text-dim);margin-top:0;">The browser view stays available anytime as a zero-install fallback. Installing the free standalone app unlocks the full offline toolkit:</p>
@@ -1185,6 +1197,7 @@ python scripts/okv.py serve --wizard</pre>
       <a id="lnkDlWin" class="btn btn-primary" href="https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest" target="_blank" rel="noopener">⬇ Download for Windows (.exe)</a>
       <a id="lnkDlMac" class="btn btn-primary" href="https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest" target="_blank" rel="noopener">⬇ Download for macOS (arm64)</a>
       <a id="lnkDlLinux" class="btn btn-primary" href="https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest" target="_blank" rel="noopener">⬇ Download for Linux (x86_64)</a>
+      <a id="lnkDlAndroid" class="btn btn-success" href="https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest/download/okv-android-universal.apk" target="_blank" rel="noopener">📱 Download for Android (.apk)</a>
     </div>
     <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">Or run straight from source with Python 3.10+:</div>
     <pre class="log-box" style="max-height:95px;">git clone https://github.com/maximusmaximus/offline-knowledge-vault

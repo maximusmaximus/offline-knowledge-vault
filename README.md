@@ -16,7 +16,8 @@
 
 ## Highlights
 
-- **Standalone Apps & CLI for Windows, macOS & Linux** — Run locally as single-file executables (`okv-app`, `okv`) or directly with Python 3.10+ (`pyyaml` is the only runtime dependency). Includes double-click launchers for Windows (`OKV-START-WINDOWS.cmd` / `.ps1`), macOS (`OKV-START-MACOS.command` with Apple Silicon Metal support), and Linux (`okv-start-linux.sh`).
+- **Standalone Apps, Android APK & CLI for Windows, macOS, Linux & Android** — Run locally as single-file executables (`okv-app`, `okv`), native **Android Companion APK (`OKV-ANDROID.apk` / `android/`)**, or directly with Python 3.10+ (`pyyaml` is the only runtime dependency). Includes pre-flight dependency-checked launchers for Windows (`OKV-START-WINDOWS.cmd` / `.ps1`), macOS (`OKV-START-MACOS.command` with Apple Silicon Metal support), Linux (`okv-start-linux.sh`), and Android Termux (`okv-start-android-termux.sh`).
+- **Guided Machine Setup Walkthrough & Installation Error Debugger (`okv doctor` / `okv onboard`)** — On first connect to any machine, inspects host CPU/RAM/GPU/OS, drive filesystem & all 12 dependencies, lets you check/select dependencies & OS-matched offline installers, recommends the best local GGUF model & `SOUL.md` agent for that hardware, and records exact command/exit-code/stderr/fix-hint diagnostics to `install-diagnostics.json`.
 - **Use Any Web Browser** — Opens in the browser of your choice (Chrome, Edge, Firefox, Brave, Safari, Arc, Vivaldi, Opera, Chromium, mobile over LAN) with a responsive, zero-CDN UI that works offline.
 - **Zero-Install Browser Fallback** — Can't install apps on a locked-down PC? Open [GitHub Pages](https://maximusmaximus.github.io/offline-knowledge-vault/) or double-click `index.html` right off the USB drive (`file://` compatible, no CORS issues) to browse categories, search, inspect links, view update velocity, and export PDF/PNG dossiers. Clear in-app prompts show the extra capabilities unlocked by installing the app.
 - **Sophisticated Database *or* Direct Search** — Install the relational **SQLite FTS5** database (`vault.db`: Porter-stemmed BM25 ranking, **1,007 extracted typed links**, **1,433 tags**, **1,541 cross-item relations**, **232 AI skills**, snapshot history, saved collections, and local document text indexing) **or** search `catalog.yaml` directly without installing a database (`--direct`).
@@ -196,10 +197,12 @@ When the Setup Wizard (or `okv download` / `okv stage`) prepares a drive, it cre
 
 ```text
 <DRIVE>/
-├── OKV-START-WINDOWS.cmd       # Double-click on Windows -> launches app in browser
-├── OKV-START-WINDOWS.ps1       # PowerShell launcher
+├── OKV-START-WINDOWS.cmd       # Double-click on Windows -> dependency check + Machine Setup UI
+├── OKV-START-WINDOWS.ps1       # PowerShell launcher with dependency diagnostics
 ├── OKV-START-MACOS.command     # Double-click on macOS (Apple Silicon Metal & Intel)
-├── okv-start-linux.sh          # Run on Linux -> launches app in browser (bash okv-start-linux.sh)
+├── okv-start-linux.sh          # Run on Linux -> bash okv-start-linux.sh
+├── OKV-ANDROID.apk             # Native Android 8–16+ USB-C Companion APK (SQLite FTS5, LAN share & 1-tap APK installs)
+├── okv-start-android-termux.sh # Android Termux launcher for full Python OKV CLI, Server & MCP
 ├── index.html                  # Zero-install browser fallback (works over file://)
 ├── vault-data.js               # Embedded catalog + links + cadence metrics (no CORS)
 ├── vault.db                    # Pre-built SQLite3 + FTS5 relational database

@@ -103,6 +103,7 @@ from .image_search import (
     select_best_image_model,
 )
 from .pirateface import get_pirateface_models
+from .android_tools import inspect_android_vault, install_apks_via_adb
 from .onboarding import (
     inspect_dependencies,
     install_selected_dependencies,
@@ -1201,6 +1202,54 @@ def cmd_mcp(a: argparse.Namespace) -> None:
     run_mcp_stdio(vault_dir=vp, root=p["root"], ai_port=a.ai_port, kiwix_port=a.kiwix_port)
 
 
+def cmd_android(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    vp = Path(a.vault).expanduser().resolve() if a.vault else None
+    if a.action == "status":
+        st = inspect_android_vault(vp, p["root"])
+        if a.json:
+            print(json.dumps(st, indent=2, ensure_ascii=False))
+            return
+        print("=== Offline Knowledge Vault — Android Companion & USB-C Drive Status ===")
+        print(f"Vault:           {st['vault_dir'] or '(none)'}")
+        print(f"OKV-ANDROID.apk: {'READY (' + str(st['okv_android_apk_size']) + ') -> ' + str(st['okv_android_apk_path']) if st['okv_android_apk_present'] else 'not staged yet'}")
+        print(f"Termux launcher: {'READY' if st['termux_launcher_present'] else 'missing'} ({st['termux_launcher_path'] or '-'})")
+        print(f"Companion APKs:  {st['companion_ready_count']}/{st['companion_total']} matched ({st['bundled_apk_count']} total .apk files on drive)")
+        for c in st["companions"]:
+            tag = "READY  " if c["bundled"] else "missing"
+            sz = f" ({c['size_human']})" if c["size_human"] else ""
+            print(f"  [{tag}] {c['id']:22s}  {c['name']}{sz}")
+        if st["phone_friendly_ggufs"]:
+            print(f"\nPhone-Friendly Local AI GGUFs ({len(st['phone_friendly_ggufs'])}):")
+            for g in st["phone_friendly_ggufs"][:8]:
+                print(f"  - {g['filename']:44s} {g['size_human']:>8s}  [{g['phone_ram_tier']}]")
+        adb = st["adb"]
+        print(f"\nADB: {'available (' + str(len(adb['devices'])) + ' device(s))' if adb['adb_available'] else 'not installed (direct USB-C sideload works without ADB)'}")
+        print(f"Tip: {st['android_usb_note']}")
+    elif a.action == "build":
+        script = p["root"] / "android" / "build_apk.py"
+        if not script.exists():
+            sys.exit(f"Android build script not found: {script}")
+        cmd = [sys.executable, str(script)]
+        if a.out:
+            cmd += ["--out", a.out]
+        cp = subprocess.run(cmd)
+        sys.exit(cp.returncode)
+    elif a.action == "adb-install":
+        st = inspect_android_vault(vp, p["root"])
+        targets: list[str] = []
+        if a.all:
+            targets = [c["apk_path"] for c in st["companions"] if c["bundled"] and c["apk_path"]]
+        elif st["okv_android_apk_path"]:
+            targets = [st["okv_android_apk_path"]]
+        if not targets:
+            sys.exit("No APK files found on drive to install. Build or download OKV-ANDROID.apk first.")
+        res = install_apks_via_adb(targets, serial=a.serial or None, dry_run=bool(a.dry_run))
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        if not res["ok"]:
+            sys.exit(1)
+
+
 def cmd_doctor(a: argparse.Namespace) -> None:
     p = _paths(a)
     vp = Path(a.vault).expanduser().resolve() if a.vault else None
@@ -1584,6 +1633,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--kiwix-port", type=int, default=8080)
     s.add_argument("--dry-run", action="store_true", help="preview selected installs without writing files")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_onboard)
+
+    s = sub.add_parser("android", help="inspect Android USB-C companion APKs, build native OKV-ANDROID.apk, or sideload via ADB"); add_db_opt(s)
+    s.add_argument("action", choices=["status", "build", "adb-install"])
+    s.add_argument("--vault", help="connected portable vault directory")
+    s.add_argument("--out", help="output APK path for `android build`")
+    s.add_argument("--all", action="store_true", help="install all bundled companion APKs via ADB (not just OKV-ANDROID.apk)")
+    s.add_argument("--serial", help="optional target ADB device serial")
+    s.add_argument("--dry-run", action="store_true", help="preview ADB install commands")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_android)
 
     return p
 

@@ -8730,4 +8730,79 @@ entries:
   verified_on: '2026-12-13'
   notes: Curated 100 GB offline slice of AllenAI Objaverse (800,000+ Creative Commons 3D models) for Blender, CAD reference & offline visual/3D
     AI.
+- id: okv-android-apk
+  name: Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot)
+  category: software
+  publisher: Offline Knowledge Vault
+  format: apk
+  url: https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest/download/okv-android-universal.apk
+  check:
+    type: github_release_asset
+    repo: maximusmaximus/offline-knowledge-vault
+    asset_regex: ^(okv-android-universal|OKV-ANDROID)\.apk$
+  snapshot_seen: v2.0.0
+  size_gb: 0.001
+  size_bytes: 500000
+  cadence: Every OKV release
+  refresh: Auto-built & signed via GitHub Actions on android/ updates
+  checksum: SHA256SUMS.txt on GitHub Release
+  license: MIT
+  tiers:
+  - 2
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Native Android 8.0-16+ universal companion APK. Auto-detects plugged-in USB-C OKV drives, queries vault.db via native SQLite3 FTS5, serves the Web UI locally or over Wi-Fi hotspot LAN, scores phone-sized GGUFs, opens ZIMs/PDFs/images & installs bundled companion APKs in 1 tap.
+- id: pocketpal-ai-apk
+  name: PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama)
+  category: software
+  publisher: PocketPal AI (MIT)
+  format: apk
+  url: https://github.com/a-ghorbani/pocketpal-ai/releases/download/v1.25.1/app-prod-release.apk
+  check:
+    type: github_release_asset
+    repo: a-ghorbani/pocketpal-ai
+    asset_regex: ^app-prod-release\.apk$
+  snapshot_seen: v1.25.1
+  size_gb: 0.305
+  size_bytes: 304900000
+  cadence: Monthly releases
+  refresh: Auto-tracked via GitHub Releases
+  checksum: SHA-256 recorded by okv on download
+  license: MIT
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Open-source Android local GGUF runner that loads Gemma 3/4, Qwen 3.5 & Llama .gguf weights directly from your connected USB-C drive with zero internet.
+- id: maid-ai-apk
+  name: Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat)
+  category: software
+  publisher: Mobile Artificial Intelligence (MIT)
+  format: apk
+  url: https://github.com/Mobile-Artificial-Intelligence/maid/releases/download/v3.0.0/maid-android-arm64-v8a.apk
+  check:
+    type: github_release_asset
+    repo: Mobile-Artificial-Intelligence/maid
+    asset_regex: ^maid-android-arm64-v8a\.apk$
+  snapshot_seen: v3.0.0
+  size_gb: 0.093
+  size_bytes: 93300000
+  cadence: Periodic GitHub releases
+  refresh: Auto-tracked via GitHub Releases
+  checksum: SHA-256 recorded by okv on download
+  license: MIT
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-13'
+  notes: Compact open-source llama.cpp Android chat APK (arm64-v8a with optional Qualcomm Hexagon NPU acceleration) for running phone-sized GGUF models off the vault drive.
 last_auto_synced_on: '2026-12-13'

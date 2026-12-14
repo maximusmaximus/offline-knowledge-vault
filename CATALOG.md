@@ -2,7 +2,7 @@
 
 _Generated from `catalog.yaml` by `okv catalog-md`. Do not edit by hand — edit `catalog.yaml`._
 
-**379 sources.** Sizes and snapshots are verified live; see [STATUS.md](STATUS.md) and the [GitHub Pages dashboard](https://maximusmaximus.github.io/offline-knowledge-vault/) for live freshness and average update velocity.
+**382 sources.** Sizes and snapshots are verified live; see [STATUS.md](STATUS.md) and the [GitHub Pages dashboard](https://maximusmaximus.github.io/offline-knowledge-vault/) for live freshness and average update velocity.
 
 Tier badges: `2G` (2 GB grab-and-go) / `64G` / `256G` / `1T` / `4T`.
 
@@ -382,6 +382,9 @@ Jump to: [Encyclopedias & reference](#encyclopedias--reference) - [Dictionaries 
 | [FreeCAD Community Parts Library (Mechanical, Structural, Fasteners & Plumbing CAD)](https://github.com/FreeCAD/FreeCAD-library/archive/refs/heads/master.zip)<br><sub>Huge community-maintained repository of reusable mechanical, electrical, architectural, piping & hardware .FCStd/.STEP/.STL parts.</sub><br><sub>`3d-freecad-library`</sub> | latest | 5.35 GB | ~1 d (est) | Continuous | LGPL / CC | 8T | 2026-12-13 |
 | [Poly Haven 3D Models — 522+ Studio-Grade CC0 Public-Domain Assets (API Sync)](https://api.polyhaven.com/assets?t=models)<br><sub>522+ CC0 3D models (tools, furniture, props, architecture, nature) with PBR textures pulled via the free Poly Haven JSON API (1K-2K bundle ~20 GB).</sub><br><sub>`3d-polyhaven-cc0-models`</sub> | latest | 20 GB | ~7.0 d (est) | Weekly | CC0 (Public Domain) | 8T | 2026-12-13 |
 | [Objaverse Curated 3D Objects Subset (Hugging Face Creative Commons GLB)](https://huggingface.co/datasets/allenai/objaverse)<br><sub>Curated 100 GB offline slice of AllenAI Objaverse (800,000+ Creative Commons 3D models) for Blender, CAD reference & offline visual/3D AI.</sub><br><sub>`3d-objaverse-subset`</sub> | latest | 100 GB | ~120 d (~3.9 mo) (est) | Periodic | Creative Commons | 8T | 2026-12-13 |
+| [Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot)](https://github.com/maximusmaximus/offline-knowledge-vault/releases/latest/download/okv-android-universal.apk)<br><sub>Native Android 8.0-16+ universal companion APK. Auto-detects plugged-in USB-C OKV drives, queries vault.db via native SQLite3 FTS5, serves the Web UI locally or over Wi-Fi hotspot LAN, scores phone-sized GGUFs, opens ZIMs/PDFs/images & installs bundled companion APKs in 1 tap.</sub><br><sub>`okv-android-apk`</sub> | v2.0.0 | 0.5 MB | Every OKV release | Every OKV release | MIT | 2G 64G 256G 1T 4T 8T | 2026-12-13 |
+| [PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama)](https://github.com/a-ghorbani/pocketpal-ai/releases/download/v1.25.1/app-prod-release.apk)<br><sub>Open-source Android local GGUF runner that loads Gemma 3/4, Qwen 3.5 & Llama .gguf weights directly from your connected USB-C drive with zero internet.</sub><br><sub>`pocketpal-ai-apk`</sub> | v1.25.1 | 304.9 MB | Monthly | Monthly | MIT | 256G 1T 4T 8T | 2026-12-13 |
+| [Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat)](https://github.com/Mobile-Artificial-Intelligence/maid/releases/download/v3.0.0/maid-android-arm64-v8a.apk)<br><sub>Compact open-source llama.cpp Android chat APK (arm64-v8a with optional Qualcomm Hexagon NPU acceleration) for running phone-sized GGUF models off the vault drive.</sub><br><sub>`maid-ai-apk`</sub> | v3.0.0 | 93.3 MB | Periodic | Periodic | MIT | 64G 256G 1T 4T 8T | 2026-12-13 |
 
 ## Offline AI & harnesses
 

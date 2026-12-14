@@ -1223,6 +1223,26 @@ def stage_portable_bundle(
     _make_executable(mcmd_path)
     staged.append("OKV-START-MACOS.command")
 
+    # 4b. Android Termux launcher (LF) + Native Android Companion APK (OKV-ANDROID.apk) if built/downloaded
+    from .android_tools import find_okv_android_apk, generate_termux_launcher_script
+    tsh_path = dest / "okv-start-android-termux.sh"
+    with open(tsh_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(generate_termux_launcher_script())
+    _make_executable(tsh_path)
+    staged.append("okv-start-android-termux.sh")
+
+    apk_src = find_okv_android_apk(dest, root)
+    if apk_src and apk_src.exists():
+        rt_and = dest / "runtime" / "android"
+        rt_and.mkdir(parents=True, exist_ok=True)
+        rt_apk = rt_and / "okv-android-universal.apk"
+        root_apk = dest / "OKV-ANDROID.apk"
+        if apk_src.resolve() != rt_apk.resolve():
+            shutil.copy2(apk_src, rt_apk)
+        if apk_src.resolve() != root_apk.resolve():
+            shutil.copy2(apk_src, root_apk)
+        staged.extend(["runtime/android/okv-android-universal.apk", "OKV-ANDROID.apk"])
+
     # 5. Offline AI launcher helpers (Windows + Linux) inside ai/
     ai_dir = dest / "ai"
     ai_dir.mkdir(parents=True, exist_ok=True)

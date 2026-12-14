@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Offline Knowledge Vault — Android Companion</title>
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#090f1e; color:#f1f5f9; padding:16px; }
+    .card { background:#111b33; border:1px solid #25365e; border-radius:12px; padding:16px; margin-bottom:14px; }
+    h1 { margin:0 0 8px; font-size:20px; color:#38bdf8; }
+    h2 { margin:0 0 8px; font-size:15px; color:#38bdf8; }
+    p, li { color:#cbd5e1; font-size:13.5px; line-height:1.5; }
+    code { background:#050a14; color:#38bdf8; padding:2px 6px; border-radius:4px; font-size:12px; }
+    input { width:100%; box-sizing:border-box; padding:10px; border-radius:8px; border:1px solid #25365e; background:#050a14; color:#f1f5f9; margin-bottom:8px; }
+    button { background:#0ea5e9; color:#041322; border:none; border-radius:8px; padding:9px 14px; font-weight:700; cursor:pointer; }
+    .item { border-top:1px solid #25365e; padding:8px 0; }
+    .meta { font-size:12px; color:#94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Offline Knowledge Vault — Android Ready</h1>
+    <p id="statusLine">Checking connected USB-C drive…</p>
+    <ul>
+      <li>Plug in your <strong>exFAT USB-C</strong> OKV drive and grant <strong>All Files Access</strong> in the <strong>Setup</strong> tab.</li>
+      <li>Once detected, this screen automatically loads the drive's full Web UI, SQLite FTS5 search, 6,472 Field Manuals, offline images, and 7 <code>SOUL.md</code> agents.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Live SQLite3 FTS5 Drive Search</h2>
+    <input id="q" placeholder="Search Wikipedia, medical, field manuals, maps, Linux, 3D models…">
+    <button onclick="doSearch()">Search Connected Drive</button>
+    <div id="results" style="margin-top:10px;"></div>
+  </div>
+  <script>
+    async function loadStatus() {
+      try {
+        const r = await fetch('/api/android/status');
+        const d = await r.json();
+        document.getElementById('statusLine').textContent = d.vault_connected
+          ? `Connected: ${d.vault_dir} (${d.zim_count} ZIMs · ${d.gguf_count} GGUFs · ${d.apk_count} APKs)`
+          : 'No USB-C vault drive mounted yet. Connect an exFAT OKV drive and tap Rescan in the Setup tab.';
+      } catch (e) {
+        document.getElementById('statusLine').textContent = 'Error checking status: ' + e.message;
+      }
+    }
+    async function doSearch() {
+      const q = document.getElementById('q').value.trim();
+      const box = document.getElementById('results');
+      box.textContent = 'Searching vault.db…';
+      try {
+        const r = await fetch('/api/search?q=' + encodeURIComponent(q) + '&limit=50');
+        const d = await r.json();
+        if (!d.items || !d.items.length) { box.textContent = 'No matches (connect drive with vault.db first).'; return; }
+        box.innerHTML = d.items.map(it =>
+          `<div class="item"><strong>${it.name}</strong> <span class="meta">[${it.category}] ${it.size_human || ''}</span><div class="meta">${it.notes || ''}</div></div>`
+        ).join('');
+      } catch (e) { box.textContent = 'Search error: ' + e.message; }
+    }
+    loadStatus();
+  </script>
+</body>
+</html>

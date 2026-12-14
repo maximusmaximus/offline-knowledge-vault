@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**22 items, 1.902 GB** (1,901,885,504 bytes, decimal GB = 1.771 GiB). A 2 GB drive (2.0 GB decimal) keeps **98.1 MB (4.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**23 items, 1.902 GB** (1,902,385,504 bytes, decimal GB = 1.772 GiB). A 2 GB drive (2.0 GB decimal) keeps **97.6 MB (4.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -28,6 +28,7 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.9 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.3 MB | software |
+| `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `zimgit-food-preparation` | Food preparation & preservation collection (zimgit) | 97.7 MB | survival |
 | `zimgit-knots` | Knots collection (zimgit) | 27.9 MB | survival |
 | `scoutwiki-en` | ScoutWiki English (scouting, camping & outdoor skills) | 25.3 MB | survival |
@@ -41,7 +42,7 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 
 Intro-only full Wikipedia plus every high-value medical, survival, repair & how-to collection, regional maps, Windows & Linux reader/map/AI runtimes, and Qwen 3.5 2B GGUF offline AI.
 
-**74 items, 49.2 GB** (catalog sizes; leave 10% headroom for updates).
+**76 items, 49.3 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -71,6 +72,7 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 | `world-factbook` | CIA World Factbook - final edition (discontinued 4 Feb 2026) | 0.38 GB | reference |
 | `stellarium` | Stellarium planetarium + star catalogs | 0.50 GB | science |
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
+| `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.7 MB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.9 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
@@ -82,6 +84,7 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.9 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.8 MB | software |
+| `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `ifixit` | iFixit repair guides (English) | 3.30 GB | survival |
 | `ready-gov` | Ready.gov (FEMA emergency preparedness) | 1.90 GB | survival |
 | `zimgit-post-disaster` | Post-disaster resources collection (zimgit) | 0.60 GB | survival |
@@ -124,7 +127,7 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 
 Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open textbooks, practical Stack Exchange sites, field manuals, regional maps, cross-platform runtimes, and Qwen 3.5 4B + Gemma 4 E2B GGUF local AI models.
 
-**103 items, 221.8 GB** (catalog sizes; leave 10% headroom for updates).
+**106 items, 222.2 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -174,6 +177,8 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `stellarium` | Stellarium planetarium + star catalogs | 0.50 GB | science |
 | `debian-dvd-iso` | Debian install ISO (netinst + DVD-1) | 4.00 GB | software |
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
+| `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
+| `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 25.7 MB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 23.9 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
@@ -185,6 +190,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.9 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.8 MB | software |
+| `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `armypubs` | US Army publications (field manuals, ATPs, TMs - public release) | 7.70 GB | survival |
 | `ifixit` | iFixit repair guides (English) | 3.30 GB | survival |
 | `ready-gov` | Ready.gov (FEMA emergency preparedness) | 1.90 GB | survival |
@@ -236,7 +242,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 
 Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-planet vector basemap, continent-scale OSM data, and the full offline AI model suite.
 
-**165 items, 830.3 GB** (catalog sizes; leave 10% headroom for updates).
+**168 items, 830.7 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -301,11 +307,13 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `haos-generic-x86-64` | Home Assistant OS — Generic x86-64 Bare-Metal Image | 0.50 GB | software |
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
 | `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 342.2 MB | software |
+| `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `tinycore-coreplus-iso` | Tiny Core Linux CorePlus ISO (Ultra-Tiny RAM-Bootable Linux) | 287.3 MB | software |
 | `ffmpeg-windows` | FFmpeg Static GPL Builds — Windows (x64 ZIP) | 206.2 MB | software |
 | `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 202.1 MB | software |
 | `librera-android-apk` | Librera Reader FOSS — Android Universal APK (PDF/EPUB/DjVu) | 128.4 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
+| `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
 | `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
 | `git-windows` | Git for Windows (64-bit Installer + Git Bash) | 75.2 MB | software |
@@ -349,6 +357,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `rufus-windows` | Rufus Bootable USB & OS Image Flasher — Windows (Portable EXE) | 2.0 MB | software |
 | `7zip-linux` | 7-Zip Universal Archiver — Linux (x64 TAR.XZ) | 1.6 MB | software |
 | `par2cmdline-linux` | par2cmdline PAR2 Integrity & Repair CLI — Linux (amd64 ZIP) | 1.1 MB | software |
+| `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `armypubs` | US Army publications (field manuals, ATPs, TMs - public release) | 7.70 GB | survival |
 | `lrnselfreliance` | Learn Self Reliance (videos) | 3.70 GB | survival |
 | `ifixit` | iFixit repair guides (English) | 3.30 GB | survival |
@@ -410,7 +419,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**259 items, 2585.6 GB** (catalog sizes; leave 10% headroom for updates).
+**262 items, 2586.0 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -531,6 +540,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `flux2-vae-safetensors` | FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated) | 336.2 MB | software |
 | `z-image-vae-safetensors` | Z-Image-Turbo / FLUX.1 Shared VAE (ae.safetensors · Ungated) | 335.3 MB | software |
 | `haos-rpi4-64` | Home Assistant OS — Raspberry Pi 4 (64-bit) Image | 332.1 MB | software |
+| `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `libreoffice-macos-arm64` | LibreOffice Full Office Suite — macOS (Apple Silicon DMG) | 300.7 MB | software |
 | `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 296.7 MB | software |
 | `tinycore-coreplus-iso` | Tiny Core Linux CorePlus ISO (Ultra-Tiny RAM-Bootable Linux) | 287.3 MB | software |
@@ -550,6 +560,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `librera-android-apk` | Librera Reader FOSS — Android Universal APK (PDF/EPUB/DjVu) | 128.4 MB | software |
 | `hermes-agent-src` | Hermes Agent (NousResearch/hermes-agent · Autonomous Agent Framework) | 117.0 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
+| `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
 | `wireshark-windows` | Wireshark Network Protocol Analyzer — Windows (x64 Installer) | 98.6 MB | software |
 | `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `audacity-macos` | Audacity Multi-Track Audio Editor — macOS (Universal DMG) | 92.0 MB | software |
@@ -608,6 +619,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `rufus-windows` | Rufus Bootable USB & OS Image Flasher — Windows (Portable EXE) | 2.0 MB | software |
 | `7zip-linux` | 7-Zip Universal Archiver — Linux (x64 TAR.XZ) | 1.6 MB | software |
 | `par2cmdline-linux` | par2cmdline PAR2 Integrity & Repair CLI — Linux (amd64 ZIP) | 1.1 MB | software |
+| `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `survivorlibrary` | Survivor Library (pre-industrial how-to books) | 205.00 GB | survival |
 | `trex-field-manual-vault-full-torrent` | T.REX ARMS Field Manual Vault — Full Archive Torrent (66 GB PDFs + 41 GB EPUBs + MD + PAR2) | 111.74 GB | survival |
 | `trex-field-manual-vault-zim` | T.REX ARMS Field Manual Vault — 6,472 U.S. Military Manuals (Kiwix ZIM) | 20.29 GB | survival |
@@ -678,7 +690,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**323 items, 6731.1 GB** (catalog sizes; leave 10% headroom for updates).
+**326 items, 6731.5 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -851,6 +863,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `flux2-vae-safetensors` | FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated) | 336.2 MB | software |
 | `z-image-vae-safetensors` | Z-Image-Turbo / FLUX.1 Shared VAE (ae.safetensors · Ungated) | 335.3 MB | software |
 | `haos-rpi4-64` | Home Assistant OS — Raspberry Pi 4 (64-bit) Image | 332.1 MB | software |
+| `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `libreoffice-macos-arm64` | LibreOffice Full Office Suite — macOS (Apple Silicon DMG) | 300.7 MB | software |
 | `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 296.7 MB | software |
 | `tinycore-coreplus-iso` | Tiny Core Linux CorePlus ISO (Ultra-Tiny RAM-Bootable Linux) | 287.3 MB | software |
@@ -873,6 +886,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `inkscape-windows` | Inkscape Vector Graphics Editor — Windows (Reference Link) | 0.12 GB | software |
 | `hermes-agent-src` | Hermes Agent (NousResearch/hermes-agent · Autonomous Agent Framework) | 117.0 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
+| `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
 | `wireshark-windows` | Wireshark Network Protocol Analyzer — Windows (x64 Installer) | 98.6 MB | software |
 | `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `audacity-macos` | Audacity Multi-Track Audio Editor — macOS (Universal DMG) | 92.0 MB | software |
@@ -934,6 +948,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `rufus-windows` | Rufus Bootable USB & OS Image Flasher — Windows (Portable EXE) | 2.0 MB | software |
 | `7zip-linux` | 7-Zip Universal Archiver — Linux (x64 TAR.XZ) | 1.6 MB | software |
 | `par2cmdline-linux` | par2cmdline PAR2 Integrity & Repair CLI — Linux (amd64 ZIP) | 1.1 MB | software |
+| `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `survivorlibrary` | Survivor Library (pre-industrial how-to books) | 205.00 GB | survival |
 | `trex-field-manual-vault-full-torrent` | T.REX ARMS Field Manual Vault — Full Archive Torrent (66 GB PDFs + 41 GB EPUBs + MD + PAR2) | 111.74 GB | survival |
 | `trex-field-manual-vault-zim` | T.REX ARMS Field Manual Vault — 6,472 U.S. Military Manuals (Kiwix ZIM) | 20.29 GB | survival |

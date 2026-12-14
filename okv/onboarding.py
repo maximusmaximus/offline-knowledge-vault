@@ -806,6 +806,31 @@ def inspect_dependencies(
         fix_hint=autostart_info["instructions"],
     )
 
+    # 12. Android USB-C Companion APK & Termux Launcher readiness on the drive
+    from .android_tools import inspect_android_vault
+    and_info = inspect_android_vault(vp, root)
+    if and_info["okv_android_apk_present"] and and_info["termux_launcher_present"]:
+        add_dep(
+            "android_companion", "Android USB-C Companion APK & Bundled Mobile Apps", "mobile", "ok",
+            f"OKV-ANDROID.apk ({and_info['okv_android_apk_size']}) + Termux launcher + {and_info['companion_ready_count']}/{and_info['companion_total']} Android companion APKs ready.",
+            path=and_info["okv_android_apk_path"],
+        )
+    elif and_info["bundled_apk_count"] > 0 or and_info["termux_launcher_present"]:
+        add_dep(
+            "android_companion", "Android USB-C Companion APK & Bundled Mobile Apps", "mobile", "warning",
+            f"{and_info['bundled_apk_count']} companion APK(s) on drive; OKV-ANDROID.apk {'present' if and_info['okv_android_apk_present'] else 'not yet staged at drive root'}.",
+            installable=True, default_select=False,
+            path=and_info["okv_android_apk_path"] or and_info["termux_launcher_path"],
+            fix_hint="Run `okv stage --dest <vault>` or download `okv-android-universal.apk` from GitHub Releases to place OKV-ANDROID.apk on the drive root.",
+        )
+    else:
+        add_dep(
+            "android_companion", "Android USB-C Companion APK & Bundled Mobile Apps", "mobile", "missing",
+            "Optional: stage OKV-ANDROID.apk & okv-start-android-termux.sh to browse this drive from Android phones/tablets.",
+            installable=True, default_select=False,
+            fix_hint="Run `okv stage --dest <vault>` (or download `okv-android-apk` + `kiwix-android-apk`) for plug-and-play Android USB-C use.",
+        )
+
     offline_apps = _find_offline_installers_on_drive(vp, os_key)
     vault_summary = (inspect_vault_dir(vp) or {}) if (vault_exists and vp) else {}
     return {
@@ -1187,6 +1212,33 @@ def install_selected_dependencies(
                 with open(target, "w", encoding="utf-8", newline="\n") as fh:
                     fh.write(info["content"])
                 record(did, "Plug-In Auto-Sync Watcher", "installed", f"Installed login watcher at {target}. {info['instructions']}")
+
+            elif did == "android_companion":
+                if not vp or not vp.exists():
+                    record(did, "Android Companion & Termux", "error", "No valid vault directory connected.", exit_code=2, fix_hint="Connect your OKV drive first.")
+                    continue
+                from .android_tools import find_okv_android_apk, generate_termux_launcher_script
+                if dry_run:
+                    record(did, "Android Companion & Termux", "dry_run", f"Would write {vp / 'okv-start-android-termux.sh'} and stage OKV-ANDROID.apk if available.")
+                    continue
+                tsh = vp / "okv-start-android-termux.sh"
+                with open(tsh, "w", encoding="utf-8", newline="\n") as fh:
+                    fh.write(generate_termux_launcher_script())
+                apk_src = find_okv_android_apk(vp, root)
+                if apk_src and apk_src.exists():
+                    rt_and = vp / "runtime" / "android"
+                    rt_and.mkdir(parents=True, exist_ok=True)
+                    if apk_src.resolve() != (rt_and / "okv-android-universal.apk").resolve():
+                        shutil.copy2(apk_src, rt_and / "okv-android-universal.apk")
+                    if apk_src.resolve() != (vp / "OKV-ANDROID.apk").resolve():
+                        shutil.copy2(apk_src, vp / "OKV-ANDROID.apk")
+                    record(did, "Android Companion & Termux", "installed", f"Staged OKV-ANDROID.apk ({human_bytes(apk_src.stat().st_size)}) and okv-start-android-termux.sh onto drive.")
+                else:
+                    record(
+                        did, "Android Companion & Termux", "installed",
+                        f"Wrote {tsh.name}. Download okv-android-universal.apk from GitHub Releases (or build via `python android/build_apk.py`) to add OKV-ANDROID.apk to the drive root.",
+                        fix_hint=f"Run `okv download --id okv-android-apk --dest \"{vp}\"` when online.",
+                    )
 
             elif did.startswith("app:"):
                 fname = did[len("app:"):]

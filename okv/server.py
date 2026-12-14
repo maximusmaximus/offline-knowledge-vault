@@ -114,6 +114,7 @@ from .exporters import (
     export_svg,
 )
 from .metrics import compute_metrics, load_history, load_metrics, save_history, save_metrics, update_history
+from .android_tools import inspect_android_vault, install_apks_via_adb
 from .onboarding import (
     inspect_dependencies,
     install_selected_dependencies,
@@ -971,6 +972,11 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
                     self._send_json(load_last_diagnostics(vp))
                     return
+                if path == "/api/android/status":
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    self._send_json(inspect_android_vault(vp, state.root))
+                    return
                 if path == "/api/browsers":
                     self._send_json({"browsers": detect_browsers()})
                     return
@@ -1525,6 +1531,22 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     if vp and (vp / DEFAULT_DB_NAME).exists():
                         state.db_path = vp / DEFAULT_DB_NAME
                         state.db = VaultDatabase(state.db_path)
+                    self._send_json(res)
+                    return
+                if path == "/api/android/adb-install":
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    apk_paths = list(body.get("apk_paths") or [])
+                    if not apk_paths:
+                        st_and = inspect_android_vault(vp, state.root)
+                        if body.get("all"):
+                            apk_paths = [c["apk_path"] for c in st_and["companions"] if c["bundled"] and c["apk_path"]]
+                        elif st_and["okv_android_apk_path"]:
+                            apk_paths = [st_and["okv_android_apk_path"]]
+                    res = install_apks_via_adb(
+                        apk_paths,
+                        serial=body.get("serial") or None,
+                        dry_run=bool(body.get("dry_run", False)),
+                    )
                     self._send_json(res)
                     return
                 if path == "/api/config":

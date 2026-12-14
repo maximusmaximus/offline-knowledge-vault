@@ -234,6 +234,7 @@
     $("lnkDlWin").href = relUrl;
     if ($("lnkDlMac")) $("lnkDlMac").href = relUrl;
     $("lnkDlLinux").href = relUrl;
+    if ($("lnkDlAndroid")) $("lnkDlAndroid").href = `${relUrl.replace(/\/$/, "")}/download/okv-android-universal.apk`;
     $("repoLink").href = S.boot.repo_url || "https://github.com/maximusmaximus/offline-knowledge-vault";
     const checked = S.boot.checked_at ? `Verified ${S.boot.checked_at.slice(0, 10)}` : "";
     $("brandSub").textContent = `v${S.boot.version || "2.0.0"} · ${S.allItems.length} sources${checked ? " · " + checked : ""}`;
@@ -3441,6 +3442,15 @@ python scripts/okv.py onboard --vault &lt;DRIVE_PATH&gt; --agent coordinator --l
           <div style="font-size:11.6px;color:var(--text-dim);">${esc(role)}</div>
         </div>`).join("");
     }
+    if ($("onbAndroidSummary")) $("onbAndroidSummary").textContent = "Native Android 8.0–16+ APK + 13 bundled companion APKs + Termux CLI/MCP bridge";
+    if ($("onbAndroidBody")) {
+      $("onbAndroidBody").innerHTML = `
+        <p style="margin:0 0 8px;">Plug your <strong>GPT + exFAT</strong> USB-C OKV drive into any Android phone or tablet and tap <code>OKV-ANDROID.apk</code> on the drive root:</p>
+        <ul class="ov-bullets">
+          <li><strong>Auto-detects USB-C drive</strong>, runs native Android <strong>SQLite3 FTS5</strong> search on <code>vault.db</code>, and shares the vault over your phone's <strong>Wi-Fi hotspot</strong>.</li>
+          <li><strong>1-tap offline installs</strong> for bundled <strong>Kiwix</strong> (124+ ZIMs), <strong>PocketPal AI / Maid</strong> (phone GGUFs), <strong>Organic Maps</strong>, <strong>Termux</strong> (<code>okv-start-android-termux.sh</code>), <strong>Librera</strong>, <strong>KeePassDX</strong>, <strong>Briar</strong>, <strong>Meshtastic</strong>, <strong>Home Assistant FOSS</strong>, <strong>SDR++</strong> &amp; <strong>VLC</strong>.</li>
+        </ul>`;
+    }
   }
 
   async function refreshOnboardingView() {
@@ -3561,6 +3571,9 @@ python scripts/okv.py onboard --vault &lt;DRIVE_PATH&gt; --agent coordinator --l
       } else if (data.last_diagnostics && (data.last_diagnostics.results || data.last_diagnostics.install)) {
         renderOnboardingDiagnostics(data.last_diagnostics);
       }
+
+      // Step 5: Render Android USB-C Companion APK & bundled mobile apps card
+      refreshOnboardingAndroidCard();
     } catch (ex) {
       if ($("onbDiagnosticsPanel")) {
         $("onbDiagnosticsPanel").innerHTML = `<div class="onb-diag-step err"><strong>Failed to inspect system/dependencies:</strong> ${esc(ex.message)}</div>`;
@@ -3805,6 +3818,49 @@ python scripts/okv.py onboard --vault &lt;DRIVE_PATH&gt; --agent coordinator --l
         $("onbDiagnosticsPanel").innerHTML = `<div class="onb-diag-step err"><strong>Launch Failed:</strong> ${esc(ex.message)}</div>`;
       }
       toast(ex.message, "err");
+    }
+  }
+
+  async function refreshOnboardingAndroidCard() {
+    if (!S.appMode || !$("onbAndroidBody")) return;
+    try {
+      const a = await apiGet("/api/android/status");
+      if ($("onbAndroidSummary")) {
+        $("onbAndroidSummary").textContent = `${a.okv_android_apk_present ? "OKV-ANDROID.apk READY (" + a.okv_android_apk_size + ")" : "OKV-ANDROID.apk pending"} · ${a.companion_ready_count}/${a.companion_total} Android companion APKs · ${(a.phone_friendly_ggufs || []).length} phone-sized GGUFs`;
+      }
+      const adbDevs = (a.adb && a.adb.devices) || [];
+      const compHtml = (a.companions || []).map((c) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--bg-elev);">
+          <div style="min-width:0;flex:1;">
+            <strong style="font-size:12px;">${esc(c.name)}</strong>
+            <div style="font-size:11px;color:var(--text-dim);">${esc(c.role)}</div>
+          </div>
+          <span class="chip ${c.bundled ? "ok" : ""}" style="flex-shrink:0;">${c.bundled ? esc(c.size_human || "READY") : "Not on drive"}</span>
+        </div>`).join("");
+      const adbBtn = adbDevs.length
+        ? `<button id="btnOnbAdbInstall" class="btn btn-sm btn-success">Sideload OKV-ANDROID.apk via ADB (${adbDevs.length} phone connected)</button>`
+        : `<small style="color:var(--text-muted);">No ADB phone attached — just plug this drive into Android via USB-C and tap <code>OKV-ANDROID.apk</code> directly.</small>`;
+      $("onbAndroidBody").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <span class="chip ${a.okv_android_apk_present ? "ok" : "warn"}">OKV-ANDROID.apk: ${a.okv_android_apk_present ? "READY" : "Not staged yet"}</span>
+            <span class="chip ${a.termux_launcher_present ? "ok" : "warn"}">Termux Launcher: ${a.termux_launcher_present ? "READY" : "Missing"}</span>
+            <span class="chip">${(a.phone_friendly_ggufs || []).length} Phone-Sized GGUFs</span>
+          </div>
+          <div>${adbBtn}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:7px;margin-bottom:8px;">${compHtml}</div>
+        <div style="font-size:11.4px;color:var(--accent);">${esc(a.android_usb_note || "")}</div>`;
+      if ($("btnOnbAdbInstall")) {
+        $("btnOnbAdbInstall").onclick = async () => {
+          try {
+            const r = await apiPost("/api/android/adb-install", {});
+            toast(r.ok ? "Installed OKV-ANDROID.apk via ADB!" : `ADB error: ${(r.errors && r.errors[0] && r.errors[0].message) || "failed"}`, r.ok ? "ok" : "err");
+          } catch (ex) { toast(ex.message, "err"); }
+        };
+      }
+    } catch (ex) {
+      $("onbAndroidBody").innerHTML = `<span style="color:var(--danger);">${esc(ex.message)}</span>`;
     }
   }
 

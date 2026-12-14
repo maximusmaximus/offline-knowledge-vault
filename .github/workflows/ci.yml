@@ -67,3 +67,8 @@ jobs:
       - name: Verify JS syntax (Ubuntu)
         if: runner.os == 'Linux'
         run: node --check okv/web/app.js
+      - name: Build & verify native Android Companion APK (Ubuntu)
+        if: runner.os == 'Linux' && matrix.python-version == '3.12'
+        run: |
+          python3 android/build_apk.py --out /tmp/okv-android-ci.apk
+          test -s /tmp/okv-android-ci.apk

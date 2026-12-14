@@ -76,7 +76,9 @@ jobs:
           cp artifacts/binaries-linux-x86_64/okv*linux* dist/
           cp artifacts/binaries-macos-arm64/okv*macos* dist/
           chmod +x dist/okv*linux* dist/okv*macos*
-          cp dist/okv* release-assets/
+          python3 android/build_apk.py --out dist/okv-android-universal.apk
+          cp dist/okv-android-universal.apk dist/OKV-ANDROID.apk
+          cp dist/okv* dist/OKV-ANDROID.apk release-assets/
 
           python3 scripts/okv.py stage --dest portable-kit --kit 2gb
           (cd portable-kit && zip -r ../release-assets/okv-portable-starter-win-macos-linux.zip .)
