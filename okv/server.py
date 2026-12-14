@@ -361,11 +361,14 @@ class OKVAppState:
             port=int(self.config.get("ai_port", 8089)),
             kiwix_port=self.kiwix.port,
         )
+        refresh_hrs = float(self.config.get("model_refresh_hours", 6.0))
         self.watcher = DriveWatcher(
             on_vault_connected=self._handle_vault_connected,
             on_vault_disconnected=lambda vp: self.broadcast({"type": "vault_disconnected", "vault_path": vp}),
             on_blank_drive_connected=self._handle_blank_drive_connected,
+            on_periodic_refresh=lambda info: self._handle_vault_connected(info, models_only=True, periodic=True),
             poll_interval=4.0,
+            periodic_refresh_seconds=max(0.0, refresh_hrs * 3600.0),
         )
         self.pending_drive_alerts: list[dict[str, Any]] = []
 
@@ -425,7 +428,7 @@ class OKVAppState:
             f"{drive.get('name', drive.get('path'))} ({drive.get('free_human', '')} free). Open OKV Drive Setup Wizard to configure a vault (no files written automatically).",
         )
 
-    def _handle_vault_connected(self, info: dict[str, Any]) -> None:
+    def _handle_vault_connected(self, info: dict[str, Any], *, models_only: bool = False, periodic: bool = False) -> None:
         vp = Path(info["vault_path"])
         # Optionally refresh latest catalog/status from GitHub when online
         if self.config.get("remote_catalog_sync", True):
@@ -436,10 +439,12 @@ class OKVAppState:
         entries = load_catalog(self.catalog_file)
         rows = self._status_rows()
         upd = compute_vault_updates(vp, entries, rows)
-        plan = plan_drive_sync(vp, entries, rows)
+        plan = plan_drive_sync(vp, entries, rows, models_only=models_only)
         cnts = plan["counts"]
+        if periodic and cnts["total_actions"] == 0:
+            return
         alert = {
-            "type": "vault_connected",
+            "type": "vault_models_refreshed" if periodic else "vault_connected",
             "vault_path": str(vp),
             "drive_name": info.get("drive_name") or vp.name,
             "updates": upd,
@@ -457,12 +462,14 @@ class OKVAppState:
             if cnts["updates"]:
                 summary_parts.append(f"{cnts['updates']} update(s)")
             if cnts["model_upgrades"] or cnts["runtimes"]:
-                summary_parts.append(f"{cnts['model_upgrades'] + cnts['runtimes']} AI/runtime upgrade(s)")
+                rm_m = cnts.get("models_removed") or 0
+                rm_note = f" (removing {rm_m} older model(s) for space)" if rm_m else ""
+                summary_parts.append(f"{cnts['model_upgrades'] + cnts['runtimes']} AI/runtime upgrade(s){rm_note}")
             if cnts["new_items"]:
                 summary_parts.append(f"{cnts['new_items']} new repo item(s)")
             summary_txt = ", ".join(summary_parts) or f"{cnts['total_actions']} item(s)"
             send_os_notification(
-                "OKV Drive Reconnected",
+                "OKV Model Updates Ready" if periodic else "OKV Drive Reconnected",
                 f"{info.get('drive_name', vp)}: {summary_txt} ({plan['total_download_human']}).",
             )
             if (
@@ -478,6 +485,7 @@ class OKVAppState:
                         "job_id": job["id"],
                         "count": cnts["total_actions"],
                         "summary": summary_txt,
+                        "periodic": periodic,
                     })
                 except Exception as ex:
                     self.broadcast({"type": "auto_update_skipped", "vault_path": str(vp), "reason": str(ex)})
@@ -748,10 +756,12 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     hp_v = float(qs["headroom_pct"]) if qs.get("headroom_pct") not in (None, "") else None
                     inc_new = None if "include_new_items" not in qs else (qs["include_new_items"].lower() in ("1", "true", "yes"))
                     upg_mod = None if "upgrade_models" not in qs else (qs["upgrade_models"].lower() in ("1", "true", "yes"))
+                    mod_only = (qs.get("models_only") or "").lower() in ("1", "true", "yes")
                     self._send_json(plan_drive_sync(
                         vp, entries, state._status_rows(),
                         headroom_pct=hp_v, max_allocation_gb=cap_v,
                         include_new_items=inc_new, upgrade_models=upg_mod,
+                        models_only=mod_only,
                     ))
                     return
                 if path == "/api/drives/autostart":
@@ -1200,6 +1210,7 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         max_allocation_gb=cap_v,
                         include_new_items=body.get("include_new_items"),
                         upgrade_models=body.get("upgrade_models"),
+                        models_only=bool(body.get("models_only", False)),
                     )
                     if not plan["action_ids"]:
                         self._send_json({"ok": True, "up_to_date": True, "plan": plan, "job": None})
@@ -1553,6 +1564,7 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     allowed = {
                         "first_run_complete", "active_vault", "auto_update_on_plugin",
                         "preferred_browser", "search_mode", "theme", "remote_catalog_sync",
+                        "model_refresh_hours",
                     }
                     for k, v in body.items():
                         if k in allowed:
@@ -1562,6 +1574,11 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         if vp.exists():
                             state.vault_dir = vp.resolve()
                             state.ai.set_vault_dir(state.vault_dir)
+                    if "model_refresh_hours" in body:
+                        try:
+                            state.watcher.periodic_refresh_seconds = max(0.0, float(body["model_refresh_hours"] or 0.0) * 3600.0)
+                        except (TypeError, ValueError):
+                            pass
                     save_user_config(state.config)
                     self._send_json({"ok": True, "config": state.config})
                     return

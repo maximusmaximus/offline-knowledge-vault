@@ -419,6 +419,346 @@ class MultiDriveSyncTests(unittest.TestCase):
                     httpd.shutdown()
                     httpd.server_close()
 
+    def test_multimodel_tight_drive_evicts_previous_family_versions_and_keeps_unrelated_or_ample(self):
+        with tempfile.TemporaryDirectory() as td:
+            vp = Path(td)
+            (vp / "ai").mkdir()
+            entries = [
+                {
+                    "id": "llm-qwen3-4b-2507-gguf", "name": "Qwen 3 4B", "category": "ai",
+                    "format": "gguf", "url": "https://example.org/qwen3-4b.gguf",
+                    "check": {"type": "http", "url": "https://example.org/qwen3-4b.gguf"},
+                    "snapshot_seen": "2025-10", "size_bytes": 2_500_000_000, "tiers": [256],
+                },
+                {
+                    "id": "llm-qwen35-4b-gguf", "name": "Qwen 3.5 4B", "category": "ai",
+                    "format": "gguf", "url": "https://example.org/qwen35-4b.gguf",
+                    "check": {"type": "http", "url": "https://example.org/qwen35-4b.gguf"},
+                    "snapshot_seen": "2026-03", "size_bytes": 2_700_000_000, "tiers": [256],
+                },
+                {
+                    "id": "llm-qwen4-9b-gguf", "name": "Qwen 4 9B (Latest)", "category": "ai",
+                    "format": "gguf", "url": "https://example.org/qwen4-9b.gguf",
+                    "check": {"type": "http", "url": "https://example.org/qwen4-9b.gguf"},
+                    "snapshot_seen": "2026-12", "size_bytes": 5_600_000_000, "tiers": [1000],
+                },
+                {
+                    "id": "llm-gemma4-e4b-gguf", "name": "Gemma 4 E4B", "category": "ai",
+                    "format": "gguf", "url": "https://example.org/gemma4-e4b.gguf",
+                    "check": {"type": "http", "url": "https://example.org/gemma4-e4b.gguf"},
+                    "snapshot_seen": "2026-12", "size_bytes": 5_000_000_000, "tiers": [1000],
+                },
+                {
+                    "id": "llm-pf-llama32-3b-uncensored-gguf", "name": "Llama 3.2 3B Uncensored", "category": "ai",
+                    "format": "gguf", "url": "https://example.org/llama32-uncensored.gguf",
+                    "check": {"type": "http", "url": "https://example.org/llama32-uncensored.gguf"},
+                    "snapshot_seen": "2026-01", "size_bytes": 2_000_000_000, "tiers": [256],
+                },
+                {
+                    "id": "img-flux2-klein-4b-gguf", "name": "FLUX.2 Klein 4B", "category": "ai",
+                    "format": "GGUF (Image Gen)", "url": "https://example.org/flux2.gguf",
+                    "check": {"type": "http", "url": "https://example.org/flux2.gguf"},
+                    "snapshot_seen": "2026-06", "size_bytes": 2_600_000_000, "tiers": [4000],
+                },
+                {
+                    "id": "img-flux3-klein-gguf", "name": "FLUX.3 Klein (Latest)", "category": "ai",
+                    "format": "GGUF (Image Gen)", "url": "https://example.org/flux3.gguf",
+                    "check": {"type": "http", "url": "https://example.org/flux3.gguf"},
+                    "snapshot_seen": "2026-12", "size_bytes": 3_300_000_000, "tiers": [4000],
+                },
+            ]
+            # Drive has 4 existing registered models across Qwen (2 older gens), Gemma, Llama uncensored, and FLUX.2
+            for f in ("qwen3-4b.gguf", "qwen35-4b.gguf", "gemma4-e4b.gguf", "llama32-uncensored.gguf", "flux2.gguf"):
+                (vp / "ai" / f).write_bytes(b"M" * 512)
+            (vp / ".okv-state.json").write_text(json.dumps({
+                "llm-qwen3-4b-2507-gguf": {"file": "ai/qwen3-4b.gguf", "version": "2025-10", "size_bytes": 2_500_000_000},
+                "llm-qwen35-4b-gguf": {"file": "ai/qwen35-4b.gguf", "version": "2026-03", "size_bytes": 2_700_000_000},
+                "llm-gemma4-e4b-gguf": {"file": "ai/gemma4-e4b.gguf", "version": "2026-12", "size_bytes": 5_000_000_000},
+                "llm-pf-llama32-3b-uncensored-gguf": {"file": "ai/llama32-uncensored.gguf", "version": "2026-01", "size_bytes": 2_000_000_000},
+                "img-flux2-klein-4b-gguf": {"file": "ai/flux2.gguf", "version": "2026-06", "size_bytes": 2_600_000_000},
+            }), encoding="utf-8")
+            (vp / ".okv-manifest.json").write_text(json.dumps({
+                "kit": 1000,
+                "selected_ids": [
+                    "llm-qwen3-4b-2507-gguf", "llm-qwen35-4b-gguf", "llm-gemma4-e4b-gguf",
+                    "llm-pf-llama32-3b-uncensored-gguf", "img-flux2-klein-4b-gguf",
+                ],
+                "include_win_linux_runtimes": False,
+                "auto_upgrade_models": True,
+            }), encoding="utf-8")
+            rows = [{"id": e["id"], "status": "ok", "latest": e["snapshot_seen"], "size": e["size_bytes"]} for e in entries]
+
+            # 1) Tight 2 TB drive (3.5 GB raw free -> 0 B usable under 5% reserve, safe_swap_floor=2 GB):
+            #    - Qwen 4 (5.6 GB) cannot fit with just 1 old Qwen (3.5 + 2.5 - 2.0 = 4.0 < 5.6),
+            #      so it MUST evict BOTH previous Qwen versions (2.5 + 2.7 = 5.2 GB -> 3.5 + 5.2 - 2.0 = 6.7 >= 5.6)!
+            #    - FLUX.3 (3.3 GB) MUST replace FLUX.2 (2.6 GB)!
+            #    - Gemma 4 & Llama uncensored MUST remain completely untouched!
+            tight = drives.plan_drive_sync(
+                vp, entries, rows,
+                models_only=True,
+                override_total_bytes=2_000_000_000_000,
+                override_free_bytes=3_500_000_000,
+            )
+            self.assertIn("llm-qwen4-9b-gguf", tight["action_ids"])
+            self.assertIn("img-flux3-klein-gguf", tight["action_ids"])
+            self.assertEqual(
+                set(tight["replaces_multi_map"]["llm-qwen4-9b-gguf"]),
+                {"llm-qwen3-4b-2507-gguf", "llm-qwen35-4b-gguf"},
+            )
+            self.assertEqual(tight["replaces_multi_map"]["img-flux3-klein-gguf"], ["img-flux2-klein-4b-gguf"])
+            self.assertEqual(tight["swap_modes"]["llm-qwen4-9b-gguf"], "prune_before_download")
+            self.assertEqual(tight["counts"]["models_removed"], 3)
+            all_removed = [x for vals in tight["replaces_multi_map"].values() for x in vals]
+            self.assertNotIn("llm-gemma4-e4b-gguf", all_removed)
+            self.assertNotIn("llm-pf-llama32-3b-uncensored-gguf", all_removed)
+
+            # 2) Spacious 8 TB drive (2 TB free): grabs BOTH latest models WITHOUT removing previous versions!
+            spacious = drives.plan_drive_sync(
+                vp, entries, rows,
+                models_only=True,
+                override_total_bytes=8_000_000_000_000,
+                override_free_bytes=2_000_000_000_000,
+            )
+            self.assertIn("llm-qwen4-9b-gguf", spacious["action_ids"])
+            self.assertIn("img-flux3-klein-gguf", spacious["action_ids"])
+            self.assertEqual(spacious["replaces_multi_map"], {})
+            self.assertEqual(spacious["counts"]["models_removed"], 0)
+
+    def test_tight_drive_same_id_hf_sha256_update_and_multi_eviction_e2e(self):
+        new_qwen4 = b"QWEN4-LATEST-WEIGHTS" * 4096
+        new_qwen4_sha = hashlib.sha256(new_qwen4).hexdigest()
+        new_gemma = b"GEMMA4-REFRESHED-REV2" * 4096
+        new_gemma_sha = hashlib.sha256(new_gemma).hexdigest()
+
+        class H(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_HEAD(self):
+                body = new_gemma if "gemma4" in self.path else new_qwen4
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Last-Modified", "Mon, 14 Dec 2026 00:00:00 GMT")
+                self.end_headers()
+            def do_GET(self):
+                body = new_gemma if "gemma4" in self.path else new_qwen4
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{srv.server_address[1]}"
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td) / "repo"
+                vault = Path(td) / "vault"
+                (root / "status").mkdir(parents=True)
+                (vault / "ai").mkdir(parents=True)
+
+                cat_doc = {
+                    "schema_version": 1,
+                    "entries": [
+                        {
+                            "id": "llm-gemma4-e4b-gguf", "name": "Gemma 4 E4B", "category": "ai",
+                            "publisher": "Google", "format": "gguf", "url": f"{base}/gemma4-e4b.gguf",
+                            "check": {"type": "http", "url": f"{base}/gemma4-e4b.gguf"},
+                            "snapshot_seen": "2026-12-14", "size_bytes": len(new_gemma),
+                            "cadence": "Periodic", "refresh": "Auto", "checksum": "sha256",
+                            "license": "Gemma", "tiers": [1000], "verified_on": "2026-12-14",
+                        },
+                        {
+                            "id": "llm-qwen3-4b-gguf", "name": "Qwen 3 4B", "category": "ai",
+                            "publisher": "Qwen", "format": "gguf", "url": f"{base}/qwen3-4b.gguf",
+                            "check": {"type": "http", "url": f"{base}/qwen3-4b.gguf"},
+                            "snapshot_seen": "2025-10", "size_bytes": 40_000,
+                            "cadence": "Periodic", "refresh": "Auto", "checksum": "sha256",
+                            "license": "Apache-2.0", "tiers": [256], "verified_on": "2025-10-01",
+                        },
+                        {
+                            "id": "llm-qwen35-4b-gguf", "name": "Qwen 3.5 4B", "category": "ai",
+                            "publisher": "Qwen", "format": "gguf", "url": f"{base}/qwen35-4b.gguf",
+                            "check": {"type": "http", "url": f"{base}/qwen35-4b.gguf"},
+                            "snapshot_seen": "2026-03", "size_bytes": 45_000,
+                            "cadence": "Periodic", "refresh": "Auto", "checksum": "sha256",
+                            "license": "Apache-2.0", "tiers": [256], "verified_on": "2026-03-01",
+                        },
+                        {
+                            "id": "llm-qwen4-9b-gguf", "name": "Qwen 4 9B", "category": "ai",
+                            "publisher": "Qwen", "format": "gguf", "url": f"{base}/qwen4-9b.gguf",
+                            "check": {"type": "http", "url": f"{base}/qwen4-9b.gguf"},
+                            "snapshot_seen": "2026-12-14", "size_bytes": len(new_qwen4),
+                            "cadence": "Periodic", "refresh": "Auto", "checksum": "sha256",
+                            "license": "Apache-2.0", "tiers": [1000], "verified_on": "2026-12-14",
+                        },
+                    ],
+                }
+                catalog.save_catalog_doc(cat_doc, root / "catalog.yaml")
+                # Same-filename existing gemma4 (older sha256) + two previous Qwen versions
+                (vault / "ai" / "gemma4-e4b.gguf").write_bytes(b"OLD-GEMMA4" * 8000)
+                (vault / "ai" / "qwen3-4b.gguf").write_bytes(b"OLD-QWEN3" * 4500)
+                (vault / "ai" / "qwen35-4b.gguf").write_bytes(b"OLD-QWEN35" * 5000)
+                (vault / ".okv-state.json").write_text(json.dumps({
+                    "llm-gemma4-e4b-gguf": {
+                        "file": "ai/gemma4-e4b.gguf", "version": "2026-12-14",
+                        "sha256": "0" * 64, "size_bytes": 80_000,
+                    },
+                    "llm-qwen3-4b-gguf": {"file": "ai/qwen3-4b.gguf", "version": "2025-10", "size_bytes": 40_000},
+                    "llm-qwen35-4b-gguf": {"file": "ai/qwen35-4b.gguf", "version": "2026-03", "size_bytes": 45_000},
+                }), encoding="utf-8")
+                (vault / ".okv-manifest.json").write_text(json.dumps({
+                    "kit": 1000,
+                    "selected_ids": ["llm-gemma4-e4b-gguf", "llm-qwen3-4b-gguf", "llm-qwen35-4b-gguf"],
+                    "include_win_linux_runtimes": False,
+                    "auto_upgrade_models": True,
+                }), encoding="utf-8")
+
+                rows = [
+                    {"id": "llm-gemma4-e4b-gguf", "status": "ok", "latest": "2026-12-14", "sha256": new_gemma_sha, "size": len(new_gemma)},
+                    {"id": "llm-qwen3-4b-gguf", "status": "ok", "latest": "2025-10", "size": 40_000},
+                    {"id": "llm-qwen35-4b-gguf", "status": "ok", "latest": "2026-03", "size": 45_000},
+                    {"id": "llm-qwen4-9b-gguf", "status": "ok", "latest": "2026-12-14", "sha256": new_qwen4_sha, "size": len(new_qwen4)},
+                ]
+                plan = drives.plan_drive_sync(
+                    vault, cat_doc["entries"], rows,
+                    models_only=True,
+                    override_total_bytes=2_000_000,
+                    override_free_bytes=120_000,
+                )
+                # Both same-ID sha256 update AND multi-version Qwen upgrade must be planned!
+                self.assertIn("llm-gemma4-e4b-gguf", plan["action_ids"])
+                self.assertIn("llm-qwen4-9b-gguf", plan["action_ids"])
+                self.assertEqual(
+                    set(plan["replaces_multi_map"]["llm-qwen4-9b-gguf"]),
+                    {"llm-qwen3-4b-gguf", "llm-qwen35-4b-gguf"},
+                )
+
+                # Execute real TransferManager sync plan and verify BOTH previous Qwen files are deleted & gemma4 refreshed!
+                tm = downloader.TransferManager(root)
+                orig_resolve = downloader.resolve_entry
+                def _resolve_with_sha(entry):
+                    out = orig_resolve(entry)
+                    if entry["id"] == "llm-gemma4-e4b-gguf":
+                        out["sha256"] = new_gemma_sha
+                    elif entry["id"] == "llm-qwen4-9b-gguf":
+                        out["sha256"] = new_qwen4_sha
+                    return out
+
+                with mock.patch.object(downloader, "resolve_entry", side_effect=_resolve_with_sha), \
+                     mock.patch.object(downloader, "stage_portable_bundle", return_value={"staged": []}):
+                    job = tm.start_sync_plan(plan, prune=True, verify=True, notify=False)
+                    for _ in range(120):
+                        cur = tm.get_job(job["id"])
+                        if cur and cur["status"] in ("completed", "failed", "cancelled"):
+                            break
+                        time.sleep(0.05)
+
+                cur = tm.get_job(job["id"])
+                self.assertEqual(cur["status"], "completed", cur.get("error") or cur.get("logs"))
+                self.assertFalse((vault / "ai" / "qwen3-4b.gguf").exists(), "Previous Qwen 3 4B file was not removed!")
+                self.assertFalse((vault / "ai" / "qwen35-4b.gguf").exists(), "Previous Qwen 3.5 4B file was not removed!")
+                self.assertTrue((vault / "ai" / "qwen4-9b.gguf").exists())
+                self.assertEqual((vault / "ai" / "gemma4-e4b.gguf").read_bytes(), new_gemma)
+                st_after = catalog.load_state(vault)
+                self.assertNotIn("llm-qwen3-4b-gguf", st_after)
+                self.assertNotIn("llm-qwen35-4b-gguf", st_after)
+                self.assertIn("llm-qwen4-9b-gguf", st_after)
+                self.assertEqual(st_after["llm-gemma4-e4b-gguf"]["sha256"], new_gemma_sha)
+                mf_after = json.loads((vault / ".okv-manifest.json").read_text(encoding="utf-8"))
+                self.assertNotIn("llm-qwen3-4b-gguf", mf_after["selected_ids"])
+                self.assertNotIn("llm-qwen35-4b-gguf", mf_after["selected_ids"])
+                self.assertIn("llm-qwen4-9b-gguf", mf_after["selected_ids"])
+                self.assertGreaterEqual(len(cur.get("removed_previous_models") or []), 2)
+
+                # Also verify tight pre-download unlink works for SAME-FILENAME HF GGUF updates when cur_free < need_wire
+                (vault / "ai" / "gemma4-e4b.gguf").write_bytes(b"OLD-SAME-FILE" * 10000)
+                st_tight = catalog.load_state(vault)
+                st_tight["llm-gemma4-e4b-gguf"]["sha256"] = "1" * 64
+                catalog.save_state(vault, st_tight)
+                plan_same = drives.plan_drive_sync(
+                    vault, cat_doc["entries"], rows,
+                    models_only=True,
+                    override_total_bytes=2_000_000,
+                    override_free_bytes=40_000,
+                )
+                self.assertIn("llm-gemma4-e4b-gguf", plan_same["action_ids"])
+                self.assertEqual(plan_same["swap_modes"]["llm-gemma4-e4b-gguf"], "prune_before_download")
+                # Force shutil.disk_usage to report low free space (40 KB < 86 KB new file, while old file is 130 KB)
+                fake_usage = mock.Mock(total=2_000_000, used=1_960_000, free=40_000)
+                with mock.patch.object(downloader, "resolve_entry", side_effect=_resolve_with_sha), \
+                     mock.patch.object(downloader, "stage_portable_bundle", return_value={"staged": []}), \
+                     mock.patch.object(downloader.shutil, "disk_usage", return_value=fake_usage):
+                    job2 = tm.start_sync_plan(plan_same, prune=True, verify=True, notify=False)
+                    for _ in range(120):
+                        cur2 = tm.get_job(job2["id"])
+                        if cur2 and cur2["status"] in ("completed", "failed", "cancelled"):
+                            break
+                        time.sleep(0.05)
+                cur2 = tm.get_job(job2["id"])
+                self.assertEqual(cur2["status"], "completed", cur2.get("logs"))
+                self.assertEqual((vault / "ai" / "gemma4-e4b.gguf").read_bytes(), new_gemma)
+                self.assertTrue(
+                    any(m["phase"] == "pre_download_tight_space" for m in (cur2.get("removed_previous_models") or [])),
+                    f"Expected pre_download_tight_space removal log: {cur2.get('removed_previous_models')}",
+                )
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_periodic_refresh_connected_registered_drive(self):
+        """Drives staying connected to the service are periodically re-checked for model updates."""
+        with tempfile.TemporaryDirectory() as td:
+            vault = Path(td) / "ConnectedVault"
+            (vault / "ai").mkdir(parents=True)
+            (vault / "ai" / "qwen35-4b.gguf").write_bytes(b"old")
+            drives.save_manifest(vault, {
+                "vault_id": "v-periodic",
+                "kit": 256,
+                "selected_ids": ["llm-qwen35-4b-gguf"],
+                "auto_update": True,
+                "auto_upgrade_models": True,
+            })
+            catalog.save_state(vault, {
+                "llm-qwen35-4b-gguf": {"file": "ai/qwen35-4b.gguf", "version": "2026-03-01", "size_bytes": 2_900_000_000},
+            })
+
+            connected_evts: list[dict] = []
+            periodic_evts: list[dict] = []
+            fake_drive = {
+                "id": "DRV-CON",
+                "name": "E: (VAULT)",
+                "path": str(vault),
+                "serial": "SER-CON",
+                "free_bytes": 5_000_000_000,
+                "removable": True,
+                "is_system": False,
+                "existing_vault": drives.inspect_vault_dir(vault),
+            }
+            with mock.patch.object(drives, "list_drives", return_value=[fake_drive]), \
+                 mock.patch.object(drives, "load_user_config", return_value={"known_vaults": []}):
+                watcher = drives.DriveWatcher(
+                    on_vault_connected=connected_evts.append,
+                    on_periodic_refresh=periodic_evts.append,
+                    poll_interval=0.05,
+                    periodic_refresh_seconds=0.08,
+                )
+                watcher.scan_once(fire_initial=False)
+                self.assertEqual(len(connected_evts), 0)
+                refreshed = watcher.refresh_connected_vaults()
+                self.assertEqual(len(refreshed), 1)
+                self.assertEqual(len(periodic_evts), 1)
+                self.assertEqual(periodic_evts[0]["vault_path"], str(vault))
+                # Also verify background _loop triggers periodic refresh automatically while connected
+                periodic_evts.clear()
+                watcher.start()
+                try:
+                    deadline = time.monotonic() + 2.0
+                    while time.monotonic() < deadline and not periodic_evts:
+                        time.sleep(0.05)
+                finally:
+                    watcher.stop()
+                self.assertGreaterEqual(len(periodic_evts), 1, "Background DriveWatcher did not periodically refresh connected vault")
+
 
 if __name__ == "__main__":
     unittest.main()

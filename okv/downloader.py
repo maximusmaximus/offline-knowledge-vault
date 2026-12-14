@@ -1665,7 +1665,7 @@ class TransferManager:
             stage_only=False,
             notify=notify,
             force=True,  # plan_drive_sync already enforced headroom, allocation cap & FAT32 limits
-            replaces_map=dict(plan.get("replaces_map") or {}),
+            replaces_map=dict(plan.get("replaces_multi_map") or plan.get("replaces_map") or {}),
             swap_modes=dict(plan.get("swap_modes") or {}),
             merge_manifest_ids=True,
             max_allocation_gb=(plan.get("budget") or {}).get("max_allocation_gb"),
@@ -1718,7 +1718,7 @@ class TransferManager:
         force: bool = False,
         min_speed_bps: float = DEFAULT_MIN_MIRROR_SPEED_BPS,
         defer_below_bps: float = DEFAULT_DEFER_SLOW_BPS,
-        replaces_map: dict[str, str] | None = None,
+        replaces_map: dict[str, str | list[str]] | None = None,
         swap_modes: dict[str, str] | None = None,
         merge_manifest_ids: bool = False,
         max_allocation_gb: float | None = None,
@@ -1763,6 +1763,7 @@ class TransferManager:
             "defer_below_bps": defer_below_bps,
             "deferred_items": 0,
             "replaces_map": dict(replaces_map or {}),
+            "removed_previous_models": [],
             "merge_manifest_ids": merge_manifest_ids,
             "max_allocation_gb": max_allocation_gb,
             "headroom_pct": headroom_pct,
@@ -1872,7 +1873,7 @@ class TransferManager:
         notify: bool,
         min_speed_bps: float,
         defer_below_bps: float,
-        replaces_map: dict[str, str],
+        replaces_map: dict[str, str | list[str]],
         swap_modes: dict[str, str],
         merge_manifest_ids: bool,
         max_allocation_gb: float | None,
@@ -1965,7 +1966,8 @@ class TransferManager:
                         continue
 
                     ver = str(r["latest"])
-                    if have_v.get("version") == ver and local_exists and local_path is not None:
+                    sha_changed = bool(r.get("sha256") and have_v.get("sha256") and str(r["sha256"]).lower() != str(have_v["sha256"]).lower())
+                    if have_v.get("version") == ver and not sha_changed and local_exists and local_path is not None:
                         sz = int(r.get("size") or have_v.get("size_bytes") or local_path.stat().st_size or entry_bytes(e) or 0)
                         completed_bytes_base += sz
                         with self._lock:
@@ -1998,37 +2000,73 @@ class TransferManager:
                         self._emit("transfer_progress", job)
                         continue
 
-                    # Atomic-first space check: if drive is too tight to hold old + new simultaneously,
-                    # free the superseded file ONLY now that live URL & size resolution succeeded.
-                    replaces_id = replaces_map.get(eid)
-                    superseded_rel = (
-                        str(state.get(replaces_id, {}).get("file") or "")
-                        if replaces_id
-                        else str(have_v.get("file") or "")
+                    # Atomic-first space check: if drive is too tight to hold previous + latest simultaneously,
+                    # free the superseded previous version(s) ONLY now that live URL & size resolution succeeded.
+                    raw_rep = replaces_map.get(eid)
+                    replaces_ids: list[str] = (
+                        [x for x in raw_rep if x and x != eid]
+                        if isinstance(raw_rep, (list, tuple))
+                        else ([raw_rep] if raw_rep and raw_rep != eid else [])
                     )
-                    superseded_path = (dest / superseded_rel) if (superseded_rel and superseded_rel != out_file.relative_to(dest).as_posix()) else None
+                    superseded_targets: list[tuple[str | None, str, Path]] = []
+                    seen_sup: set[str] = set()
+                    for rid_old in replaces_ids:
+                        s_rel = str(state.get(rid_old, {}).get("file") or "")
+                        if s_rel and s_rel not in seen_sup:
+                            sp = dest / s_rel
+                            if sp.is_file():
+                                seen_sup.add(s_rel)
+                                superseded_targets.append((rid_old, s_rel, sp))
+                    # Also allow freeing the previous copy of the SAME entry (including identical-filename HF GGUF revisions)
+                    # because stream_download_resumable downloads to `.part` first before atomic replace.
+                    own_old_rel = str(have_v.get("file") or "")
+                    if own_old_rel and own_old_rel not in seen_sup:
+                        own_old_p = dest / own_old_rel
+                        if own_old_p.is_file():
+                            seen_sup.add(own_old_rel)
+                            superseded_targets.append((None, own_old_rel, own_old_p))
+
                     need_wire = max(0, (exp_sz or 0) - initial_part_bytes)
                     if need_wire > 0:
                         try:
                             cur_free = shutil.disk_usage(dest).free
                         except OSError:
                             cur_free = need_wire + 64 * 1024 * 1024
-                        temp_buf = min(64 * 1024 * 1024, max(4 * 1024 * 1024, int(need_wire * 0.01)))
+                        temp_buf = min(64 * 1024 * 1024, max(4096, int(need_wire * 0.01)))
                         if cur_free < need_wire + temp_buf:
-                            want_tight_swap = (swap_modes.get(eid) == "prune_before_download") or bool(superseded_path and superseded_path.is_file())
-                            old_sz_disk = superseded_path.stat().st_size if (superseded_path and superseded_path.is_file()) else 0
-                            if want_tight_swap and superseded_path and superseded_path.is_file() and (cur_free + old_sz_disk >= need_wire + temp_buf):
-                                try:
-                                    superseded_path.unlink()
+                            want_tight_swap = (swap_modes.get(eid) == "prune_before_download") or bool(superseded_targets)
+                            total_reclaim = sum(sp.stat().st_size for _, _, sp in superseded_targets if sp.is_file())
+                            if want_tight_swap and superseded_targets and (cur_free + total_reclaim >= need_wire + temp_buf):
+                                freed_now = 0
+                                for rid_old, s_rel, sp in superseded_targets:
+                                    if not sp.is_file():
+                                        continue
+                                    try:
+                                        sz_f = sp.stat().st_size
+                                        sp.unlink()
+                                        freed_now += sz_f
+                                        if rid_old:
+                                            state.pop(rid_old, None)
+                                            replaced_old_ids.add(rid_old)
+                                        with self._lock:
+                                            job["removed_previous_models"].append({
+                                                "id": rid_old or eid,
+                                                "file": s_rel,
+                                                "size_bytes": sz_f,
+                                                "replaced_by": eid,
+                                                "phase": "pre_download_tight_space",
+                                            })
+                                            self._log(
+                                                job,
+                                                f"[swap] tight space ({human_bytes(cur_free)} free): verified live URL/size for {eid} first, "
+                                                f"then removed previous {s_rel} ({human_bytes(sz_f)}) before download",
+                                            )
+                                    except OSError:
+                                        pass
+                                if freed_now > 0:
+                                    save_state(dest, state)
                                     with self._lock:
-                                        self._log(
-                                            job,
-                                            f"[swap] tight space ({human_bytes(cur_free)} free): verified live URL/size for {eid} first, "
-                                            f"then freed superseded {superseded_rel} ({human_bytes(old_sz_disk)}) before download",
-                                        )
                                         self._refresh_disk_unlocked(job, dest)
-                                except OSError:
-                                    pass
                             else:
                                 with self._lock:
                                     it_rec["status"] = "warning"
@@ -2202,42 +2240,61 @@ class TransferManager:
                         with self._lock:
                             self._log(job, f"[extract] {eid} -> {rec['extracted_to']}")
 
-                    # Prune old superseded snapshot, replaced AI model & stale .part files after verified update
+                    # Prune old superseded snapshot, replaced AI model(s) & stale .part files after verified update
                     old_rel = have_v.get("file")
-                    replaces_id = replaces_map.get(eid)
                     if prune and rec.get("verify") != "FAILED":
                         if old_rel and old_rel != rec["file"]:
                             old_p = dest / old_rel
                             if old_p.exists():
                                 try:
+                                    sz_old = old_p.stat().st_size
                                     old_p.unlink()
                                     with self._lock:
-                                        self._log(job, f"[prune] removed old snapshot {old_rel}")
+                                        job["removed_previous_models"].append({
+                                            "id": eid, "file": old_rel, "size_bytes": sz_old,
+                                            "replaced_by": eid, "phase": "post_download_atomic",
+                                        })
+                                        self._log(job, f"[prune] removed old snapshot {old_rel} ({human_bytes(sz_old)})")
                                 except OSError:
                                     pass
-                        if replaces_id and replaces_id != eid:
-                            rep_rec = state.get(replaces_id, {})
+                        for rep_id in replaces_ids:
+                            rep_rec = state.get(rep_id, {})
                             rep_rel = rep_rec.get("file")
                             if rep_rel and rep_rel != rec["file"]:
                                 rep_p = dest / rep_rel
                                 if rep_p.exists():
                                     try:
+                                        sz_rep = rep_p.stat().st_size
                                         rep_p.unlink()
                                         with self._lock:
-                                            self._log(job, f"[replace] removed replaced model {replaces_id} ({rep_rel})")
+                                            job["removed_previous_models"].append({
+                                                "id": rep_id, "file": rep_rel, "size_bytes": sz_rep,
+                                                "replaced_by": eid, "phase": "post_download_atomic",
+                                            })
+                                            self._log(job, f"[replace] removed previous model {rep_id} ({rep_rel}, freed {human_bytes(sz_rep)})")
                                     except OSError:
                                         pass
                                 for sp in prune_entry_stale_parts(dest, dest / rep_rel, old_rel=rep_rel):
                                     with self._lock:
                                         self._log(job, f"[prune] removed stale partial {sp['path']} ({human_bytes(sp['size_bytes'])})")
-                            state.pop(replaces_id, None)
-                            replaced_old_ids.add(replaces_id)
+                            state.pop(rep_id, None)
+                            replaced_old_ids.add(rep_id)
                         for sp in prune_entry_stale_parts(dest, out_file, old_rel=old_rel):
                             with self._lock:
                                 self._log(job, f"[prune] removed stale partial {sp['path']} ({human_bytes(sp['size_bytes'])})")
 
                     state[eid] = rec
                     save_state(dest, state)
+                    if replaces_ids and (dest / MANIFEST_FILE).exists():
+                        try:
+                            cur_mf = json.loads((dest / MANIFEST_FILE).read_text(encoding="utf-8"))
+                            sel_now = [x for x in (cur_mf.get("selected_ids") or []) if x not in replaces_ids]
+                            if eid not in sel_now:
+                                sel_now.append(eid)
+                            cur_mf["selected_ids"] = sel_now
+                            save_manifest(dest, cur_mf)
+                        except Exception:
+                            pass
 
                     with self._lock:
                         it_rec["status"] = "done" if rec["verify"] != "FAILED" else "warning"

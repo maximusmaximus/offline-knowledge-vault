@@ -684,7 +684,9 @@ def _print_sync_plan(plan: dict) -> None:
     ):
         for it in grp:
             swap = f" [{it['swap_mode']}]" if it.get("swap_mode") == "prune_before_download" else ""
-            rep = f" (replaces {it['replaces_id']})" if it.get("replaces_id") else ""
+            rep_ids = it.get("replaces_ids") or ([it["replaces_id"]] if it.get("replaces_id") else [])
+            freed_txt = f", frees {it['reclaimed_human']}" if it.get("reclaimed_human") else ""
+            rep = f" (replaces {', '.join(rep_ids)}{freed_txt})" if rep_ids else ""
             print(f"  [{label:11}] {it['id']:28} {it['size_human']:>9}{rep}{swap}")
     if plan["skipped_over_budget"]:
         print("Skipped (over drive allocation / FAT32):")
@@ -710,6 +712,7 @@ def cmd_sync(a: argparse.Namespace) -> None:
         max_allocation_gb=a.max_gb,
         include_new_items=False if a.no_new_items else None,
         upgrade_models=False if a.no_model_upgrades else None,
+        models_only=bool(getattr(a, "models_only", False)),
     )
     if a.json:
         print(json.dumps(plan, indent=2))
@@ -740,7 +743,8 @@ def cmd_sync(a: argparse.Namespace) -> None:
 def cmd_watch(a: argparse.Namespace) -> None:
     p = _paths(a)
     tm = TransferManager(p["root"])
-    print(f"Watching for Offline Knowledge Vault drives (poll={a.interval}s, auto_update={a.auto_update})... Ctrl+C to stop.")
+    refresh_hrs = float(getattr(a, "refresh_hours", 6.0) or 0.0)
+    print(f"Watching for Offline Knowledge Vault drives (poll={a.interval}s, model_refresh={refresh_hrs}h, auto_update={a.auto_update})... Ctrl+C to stop.")
 
     def _on_blank(drv: dict) -> None:
         print(f"\n[new-drive] Unconfigured removable drive detected: {drv.get('name')} ({drv.get('free_human')} free)")
@@ -775,7 +779,34 @@ def cmd_watch(a: argparse.Namespace) -> None:
                 except Exception as ex:
                     print(f"  auto-sync skipped: {ex}")
 
-    watcher = DriveWatcher(_on_connect, on_blank_drive_connected=_on_blank, poll_interval=a.interval)
+    def _on_periodic(info: dict) -> None:
+        vp = Path(info["vault_path"])
+        if a.sync_remote:
+            r = fetch_remote_metadata(p["root"])
+            if r["updated"]:
+                print(f"\n[refresh] synced latest catalog/status from GitHub: {', '.join(r['updated'])}")
+        entries = load_catalog(p["catalog"])
+        rows = json.loads(p["status"].read_text(encoding="utf-8")).get("rows", []) if p["status"].exists() else []
+        plan = plan_drive_sync(vp, entries, rows, models_only=True)
+        cnts = plan["counts"]
+        if cnts["total_actions"] <= 0:
+            return
+        print(f"\n[refresh] Newer model update(s) ready for connected vault {vp}:")
+        _print_sync_plan(plan)
+        if a.auto_update and info.get("auto_update", True) and not tm.has_running_job_for(vp):
+            try:
+                job = tm.start_sync_plan(plan, prune=True, verify=True, auto_update=True, notify=True)
+                print(f"  started auto model-upgrade job {job['id']} ({cnts['total_actions']} action(s))...")
+            except Exception as ex:
+                print(f"  auto model-upgrade skipped: {ex}")
+
+    watcher = DriveWatcher(
+        _on_connect,
+        on_blank_drive_connected=_on_blank,
+        on_periodic_refresh=_on_periodic,
+        poll_interval=a.interval,
+        periodic_refresh_seconds=max(0.0, refresh_hrs * 3600.0),
+    )
     watcher.scan_once(fire_initial=a.check_now)
     watcher.start()
     try:
@@ -1473,6 +1504,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("watch", help="watch for reconnected OKV drives (smart auto-sync) & new blank drives")
     s.add_argument("--interval", type=float, default=4.0)
+    s.add_argument("--refresh-hours", type=float, default=6.0, help="periodically re-check already-connected drives for newer AI models (0 to disable)")
     s.add_argument("--auto-update", action="store_true", help="automatically repair, update, upgrade models & pull new repo items on plug-in")
     s.add_argument("--sync-remote", action="store_true", help="fetch latest catalog/status from GitHub when drive connects")
     s.add_argument("--check-now", action="store_true", help="also evaluate already-mounted vaults at startup")
@@ -1484,6 +1516,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--max-gb", type=float, help="override per-drive maximum allocation cap in GB")
     s.add_argument("--no-new-items", action="store_true", help="do not pull newly added repo items")
     s.add_argument("--no-model-upgrades", action="store_true", help="do not replace or add newer AI models")
+    s.add_argument("--models-only", action="store_true", help="only update/upgrade registered AI models (removing previous versions if space is tight)")
     s.add_argument("--no-verify", action="store_true", help="skip hash verification")
     s.add_argument("--sync-remote", action="store_true", help="refresh catalog/status from GitHub before planning")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_sync)

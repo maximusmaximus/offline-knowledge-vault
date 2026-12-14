@@ -708,33 +708,110 @@ def _is_direct_downloadable(e: dict) -> bool:
     return ctype != "none" and e.get("id") != "protomaps-region-extract"
 
 
-def _is_gguf_model_entry(e: dict, *, downloadable_only: bool = True) -> bool:
+def _is_gguf_model_entry(e: dict, *, downloadable_only: bool = True, include_image_models: bool = True) -> bool:
     if e.get("category") != "ai":
         return False
-    if str(e.get("id") or "").startswith("img-"):
+    eid = str(e.get("id") or "").lower()
+    # Skip auxiliary adapters / shared VAEs / vision projectors / embeddings so they are never evicted as standalone models
+    if any(tok in eid for tok in ("mmproj", "vae", "siglip", "embed", "-vision-")):
+        return False
+    if not include_image_models and eid.startswith("img-"):
         return False
     if downloadable_only and not _is_direct_downloadable(e):
         return False
     fmt = str(e.get("format") or "").lower()
     url = str(e.get("url") or "").lower()
-    return "gguf" in fmt or url.endswith(".gguf") or e.get("id", "").endswith("-gguf")
+    return "gguf" in fmt or url.endswith(".gguf") or eid.endswith("-gguf")
+
+
+def _model_family(entry: dict) -> tuple[str, tuple[int, ...], str]:
+    """Classify an AI model into `(family_key, generation_tuple, track)`.
+
+    Keeps `stock`, `uncensored`, and `image` tracks distinct so newer generations of a
+    registered model family replace older generations of that same family when drive space is tight.
+    """
+    import re as _re
+
+    eid = str(entry.get("id") or "").lower()
+    name = str(entry.get("name") or "").lower()
+    blob = f"{eid} {name}"
+
+    if entry.get("model_family"):
+        fam_explicit = str(entry["model_family"]).strip().lower()
+    else:
+        fam_explicit = ""
+
+    if eid.startswith("img-"):
+        track = "image"
+    elif any(t in blob for t in ("uncensored", "abliterated", "heretic", "dolphin")):
+        track = "uncensored"
+    else:
+        track = "stock"
+
+    # Parse family + generation version cleanly (supports gemma3/4/5, qwen3/3.5/3.8/4, flux2/3, llama3.2/4, etc.)
+    patterns: list[tuple[str, str]] = [
+        ("qwen-image", r"qwen[-_ ]?image[-_ ]?(\d+(?:\.\d+)?)"),
+        ("z-image", r"z[-_ ]?image(?:[-_ ]?(\d+(?:\.\d+)?))?"),
+        ("flux", r"flux[-_ .]?(\d+(?:\.\d+)?)"),
+        ("gemma", r"gemma[-_ .]?(\d+(?:\.\d+)?)"),
+        ("qwen", r"qwen[-_ .]?(\d+(?:\.\d+)?)"),
+        ("llama", r"llama[-_ .]?(\d+(?:\.\d+)?)"),
+        ("deepseek", r"deepseek[-_ .]?(?:v|r)?(\d+(?:\.\d+)?)"),
+        ("mistral", r"mistral[-_ .]?(\d+(?:\.\d+)?)"),
+        ("phi", r"\bphi[-_ .]?(\d+(?:\.\d+)?)"),
+        ("smollm", r"smollm[-_ .]?(\d+(?:\.\d+)?)"),
+        ("minicpm", r"minicpm[-_ .a-z]*(\d+(?:[._]\d+)?)"),
+        ("gpt-oss", r"gpt[-_ ]?oss(?:[-_ ]?(\d+(?:\.\d+)?))?"),
+        ("inkling", r"inkling[-_ .]?(\d+(?:\.\d+)?)"),
+        ("ornith", r"ornith[-_ .]?(\d+(?:\.\d+)?)"),
+        ("muse", r"muse[-_ .a-z]*(\d+(?:\.\d+)?)?"),
+    ]
+    fam = fam_explicit
+    ver_str = ""
+    for fam_name, pat in patterns:
+        m = _re.search(pat, blob)
+        if m:
+            if not fam:
+                fam = fam_name
+            ver_str = (m.group(1) or "") if m.lastindex else ""
+            break
+    if not fam:
+        # Fallback: strip prefixes/suffixes like `llm-`, `llm-pf-`, `-gguf`
+        base = _re.sub(r"^(?:llm-pf-|llm-|img-)", "", eid)
+        base = _re.sub(r"-gguf$", "", base)
+        fam = base.split("-")[0] if base else eid
+
+    # Normalize compact multi-digit versions like `35` -> `(3, 5)`, `38` -> `(3, 8)`, `32` -> `(3, 2)`, `21` -> `(2, 1)`
+    gen: tuple[int, ...] = (1, 0)
+    if ver_str:
+        clean_v = ver_str.replace("_", ".")
+        if "." in clean_v:
+            parts = [int(p) for p in clean_v.split(".") if p.isdigit()]
+            gen = tuple(parts) if parts else (1, 0)
+        elif len(clean_v) == 2 and clean_v.isdigit() and fam in ("qwen", "llama", "minicpm", "qwen-image", "ornith", "deepseek"):
+            gen = (int(clean_v[0]), int(clean_v[1]))
+        elif clean_v.isdigit():
+            gen = (int(clean_v), 0)
+    return (fam, gen, track)
 
 
 def _model_rank(entry: dict) -> tuple[int, str, int]:
-    """Return comparable (capability_rank, verified_on_or_snapshot, size_bytes) for a GGUF model."""
+    """Return comparable (capability_rank, verified_on_or_snapshot, size_bytes) for a GGUF/image model."""
     eid = entry["id"]
     if eid in MODEL_UPGRADE_TIERS:
         rank = MODEL_UPGRADE_TIERS[eid][0]
     else:
-        # Infer rank for newly added repo GGUF models from parameter size token or byte size
+        # Infer rank for newly added repo GGUF/image models from generation + parameter size token or byte size
         import re as _re
+        _, gen, _ = _model_family(entry)
+        gen_bonus = gen[0] * 10 + (gen[1] if len(gen) > 1 else 0)
         m = _re.search(r"(\d+(?:\.\d+)?)b\b", f"{eid} {entry.get('name', '')}".lower())
         if m:
             params = float(m.group(1))
-            rank = int(min(120, 15 + params * 4))
+            rank = int(min(180, 15 + gen_bonus + params * 3.5))
         else:
             sz_gb = (entry_bytes(entry) or 0) / 1e9
-            rank = int(min(120, 15 + sz_gb * 5))
+            rank = int(min(180, 15 + gen_bonus + sz_gb * 4))
     freshness = str(entry.get("verified_on") or entry.get("snapshot_seen") or "")
     return (rank, freshness, int(entry_bytes(entry) or 0))
 
@@ -813,6 +890,7 @@ def plan_drive_sync(
     max_allocation_gb: float | None = None,
     include_new_items: bool | None = None,
     upgrade_models: bool | None = None,
+    models_only: bool = False,
     override_free_bytes: int | None = None,
     override_total_bytes: int | None = None,
     override_filesystem: str | None = None,
@@ -821,12 +899,13 @@ def plan_drive_sync(
 
     Strict priority order (within 5% reserved headroom / optional per-drive GB allocation cap):
       1. Repair missing files & update outdated existing items already belonging to the drive
-      2. Upgrade/replace AI models & cross-platform runtimes (newer / better tier that fits)
+      2. Upgrade/replace AI models & cross-platform runtimes — automatically grabbing latest
+         versions of registered model families and removing previous versions when space is tight
       3. Pull newly added repo items matching the drive's kit tier or existing categories
 
     Swap strategy (atomic-first):
       - `atomic`: enough raw free space to download & verify replacement alongside old file, then prune old
-      - `prune_before_download`: tight drive where old file must be freed after live URL/size verification succeeds
+      - `prune_before_download`: tight drive where old file(s) are freed ONLY after live URL/size verification succeeds
     """
     vp = Path(vault_path).expanduser()
     info = inspect_vault_dir(vp) or {}
@@ -851,7 +930,32 @@ def plan_drive_sync(
     fat32 = budget["fat32_warning"]
     remaining_budget = int(budget["usable_free_bytes"])
     raw_free = int(budget["free_bytes"])
-    atomic_buffer = min(budget["reserved_headroom_bytes"] // 2, 512 * 1024 * 1024)
+    total_bytes = int(budget["total_bytes"])
+    reserved_headroom = int(budget["reserved_headroom_bytes"])
+    atomic_buffer = min(reserved_headroom // 2, 512 * 1024 * 1024)
+    # Safe swap floor for updating/replacing registered models on tight (>95% full) drives:
+    # keeps >= 512 MB..2 GB safety margin on large drives (or <=5% on tiny sticks) while letting
+    # model replacements succeed even when usable_free_bytes under the 5% new-item reserve is 0.
+    safe_swap_floor = (
+        min(2 * 1000**3, max(512 * 1000**2, int(total_bytes * 0.01)))
+        if total_bytes > SMALL_DRIVE_THRESHOLD_BYTES
+        else min(reserved_headroom, int(total_bytes * 0.05))
+    )
+    cap_remaining: int | None = budget["cap_remaining_bytes"]
+
+    def _can_fit_model_swap(new_sz: int, reclaimed_bytes: int) -> bool:
+        net_delta = max(0, new_sz - reclaimed_bytes)
+        if cap_remaining is not None and net_delta > cap_remaining:
+            return False
+        return (raw_free + reclaimed_bytes - safe_swap_floor) >= new_sz
+
+    def _consume_swap(new_sz: int, reclaimed_bytes: int) -> None:
+        nonlocal remaining_budget, raw_free, cap_remaining
+        delta = new_sz - reclaimed_bytes
+        remaining_budget = max(0, remaining_budget - delta)
+        raw_free = max(0, raw_free - delta)
+        if cap_remaining is not None:
+            cap_remaining = max(0, cap_remaining - delta)
 
     entry_map = {e["id"]: e for e in entries}
     row_map = {r["id"]: r for r in status_rows}
@@ -860,7 +964,7 @@ def plan_drive_sync(
     excluded_set = set(info.get("excluded_ids") or [])
     known_catalog_set = set(info.get("known_catalog_ids") or [])
     kit = info.get("kit")
-    allow_new = info.get("auto_pull_new_items", True) if include_new_items is None else bool(include_new_items)
+    allow_new = False if models_only else (info.get("auto_pull_new_items", True) if include_new_items is None else bool(include_new_items))
     allow_models = info.get("auto_upgrade_models", True) if upgrade_models is None else bool(upgrade_models)
 
     categories_present = {
@@ -877,6 +981,20 @@ def plan_drive_sync(
     def _entry_latest(e: dict) -> tuple[str, str]:
         r = row_map.get(e["id"], {})
         return str(r.get("latest") or e.get("snapshot_seen") or ""), str(r.get("date") or "")
+
+    def _rec_size(eid: str, e: dict) -> int:
+        rec = state.get(eid) or {}
+        rel = str(rec.get("file") or "")
+        if rec.get("size_bytes"):
+            return int(rec["size_bytes"])
+        if rec.get("size"):
+            return int(rec["size"])
+        if rel and (vp / rel).exists():
+            try:
+                return int((vp / rel).stat().st_size)
+            except OSError:
+                pass
+        return _entry_size(e)
 
     repairs: list[dict[str, Any]] = []
     updates: list[dict[str, Any]] = []
@@ -895,6 +1013,9 @@ def plan_drive_sync(
         e = entry_map.get(eid)
         if not e or not _is_direct_downloadable(e):
             continue
+        is_model = _is_gguf_model_entry(e, downloadable_only=True)
+        if models_only and not is_model:
+            continue
         rec = state.get(eid)
         latest_ver, latest_date = _entry_latest(e)
         new_sz = _entry_size(e)
@@ -906,15 +1027,19 @@ def plan_drive_sync(
             missing_candidates.append((new_sz, e, reason))
             continue
 
-        have_ver = str(rec.get("version") or "")
+        have_ver = str(rec.get("version") or rec.get("snapshot") or "")
         have_date = str(rec.get("date") or "")
         ctype = (e.get("check") or {}).get("type", "none")
         r = row_map.get(eid, {})
         is_stale = False
         if r.get("status") == "ok" or latest_ver:
             is_stale = _is_newer_snapshot(ctype, latest_ver, have_ver, latest_date, have_date)
+        # For Hugging Face / direct model weights, also detect refreshed LFS sha256 even when version label is unchanged
+        if not is_stale and is_model and r.get("sha256") and rec.get("sha256"):
+            if str(r["sha256"]).lower() != str(rec["sha256"]).lower():
+                is_stale = True
         if is_stale:
-            old_sz = int(rec.get("size_bytes") or ((vp / rel).stat().st_size if (vp / rel).exists() else 0))
+            old_sz = _rec_size(eid, e)
             update_candidates.append((max(0, new_sz - old_sz), e, rec, old_sz, new_sz, latest_ver, latest_date))
         else:
             up_to_date_count += 1
@@ -927,8 +1052,7 @@ def plan_drive_sync(
             skipped_over_budget.append({"id": eid, "name": e["name"], "priority": 1, "action": "repair_missing", "size_bytes": sz, "size_human": human_bytes(sz), "reason": "Exceeds FAT32 4 GiB limit"})
             continue
         if sz <= remaining_budget:
-            remaining_budget -= sz
-            raw_free = max(0, raw_free - sz)
+            _consume_swap(sz, 0)
             planned_ids.add(eid)
             lv, ld = _entry_latest(e)
             repairs.append({
@@ -956,13 +1080,15 @@ def plan_drive_sync(
     update_candidates.sort(key=lambda x: (x[0], x[4], x[1]["id"]))
     for net_delta, e, rec, old_sz, new_sz, latest_ver, latest_date in update_candidates:
         eid = e["id"]
+        is_model = _is_gguf_model_entry(e, downloadable_only=True)
         if fat32 and new_sz > FAT32_MAX_FILE_BYTES:
             skipped_over_budget.append({"id": eid, "name": e["name"], "priority": 1, "action": "update_existing", "size_bytes": new_sz, "size_human": human_bytes(new_sz), "reason": "Exceeds FAT32 4 GiB limit"})
             continue
-        if net_delta <= remaining_budget:
-            swap_mode = "atomic" if (new_sz <= max(0, raw_free - atomic_buffer)) else "prune_before_download"
-            remaining_budget = max(0, remaining_budget - (new_sz - old_sz))
-            raw_free = max(0, raw_free - (new_sz - old_sz))
+        fits_update = (net_delta <= remaining_budget) or (is_model and _can_fit_model_swap(new_sz, old_sz))
+        if fits_update:
+            swap_floor = safe_swap_floor if is_model else atomic_buffer
+            swap_mode = "atomic" if (new_sz <= max(0, raw_free - swap_floor)) else "prune_before_download"
+            _consume_swap(new_sz, old_sz)
             planned_ids.add(eid)
             updates.append({
                 "id": eid,
@@ -970,7 +1096,7 @@ def plan_drive_sync(
                 "category": e["category"],
                 "priority": 1,
                 "action": "update_existing",
-                "have_version": str(rec.get("version") or ""),
+                "have_version": str(rec.get("version") or rec.get("snapshot") or ""),
                 "latest_version": latest_ver,
                 "latest_date": latest_date,
                 "old_size_bytes": old_sz,
@@ -978,6 +1104,7 @@ def plan_drive_sync(
                 "size_human": human_bytes(new_sz),
                 "net_bytes": new_sz - old_sz,
                 "swap_mode": swap_mode,
+                "replaces_previous_version": True,
             })
         else:
             skipped_over_budget.append({
@@ -989,10 +1116,11 @@ def plan_drive_sync(
     # --- PRIORITY 2: Upgrade / replace AI models & cross-platform runtimes ---
     # 2a. Ensure missing cross-platform runtimes (when enabled on this drive) are pulled
     want_rt_ids: list[str] = []
-    if info.get("include_win_linux_runtimes", True):
-        want_rt_ids.extend(["kiwix-tools", "kiwix-tools-windows", "llama-cpp-linux", "llama-cpp-windows"])
-    if info.get("include_macos_runtimes", False) or any(m in selected_set for m in ("kiwix-tools-macos", "llama-cpp-macos-arm64")):
-        want_rt_ids.extend(["kiwix-tools-macos", "llama-cpp-macos-arm64", "llama-cpp-macos-x64", "pmtiles-cli-macos-arm64", "pmtiles-cli-macos-x64"])
+    if not models_only:
+        if info.get("include_win_linux_runtimes", True):
+            want_rt_ids.extend(["kiwix-tools", "kiwix-tools-windows", "llama-cpp-linux", "llama-cpp-windows"])
+        if info.get("include_macos_runtimes", False) or any(m in selected_set for m in ("kiwix-tools-macos", "llama-cpp-macos-arm64")):
+            want_rt_ids.extend(["kiwix-tools-macos", "llama-cpp-macos-arm64", "llama-cpp-macos-x64", "pmtiles-cli-macos-arm64", "pmtiles-cli-macos-x64"])
     for rid in want_rt_ids:
         if rid in selected_set or rid in planned_ids or rid in excluded_set or rid not in entry_map:
             continue
@@ -1001,8 +1129,7 @@ def plan_drive_sync(
         if fat32 and sz > FAT32_MAX_FILE_BYTES:
             continue
         if sz <= remaining_budget:
-            remaining_budget -= sz
-            raw_free = max(0, raw_free - sz)
+            _consume_swap(sz, 0)
             planned_ids.add(rid)
             lv, ld = _entry_latest(e)
             runtime_additions.append({
@@ -1013,7 +1140,7 @@ def plan_drive_sync(
                 "net_bytes": sz, "swap_mode": "atomic",
             })
 
-    # 2b. Replace older AI models or upgrade to newer/better model listed in catalog
+    # 2b. Grab latest models for registered drives — removing previous versions of those models when space is tight
     if allow_models:
         installed_models = [
             entry_map[eid] for eid in selected_ids
@@ -1027,8 +1154,49 @@ def plan_drive_sync(
             and e["id"] not in planned_ids
             and e["id"] not in excluded_set
         ]
-        # Prefer explicit `supersedes` first, then kit-matching higher-rank models, then newly added repo models
         replaced_old_ids: set[str] = set()
+
+        def _plan_model_replacement(cand: dict, old_list: list[dict], reason_prefix: str) -> bool:
+            cid = cand["id"]
+            new_sz = _entry_size(cand)
+            if fat32 and new_sz > FAT32_MAX_FILE_BYTES:
+                return False
+            # Accumulate minimum previous version(s) of this model needed so the latest version fits cleanly
+            chosen_old: list[dict] = []
+            reclaimed = 0
+            for om in old_list:
+                if om["id"] in replaced_old_ids:
+                    continue
+                chosen_old.append(om)
+                reclaimed += _rec_size(om["id"], om)
+                if _can_fit_model_swap(new_sz, reclaimed):
+                    break
+            if not chosen_old or not _can_fit_model_swap(new_sz, reclaimed):
+                return False
+            swap_mode = "atomic" if (new_sz <= max(0, raw_free - safe_swap_floor)) else "prune_before_download"
+            _consume_swap(new_sz, reclaimed)
+            for om in chosen_old:
+                replaced_old_ids.add(om["id"])
+            planned_ids.add(cid)
+            lv, ld = _entry_latest(cand)
+            old_ids = [om["id"] for om in chosen_old]
+            old_names = ", ".join(om["id"] for om in chosen_old)
+            model_upgrades.append({
+                "id": cid, "name": cand["name"], "category": "ai",
+                "priority": 2, "action": "replace_model",
+                "replaces_id": old_ids[0],
+                "replaces_ids": old_ids,
+                "replaces_name": chosen_old[0]["name"] if len(chosen_old) == 1 else f"{len(chosen_old)} previous versions ({old_names})",
+                "old_size_bytes": reclaimed,
+                "reclaimed_bytes": reclaimed,
+                "reclaimed_human": human_bytes(reclaimed),
+                "size_bytes": new_sz, "size_human": human_bytes(new_sz),
+                "net_bytes": new_sz - reclaimed,
+                "latest_version": lv, "latest_date": ld,
+                "swap_mode": swap_mode,
+                "reason": f"{reason_prefix} ({old_names}; frees {human_bytes(reclaimed)})",
+            })
+            return True
 
         # Pass A: explicit `supersedes` list declared on a newer catalog model
         for cand in sorted(candidate_models, key=_model_rank, reverse=True):
@@ -1036,34 +1204,67 @@ def plan_drive_sync(
             matches = [m for m in installed_models if m["id"] in sup and m["id"] not in replaced_old_ids]
             if not matches:
                 continue
-            old_m = matches[0]
-            old_rec = state.get(old_m["id"], {})
-            old_sz = int(old_rec.get("size_bytes") or _entry_size(old_m))
-            new_sz = _entry_size(cand)
-            net_delta = max(0, new_sz - old_sz)
-            if fat32 and new_sz > FAT32_MAX_FILE_BYTES:
-                continue
-            if net_delta <= remaining_budget:
-                swap_mode = "atomic" if (new_sz <= max(0, raw_free - atomic_buffer)) else "prune_before_download"
-                remaining_budget = max(0, remaining_budget - (new_sz - old_sz))
-                raw_free = max(0, raw_free - (new_sz - old_sz))
-                replaced_old_ids.add(old_m["id"])
-                planned_ids.add(cand["id"])
-                lv, ld = _entry_latest(cand)
-                model_upgrades.append({
-                    "id": cand["id"], "name": cand["name"], "category": "ai",
-                    "priority": 2, "action": "replace_model",
-                    "replaces_id": old_m["id"], "replaces_name": old_m["name"],
-                    "old_size_bytes": old_sz, "size_bytes": new_sz, "size_human": human_bytes(new_sz),
-                    "net_bytes": new_sz - old_sz, "latest_version": lv, "latest_date": ld,
-                    "swap_mode": swap_mode,
-                    "reason": f"Explicitly supersedes {old_m['id']}",
-                })
-            else:
+            matches.sort(key=_model_rank)
+            if not _plan_model_replacement(cand, matches, "Explicitly supersedes previous model"):
+                new_sz = _entry_size(cand)
+                old_sz = sum(_rec_size(m["id"], m) for m in matches)
                 skipped_over_budget.append({
                     "id": cand["id"], "name": cand["name"], "priority": 2, "action": "replace_model",
                     "size_bytes": new_sz, "size_human": human_bytes(new_sz),
-                    "reason": f"Replacing {old_m['id']} needs +{human_bytes(net_delta)} net space ({human_bytes(remaining_budget)} left)",
+                    "reason": f"Replacing {', '.join(m['id'] for m in matches)} needs +{human_bytes(max(0, new_sz - old_sz))} net space",
+                })
+
+        # Pass A2: Same-family newer-generation upgrade on ANY registered drive (single OR multi-model drives!).
+        # Prefers replacing the closest size-class previous generation of that same family first so compact
+        # phone/laptop models stay intact when a flagship model upgrades (and vice versa).
+        for cand in sorted(candidate_models, key=_model_rank, reverse=True):
+            cid = cand["id"]
+            if cid in planned_ids:
+                continue
+            c_fam, c_gen, c_track = _model_family(cand)
+            older_same_family = [
+                m for m in installed_models
+                if m["id"] not in replaced_old_ids
+                and _model_family(m)[0] == c_fam
+                and _model_family(m)[2] == c_track
+                and _model_family(m)[1] < c_gen
+            ]
+            if not older_same_family:
+                continue
+            new_sz = _entry_size(cand)
+            if fat32 and new_sz > FAT32_MAX_FILE_BYTES:
+                continue
+            matches_kit = bool(kit and kit in (cand.get("tiers") or []))
+            is_brand_new = bool(known_catalog_set and cid not in known_catalog_set)
+            # Only pull an out-of-kit much-larger flagship model if the drive already carries a comparable
+            # size-class previous version (or enough older versions of that family to swap cleanly).
+            old_total_sz = sum(_rec_size(m["id"], m) for m in older_same_family)
+            if not (matches_kit or is_brand_new) and old_total_sz < int(new_sz * 0.45):
+                continue
+            # Sort closest size-class match first (then oldest generation first) so upgrading a 27B -> 35B
+            # replaces the 27B model rather than wiping out smaller 0.8B/2B/4B phone/laptop models!
+            older_same_family.sort(
+                key=lambda m: (abs(_rec_size(m["id"], m) - new_sz), _model_family(m)[1], _model_rank(m))
+            )
+            space_is_tight = (new_sz > remaining_budget) or (raw_free - new_sz < reserved_headroom)
+            if not space_is_tight and (cap_remaining is None or new_sz <= cap_remaining):
+                _consume_swap(new_sz, 0)
+                planned_ids.add(cid)
+                lv, ld = _entry_latest(cand)
+                model_upgrades.append({
+                    "id": cid, "name": cand["name"], "category": "ai",
+                    "priority": 2, "action": "add_model",
+                    "size_bytes": new_sz, "size_human": human_bytes(new_sz),
+                    "net_bytes": new_sz, "latest_version": lv, "latest_date": ld,
+                    "swap_mode": "atomic",
+                    "reason": f"Newer {c_fam} ({c_track}) generation fits with ample free space",
+                })
+                continue
+            if not _plan_model_replacement(cand, older_same_family, f"Latest {c_fam} ({c_track}) generation removing previous version(s) for space"):
+                skipped_over_budget.append({
+                    "id": cid, "name": cand["name"], "priority": 2, "action": "replace_model",
+                    "size_bytes": new_sz, "size_human": human_bytes(new_sz),
+                    "reason": f"Latest {c_fam} needs {human_bytes(new_sz)}; removing previous {c_fam} model(s) only frees {human_bytes(old_total_sz)}",
                 })
 
         # Pass B: single/compact-model drive upgrade OR newly added repo GGUF model
@@ -1086,31 +1287,11 @@ def plan_drive_sync(
             ]
             replaceable.sort(key=_model_rank)
             if replaceable and len(installed_models) <= 2 and (new_sz > remaining_budget or matches_kit):
-                old_m = replaceable[0]
-                old_rec = state.get(old_m["id"], {})
-                old_sz = int(old_rec.get("size_bytes") or _entry_size(old_m))
-                net_delta = max(0, new_sz - old_sz)
-                if net_delta <= remaining_budget:
-                    swap_mode = "atomic" if (new_sz <= max(0, raw_free - atomic_buffer)) else "prune_before_download"
-                    remaining_budget = max(0, remaining_budget - (new_sz - old_sz))
-                    raw_free = max(0, raw_free - (new_sz - old_sz))
-                    replaced_old_ids.add(old_m["id"])
-                    planned_ids.add(cid)
-                    lv, ld = _entry_latest(cand)
-                    model_upgrades.append({
-                        "id": cid, "name": cand["name"], "category": "ai",
-                        "priority": 2, "action": "replace_model",
-                        "replaces_id": old_m["id"], "replaces_name": old_m["name"],
-                        "old_size_bytes": old_sz, "size_bytes": new_sz, "size_human": human_bytes(new_sz),
-                        "net_bytes": new_sz - old_sz, "latest_version": lv, "latest_date": ld,
-                        "swap_mode": swap_mode,
-                        "reason": f"Newer/higher-tier model replacing {old_m['id']}",
-                    })
+                if _plan_model_replacement(cand, replaceable, "Newer/higher-tier model replacing"):
                     continue
             # Multi-model vault or ample free space: add the new catalog model directly if it fits
             if new_sz <= remaining_budget and ("ai" in categories_present or matches_kit or not installed_models):
-                remaining_budget -= new_sz
-                raw_free = max(0, raw_free - new_sz)
+                _consume_swap(new_sz, 0)
                 planned_ids.add(cid)
                 lv, ld = _entry_latest(cand)
                 model_upgrades.append({
@@ -1192,6 +1373,13 @@ def plan_drive_sync(
     total_dl_bytes = sum(int(a["size_bytes"]) for a in actions)
     total_net_bytes = sum(int(a["net_bytes"]) for a in actions)
     replaces_map = {a["id"]: a["replaces_id"] for a in model_upgrades if a.get("replaces_id")}
+    replaces_multi_map = {
+        a["id"]: list(a.get("replaces_ids") or ([a["replaces_id"]] if a.get("replaces_id") else []))
+        for a in model_upgrades
+        if a.get("replaces_ids") or a.get("replaces_id")
+    }
+    models_removed_count = sum(len(v) for v in replaces_multi_map.values())
+    reclaimed_model_bytes = sum(int(a.get("reclaimed_bytes") or a.get("old_size_bytes") or 0) for a in model_upgrades if a.get("replaces_id"))
     swap_modes = {a["id"]: a.get("swap_mode", "atomic") for a in actions}
 
     return {
@@ -1209,6 +1397,9 @@ def plan_drive_sync(
         "actions": actions,
         "action_ids": [a["id"] for a in actions],
         "replaces_map": replaces_map,
+        "replaces_multi_map": replaces_multi_map,
+        "reclaimed_model_bytes": reclaimed_model_bytes,
+        "reclaimed_model_human": human_bytes(reclaimed_model_bytes),
         "swap_modes": swap_modes,
         "skipped_over_budget": skipped_over_budget,
         "counts": {
@@ -1217,6 +1408,7 @@ def plan_drive_sync(
             "updates": len(updates),
             "runtimes": len(runtime_additions),
             "model_upgrades": len(model_upgrades),
+            "models_removed": models_removed_count,
             "new_items": len(new_items),
             "skipped_over_budget": len(skipped_over_budget),
             "up_to_date": up_to_date_count,
@@ -1287,12 +1479,17 @@ class DriveWatcher:
         *,
         on_vault_disconnected: Callable[[str], None] | None = None,
         on_blank_drive_connected: Callable[[dict[str, Any]], None] | None = None,
+        on_periodic_refresh: Callable[[dict[str, Any]], None] | None = None,
         poll_interval: float = 4.0,
+        periodic_refresh_seconds: float = 0.0,
     ):
         self._on_connect = on_vault_connected
         self._on_disconnect = on_vault_disconnected
         self._on_blank_connect = on_blank_drive_connected
+        self._on_periodic_refresh = on_periodic_refresh
         self.poll_interval = poll_interval
+        self.periodic_refresh_seconds = max(0.0, float(periodic_refresh_seconds or 0.0))
+        self._last_periodic_refresh = time.monotonic()
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
         self._present: dict[str, dict[str, Any]] = {}
@@ -1395,16 +1592,45 @@ class DriveWatcher:
         if self._thread:
             self._thread.join(timeout=3)
 
+    def refresh_connected_vaults(self) -> list[dict[str, Any]]:
+        """Re-evaluate all currently connected registered vaults (e.g. periodic model/catalog updates)."""
+        with self._lock:
+            present = list(self._present.values())
+        cb = self._on_periodic_refresh or self._on_connect
+        refreshed: list[dict[str, Any]] = []
+        for info in present:
+            vp = Path(info["vault_path"])
+            fresh = inspect_vault_dir(vp)
+            if not fresh:
+                continue
+            merged = {**info, **fresh}
+            refreshed.append(merged)
+            try:
+                cb(merged)
+            except Exception:
+                pass
+        return refreshed
+
     def _loop(self) -> None:
         try:
             self.scan_once(fire_initial=False)
         except Exception:
             pass
+        self._last_periodic_refresh = time.monotonic()
         while not self._stop.wait(self.poll_interval):
             try:
                 self.scan_once(fire_initial=True)
             except Exception:
                 pass
+            if (
+                self.periodic_refresh_seconds > 0
+                and (time.monotonic() - self._last_periodic_refresh) >= self.periodic_refresh_seconds
+            ):
+                self._last_periodic_refresh = time.monotonic()
+                try:
+                    self.refresh_connected_vaults()
+                except Exception:
+                    pass
 
 
 def generate_autostart_files(exe_cmd: str, *, root_dir: Path | None = None) -> dict[str, Any]:

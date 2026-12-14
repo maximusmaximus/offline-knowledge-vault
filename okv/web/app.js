@@ -2063,13 +2063,16 @@
                   <span class="chip ok">${c.up_to_date} current</span>
                   ${c.repairs ? `<span class="chip warn">P1: ${c.repairs} missing repair(s)</span>` : ""}
                   ${c.updates ? `<span class="chip warn">P1: ${c.updates} update(s)</span>` : ""}
-                  ${(c.model_upgrades + c.runtimes) ? `<span class="chip ai">P2: ${c.model_upgrades + c.runtimes} AI/runtime upgrade(s)</span>` : ""}
+                  ${(c.model_upgrades + c.runtimes) ? `<span class="chip ai">P2: ${c.model_upgrades + c.runtimes} AI/runtime upgrade(s)${c.models_removed ? ` (frees ${esc(plan.reclaimed_model_human || "")} by removing ${c.models_removed} old)` : ""}</span>` : ""}
                   ${c.new_items ? `<span class="chip tier">P3: ${c.new_items} new repo item(s)</span>` : ""}
                   ${c.skipped_over_budget ? `<span class="chip">${c.skipped_over_budget} skipped (over cap/space)</span>` : ""}
                 </div>`
               : "";
             const previewList = plan && plan.actions && plan.actions.length
-              ? `<div style="margin-top:8px;font-size:11.6px;color:var(--text-dim);">${plan.actions.slice(0, 8).map((a) => `<code>${esc(a.id)}</code> [${esc(a.action)}${a.replaces_id ? " → replaces " + esc(a.replaces_id) : ""}${a.swap_mode === "prune_before_download" ? ", tight-swap" : ""}] (${esc(a.size_human)})`).join(" &nbsp;|&nbsp; ")}${plan.actions.length > 8 ? ` &nbsp;+ ${plan.actions.length - 8} more` : ""}</div>`
+              ? `<div style="margin-top:8px;font-size:11.6px;color:var(--text-dim);">${plan.actions.slice(0, 8).map((a) => {
+                  const reps = (a.replaces_ids && a.replaces_ids.length) ? a.replaces_ids.join(", ") : (a.replaces_id || "");
+                  return `<code>${esc(a.id)}</code> [${esc(a.action)}${reps ? " → replaces " + esc(reps) + (a.reclaimed_human ? " (frees " + esc(a.reclaimed_human) + ")" : "") : ""}${a.swap_mode === "prune_before_download" ? ", tight-swap" : ""}] (${esc(a.size_human)})`;
+                }).join(" &nbsp;|&nbsp; ")}${plan.actions.length > 8 ? ` &nbsp;+ ${plan.actions.length - 8} more` : ""}</div>`
               : "";
             return `
             <div class="card" style="background:var(--bg-elev);margin-bottom:10px;">
