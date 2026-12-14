@@ -373,6 +373,48 @@ class MirrorRetryTests(unittest.TestCase):
             srv_src.shutdown(); srv_src.server_close()
             srv_dst.shutdown(); srv_dst.server_close()
 
+    def test_safe_download_filename_and_redirect_file_name(self):
+        """Regression for query-string redirectors (e.g. download.mozilla.org/?product=...) returning empty URL path."""
+        from okv import catalog
+
+        class FinalExe(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                self.send_response(206)
+                self.send_header("Content-Range", "bytes 0-0/1024")
+                self.send_header("Content-Length", "1")
+                self.end_headers()
+                self.wfile.write(b"M")
+
+        srv_dst, port_dst = _start_mock_server(FinalExe)
+
+        class MozillaLikeRedirect(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                self.send_response(302)
+                self.send_header("Location", f"http://127.0.0.1:{port_dst}/releases/Firefox%20Setup%20140.0esr.exe")
+                self.end_headers()
+
+        srv_src, port_src = _start_mock_server(MozillaLikeRedirect)
+        try:
+            r = catalog.r_http({"url": f"http://127.0.0.1:{port_src}/?product=firefox-esr-latest-ssl&os=win64"})
+            self.assertEqual(r.get("file_name"), "Firefox Setup 140.0esr.exe")
+            self.assertEqual(
+                downloader.safe_download_filename({"id": "firefox-esr-windows", "format": "EXE"}, r),
+                "Firefox Setup 140.0esr.exe",
+            )
+            # Even when file_name is absent on a query-only URL, never return empty string (category directory collision)
+            fallback = downloader.safe_download_filename(
+                {"id": "thunderbird-windows", "format": "EXE installer"},
+                {"url": "https://download.mozilla.org/?product=thunderbird-latest-ssl&os=win64"},
+            )
+            self.assertEqual(fallback, "thunderbird-windows.exe")
+        finally:
+            srv_src.shutdown(); srv_src.server_close()
+            srv_dst.shutdown(); srv_dst.server_close()
+
     def test_prune_entry_stale_parts_and_cleanup_orphaned_files(self):
         with tempfile.TemporaryDirectory() as td:
             vault = Path(td)

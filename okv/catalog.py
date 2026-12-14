@@ -367,10 +367,16 @@ def r_http(c: dict) -> dict:
             size = None
     d = parse_http_date(resp.headers.get("Last-Modified"))
     final = resp.geturl() if hasattr(resp, "geturl") else c["url"]
-    req_name = Path(urllib.parse.urlparse(c["url"]).path).name
-    final_name = Path(urllib.parse.urlparse(final).path).name
-    latest = final_name if (final_name != req_name and "." in final_name) else (d or "?")
+    req_name = urllib.parse.unquote(Path(urllib.parse.urlparse(c["url"]).path).name)
+    final_name = urllib.parse.unquote(Path(urllib.parse.urlparse(final).path).name)
+    cd = resp.headers.get("Content-Disposition") or ""
+    cd_m = re.search(r'filename\*?=(?:UTF-8\'\')?"?([^";\r\n]+)"?', cd, re.I)
+    cd_name = urllib.parse.unquote(Path(cd_m.group(1).strip()).name) if cd_m else ""
+    best_name = cd_name or final_name or req_name
+    latest = final_name if (final_name and final_name != req_name and "." in final_name) else (d or "?")
     out: dict[str, Any] = dict(latest=latest, date=d, size=size, url=c["url"])
+    if best_name and best_name not in (".", ".."):
+        out["file_name"] = best_name
     if c.get("checksum_suffix"):
         out["checksum_url"] = c["url"] + c["checksum_suffix"]
     return out

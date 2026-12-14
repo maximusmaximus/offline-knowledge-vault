@@ -274,6 +274,33 @@ class _RangeUnsupportedError(Exception):
         self.host = host
 
 
+def safe_download_filename(entry: dict, resolved: dict) -> str:
+    """Return a non-empty, filesystem-safe filename for a resolved entry (never empty / category dir)."""
+    raw = (
+        resolved.get("file_name")
+        or resolved.get("asset_name")
+        or Path(urllib.parse.urlparse(str(resolved.get("url") or "")).path).name
+    )
+    name = urllib.parse.unquote(str(raw or "")).strip()
+    name = Path(name).name if name else ""
+    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]+', "_", name).strip(" .")
+    if not name or name in (".", ".."):
+        fmt = str(entry.get("format") or "").lower()
+        ext = ".bin"
+        for tok, cand_ext in (
+            ("exe", ".exe"), ("msi", ".msi"), ("apk", ".apk"), ("iso", ".iso"),
+            ("zim", ".zim"), ("gguf", ".gguf"), ("pmtiles", ".pmtiles"),
+            ("tar.xz", ".tar.xz"), ("tar.gz", ".tar.gz"), ("tar.bz2", ".tar.bz2"),
+            ("zip", ".zip"), ("7z", ".7z"), ("dmg", ".dmg"), ("appimage", ".AppImage"),
+        ):
+            if tok in fmt:
+                ext = cand_ext
+                break
+        safe_id = re.sub(r"[^A-Za-z0-9._-]+", "-", str(entry.get("id") or "download")).strip("-") or "download"
+        name = f"{safe_id}{ext}"
+    return name
+
+
 def have_cmd(cmd: str) -> bool:
     return shutil.which(cmd) is not None
 
@@ -2018,7 +2045,7 @@ class TransferManager:
                         self._emit("transfer_progress", job)
                         continue
 
-                    fname = r.get("file_name") or r.get("asset_name") or Path(urllib.parse.urlparse(r["url"]).path).name
+                    fname = safe_download_filename(e, r)
                     out_file = dest / e["category"] / fname
                     exp_sz = int(r["size"]) if r.get("size") else (int(entry_bytes(e) or 0) or None)
                     part_file = out_file.with_name(out_file.name + ".part")

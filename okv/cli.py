@@ -58,6 +58,7 @@ from .downloader import (
     have_cmd,
     prune_entry_stale_parts,
     published_checksum,
+    safe_download_filename,
     stage_portable_bundle,
     stream_download_resumable,
 )
@@ -530,7 +531,7 @@ def cmd_download(a: argparse.Namespace) -> None:
         if have_v.get("version") == ver and (dest / str(have_v.get("file") or "")).exists() and not a.redownload:
             print(f"[ok]   ({idx}/{len(entries)}) {e['id']} already at {ver}")
             continue
-        fname = r.get("file_name") or r.get("asset_name") or Path(urllib.parse.urlparse(r["url"]).path).name
+        fname = safe_download_filename(e, r)
         out = dest / e["category"] / fname
         print(f"[get]  ({idx}/{len(entries)}) {e['id']} -> {out} ({human_bytes(r.get('size'))}, {ver})")
         if a.dry_run:
