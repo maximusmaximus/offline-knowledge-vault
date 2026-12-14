@@ -103,7 +103,14 @@ from .image_search import (
     select_best_image_model,
 )
 from .pirateface import get_pirateface_models
-from .server import detect_browsers, serve_forever
+from .onboarding import (
+    inspect_dependencies,
+    install_selected_dependencies,
+    launch_onboarding_session,
+    load_last_diagnostics,
+    recommend_agent_setup,
+)
+from .server import KiwixManager, detect_browsers, serve_forever
 from .site_builder import build_static_site
 
 
@@ -1008,6 +1015,7 @@ def cmd_serve(a: argparse.Namespace) -> None:
         open_browser=not a.no_open,
         browser=a.browser,
         wizard=a.wizard,
+        onboarding=a.onboarding,
     )
 
 
@@ -1193,6 +1201,129 @@ def cmd_mcp(a: argparse.Namespace) -> None:
     run_mcp_stdio(vault_dir=vp, root=p["root"], ai_port=a.ai_port, kiwix_port=a.kiwix_port)
 
 
+def cmd_doctor(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    vp = Path(a.vault).expanduser().resolve() if a.vault else None
+    insp = inspect_dependencies(p["root"], vp)
+    rec = recommend_agent_setup(vp, host=insp["host"])
+    diag = load_last_diagnostics(vp)
+    payload = {"inspection": insp, "recommendation": rec, "last_diagnostics": diag}
+    if a.json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        if a.strict and insp["errors"]:
+            sys.exit(1)
+        return
+
+    h = insp["host"]
+    drv = insp["drive"]
+    print(f"=== Offline Knowledge Vault v{__version__} — System & Dependency Doctor ===")
+    print(f"Host:  {h['os_label']} ({h['arch']}) | Python {h['python_version']} | RAM {h['ram_gb']} GB | GPU/Backend: {h['gpu_name']} ({h['recommended_backend']})")
+    print(f"Tier:  {h['hardware_tier_label']}")
+    if drv.get("connected"):
+        print(f"Drive: {drv.get('path')} [{drv.get('filesystem') or 'local'} · {drv.get('free_human', '?')} free / {drv.get('total_human', '?')}]")
+    else:
+        print("Drive: (none connected — pass --vault <path> to inspect a portable vault drive)")
+    c = insp["counts"]
+    print(f"\nDependencies: {c['ok']} OK · {c['warning']} WARN · {c['missing']} MISSING · {c['error']} ERROR (of {c['total']})")
+    for d in insp["dependencies"]:
+        tag = {"ok": "OK     ", "warning": "WARN   ", "missing": "MISSING", "error": "ERROR  "}.get(d["status"], d["status"].upper())
+        print(f"  [{tag}] {d['id']:20s}  {d['name']} — {d['summary']}")
+        if d.get("error_detail"):
+            print(f"            Error: {d['error_detail']}")
+        if d.get("fix_hint") and d["status"] != "ok":
+            print(f"            Fix:   {d['fix_hint']}")
+    if insp["offline_apps"]:
+        print(f"\nBundled Offline Apps on Drive ({len(insp['offline_apps'])} for {h['os_label']}):")
+        for app in insp["offline_apps"][:12]:
+            print(f"  - {app['id']:38s} ({app['size_human']:>8s})  {app['name']}")
+        if len(insp["offline_apps"]) > 12:
+            print(f"  ... and {len(insp['offline_apps']) - 12} more.")
+    if rec.get("recommended_model"):
+        rm = rec["recommended_model"]
+        print(f"\nRecommended Local AI Model: {rm['filename']} ({rm['size_human']}, ~{rm['est_ram_gb']} GB RAM, fits={rm['fits_host']})")
+    print(f"Available Agents ({len(rec['agents'])} SOUL.md personas, {rec['skills_total']} toggleable SKILL.md packs):")
+    for ag in rec["agents"]:
+        star = "*" if ag["recommended_default"] else " "
+        print(f" {star} {ag['id']:18s} [{ag['readiness']:7s}] {ag['name']} — {ag['role']}")
+    if a.strict and insp["errors"]:
+        sys.exit(1)
+
+
+def cmd_onboard(a: argparse.Namespace) -> None:
+    p = _paths(a)
+    vp = Path(a.vault).expanduser().resolve() if a.vault else None
+    insp = inspect_dependencies(p["root"], vp)
+    rec = recommend_agent_setup(vp, host=insp["host"])
+
+    raw_install = [x.strip() for chunk in (a.install or []) for x in chunk.split(",") if x.strip()]
+    if "auto" in raw_install:
+        auto_ids = [d["id"] for d in insp["dependencies"] if d.get("default_selected")]
+        raw_install = [x for x in raw_install if x != "auto"] + auto_ids
+
+    if a.launch:
+        harness = AIHarness(p["root"], vp, port=a.ai_port, kiwix_port=a.kiwix_port)
+        kmgr = KiwixManager(port=a.kiwix_port)
+        res = launch_onboarding_session(
+            p["root"], vp,
+            selected_deps=raw_install or ["agent_workspace", "hermes_config"],
+            agent_template=a.agent or "coordinator",
+            agent_name=a.agent_name or None,
+            model_path=a.model or None,
+            start_kiwix=not a.no_kiwix,
+            start_ai=not a.no_ai,
+            ai_harness=harness,
+            kiwix_mgr=kmgr,
+            ai_port=a.ai_port,
+            kiwix_port=a.kiwix_port,
+        )
+        if a.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"Onboarding Launch: {'OK' if res['ok'] else 'COMPLETED WITH ERRORS'} (diagnostics: {res.get('diagnostics_path')})")
+            print(f"  Agent: {res['agent'].get('name')} ({res['agent'].get('agent_id') or res['agent'].get('template')})")
+            print(f"  Kiwix: started={res['kiwix'].get('started')} {res['kiwix'].get('url') or res['kiwix'].get('error') or ''}")
+            print(f"  AI:    started={res['ai'].get('started')} {res['ai'].get('endpoint') or res['ai'].get('error') or ''}")
+            for err in res.get("errors") or []:
+                print(f"  [ERROR] {err.get('name', err.get('id'))}: {err.get('message')}")
+                if err.get("fix_hint"):
+                    print(f"          Fix: {err['fix_hint']}")
+        if not res["ok"]:
+            sys.exit(1)
+        return
+
+    if raw_install:
+        res = install_selected_dependencies(
+            p["root"], vp, raw_install,
+            ai_port=a.ai_port, kiwix_port=a.kiwix_port,
+            dry_run=bool(a.dry_run),
+        )
+        if a.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"Dependency Install: {res['installed_count']} installed, {res['skipped_count']} skipped, {res['error_count']} error(s)")
+            for r in res["results"]:
+                print(f"  [{r['status'].upper():9s}] {r['id']:22s} — {r['message']}")
+                if r["status"] == "error":
+                    if r.get("stderr"):
+                        print(f"              stderr: {r['stderr'].splitlines()[-1]}")
+                    if r.get("fix_hint"):
+                        print(f"              Fix:    {r['fix_hint']}")
+            print(f"Diagnostics saved to: {res.get('diagnostics_path')}")
+        if not res["ok"]:
+            sys.exit(1)
+        return
+
+    # Walkthrough summary mode (no --install / --launch flags)
+    if a.json:
+        print(json.dumps({"inspection": insp, "recommendation": rec}, indent=2, ensure_ascii=False))
+        return
+    cmd_doctor(argparse.Namespace(root=getattr(a, "root", None), db=getattr(a, "db", None), vault=a.vault, json=False, strict=False))
+    print("\nNext Steps:")
+    print(f"  1) Install missing defaults:  okv onboard --vault \"{vp or '<VAULT_DIR>'}\" --install auto")
+    print(f"  2) Launch with best model:    okv onboard --vault \"{vp or '<VAULT_DIR>'}\" --agent coordinator --launch")
+    print(f"  3) Open guided Web UI:        okv serve --vault \"{vp or '<VAULT_DIR>'}\"  (open Machine Setup tab)")
+
+
 def cmd_autostart(a: argparse.Namespace) -> None:
     exe = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" -m okv.cli'
     info = generate_autostart_files(exe)
@@ -1357,6 +1488,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--browser", help="preferred browser id (default, chrome, edge, firefox, brave, chromium...)")
     s.add_argument("--list-browsers", action="store_true", help="list detected browsers and exit")
     s.add_argument("--wizard", action="store_true", help="open directly to the First-Run Drive Setup Wizard")
+    s.add_argument("--onboarding", action="store_true", help="open directly to the Connected-Drive Machine Setup & Agent Walkthrough")
     s.set_defaults(fn=cmd_serve)
 
     s = sub.add_parser("build-site", help="generate static GitHub Pages & zero-install browser fallback site")
@@ -1433,6 +1565,25 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--ai-port", type=int, default=8089)
     s.add_argument("--kiwix-port", type=int, default=8080)
     s.set_defaults(fn=cmd_mcp)
+
+    s = sub.add_parser("doctor", help="check host hardware, drive health, dependencies & actionable error diagnostics"); add_db_opt(s)
+    s.add_argument("--vault", help="connected portable vault directory")
+    s.add_argument("--strict", action="store_true", help="exit non-zero if any critical dependency error is found")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_doctor)
+
+    s = sub.add_parser("onboard", help="guided connected-drive installer: select dependencies, inspect hardware & launch an agent"); add_db_opt(s)
+    s.add_argument("--vault", help="connected portable vault directory")
+    s.add_argument("--install", action="append", help="comma-separated dependency IDs to install (or 'auto' for missing defaults)")
+    s.add_argument("--agent", default="coordinator", help="starting SOUL.md agent template (coordinator, visual-analyst, home-automation, sysadmin-linux, field-ops, creative-media, security-crypto)")
+    s.add_argument("--agent-name", help="custom display name for spawned starting agent")
+    s.add_argument("--model", help="explicit .gguf model path (default: auto-select best fit for host RAM/GPU)")
+    s.add_argument("--launch", action="store_true", help="install selected dependencies, provision agent & start Kiwix + local AI")
+    s.add_argument("--no-kiwix", action="store_true", help="skip starting kiwix-serve during --launch")
+    s.add_argument("--no-ai", action="store_true", help="skip starting llama-server during --launch")
+    s.add_argument("--ai-port", type=int, default=8089)
+    s.add_argument("--kiwix-port", type=int, default=8080)
+    s.add_argument("--dry-run", action="store_true", help="preview selected installs without writing files")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_onboard)
 
     return p
 

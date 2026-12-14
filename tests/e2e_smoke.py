@@ -354,10 +354,22 @@ def run_all() -> None:
                 _assert(ch["exports"] and ch["exports"][0]["format"] == "png", f"missing agent png export: {ch}")
                 png_b = urllib.request.urlopen(base + ch["exports"][0]["download_url"], timeout=5).read()
                 _assert(png_b.startswith(b"\x89PNG"), "downloaded agent PNG invalid")
+                # Onboarding inspection, selectable install & error diagnostics endpoints
+                onb = json.loads(urllib.request.urlopen(f"{base}/api/onboarding/inspect", timeout=10).read())
+                _assert(onb["ok"] and len(onb["recommendation"]["agents"]) == 7, "onboarding inspect failed")
+                req_inst = urllib.request.Request(
+                    f"{base}/api/onboarding/install",
+                    data=json.dumps({"selected_ids": ["agent_workspace", "hermes_config", "missing_test_dep"]}).encode(),
+                    headers={"Content-Type": "application/json"},
+                )
+                inst = json.loads(urllib.request.urlopen(req_inst, timeout=15).read())
+                _assert((not inst["ok"]) and inst["installed_count"] == 2 and inst["error_count"] == 1, f"onboarding error capture mismatch: {inst}")
+                diag = json.loads(urllib.request.urlopen(f"{base}/api/onboarding/diagnostics", timeout=5).read())
+                _assert(diag["error_count"] == 1, "onboarding diagnostics persistence failed")
             finally:
                 srv.shutdown(); srv.server_close()
 
-        _step("8. Live HTTP API, SSE stream & agent PNG export download", s8)
+        _step("8. Live HTTP API, SSE stream, onboarding & agent PNG export download", s8)
 
         # 9. Static GitHub Pages & file:// fallback build
         def s9():
@@ -388,11 +400,13 @@ def run_all() -> None:
                 ["ai", "recommend", "--free-gb", "2.0"],
                 ["ai", "chat", "--db", str(db_path), "--profile", "llm-gemma3-270m-gguf", "--show-trace", "-p", "What covers knots?"],
                 ["verify", "--dest", str(tmp / "usb_drive")],
+                ["doctor", "--vault", str(tmp / "usb_drive"), "--json"],
+                ["onboard", "--vault", str(tmp / "usb_drive"), "--install", "agent_workspace,hermes_config", "--json"],
             ):
                 cp = subprocess.run(cli + args, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
                 _assert(cp.returncode == 0, f"CLI failed ({args}): {cp.stderr or cp.stdout}")
 
-        _step("10. CLI subprocess smoke suite (11 commands)", s10)
+        _step("10. CLI subprocess smoke suite (13 commands)", s10)
 
         print("\nALL 10 E2E & SMOKE STAGES PASSED!")
     finally:

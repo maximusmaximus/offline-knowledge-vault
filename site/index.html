@@ -38,6 +38,7 @@
       <button class="nav-tab" data-tab="categories" role="tab">Categories</button>
       <button class="nav-tab" data-tab="cadence" role="tab">Update Cadence &amp; Freshness</button>
       <button class="nav-tab" data-tab="wizard" role="tab">Drive Setup Wizard <span class="badge warn" id="tabBadgeWizard" style="display:none;">First Run</span></button>
+      <button class="nav-tab" data-tab="onboarding" role="tab">Machine Setup <span class="badge warn" id="tabBadgeOnboard" style="display:none;"></span></button>
       <button class="nav-tab" data-tab="drives" role="tab">Drives &amp; Auto-Sync <span class="badge ok" id="tabBadgeTx" style="display:none;"></span><span class="badge" id="tabBadgeUpdates" style="display:none;">0</span></button>
       <button class="nav-tab" data-tab="ai" role="tab">Offline AI</button>
       <button class="nav-tab" data-tab="visual" role="tab">Agents, Skills &amp; Visual</button>
@@ -92,6 +93,7 @@
         </p>
         <div class="ov-cta-row">
           <button class="btn btn-primary" data-ov-jump="search">Browse All Sources →</button>
+          <button class="btn" data-ov-jump="onboarding">Connected-Drive Setup &amp; Agents</button>
           <button class="btn" data-ov-jump="wizard">Plan Your Drive Size</button>
           <button class="btn" data-ov-jump="cadence">Live Freshness Tracker</button>
           <button class="btn" id="btnOvInstallApp">Download Desktop App</button>
@@ -989,6 +991,125 @@ python scripts/okv.py serve --wizard</pre>
           </div>
           <div id="fmSearchSummary" style="font-size:11.6px;color:var(--text-dim);margin-bottom:6px;">Indexes all 6,472 public-release U.S. military field manuals (ZIM + Markdown + PDF + EPUB + 159k citation graph).</div>
           <div id="fmSearchResults" style="max-height:250px;overflow-y:auto;font-size:11.8px;"></div>
+        </div>
+      </div>
+    </section>
+      <!-- ==================== VIEW 8: CONNECTED-DRIVE MACHINE SETUP & AGENT WALKTHROUGH ==================== -->
+    <section id="view-onboarding" class="view">
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <div class="ov-eyebrow" style="margin-bottom:8px;">Connected-Drive Walkthrough · Dependency Checker · Smart Agent Launcher</div>
+            <h2 style="margin:0 0 6px;font-size:21px;">Machine Setup, Dependency Installer &amp; Agent Launch</h2>
+            <p style="margin:0;color:var(--text-dim);font-size:13.3px;max-width:780px;">
+              Inspect this machine's hardware and drive health, see clearly what dependencies and offline open-source apps can be added, pick the best local AI model and starting <code>SOUL.md</code> agent, and view full diagnostic errors whenever anything needs debugging.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button id="btnOnbRefresh" class="btn btn-sm">↻ Re-Check System &amp; Drive</button>
+            <button id="btnOnbCopyDebug" class="btn btn-sm" title="Copy complete hardware, dependency &amp; error diagnostics JSON">Copy Debug JSON</button>
+          </div>
+        </div>
+        <div id="onbFallbackNotice" class="notice-box" style="display:none;margin-top:12px;">
+          <strong>Browser Preview Mode:</strong> Plug in your portable OKV drive and double-click <code>OKV-START-WINDOWS.cmd</code>, <code>OKV-START-MACOS.command</code>, or run <code>bash okv-start-linux.sh</code> (or CLI: <code>okv doctor --vault &lt;path&gt;</code> / <code>okv onboard --vault &lt;path&gt; --launch</code>) to run live hardware detection, selectable installs, and agent startup on this computer.
+        </div>
+      </div>
+
+      <!-- Step 1: System & Drive Hardware Check -->
+      <div class="onb-step-head">
+        <span class="ov-step-num" style="margin:0;">1</span>
+        <div>
+          <h3>System &amp; Connected Drive Check</h3>
+          <small id="onbVaultPathLine" style="color:var(--text-dim);">Checking host hardware and drive status…</small>
+        </div>
+      </div>
+      <div id="onbSystemCards" class="kpi-grid" style="margin-bottom:12px;"></div>
+      <div id="onbAlertBanner" class="onb-err-banner" style="display:none;margin-bottom:14px;"></div>
+
+      <!-- Step 2: Dependencies & Selectable Offline Tools -->
+      <div class="onb-step-head">
+        <span class="ov-step-num" style="margin:0;">2</span>
+        <div>
+          <h3>Check &amp; Select Dependencies and Offline Tools to Add</h3>
+          <small style="color:var(--text-dim);">Review every required runtime, knowledge server, AI engine, and bundled offline installer. Any missing or errored item shows its exact error &amp; fix hint inline.</small>
+        </div>
+      </div>
+      <div class="two-col" style="margin-bottom:16px;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <h4 style="margin:0;font-size:14.5px;">Core Dependencies &amp; Vault Runtimes</h4>
+              <small id="onbDepsCounts" style="color:var(--text-muted);">Checking…</small>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button id="btnOnbSelDefaults" class="btn btn-sm">Missing Defaults</button>
+              <button id="btnOnbSelAll" class="btn btn-sm">All Installable</button>
+              <button id="btnOnbSelNone" class="btn btn-sm">Clear</button>
+            </div>
+          </div>
+          <div id="onbDepsList" class="onb-list"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <h4 style="margin:0;font-size:14.5px;">Bundled Offline Open-Source Apps on Drive</h4>
+              <small id="onbAppsSummary" style="color:var(--text-muted);">OS-matched installers in <code>software/apps/</code></small>
+            </div>
+            <input id="onbAppsFilter" class="input" type="search" placeholder="Filter apps…" style="width:165px;font-size:12px;padding:4px 8px;">
+          </div>
+          <div id="onbAppsList" class="onb-list" style="max-height:360px;overflow-y:auto;"></div>
+          <label class="filter-check" style="margin-top:10px;font-size:12px;color:var(--text-dim);">
+            <input type="checkbox" id="chkOnbLaunchGui"> Launch selected OS GUI app installers interactively (unchecked = verify paths only)
+          </label>
+        </div>
+      </div>
+
+      <!-- Step 3: Recommended Local AI Model & Starting Agent -->
+      <div class="onb-step-head">
+        <span class="ov-step-num" style="margin:0;">3</span>
+        <div>
+          <h3>Choose Starting Agent &amp; Best Local AI Model for This Machine</h3>
+          <small style="color:var(--text-dim);">Automatically scores every GGUF model on your drive against this computer's RAM &amp; GPU, and lets you start with any of the 7 <code>SOUL.md</code> agents.</small>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="two-col" style="gap:14px;margin-bottom:14px;">
+          <div>
+            <label for="onbModelSelect" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Local AI Model (GGUF on Drive — Sorted by Best Fit)</label>
+            <select id="onbModelSelect" class="select" style="width:100%;font-size:12.5px;"></select>
+            <div id="onbModelReasons" style="font-size:11.8px;color:var(--text-dim);margin-top:6px;"></div>
+          </div>
+          <div>
+            <label for="onbAgentNameInput" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Optional Custom Session Name &amp; Services</label>
+            <input id="onbAgentNameInput" class="input" placeholder="Optional custom name (e.g. Field Laptop Session)…" style="width:100%;font-size:12.5px;margin-bottom:8px;">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.2px;">
+              <label class="filter-check"><input type="checkbox" id="chkOnbStartKiwix" checked> Start Kiwix ZIM Library Server</label>
+              <label class="filter-check"><input type="checkbox" id="chkOnbStartAi" checked> Start Local AI (<code>llama-server</code>)</label>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Select Starting Agent Persona (<code>SOUL.md</code> + Toggleable <code>SKILL.md</code> Packs)</div>
+        <div id="onbAgentsGrid" class="onb-agent-grid"></div>
+      </div>
+
+      <!-- Step 4: Install, Launch & Error Debugger -->
+      <div class="onb-step-head">
+        <span class="ov-step-num" style="margin:0;">4</span>
+        <div>
+          <h3>Install Selected, Launch Agent &amp; Installation Error Debugger</h3>
+          <small style="color:var(--text-dim);">Every command, exit code, stdout/stderr, and fix hint is logged below and saved to <code>install-diagnostics.json</code>.</small>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+          <button id="btnOnbLaunch" class="btn btn-primary">▶ Install Selected &amp; Start Agent →</button>
+          <button id="btnOnbInstallOnly" class="btn btn-success">Install Selected Dependencies Only</button>
+          <button id="btnOnbDryRun" class="btn">Dry-Run Preview</button>
+          <button id="btnOnbOpenChat" class="btn" style="margin-left:auto;">Open Agent Chat →</button>
+        </div>
+        <div id="onbDiagnosticsPanel" class="onb-diag-panel">
+          <div style="color:var(--text-muted);font-size:12.5px;">Ready. Click <strong>Install Selected &amp; Start Agent</strong> or <strong>Dry-Run Preview</strong> to execute and inspect full step-by-step installation diagnostics here.</div>
         </div>
       </div>
     </section>

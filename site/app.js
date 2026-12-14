@@ -63,6 +63,12 @@
     linksItems: [],
     // Latest drive reconnect alert
     lastAlert: null,
+    // Connected-Drive Machine Setup & Error Debugger state
+    onbData: null,
+    onbSelectedDeps: new Set(),
+    onbSelectedApps: new Set(),
+    onbSelectedAgent: "coordinator",
+    onbLastRun: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -239,7 +245,7 @@
 
     // Route from hash, or open clean Overview on GitHub Pages / First-Run Wizard in local app
     const hash = window.location.hash.replace("#", "");
-    if (["overview", "search", "categories", "cadence", "wizard", "drives", "ai", "visual"].includes(hash)) {
+    if (["overview", "search", "categories", "cadence", "wizard", "onboarding", "drives", "ai", "visual"].includes(hash)) {
       switchTab(hash);
     } else if (S.appMode && S.boot.first_run) {
       $("tabBadgeWizard").style.display = "inline";
@@ -248,6 +254,7 @@
     } else if (!S.appMode) {
       switchTab("overview");
     }
+    if (S.appMode && S.activeTab !== "onboarding") checkOnboardingBadge();
   }
 
   function setupAppModeUI() {
@@ -362,12 +369,13 @@
               toast(`Vault drive ${msg.drive_name} connected: ${summary}`, "warn");
               sendWebNotification("OKV Drive Reconnected", `${msg.drive_name}: ${summary}`);
             } else {
-              $("alertStripText").innerHTML = `<strong>Vault Drive Connected:</strong> ${esc(msg.drive_name)} — all items are verified and up to date!`;
-              $("btnAlertAction").textContent = "View Drives";
-              $("btnAlertAction").dataset.alertTarget = "drives";
+              $("alertStripText").innerHTML = `<strong>Vault Drive Connected:</strong> ${esc(msg.drive_name)} — all items are verified and up to date! Open <strong>Machine Setup</strong> to check dependencies &amp; start an agent.`;
+              $("btnAlertAction").textContent = "Machine Setup →";
+              $("btnAlertAction").dataset.alertTarget = "onboarding";
               toast(`Vault drive ${msg.drive_name} connected (up to date)`, "ok");
             }
             strip.classList.add("show");
+            checkOnboardingBadge();
           } else if (msg.type === "blank_drive_connected") {
             S.lastAlert = msg;
             const drv = msg.drive || {};
@@ -427,6 +435,7 @@
       history.replaceState(null, "", `#${tab}`);
     }
     if (tab === "wizard") initWizard();
+    if (tab === "onboarding") refreshOnboardingView();
     if (tab === "drives" && S.appMode) refreshDrivesView();
     if (tab === "ai") refreshAiStatus();
     if (tab === "visual") refreshVisualHub();
@@ -3078,6 +3087,60 @@
         if (e.key === "Enter") { e.preventDefault(); runFieldManualSearch(); }
       });
     }
+
+    // Connected-Drive Machine Setup & Error Debugger controls
+    if ($("btnOnbRefresh")) $("btnOnbRefresh").onclick = refreshOnboardingView;
+    if ($("btnOnbSelDefaults")) {
+      $("btnOnbSelDefaults").onclick = () => {
+        S.onbSelectedDeps.clear();
+        const deps = (S.onbData && S.onbData.inspection && S.onbData.inspection.dependencies) || [];
+        deps.forEach((d) => { if (d.default_selected) S.onbSelectedDeps.add(d.id); });
+        renderOnboardingDeps();
+      };
+    }
+    if ($("btnOnbSelAll")) {
+      $("btnOnbSelAll").onclick = () => {
+        const deps = (S.onbData && S.onbData.inspection && S.onbData.inspection.dependencies) || [];
+        deps.forEach((d) => { if (d.installable) S.onbSelectedDeps.add(d.id); });
+        renderOnboardingDeps();
+      };
+    }
+    if ($("btnOnbSelNone")) {
+      $("btnOnbSelNone").onclick = () => {
+        S.onbSelectedDeps.clear();
+        S.onbSelectedApps.clear();
+        renderOnboardingDeps();
+        renderOnboardingApps();
+      };
+    }
+    if ($("onbAppsFilter")) $("onbAppsFilter").oninput = renderOnboardingApps;
+    if ($("onbModelSelect")) $("onbModelSelect").onchange = updateOnboardingModelReasons;
+    if ($("btnOnbDryRun")) $("btnOnbDryRun").onclick = () => runOnboardingInstall(true);
+    if ($("btnOnbInstallOnly")) $("btnOnbInstallOnly").onclick = () => runOnboardingInstall(false);
+    if ($("btnOnbLaunch")) $("btnOnbLaunch").onclick = runOnboardingLaunch;
+    if ($("btnOnbOpenChat")) {
+      $("btnOnbOpenChat").onclick = () => {
+        switchTab(S.onbSelectedAgent === "visual-analyst" ? "visual" : "ai");
+      };
+    }
+    if ($("btnOnbCopyDebug")) {
+      $("btnOnbCopyDebug").onclick = async () => {
+        const payload = JSON.stringify({
+          inspection: S.onbData && S.onbData.inspection,
+          recommendation: S.onbData && S.onbData.recommendation,
+          last_run: S.onbLastRun || (S.onbData && S.onbData.last_diagnostics),
+        }, null, 2);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payload);
+            toast("Copied full system & error debug JSON to clipboard!", "ok");
+            return;
+          }
+        } catch (_) {}
+        downloadBlob(new Blob([payload], { type: "application/json" }), "okv-install-diagnostics.json");
+        toast("Downloaded okv-install-diagnostics.json", "ok");
+      };
+    }
   }
 
   async function refreshVisualHub() {
@@ -3313,6 +3376,436 @@
           : `<div style="color:var(--text-muted);">${esc(res.hint || "No matching field manuals.")}</div>`;
       }
     } catch (ex) { toast(ex.message, "err"); }
+  }
+
+  // ==================== CONNECTED-DRIVE MACHINE SETUP & ERROR DEBUGGER ====================
+
+  async function checkOnboardingBadge() {
+    if (!S.appMode || !$("tabBadgeOnboard")) return;
+    try {
+      const data = await apiGet("/api/onboarding/inspect");
+      S.onbData = data;
+      const c = (data.inspection && data.inspection.counts) || {};
+      const attention = (c.error || 0) + (c.missing || 0);
+      if (attention > 0) {
+        $("tabBadgeOnboard").textContent = `${attention} check`;
+        $("tabBadgeOnboard").className = c.error > 0 ? "badge err" : "badge warn";
+        $("tabBadgeOnboard").style.display = "inline";
+      } else {
+        $("tabBadgeOnboard").textContent = "Ready";
+        $("tabBadgeOnboard").className = "badge ok";
+        $("tabBadgeOnboard").style.display = "inline";
+      }
+    } catch (_) {}
+  }
+
+  function renderOnboardingFallback() {
+    if ($("onbFallbackNotice")) $("onbFallbackNotice").style.display = "block";
+    if ($("onbVaultPathLine")) $("onbVaultPathLine").textContent = "Static browser preview — plug in your drive and run its launcher for live checks.";
+    if ($("onbSystemCards")) {
+      $("onbSystemCards").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">1. Hardware &amp; OS Check</div><div class="kpi-val" style="font-size:15px;">Win / macOS / Linux</div><div class="kpi-sub">Detects CPU, RAM, GPU backend &amp; Python 3.10+</div></div>
+        <div class="kpi-card"><div class="kpi-label">2. Drive &amp; Dependency Gate</div><div class="kpi-val" style="font-size:15px;">11 Live Checks</div><div class="kpi-sub">Flags missing PyYAML, NTFS read-only on macOS, FAT32 &amp; missing runtimes</div></div>
+        <div class="kpi-card"><div class="kpi-label">3. Smart Agent &amp; Model Fit</div><div class="kpi-val" style="font-size:15px;">7 SOUL.md Agents</div><div class="kpi-sub">Scores every GGUF on your drive against host RAM</div></div>
+        <div class="kpi-card"><div class="kpi-label">4. Full Error Debugger</div><div class="kpi-val" style="font-size:15px;">install-diagnostics.json</div><div class="kpi-sub">Captures exact command, exit code, stderr &amp; fix hint</div></div>`;
+    }
+    if ($("onbDepsCounts")) $("onbDepsCounts").textContent = "Connect drive & launch locally for live dependency inspection.";
+    if ($("onbDepsList")) {
+      $("onbDepsList").innerHTML = `
+        <div class="onb-item"><div class="onb-item-body">
+          <div class="onb-item-title">Terminal Quick Commands (Works on Windows, macOS &amp; Linux)</div>
+          <pre class="ov-code" style="margin-top:8px;">python scripts/okv.py doctor --vault &lt;DRIVE_PATH&gt;
+python scripts/okv.py onboard --vault &lt;DRIVE_PATH&gt; --install auto
+python scripts/okv.py onboard --vault &lt;DRIVE_PATH&gt; --agent coordinator --launch</pre>
+        </div></div>`;
+    }
+    if ($("onbAppsList")) {
+      $("onbAppsList").innerHTML = `<div style="color:var(--text-muted);font-size:12px;">When run from your connected drive, OS-matched offline installers from <code>software/apps/</code> (Python, Git, 7-Zip, LibreOffice, Firefox ESR, VSCodium, OrcaSlicer, FreeCAD, KiCad, KeePassXC, VeraCrypt…) appear here as selectable checkboxes.</div>`;
+    }
+    if ($("onbModelSelect")) {
+      $("onbModelSelect").innerHTML = `<option value="">(Connect drive locally to auto-score installed GGUF models)</option>`;
+    }
+    if ($("onbAgentsGrid")) {
+      const sampleAgents = [
+        ["coordinator", "OKV Master Coordinator", "All-rounder orchestrator & multi-agent router"],
+        ["visual-analyst", "Visual Search & Image-Gen Analyst", "Offline image search (ZIM/local) & FLUX/Z-Image router"],
+        ["home-automation", "Home Assistant & Local IoT Architect", "100% local smart home, HAOS, Zigbee & solar"],
+        ["sysadmin-linux", "Linux Rescue & Offline Sysadmin", "Ubuntu 26.04, lightweight Linux ISOs, Ventoy & recovery"],
+        ["field-ops", "Field Operations, Comms & GIS", "6,472 Field Manuals, medical/TCCC, maps & radio"],
+        ["creative-media", "Creative Studio, CAD & 3D Printing", "Thingi10K STLs, BOSL2, OrcaSlicer, FreeCAD & KiCad"],
+        ["security-crypto", "Offline Security & Crypto Hygiene", "KeePassXC, VeraCrypt, PGP, Syncthing & Tails"],
+      ];
+      $("onbAgentsGrid").innerHTML = sampleAgents.map(([id, name, role]) => `
+        <div class="onb-agent-card ${id === "coordinator" ? "selected" : ""}">
+          <div style="display:flex;justify-content:space-between;gap:6px;"><strong style="font-size:13px;">${esc(name)}</strong><span class="chip ok">SOUL.md</span></div>
+          <div style="font-size:11.6px;color:var(--text-dim);">${esc(role)}</div>
+        </div>`).join("");
+    }
+  }
+
+  async function refreshOnboardingView() {
+    if (!$("view-onboarding")) return;
+    if (!S.appMode) {
+      renderOnboardingFallback();
+      return;
+    }
+    if ($("onbFallbackNotice")) $("onbFallbackNotice").style.display = "none";
+    try {
+      const data = await apiGet("/api/onboarding/inspect");
+      S.onbData = data;
+      const insp = data.inspection || {};
+      const rec = data.recommendation || {};
+      const h = insp.host || {};
+      const drv = insp.drive || {};
+      const vs = insp.vault_summary || {};
+      const c = insp.counts || {};
+
+      // Pre-select default missing dependencies if nothing explicitly chosen yet
+      if (S.onbSelectedDeps.size === 0) {
+        (insp.dependencies || []).forEach((d) => {
+          if (d.default_selected) S.onbSelectedDeps.add(d.id);
+        });
+      }
+
+      if ($("onbVaultPathLine")) {
+        $("onbVaultPathLine").textContent = drv.connected
+          ? `Connected vault: ${drv.path} (${drv.filesystem || "local"} · ${drv.free_human || "?"} free / ${drv.total_human || "?"}) · Checked ${(insp.checked_at || "").replace("T", " ")}`
+          : "No portable vault drive connected yet — plug in a drive or configure one in Drive Setup Wizard.";
+      }
+
+      if ($("tabBadgeOnboard")) {
+        const attn = (c.error || 0) + (c.missing || 0);
+        $("tabBadgeOnboard").textContent = attn > 0 ? `${attn} check` : "Ready";
+        $("tabBadgeOnboard").className = c.error > 0 ? "badge err" : (attn > 0 ? "badge warn" : "badge ok");
+        $("tabBadgeOnboard").style.display = "inline";
+      }
+
+      // Step 1: System & Drive KPI Cards
+      if ($("onbSystemCards")) {
+        $("onbSystemCards").innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">Host OS &amp; Python</div>
+            <div class="kpi-val" style="font-size:17px;">${esc(h.os_label || "?")} (${esc(h.arch || "?")})</div>
+            <div class="kpi-sub">Python ${esc(h.python_version || "?")} ${h.python_ok ? "✓ OK" : "✕ Upgrade 3.10+"}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">RAM, CPU &amp; AI Backend</div>
+            <div class="kpi-val" style="font-size:17px;">${esc(h.ram_gb)} GB · ${esc(h.recommended_backend || "cpu")}</div>
+            <div class="kpi-sub">${esc(h.cpu_threads)} threads · ${esc(h.gpu_name || "CPU")} · Tier: <strong>${esc(h.hardware_tier || "?")}</strong></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Connected Vault Drive</div>
+            <div class="kpi-val" style="font-size:17px;">${drv.connected ? esc(drv.filesystem || "Mounted") : "Not Connected"}</div>
+            <div class="kpi-sub">${drv.connected ? `${esc(drv.free_human || "?")} free / ${esc(drv.total_human || "?")} · ${drv.writable ? "Read/Write" : "READ-ONLY"}` : "Select or plug in an OKV drive"}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Drive Assets Ready</div>
+            <div class="kpi-val" style="font-size:17px;">${vs.zim_count || 0} ZIM · ${vs.gguf_count || 0} GGUF</div>
+            <div class="kpi-sub">${vs.image_models_ready || 0} image models · ${vs.offline_apps_count || 0} offline app installers</div>
+          </div>`;
+      }
+
+      // Error / Warning Banner
+      const errs = insp.errors || [];
+      const warns = insp.warnings || [];
+      if ($("onbAlertBanner")) {
+        if (errs.length || warns.length) {
+          const allIssues = errs.map((e) => ({ ...e, sev: "ERROR" })).concat(warns.map((w) => ({ ...w, sev: "WARN" })));
+          $("onbAlertBanner").className = errs.length ? "onb-err-banner" : "onb-err-banner warn";
+          $("onbAlertBanner").style.display = "block";
+          $("onbAlertBanner").innerHTML = `
+            <div style="font-weight:700;margin-bottom:6px;">${errs.length ? `⚠ ${errs.length} Critical Error(s)` : `ℹ ${warns.length} Warning(s)`} Detected — Debug &amp; Fix Details:</div>
+            ${allIssues.map((it) => `
+              <div style="margin-bottom:5px;">
+                <span class="chip ${it.sev === "ERROR" ? "err" : "warn"}">${it.sev}</span>
+                <strong>${esc(it.name)}:</strong> ${esc(it.detail || "")}
+                ${it.fix_hint ? `<div style="color:var(--accent);font-size:11.6px;margin-top:2px;">Fix: ${esc(it.fix_hint)}</div>` : ""}
+              </div>`).join("")}`;
+        } else {
+          $("onbAlertBanner").style.display = "none";
+        }
+      }
+
+      // Step 2: Dependencies & Bundled Offline Apps
+      if ($("onbDepsCounts")) {
+        $("onbDepsCounts").textContent = `${c.ok || 0} OK · ${c.warning || 0} warn · ${c.missing || 0} missing · ${c.error || 0} error (of ${c.total || 0})`;
+      }
+      renderOnboardingDeps();
+      renderOnboardingApps();
+
+      // Step 3: Models & 7 SOUL.md Agents
+      const models = rec.models || [];
+      if ($("onbModelSelect")) {
+        if (models.length) {
+          const prev = $("onbModelSelect").value;
+          $("onbModelSelect").innerHTML = models.map((m, idx) => {
+            const fitTag = m.fits_host ? `✓ Fits (~${m.est_ram_gb} GB RAM)` : `⚠ Tight/OOM (~${m.est_ram_gb} GB RAM)`;
+            const recTag = idx === 0 ? " ★ Recommended" : "";
+            return `<option value="${esc(m.path)}">${esc(m.filename)} (${esc(m.size_human)}) — ${fitTag}${recTag}</option>`;
+          }).join("");
+          if (prev && models.some((m) => m.path === prev)) {
+            $("onbModelSelect").value = prev;
+          } else if (rec.recommended_model) {
+            $("onbModelSelect").value = rec.recommended_model.path;
+          }
+        } else {
+          $("onbModelSelect").innerHTML = `<option value="">No local .gguf chat models found under ai/ (Grounded Search mode still works)</option>`;
+        }
+      }
+      updateOnboardingModelReasons();
+      renderOnboardingAgents();
+
+      // Step 4: Show last diagnostics if available
+      if (S.onbLastRun) {
+        renderOnboardingDiagnostics(S.onbLastRun);
+      } else if (data.last_diagnostics && (data.last_diagnostics.results || data.last_diagnostics.install)) {
+        renderOnboardingDiagnostics(data.last_diagnostics);
+      }
+    } catch (ex) {
+      if ($("onbDiagnosticsPanel")) {
+        $("onbDiagnosticsPanel").innerHTML = `<div class="onb-diag-step err"><strong>Failed to inspect system/dependencies:</strong> ${esc(ex.message)}</div>`;
+      }
+    }
+  }
+
+  function renderOnboardingDeps() {
+    if (!$("onbDepsList") || !S.onbData) return;
+    const deps = (S.onbData.inspection && S.onbData.inspection.dependencies) || [];
+    const pillCls = (st) => (st === "ok" ? "ok" : st === "error" ? "err" : "warn");
+    $("onbDepsList").innerHTML = deps.map((d) => {
+      const checked = S.onbSelectedDeps.has(d.id);
+      const dis = !d.installable;
+      return `
+        <div class="onb-item status-${esc(d.status)}">
+          <input type="checkbox" data-onb-dep="${esc(d.id)}" ${checked ? "checked" : ""} ${dis ? "disabled" : ""} style="margin-top:3px;" title="${dis ? "Diagnostic check only" : "Select to install/configure"}">
+          <div class="onb-item-body">
+            <div class="onb-item-top">
+              <span class="onb-item-title">${esc(d.name)} ${d.required ? '<span class="chip" style="font-size:10px;">required</span>' : ""}</span>
+              <span class="chip ${pillCls(d.status)}">${esc(d.status.toUpperCase())}</span>
+            </div>
+            <div class="onb-item-sub">${esc(d.summary)}${d.path ? ` <code style="font-size:10.5px;">${esc(d.path)}</code>` : ""}</div>
+            ${d.error_detail ? `<div class="onb-inline-err">Error: ${esc(d.error_detail)}</div>` : ""}
+            ${d.fix_hint && d.status !== "ok" ? `<div class="onb-inline-fix">Fix: ${esc(d.fix_hint)}</div>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+    $("onbDepsList").querySelectorAll("[data-onb-dep]").forEach((cb) => {
+      cb.onchange = () => {
+        const id = cb.getAttribute("data-onb-dep");
+        if (cb.checked) S.onbSelectedDeps.add(id);
+        else S.onbSelectedDeps.delete(id);
+      };
+    });
+  }
+
+  function renderOnboardingApps() {
+    if (!$("onbAppsList") || !S.onbData) return;
+    const apps = (S.onbData.inspection && S.onbData.inspection.offline_apps) || [];
+    const h = (S.onbData.inspection && S.onbData.inspection.host) || {};
+    const q = (($("onbAppsFilter") && $("onbAppsFilter").value) || "").trim().toLowerCase();
+    const filtered = q ? apps.filter((a) => `${a.name} ${a.filename} ${a.group} ${a.description}`.toLowerCase().includes(q)) : apps;
+    if ($("onbAppsSummary")) {
+      $("onbAppsSummary").textContent = `${apps.length} ${h.os_label || ""} offline installer(s) on drive · ${S.onbSelectedApps.size} selected`;
+    }
+    if (!filtered.length) {
+      $("onbAppsList").innerHTML = `<div style="color:var(--text-muted);font-size:12px;">${apps.length ? "No bundled apps match your filter." : "No OS-matched offline installers found under software/apps/ on this drive."}</div>`;
+      return;
+    }
+    $("onbAppsList").innerHTML = filtered.map((a) => {
+      const checked = S.onbSelectedApps.has(a.id);
+      return `
+        <label class="onb-item" style="cursor:pointer;">
+          <input type="checkbox" data-onb-app="${esc(a.id)}" ${checked ? "checked" : ""} style="margin-top:3px;">
+          <div class="onb-item-body">
+            <div class="onb-item-top">
+              <span class="onb-item-title">${esc(a.name)}</span>
+              <span class="chip">${esc(a.size_human)} · ${esc(a.group)}</span>
+            </div>
+            <div class="onb-item-sub">${esc(a.description)} <code style="font-size:10.3px;">${esc(a.filename)}</code></div>
+          </div>
+        </label>`;
+    }).join("");
+    $("onbAppsList").querySelectorAll("[data-onb-app]").forEach((cb) => {
+      cb.onchange = () => {
+        const id = cb.getAttribute("data-onb-app");
+        if (cb.checked) S.onbSelectedApps.add(id);
+        else S.onbSelectedApps.delete(id);
+        if ($("onbAppsSummary")) {
+          $("onbAppsSummary").textContent = `${apps.length} ${h.os_label || ""} offline installer(s) on drive · ${S.onbSelectedApps.size} selected`;
+        }
+      };
+    });
+  }
+
+  function updateOnboardingModelReasons() {
+    if (!$("onbModelReasons") || !S.onbData) return;
+    const models = (S.onbData.recommendation && S.onbData.recommendation.models) || [];
+    const cur = $("onbModelSelect") ? $("onbModelSelect").value : "";
+    const m = models.find((x) => x.path === cur) || models[0];
+    if (!m) {
+      $("onbModelReasons").textContent = "No local chat GGUF selected — OKV will use Grounded Search fallback until a GGUF is added.";
+      return;
+    }
+    $("onbModelReasons").innerHTML = `
+      <span class="chip ${m.fits_host ? "ok" : "warn"}">${m.fits_host ? "Fits Host RAM" : "May Swap / OOM"}</span>
+      <strong>${esc(m.profile_label || m.filename)}</strong> · ${esc((m.reasons || []).join(" · "))}`;
+  }
+
+  function renderOnboardingAgents() {
+    if (!$("onbAgentsGrid") || !S.onbData) return;
+    const agents = (S.onbData.recommendation && S.onbData.recommendation.agents) || [];
+    $("onbAgentsGrid").innerHTML = agents.map((ag) => {
+      const sel = ag.id === S.onbSelectedAgent;
+      return `
+        <div class="onb-agent-card ${sel ? "selected" : ""}" data-onb-agent="${esc(ag.id)}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:13px;">${esc(ag.name)}</strong>
+            <span class="chip ${ag.readiness === "ready" ? "ok" : "warn"}">${esc(ag.readiness)}</span>
+          </div>
+          <div style="font-size:11.6px;color:var(--text-dim);">${esc(ag.role)}</div>
+          <div style="font-size:11px;color:var(--text-muted);">${(ag.default_skills || []).length} skills · ${ag.allowed_tools_count || 0} tools</div>
+          <div style="font-size:11.2px;color:var(--accent);margin-top:2px;">${esc((ag.highlights || [])[0] || "")}</div>
+        </div>`;
+    }).join("");
+    $("onbAgentsGrid").querySelectorAll("[data-onb-agent]").forEach((card) => {
+      card.onclick = () => {
+        S.onbSelectedAgent = card.getAttribute("data-onb-agent") || "coordinator";
+        renderOnboardingAgents();
+      };
+    });
+  }
+
+  function _collectOnboardingSelection() {
+    return [...S.onbSelectedDeps, ...S.onbSelectedApps];
+  }
+
+  function renderOnboardingDiagnostics(report) {
+    if (!$("onbDiagnosticsPanel") || !report) return;
+    const isLaunch = !!report.install;
+    const installResults = isLaunch ? (report.install.results || []) : (report.results || []);
+    const allErrors = report.errors || [];
+    const ok = !!report.ok;
+    const headerHtml = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <span class="chip ${ok ? "ok" : "err"}">${ok ? "ALL CHECKS & STEPS SUCCEEDED" : `${allErrors.length} ERROR(S) — SEE DEBUG DETAILS BELOW`}</span>
+          ${report.dry_run ? '<span class="chip warn">DRY RUN PREVIEW</span>' : ""}
+          <small style="color:var(--text-muted);margin-left:6px;">${esc((report.timestamp || "").replace("T", " "))}</small>
+        </div>
+        ${report.diagnostics_path ? `<small style="color:var(--text-dim);">Saved: <code>${esc(report.diagnostics_path)}</code></small>` : ""}
+      </div>`;
+
+    let servicesHtml = "";
+    if (isLaunch) {
+      const ag = report.agent || {};
+      const kw = report.kiwix || {};
+      const ai = report.ai || {};
+      servicesHtml = `
+        <div class="onb-diag-step ${ag.error ? "err" : ""}">
+          <strong>Starting Agent:</strong> ${esc(ag.name || ag.template || "coordinator")} <code>${esc(ag.agent_id || ag.template || "coordinator")}</code>
+        </div>
+        <div class="onb-diag-step ${kw.error ? "err" : ""}">
+          <strong>Kiwix ZIM Server:</strong> ${kw.started ? `<span class="chip ok">RUNNING</span> <a href="${esc(kw.url || "#")}" target="_blank" rel="noopener">${esc(kw.url || "")}</a> (${kw.zim_count || 0} ZIMs)` : (kw.error ? `<span class="chip err">ERROR</span> ${esc(kw.error)}` : `<span class="chip">Skipped</span>`)}
+        </div>
+        <div class="onb-diag-step ${ai.error ? "err" : ""}">
+          <strong>Local AI (llama-server):</strong> ${ai.started ? `<span class="chip ok">RUNNING</span> <code>${esc(ai.endpoint || "")}</code>` : (ai.error ? `<span class="chip err">ERROR</span> ${esc(ai.error)}` : `<span class="chip">Skipped</span>`)}
+        </div>`;
+    }
+
+    const stepsHtml = installResults.map((r) => {
+      const isErr = r.status === "error";
+      const hasDetail = !!(r.command || r.stdout || r.stderr || r.exit_code);
+      return `
+        <div class="onb-diag-step ${isErr ? "err" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div><strong>${esc(r.name || r.id)}</strong> <code style="font-size:10.5px;">${esc(r.id)}</code></div>
+            <span class="chip ${isErr ? "err" : (r.status === "installed" ? "ok" : "warn")}">${esc((r.status || "").toUpperCase())}${r.exit_code ? ` (exit ${r.exit_code})` : ""}</span>
+          </div>
+          <div style="margin-top:4px;color:var(--text-dim);">${esc(r.message || "")}</div>
+          ${r.fix_hint ? `<div class="onb-inline-fix">Fix Hint: ${esc(r.fix_hint)}</div>` : ""}
+          ${hasDetail ? `
+            <details ${isErr ? "open" : ""} style="margin-top:6px;">
+              <summary style="cursor:pointer;font-size:11.5px;color:var(--accent);">Debug Output (command / exit code / stdout / stderr)</summary>
+              <pre>${esc([
+                r.command ? `$ ${r.command}` : "",
+                r.exit_code ? `exit_code: ${r.exit_code}` : "",
+                r.stdout ? `--- stdout ---\n${r.stdout}` : "",
+                r.stderr ? `--- stderr ---\n${r.stderr}` : "",
+              ].filter(Boolean).join("\n"))}</pre>
+            </details>` : ""}
+        </div>`;
+    }).join("");
+
+    const extraErrs = allErrors.filter((e) => !installResults.some((r) => r.id === e.id && r.status === "error"));
+    const extraErrHtml = extraErrs.map((e) => `
+      <div class="onb-diag-step err">
+        <div><span class="chip err">ERROR</span> <strong>${esc(e.name || e.id)}:</strong> ${esc(e.message || "")}</div>
+        ${e.fix_hint ? `<div class="onb-inline-fix">Fix Hint: ${esc(e.fix_hint)}</div>` : ""}
+        ${e.stderr ? `<details open style="margin-top:6px;"><summary style="cursor:pointer;font-size:11.5px;color:var(--accent);">Traceback / Error Detail</summary><pre>${esc(e.stderr)}</pre></details>` : ""}
+      </div>`).join("");
+
+    $("onbDiagnosticsPanel").innerHTML = headerHtml + servicesHtml + stepsHtml + extraErrHtml;
+  }
+
+  async function runOnboardingInstall(dryRun) {
+    if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+    const ids = _collectOnboardingSelection();
+    if (!ids.length) {
+      toast("Select at least one dependency or offline app first.", "warn");
+      return;
+    }
+    if ($("onbDiagnosticsPanel")) {
+      $("onbDiagnosticsPanel").innerHTML = `<em>${dryRun ? "Running dry-run preview" : "Installing selected dependencies"} (${ids.length} item(s))…</em>`;
+    }
+    try {
+      const res = await apiPost("/api/onboarding/install", {
+        selected_ids: ids,
+        dry_run: !!dryRun,
+        allow_launch_gui_installers: !!($("chkOnbLaunchGui") && $("chkOnbLaunchGui").checked),
+      });
+      S.onbLastRun = res;
+      renderOnboardingDiagnostics(res);
+      toast(res.ok ? `${dryRun ? "Preview" : "Install"} finished cleanly!` : `Completed with ${res.error_count} error(s) — see Error Debugger below.`, res.ok ? "ok" : "err");
+      if (!dryRun) await refreshOnboardingView();
+    } catch (ex) {
+      if ($("onbDiagnosticsPanel")) {
+        $("onbDiagnosticsPanel").innerHTML = `<div class="onb-diag-step err"><strong>Request Error:</strong> ${esc(ex.message)}</div>`;
+      }
+      toast(ex.message, "err");
+    }
+  }
+
+  async function runOnboardingLaunch() {
+    if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+    const selDeps = _collectOnboardingSelection();
+    const agentTemplate = S.onbSelectedAgent || "coordinator";
+    const agentName = ($("onbAgentNameInput") && $("onbAgentNameInput").value || "").trim() || null;
+    const modelPath = ($("onbModelSelect") && $("onbModelSelect").value) || null;
+    const startKiwix = !!($("chkOnbStartKiwix") && $("chkOnbStartKiwix").checked);
+    const startAi = !!($("chkOnbStartAi") && $("chkOnbStartAi").checked);
+
+    if ($("onbDiagnosticsPanel")) {
+      $("onbDiagnosticsPanel").innerHTML = `<em>Installing selected dependencies, provisioning <strong>${esc(agentTemplate)}</strong> agent &amp; starting offline services…</em>`;
+    }
+    try {
+      const res = await apiPost("/api/onboarding/launch", {
+        selected_deps: selDeps.length ? selDeps : ["agent_workspace", "hermes_config"],
+        agent_template: agentTemplate,
+        agent_name: agentName,
+        model_path: modelPath,
+        start_kiwix: startKiwix,
+        start_ai: startAi,
+      });
+      S.onbLastRun = res;
+      renderOnboardingDiagnostics(res);
+      toast(res.ok ? `Agent "${res.agent && res.agent.name || agentTemplate}" launched cleanly!` : `Launch finished with ${res.error_count} error(s) — inspect Error Debugger below.`, res.ok ? "ok" : "err");
+      await refreshOnboardingView();
+    } catch (ex) {
+      if ($("onbDiagnosticsPanel")) {
+        $("onbDiagnosticsPanel").innerHTML = `<div class="onb-diag-step err"><strong>Launch Failed:</strong> ${esc(ex.message)}</div>`;
+      }
+      toast(ex.message, "err");
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

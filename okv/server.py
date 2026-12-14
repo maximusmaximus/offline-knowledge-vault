@@ -114,6 +114,13 @@ from .exporters import (
     export_svg,
 )
 from .metrics import compute_metrics, load_history, load_metrics, save_history, save_metrics, update_history
+from .onboarding import (
+    inspect_dependencies,
+    install_selected_dependencies,
+    launch_onboarding_session,
+    load_last_diagnostics,
+    recommend_agent_setup,
+)
 from .site_builder import build_static_site
 
 
@@ -940,6 +947,30 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     else:
                         self._send_json({"ok": True, "id": tid, "name": tmpl["name"], "role": tmpl["role"], "soul_md": tmpl["soul_md"]})
                     return
+                if path == "/api/onboarding/inspect":
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    insp = inspect_dependencies(state.root, vp)
+                    vs = insp.get("vault_summary") or {}
+                    rec = recommend_agent_setup(
+                        vp,
+                        host=insp["host"],
+                        zim_count=vs.get("zim_count"),
+                        image_models_ready=vs.get("image_models_ready"),
+                    )
+                    diag = load_last_diagnostics(vp)
+                    self._send_json({
+                        "ok": True,
+                        "inspection": insp,
+                        "recommendation": rec,
+                        "last_diagnostics": diag,
+                    })
+                    return
+                if path == "/api/onboarding/diagnostics":
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    self._send_json(load_last_diagnostics(vp))
+                    return
                 if path == "/api/browsers":
                     self._send_json({"browsers": detect_browsers()})
                     return
@@ -1453,6 +1484,49 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     res = stop_subagent(state.vault_dir, str(body.get("agent_id") or ""))
                     self._send_json(res, status=200 if res.get("ok") else 400)
                     return
+                if path == "/api/onboarding/install":
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    sel_ids = list(body.get("selected_ids") or [])
+                    res = install_selected_dependencies(
+                        state.root,
+                        vp,
+                        sel_ids,
+                        ai_port=state.ai.port,
+                        kiwix_port=state.kiwix.port,
+                        okv_port=self.server.server_port,  # type: ignore[attr-defined]
+                        dry_run=bool(body.get("dry_run", False)),
+                        allow_launch_gui_installers=bool(body.get("allow_launch_gui_installers", False)),
+                    )
+                    if vp and (vp / DEFAULT_DB_NAME).exists() and "vault_db" in sel_ids:
+                        state.db_path = vp / DEFAULT_DB_NAME
+                        state.db = VaultDatabase(state.db_path)
+                    self._send_json(res)
+                    return
+                if path == "/api/onboarding/launch":
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    if vp and vp.exists():
+                        state.vault_dir = vp
+                        state.ai.set_vault_dir(vp)
+                    res = launch_onboarding_session(
+                        state.root,
+                        vp,
+                        selected_deps=list(body.get("selected_deps") or []) if body.get("selected_deps") is not None else None,
+                        agent_template=str(body.get("agent_template") or "coordinator"),
+                        agent_name=body.get("agent_name") or None,
+                        model_path=body.get("model_path") or None,
+                        start_kiwix=bool(body.get("start_kiwix", True)),
+                        start_ai=bool(body.get("start_ai", True)),
+                        ai_harness=state.ai,
+                        kiwix_mgr=state.kiwix,
+                        ai_port=state.ai.port,
+                        kiwix_port=state.kiwix.port,
+                        okv_port=self.server.server_port,  # type: ignore[attr-defined]
+                    )
+                    if vp and (vp / DEFAULT_DB_NAME).exists():
+                        state.db_path = vp / DEFAULT_DB_NAME
+                        state.db = VaultDatabase(state.db_path)
+                    self._send_json(res)
+                    return
                 if path == "/api/config":
                     allowed = {
                         "first_run_complete", "active_vault", "auto_update_on_plugin",
@@ -1527,9 +1601,11 @@ def serve_forever(
     open_browser: bool = True,
     browser: str | None = None,
     wizard: bool = False,
+    onboarding: bool = False,
 ) -> None:
     server, state, actual_port = create_server(root=root, vault_dir=vault_dir, host=host, port=port, lan=lan)
-    url = f"http://127.0.0.1:{actual_port}/" + ("#wizard" if wizard else "")
+    frag = "#wizard" if wizard else ("#onboarding" if onboarding else "")
+    url = f"http://127.0.0.1:{actual_port}/" + frag
     print(f"Offline Knowledge Vault v{__version__} running at {url}")
     if lan:
         lip = _get_lan_ip()
