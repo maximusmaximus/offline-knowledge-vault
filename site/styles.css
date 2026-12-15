@@ -549,12 +549,145 @@ footer.site-footer {
 .ov-sec-head h3 { margin: 0 0 4px; font-size: 21px; letter-spacing: -0.015em; }
 .ov-sec-head p { margin: 0; font-size: 13.8px; color: var(--text-dim); }
 
+.ov-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .ov-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .ov-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 @media (max-width: 1020px) { .ov-grid-3 { grid-template-columns: repeat(2, 1fr); } .ov-grid-4 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .ov-grid-3, .ov-grid-4 { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .ov-grid-2, .ov-grid-3, .ov-grid-4 { grid-template-columns: 1fr; } }
+
+/* Clean top-right "i" technical info button */
+.info-i-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text-dim);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  z-index: 3;
+}
+.info-i-btn:hover,
+.info-i-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+  transform: scale(1.06);
+  outline: none;
+}
+.info-i-btn.static {
+  position: static;
+  flex-shrink: 0;
+}
+.ov-hero-info {
+  top: 18px;
+  right: 18px;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+}
+
+/* Inline 3-step "How to use it" bar inside Hero */
+.ov-how-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.42);
+  border: 1px solid var(--border);
+}
+[data-theme="light"] .ov-how-strip {
+  background: rgba(241, 245, 249, 0.85);
+}
+@media (max-width: 780px) { .ov-how-strip { grid-template-columns: 1fr; } }
+.ov-how-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+.ov-how-step .ov-step-num {
+  margin-bottom: 0;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ov-how-step strong {
+  display: block;
+  font-size: 13.8px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.ov-how-step span {
+  display: block;
+  font-size: 12.6px;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
+/* Prominent "Run With Your AI Agent" Copy Prompt Card */
+.ov-agent-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.ov-agent-head {
+  padding-right: 36px;
+  margin-bottom: 14px;
+}
+.ov-agent-head h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+}
+.ov-simple-p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--text-dim);
+  max-width: 760px;
+}
+.ov-prompt-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ov-prompt-box {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12.6px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ov-prompt-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
 
 .ov-card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -570,7 +703,13 @@ footer.site-footer {
   font-size: 18px; margin-bottom: 10px;
   background: var(--accent-bg); border: 1px solid rgba(56, 189, 248, 0.25);
 }
-.ov-card h4 { margin: 0 0 8px; font-size: 15.5px; letter-spacing: -0.01em; }
+.ov-card h4 { margin: 0 0 8px; padding-right: 32px; font-size: 15.5px; letter-spacing: -0.01em; }
+.ov-card-p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13.5px;
+  line-height: 1.58;
+}
 .ov-bullets {
   margin: 0; padding-left: 18px;
   color: var(--text-dim); font-size: 13.2px; line-height: 1.58;
@@ -594,13 +733,14 @@ footer.site-footer {
 @media (max-width: 960px) { .ov-kit-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .ov-kit-grid { grid-template-columns: 1fr; } }
 .ov-kit {
+  position: relative;
   background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 15px 16px; display: flex; flex-direction: column; gap: 6px;
+  padding: 16px 16px 15px; display: flex; flex-direction: column; gap: 8px;
   transition: border-color 0.15s ease;
 }
 .ov-kit:hover { border-color: var(--accent); }
-.ov-kit-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.ov-kit-size { font-size: 18px; font-weight: 800; color: var(--text); }
+.ov-kit-top { display: flex; flex-direction: column; gap: 3px; padding-right: 32px; }
+.ov-kit-size { font-size: 17.5px; font-weight: 800; color: var(--text); }
 .ov-kit-meta { font-size: 11.8px; color: var(--accent); font-weight: 700; }
 
 .ov-quickstart {

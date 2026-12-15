@@ -442,6 +442,181 @@
     if (tab === "visual") refreshVisualHub();
   }
 
+  const TECH_INFO_CATALOG = {
+    overview_arch: {
+      title: "Architecture & Offline Stack",
+      summary: "Single-dependency Python application (Python 3.10+ and PyYAML only) with zero-install browser fallback and native Android USB-C companion APK.",
+      bullets: [
+        "<strong>Search &amp; Readers:</strong> Embedded SQLite3 FTS5 (BM25 + Porter stemming) + Kiwix (<code>kiwix-serve</code>) for full-text ZIM archives locally or over LAN.",
+        "<strong>Local AI &amp; Agents:</strong> <code>llama.cpp</code> (Windows/macOS Metal/Linux), <code>stable-diffusion.cpp</code>, Hermes Agent, 7 <code>SOUL.md</code> personas, 18 toggleable <code>SKILL.md</code> packs &amp; stdlib MCP stdio server.",
+        "<strong>Integrity &amp; Transfers:</strong> Resumable HTTP 206 downloads, RFC 5854 Metalink multi-mirror auto-failover, SHA-256 verification &amp; 1-click PDF/PNG/SVG/CSV/JSON/aria2c export.",
+        "<strong>Cross-Platform Format:</strong> GPT + <code>exFAT</code> (128 KB clusters) gives native read/write across Windows, macOS, Linux, and Android with no 4 GiB file limit.",
+      ],
+    },
+    manual_cli: {
+      title: "Manual CLI & Standalone Install",
+      summary: "Prefer running commands yourself or installing without Python? Use the source CLI below or grab standalone binaries &amp; OKV-ANDROID.apk from GitHub Releases.",
+      bullets: [
+        "<strong>Sole external package:</strong> <code>pyyaml&gt;=6</code> (everything else uses the Python 3.10+ standard library).",
+        "<strong>Connected-drive diagnostics:</strong> Run <code>python scripts/okv.py doctor --vault &lt;drive&gt;</code> or <code>okv onboard</code> on any new computer.",
+        "<strong>Models-only sync:</strong> Run <code>python scripts/okv.py sync --dest &lt;drive&gt; --models-only --sync-remote</code> to pull latest GGUFs and prune old versions if space is tight.",
+      ],
+      codeLabel: "Quick-Start Terminal Commands",
+      code: "git clone https://github.com/maximusmaximus/offline-knowledge-vault.git\ncd offline-knowledge-vault\npip install -r requirements.txt\n\n# Launch Web UI + First-Run Drive Setup Wizard\npython scripts/okv.py serve --wizard",
+    },
+    cat_reference: {
+      title: "Encyclopedias, Medicine &amp; Field Manuals — Specs",
+      summary: "Served offline via bundled Kiwix (kiwix-serve) and indexed in SQLite3 FTS5 for instant full-text search and citations.",
+      bullets: [
+        "<strong>Wikipedia &amp; Reference:</strong> Wikipedia EN (full maxi with images or compact mini), 7 world-language editions, Wiktionary, Wikivoyage &amp; Wikidata.",
+        "<strong>Medical &amp; Trauma:</strong> WikiMed, MedlinePlus, CDC Yellow Book, NHS Medicines &amp; Borden Institute combat/trauma textbooks.",
+        "<strong>Field Manuals &amp; Repair:</strong> T.REX ARMS Field Manual Vault (all 6,472 U.S. military publications in ZIM, Markdown, PDF &amp; EPUB), iFixit &amp; Survivor Library.",
+      ],
+    },
+    cat_maps: {
+      title: "World Maps, Elevation &amp; Navigation — Specs",
+      summary: "Vector basemaps, raw OSM PBF extracts, global elevation tiles, geocoding indexes, and nautical/aviation charts.",
+      bullets: [
+        "<strong>Global Basemaps &amp; Terrain:</strong> Protomaps planet vector PMTiles, OpenStreetMap planet + Geofabrik continent PBFs &amp; Mapterhorn global elevation tiles.",
+        "<strong>Geocoding &amp; Topos:</strong> Photon planet offline address/POI search index &amp; USGS 1:24k topographic quads.",
+        "<strong>Navigation &amp; GIS:</strong> Organic Maps, OsmAnd, NOAA nautical ENCs, FAA VFR charts, <code>pmtiles</code> CLI &amp; QGIS desktop GIS.",
+      ],
+    },
+    cat_ai: {
+      title: "Private Offline AI &amp; Visual Stack — Specs",
+      summary: "Runs 100% locally via llama.cpp and stable-diffusion.cpp with zero external API calls and strict stock vs. uncensored track isolation.",
+      bullets: [
+        "<strong>Text Models (GGUF):</strong> Gemma 3/4, Qwen 3.5/4, gpt-oss 20B &amp; live PirateFace Top-5 Stock + Top-5 Uncensored/Abliterated models (270M up to 35B MoE).",
+        "<strong>Visual Search &amp; Generation:</strong> Offline image search across ZIM illustrations &amp; local folders (FTS5 + SigLIP2) plus <code>sd-cli</code> router for FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo &amp; Qwen-Image-2.1.",
+        "<strong>Agent Tooling:</strong> Hermes Agent, 7 <code>SOUL.md</code> personas, 18 toggleable <code>SKILL.md</code> packs, sub-agent spawning &amp; stdio MCP server.",
+      ],
+    },
+    cat_education: {
+      title: "Books, STEM Courses &amp; Dev Docs — Specs",
+      summary: "Archival literature, video/interactive curricula, academic paper corpora, and full offline software documentation.",
+      bullets: [
+        "<strong>Books &amp; Audio:</strong> Project Gutenberg (English &amp; multilingual ZIMs + catalog), LibriVox audiobooks, Wikisource &amp; OpenStax textbooks.",
+        "<strong>Courses &amp; Labs:</strong> Khan Academy (ZIM + Kolibri), MIT OpenCourseWare, CrashCourse, TED Talks &amp; PhET interactive science simulations.",
+        "<strong>Science &amp; Code:</strong> Stack Overflow, Stack Exchange, PubMed Central OA, arXiv STEM, OpenAlex, DevDocs &amp; ArchWiki.",
+      ],
+    },
+    cat_os: {
+      title: "Linux OS Fleet &amp; Home Assistant — Specs",
+      summary: "Bootable desktop/server/rescue ISO images plus local-only Home Assistant OS images and zero-Google-Play Android companion APK.",
+      bullets: [
+        "<strong>Mainstream Desktops &amp; Servers:</strong> Ubuntu 26.04.1 LTS (Desktop &amp; Server), Xubuntu, Lubuntu, Linux Mint Xfce &amp; Debian Live.",
+        "<strong>Ultra-Light &amp; Rescue ISOs:</strong> Alpine, Tiny Core, Void, Arch, Tails, SystemRescue, MX Linux &amp; antiX.",
+        "<strong>Home Assistant:</strong> Home Assistant OS (x86-64, Raspberry Pi 5/4, Proxmox/KVM QCOW2), Core &amp; Android APK.",
+      ],
+    },
+    cat_apps: {
+      title: "Open-Source Apps &amp; 3D Fabrication — Specs",
+      summary: "Cross-platform Windows/Linux/macOS/Android installers plus 10,000+ CC0/open-source STL/CAD libraries and offline slicers.",
+      bullets: [
+        "<strong>Office, Security &amp; Comms:</strong> LibreOffice, Calibre, Firefox ESR, Thunderbird, KeePassXC/DX, VeraCrypt, Syncthing, Briar, Meshtastic &amp; SDR++.",
+        "<strong>Creative, CAD &amp; Dev:</strong> FreeCAD, KiCad, OpenSCAD, Blender, GIMP, VLC, FFmpeg, VSCodium, Git, Python, 7-Zip, MultiPar, Rufus &amp; Ventoy.",
+        "<strong>3D Printing:</strong> Thingi10K (10,000 STLs + renders), BOSL2, Gridfinity, NASA 3D, Voron 2.4, FreeCAD-library, PolyHaven CC0, OrcaSlicer &amp; PrusaSlicer.",
+      ],
+    },
+    drive_sizing: {
+      title: "Drive Formatting, Headroom &amp; Fit Rules",
+      summary: "OKV strictly checks free capacity and filesystem limits before transferring a single byte.",
+      bullets: [
+        "<strong>Recommended format:</strong> GPT partition + <code>exFAT</code> with <code>128 KB</code> clusters (works read/write on Windows, macOS, Linux &amp; Android, no 4 GiB FAT32 file cap).",
+        "<strong>Reserved headroom:</strong> Every preset leaves 5%–10% free space for indexes, partial resumes, and atomic updates (plus optional per-drive GB cap).",
+        "<strong>Cross-platform runtimes:</strong> Every kit automatically stages Windows, macOS, Linux, and Android launchers + SQLite FTS5 <code>vault.db</code>.",
+      ],
+      codeLabel: "Recommended Cross-Platform Format Commands",
+      code: "# Windows (PowerShell as Admin, replace E with your drive letter)\nFormat-Volume -DriveLetter E -FileSystem exFAT -AllocationUnitSize 131072 -NewFileSystemLabel \"OKV\"\n\n# Linux (replace /dev/sdX1)\nsudo mkfs.exfat -c 128K -L OKV /dev/sdX1",
+    },
+    auto_updates: {
+      title: "Automatic Sync &amp; Tight-Space Model Upgrades",
+      summary: "GitHub Actions checks all upstream publishers daily, while your local watcher keeps connected drives current automatically.",
+      bullets: [
+        "<strong>Plug-in &amp; 6-hour refresh:</strong> Reconnecting a drive (or keeping it plugged into <code>okv serve</code> / <code>okv watch</code>) pulls fresh catalog metadata and plans updates automatically.",
+        "<strong>Latest AI models without running out of space:</strong> Detects both Hugging Face LFS SHA-256 refreshes and newer same-family generations (chat LLMs &amp; image GGUFs) while keeping stock/uncensored tracks separate.",
+        "<strong>Safe eviction:</strong> Downloads &amp; SHA-256-verifies atomically when space permits; on tight drives, verifies live upstream URL &amp; size first before clearing only closest-size previous model versions.",
+      ],
+      codeLabel: "Run Model-Only Update Manually",
+      code: "python scripts/okv.py sync --dest \"D:\\OfflineKnowledgeVault\" --models-only --sync-remote",
+    },
+    cross_platform: {
+      title: "Cross-Platform Launchers &amp; Android USB-C App",
+      summary: "Every staged vault carries self-contained boot scripts, native Android companion tooling, and a zero-install HTML fallback.",
+      bullets: [
+        "<strong>Desktop Launchers:</strong> <code>OKV-START-WINDOWS.cmd</code> / <code>.ps1</code>, <code>OKV-START-MACOS.command</code> (Apple Silicon Metal ready) &amp; <code>okv-start-linux.sh</code> launch the guided Machine Setup walkthrough &amp; error debugger.",
+        "<strong>Android USB-C (<code>OKV-ANDROID.apk</code>):</strong> Native Android 8–16 APK auto-detects plugged-in drives, queries <code>vault.db</code> via native SQLite3 FTS5, scores phone GGUFs, shares over Wi-Fi hotspot &amp; 1-tap installs Kiwix, Organic Maps, PocketPal AI &amp; Maid AI.",
+        "<strong>Locked-down machines:</strong> Open <code>index.html</code> directly in any browser with zero installation or admin rights.",
+      ],
+    },
+    kit_2: {
+      title: "2 GB Grab-and-Go Kit — Technical Specs",
+      summary: "Fits on almost any spare thumb drive with emergency reference, medical basics, and an ultra-compact local AI.",
+      bullets: [
+        "<strong>Knowledge:</strong> Emergency Wikipedia mini, WikiMed mini, first-aid &amp; water/food/knots survival ZIMs.",
+        "<strong>AI &amp; Runtimes:</strong> Gemma 3 270M IT (Q4_K_M GGUF) + Windows/Linux/macOS readers &amp; <code>OKV-ANDROID.apk</code>.",
+      ],
+    },
+    kit_64: {
+      title: "64 GB Pocket Kit — Technical Specs",
+      summary: "Ideal for a pocket USB-C flash drive or phone microSD card.",
+      bullets: [
+        "<strong>Knowledge:</strong> Full Wikipedia mini, WikiMed, iFixit, Appropedia, DevDocs &amp; ArchWiki.",
+        "<strong>AI &amp; Mobile:</strong> Qwen 3.5 2B GGUF + regional offline maps + bundled Android companion APKs (Kiwix, Organic Maps, Maid AI).",
+      ],
+    },
+    kit_256: {
+      title: "256 GB Household Kit — Technical Specs",
+      summary: "Everyday home offline workstation with full illustrated English Wikipedia and dual local AI models.",
+      bullets: [
+        "<strong>Knowledge &amp; Maps:</strong> Full Wikipedia EN maxi (with photos), Wiktionary, open textbooks, NOAA nautical charts &amp; Debian DVD.",
+        "<strong>AI &amp; Runtimes:</strong> Qwen 3.5 4B + Gemma 4 E2B GGUFs + PocketPal AI APK &amp; cross-platform runtimes.",
+      ],
+    },
+    kit_1000: {
+      title: "1 TB Library Kit — Technical Specs",
+      summary: "Full family library, global vector maps, smart-home OS, and core open-source software.",
+      bullets: [
+        "<strong>Knowledge &amp; Maps:</strong> Project Gutenberg EN, Stack Overflow, Protomaps global vector planet &amp; North America OSM.",
+        "<strong>Systems &amp; AI:</strong> Home Assistant OS, Gemma 4 E4B/12B + Qwen 3.5 9B, BOSL2/Gridfinity 3D libraries, OrcaSlicer &amp; core FOSS apps.",
+      ],
+    },
+    kit_4000: {
+      title: "4 TB Archive Kit — Technical Specs",
+      summary: "Deep archive with all 6,472 U.S. military field manuals, terrain elevation, full Linux fleet, and offline image generation.",
+      bullets: [
+        "<strong>Archives &amp; 3D:</strong> T.REX ARMS Field Manual Vault (ZIM + PDF/EPUB), Mapterhorn terrain, Survivor Library &amp; Thingi10K (10,000 STLs).",
+        "<strong>OS, Software &amp; AI:</strong> Ubuntu 26.04 LTS + lightweight Linux ISOs, full desktop FOSS suite, Hermes Agent, <code>sd.cpp</code> (FLUX/Z-Image/Qwen-Image) &amp; 26B–27B LLMs.",
+      ],
+    },
+    kit_8000: {
+      title: "8 TB Expedition Vault — Technical Specs",
+      summary: "Maximum-capacity offline civilization archive leaving ~630+ GB headroom on an 8 TB exFAT NVMe.",
+      bullets: [
+        "<strong>Bulk Science &amp; OS Mirrors:</strong> Debian apt mirror, PubMed Central OA, arXiv STEM, OpenAlex, MIT OCW, LibriVox, USGS Topos &amp; full planetary maps.",
+        "<strong>Flagship AI &amp; 3D:</strong> PirateFace Top-5 Stock &amp; Uncensored models up to 35B MoE (Qwen 4 35B-A3B, Gemma 4 26B) + full 3D fabrication libraries.",
+      ],
+    },
+  };
+
+  function openTechInfo(key) {
+    const info = TECH_INFO_CATALOG[key];
+    if (!info || !$("techInfoModal")) return;
+    $("techInfoTitle").innerHTML = info.title;
+    $("techInfoSummary").innerHTML = info.summary || "";
+    $("techInfoBullets").innerHTML = (info.bullets || []).map((b) => `<li>${b}</li>`).join("");
+    const codeWrap = $("techInfoCodeWrap");
+    if (info.code) {
+      codeWrap.style.display = "block";
+      $("techInfoCodeLabel").textContent = info.codeLabel || "Commands";
+      $("techInfoCode").textContent = info.code;
+      $("btnTechInfoCopy").onclick = () => copyText(info.code, "Copied commands to clipboard!");
+    } else {
+      codeWrap.style.display = "none";
+    }
+    openModal("techInfoModal");
+  }
+
   function renderOverview() {
     if (!$("view-overview")) return;
     const ms = (S.boot && S.boot.metrics && S.boot.metrics.summary) || {};
@@ -449,59 +624,47 @@
     const okCnt = ms.live_ok != null ? ms.live_ok : S.allItems.filter((i) => i.status === "ok").length;
     const errCnt = ms.live_error != null ? ms.live_error : S.allItems.filter((i) => i.status === "error").length;
     if ($("ovStatTotal")) $("ovStatTotal").textContent = String(tot);
-    if ($("ovStatLive")) $("ovStatLive").textContent = `${okCnt} OK · ${errCnt} err`;
+    if ($("ovStatLive")) $("ovStatLive").textContent = errCnt === 0 ? `${okCnt} OK` : `${okCnt} OK · ${errCnt} err`;
     if ($("ovStatCadence") && ms.observed_median_days != null) {
-      $("ovStatCadence").textContent = `${ms.observed_median_days} d median`;
+      $("ovStatCadence").textContent = `${ms.observed_median_days}d avg`;
     }
 
     const kitSpecs = [
       {
         tier: 2,
+        infoKey: "kit_2",
         label: "2 GB Grab-and-Go",
-        bullets: [
-          "Emergency Wikipedia mini, medicine, first aid, water/food & knots",
-          "<strong>Gemma 3 270M</strong> local AI + Win/macOS/Linux runtimes",
-        ],
+        blurb: "Emergency encyclopedias, first-aid basics, and a tiny private AI for any spare flash drive.",
       },
       {
         tier: 64,
+        infoKey: "kit_64",
         label: "64 GB Pocket",
-        bullets: [
-          "Full Wikipedia mini, WikiMed, iFixit, Appropedia, DevDocs & ArchWiki",
-          "<strong>Qwen 3.5 2B</strong> local AI + regional maps & Android APKs",
-        ],
+        blurb: "Pocket-sized Wikipedia, repair guides, regional maps, Android apps, and a fast everyday AI.",
       },
       {
         tier: 256,
+        infoKey: "kit_256",
         label: "256 GB Household",
-        bullets: [
-          "Full <strong>Wikipedia EN maxi</strong> (with photos), Wiktionary, open textbooks & Debian DVD",
-          "<strong>Qwen 3.5 4B + Gemma 4 E2B</strong> local AI + NOAA charts",
-        ],
+        blurb: "Full illustrated Wikipedia, textbooks, local maps, and stronger offline AI for home use.",
       },
       {
         tier: 1000,
+        infoKey: "kit_1000",
         label: "1 TB Library",
-        bullets: [
-          "Project Gutenberg EN, Stack Overflow, Protomaps planet & North America OSM",
-          "<strong>Home Assistant OS</strong>, BOSL2/Gridfinity, OrcaSlicer & core FOSS utilities",
-        ],
+        blurb: "Classic books, global maps, coding Q&A, smart-home software, core apps, and 3D printing tools.",
       },
       {
         tier: 4000,
+        infoKey: "kit_4000",
         label: "4 TB Archive",
-        bullets: [
-          "Field Manual Vault (all 6,472 manuals), Mapterhorn terrain, Survivor Library & <strong>Thingi10K</strong> 10k STLs",
-          "<strong>Ubuntu 26.04 LTS</strong> + lightweight Linux fleet, desktop FOSS apps, Hermes & Image Gen",
-        ],
+        blurb: "All 6,472 field manuals, world terrain, Linux rescue systems, 10,000 3D models, and offline image AI.",
       },
       {
         tier: 8000,
+        infoKey: "kit_8000",
         label: "8 TB Expedition Vault",
-        bullets: [
-          "Full Debian apt mirror, PubMed Central, arXiv, OpenAlex, MIT OCW, LibriVox & USGS Topos",
-          "<strong>PirateFace Top-5 Stock & Uncensored</strong> (up to 35B MoE) + full 3D libraries (~758 GB free)",
-        ],
+        blurb: "Everything above plus major science libraries, video courses, and our largest private AI models.",
       },
     ];
 
@@ -512,15 +675,14 @@
           const bytes = items.reduce((a, it) => a + (it.effective_bytes || 0), 0);
           return `
             <div class="ov-kit">
+              <button class="info-i-btn" type="button" data-tech-info="${ks.infoKey}" aria-label="Technical specs for ${esc(ks.label)}" title="Technical specs">i</button>
               <div class="ov-kit-top">
                 <span class="ov-kit-size">${esc(ks.label)}</span>
-                <span class="ov-kit-meta">${items.length} items · ${esc(humanBytes(bytes))}</span>
+                <span class="ov-kit-meta">${items.length} sources · ${esc(humanBytes(bytes))}</span>
               </div>
-              <ul class="ov-bullets" style="font-size:12.6px;">
-                ${ks.bullets.map((b) => `<li>${b}</li>`).join("")}
-              </ul>
+              <p class="ov-card-p" style="font-size:13px;">${esc(ks.blurb)}</p>
               <div style="margin-top:auto;padding-top:8px;">
-                <button class="btn btn-sm" data-ov-tier="${ks.tier}">Preview ${esc(ks.label.split(" ")[0] + " " + ks.label.split(" ")[1])} Kit →</button>
+                <button class="btn btn-sm" data-ov-tier="${ks.tier}">Preview Kit →</button>
               </div>
             </div>`;
         })
@@ -538,11 +700,18 @@
       });
     }
 
+    document.querySelectorAll("[data-tech-info]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        openTechInfo(btn.getAttribute("data-tech-info"));
+      };
+    });
     document.querySelectorAll("[data-ov-jump]").forEach((btn) => {
       btn.onclick = () => switchTab(btn.getAttribute("data-ov-jump"));
     });
     document.querySelectorAll("[data-ov-cat]").forEach((card) => {
-      card.onclick = () => {
+      card.onclick = (e) => {
+        if (e.target && e.target.closest("[data-tech-info]")) return;
         const cat = card.getAttribute("data-ov-cat") || "";
         const q = card.getAttribute("data-ov-q") || "";
         $("fTier").value = "";
@@ -555,15 +724,29 @@
     if ($("btnOvInstallApp")) {
       $("btnOvInstallApp").onclick = () => openModal("upgradeModal");
     }
+    const copyAgentPrompt = async (triggerBtn) => {
+      const txt = ($("ovAgentPrompt") && $("ovAgentPrompt").textContent.trim()) || "";
+      await copyText(txt, "Agent prompt copied! Paste it into your AI coding agent.");
+      if (triggerBtn) {
+        const orig = triggerBtn.textContent;
+        triggerBtn.textContent = "✓ Prompt Copied!";
+        setTimeout(() => { triggerBtn.textContent = orig; }, 2200);
+      }
+    };
+    if ($("btnOvCopyAgent")) {
+      $("btnOvCopyAgent").onclick = () => copyAgentPrompt($("btnOvCopyAgent"));
+    }
+    if ($("btnOvHeroCopyAgent")) {
+      $("btnOvHeroCopyAgent").onclick = () => {
+        copyAgentPrompt($("btnOvHeroCopyAgent"));
+        const card = $("ovAgentPrompt");
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+    }
     if ($("btnOvCopyQuick")) {
       $("btnOvCopyQuick").onclick = async () => {
-        const txt = ($("ovQuickCode") && $("ovQuickCode").textContent) || "";
-        try {
-          await navigator.clipboard.writeText(txt);
-          toast("Copied quick-start commands to clipboard!", "ok");
-        } catch (_) {
-          toast("Select and copy the commands on the right.", "warn");
-        }
+        const txt = ($("ovQuickCode") && $("ovQuickCode").textContent.trim()) || "";
+        await copyText(txt, "Copied terminal commands to clipboard!");
       };
     }
   }
