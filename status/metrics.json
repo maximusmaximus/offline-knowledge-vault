@@ -1,27 +1,27 @@
 {
  "summary": {
-  "generated_at": "2026-12-15T01:55:48+00:00",
-  "total_entries": 382,
-  "live_ok": 343,
-  "live_error": 10,
-  "live_manual": 29,
-  "observed_count": 254,
-  "observed_avg_days": 103.3,
-  "observed_median_days": 72.4,
-  "avg_age_days": 152.2,
+  "generated_at": "2026-12-15T10:06:18+00:00",
+  "total_entries": 399,
+  "live_ok": 362,
+  "live_error": 1,
+  "live_manual": 36,
+  "observed_count": 260,
+  "observed_avg_days": 107.2,
+  "observed_median_days": 74.2,
+  "avg_age_days": 157.5,
   "cadence_distribution": {
    "Quarterly": 131,
    "FROZEN": 1,
-   "Monthly": 38,
+   "Monthly": 40,
    "Weekly": 6,
    "Daily": 17,
    "Irregular": 7,
    "Static": 32,
-   "Periodic": 93,
+   "Periodic": 101,
    "Self-built": 1,
    "Biweekly": 17,
    "56-day": 1,
-   "Continuous": 18,
+   "Continuous": 25,
    "Live PirateFace leaderbo": 10,
    "Frequent GitHub releases": 1,
    "Point releases (~6 month": 7,
@@ -132,10 +132,10 @@
    },
    {
     "id": "qgis-windows",
-    "cycle_pct": 1100.0,
-    "age_days": 22,
+    "cycle_pct": 1200.0,
+    "age_days": 24,
     "avg_update_days": 2.0,
-    "next_expected_date": "2026-11-25"
+    "next_expected_date": "2026-11-23"
    },
    {
     "id": "sqlitebrowser-windows",
@@ -190,28 +190,28 @@
    "title": "Maps & geodata",
    "total": 39,
    "observed_count": 31,
-   "observed_avg_days": 12.4,
+   "observed_avg_days": 12.2,
    "observed_median_days": 8.5,
-   "combined_avg_days": 16.3,
-   "avg_age_days": 100.8
+   "combined_avg_days": 16.0,
+   "avg_age_days": 100.4
   },
   "books": {
    "title": "Books & literature",
-   "total": 12,
-   "observed_count": 5,
-   "observed_avg_days": 176.1,
-   "observed_median_days": 73.0,
-   "combined_avg_days": 110.4,
-   "avg_age_days": 121.3
+   "total": 15,
+   "observed_count": 6,
+   "observed_avg_days": 161.7,
+   "observed_median_days": 81.5,
+   "combined_avg_days": 103.9,
+   "avg_age_days": 207.2
   },
   "education": {
    "title": "Education",
-   "total": 22,
-   "observed_count": 16,
-   "observed_avg_days": 195.9,
-   "observed_median_days": 180.0,
-   "combined_avg_days": 173.7,
-   "avg_age_days": 307.6
+   "total": 27,
+   "observed_count": 19,
+   "observed_avg_days": 232.8,
+   "observed_median_days": 183.0,
+   "combined_avg_days": 195.7,
+   "avg_age_days": 306.8
   },
   "medical": {
    "title": "Medical",
@@ -224,20 +224,20 @@
   },
   "survival": {
    "title": "Practical, survival & repair",
-   "total": 28,
+   "total": 32,
    "observed_count": 20,
    "observed_avg_days": 155.1,
    "observed_median_days": 96.0,
-   "combined_avg_days": 139.9,
+   "combined_avg_days": 122.5,
    "avg_age_days": 252.9
   },
   "tech": {
    "title": "Q&A, programming & sysadmin",
-   "total": 45,
+   "total": 47,
    "observed_count": 43,
    "observed_avg_days": 156.4,
    "observed_median_days": 87.0,
-   "combined_avg_days": 154.2,
+   "combined_avg_days": 147.7,
    "avg_age_days": 75.8
   },
   "software": {
@@ -260,12 +260,12 @@
   },
   "science": {
    "title": "Science",
-   "total": 12,
-   "observed_count": 8,
-   "observed_avg_days": 76.2,
-   "observed_median_days": 75.0,
-   "combined_avg_days": 58.5,
-   "avg_age_days": 69.0
+   "total": 15,
+   "observed_count": 10,
+   "observed_avg_days": 85.7,
+   "observed_median_days": 78.0,
+   "combined_avg_days": 63.3,
+   "avg_age_days": 112.2
   }
  },
  "entries": {
@@ -1378,258 +1378,275 @@
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
+   "avg_update_days": 2.3,
+   "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     5,
+    1,
     1
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 2,
+   "latest_date": "2026-12-14",
+   "age_days": 1,
    "next_expected_date": "2026-12-16",
-   "cycle_pct": 66.7,
-   "avg_label": "3.0 d (obs, 2)"
+   "cycle_pct": 43.5,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "geofabrik-us": {
    "id": "geofabrik-us",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
+   "avg_update_days": 2.3,
+   "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     5,
+    1,
     1
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 2,
+   "latest_date": "2026-12-14",
+   "age_days": 1,
    "next_expected_date": "2026-12-16",
-   "cycle_pct": 66.7,
-   "avg_label": "3.0 d (obs, 2)"
+   "cycle_pct": 43.5,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "geofabrik-europe": {
    "id": "geofabrik-europe",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
+   "avg_update_days": 2.3,
+   "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     5,
+    1,
     1
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 2,
+   "latest_date": "2026-12-14",
+   "age_days": 1,
    "next_expected_date": "2026-12-16",
-   "cycle_pct": 66.7,
-   "avg_label": "3.0 d (obs, 2)"
+   "cycle_pct": 43.5,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "geofabrik-asia": {
    "id": "geofabrik-asia",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
+   "avg_update_days": 2.3,
+   "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     5,
+    1,
     1
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 2,
+   "latest_date": "2026-12-14",
+   "age_days": 1,
    "next_expected_date": "2026-12-16",
-   "cycle_pct": 66.7,
-   "avg_label": "3.0 d (obs, 2)"
+   "cycle_pct": 43.5,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "geofabrik-africa": {
    "id": "geofabrik-africa",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
+   "avg_update_days": 2.3,
+   "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     5,
+    1,
     1
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 2,
+   "latest_date": "2026-12-14",
+   "age_days": 1,
    "next_expected_date": "2026-12-16",
-   "cycle_pct": 66.7,
-   "avg_label": "3.0 d (obs, 2)"
+   "cycle_pct": 43.5,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "geofabrik-south-america": {
    "id": "geofabrik-south-america",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
+   "avg_update_days": 2.3,
+   "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     5,
+    1,
     1
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 2,
+   "latest_date": "2026-12-14",
+   "age_days": 1,
    "next_expected_date": "2026-12-16",
-   "cycle_pct": 66.7,
-   "avg_label": "3.0 d (obs, 2)"
+   "cycle_pct": 43.5,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "geofabrik-australia-oceania": {
    "id": "geofabrik-australia-oceania",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
+   "avg_update_days": 2.3,
+   "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     5,
+    1,
     1
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 2,
+   "latest_date": "2026-12-14",
+   "age_days": 1,
    "next_expected_date": "2026-12-16",
-   "cycle_pct": 66.7,
-   "avg_label": "3.0 d (obs, 2)"
+   "cycle_pct": 43.5,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "geofabrik-central-america": {
    "id": "geofabrik-central-america",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
+   "avg_update_days": 2.3,
+   "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     5,
+    1,
     1
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 2,
+   "latest_date": "2026-12-14",
+   "age_days": 1,
    "next_expected_date": "2026-12-16",
-   "cycle_pct": 66.7,
-   "avg_label": "3.0 d (obs, 2)"
+   "cycle_pct": 43.5,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "geofabrik-california": {
    "id": "geofabrik-california",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
+   "avg_update_days": 2.3,
+   "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     5,
+    1,
     1
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
-   "latest_date": "2026-12-13",
-   "age_days": 2,
+   "latest_date": "2026-12-14",
+   "age_days": 1,
    "next_expected_date": "2026-12-16",
-   "cycle_pct": 66.7,
-   "avg_label": "3.0 d (obs, 2)"
+   "cycle_pct": 43.5,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "protomaps-planet": {
    "id": "protomaps-planet",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 14.7,
-   "median_update_days": 2.0,
+   "avg_update_days": 13.9,
+   "median_update_days": 1.5,
    "min_interval_days": 1,
    "max_interval_days": 118,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 16,
-   "observed_intervals": 15,
+   "observed_snapshots": 17,
+   "observed_intervals": 16,
    "intervals_days": [
-    12,
     8,
     41,
     2,
@@ -1643,10 +1660,10 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "snapshot_dates": [
-    "2026-05-19",
     "2026-05-27",
     "2026-07-07",
     "2026-07-09",
@@ -1660,28 +1677,28 @@
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
    ],
-   "latest_date": "2026-12-14",
-   "age_days": 1,
+   "latest_date": "2026-12-15",
+   "age_days": 0,
    "next_expected_date": "2026-12-29",
-   "cycle_pct": 6.8,
-   "avg_label": "15 d (obs, 15)"
+   "cycle_pct": 0.0,
+   "avg_label": "14 d (obs, 16)"
   },
   "protomaps-region-extract": {
    "id": "protomaps-region-extract",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 14.7,
-   "median_update_days": 2.0,
+   "avg_update_days": 13.9,
+   "median_update_days": 1.5,
    "min_interval_days": 1,
    "max_interval_days": 118,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 16,
-   "observed_intervals": 15,
+   "observed_snapshots": 17,
+   "observed_intervals": 16,
    "intervals_days": [
-    12,
     8,
     41,
     2,
@@ -1695,10 +1712,10 @@
     1,
     1,
     1,
+    1,
     1
    ],
    "snapshot_dates": [
-    "2026-05-19",
     "2026-05-27",
     "2026-07-07",
     "2026-07-09",
@@ -1712,13 +1729,14 @@
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
    ],
-   "latest_date": "2026-12-14",
-   "age_days": 1,
+   "latest_date": "2026-12-15",
+   "age_days": 0,
    "next_expected_date": "2026-12-29",
-   "cycle_pct": 6.8,
-   "avg_label": "15 d (obs, 15)"
+   "cycle_pct": 0.0,
+   "avg_label": "14 d (obs, 16)"
   },
   "mapterhorn-terrain": {
    "id": "mapterhorn-terrain",
@@ -1813,27 +1831,29 @@
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
+   "avg_update_days": 2.3,
+   "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
     5,
+    1,
     1
    ],
    "snapshot_dates": [
     "2026-12-08",
     "2026-12-13",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
    ],
-   "latest_date": "2026-12-14",
-   "age_days": 1,
+   "latest_date": "2026-12-15",
+   "age_days": 0,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 33.3,
-   "avg_label": "3.0 d (obs, 2)"
+   "cycle_pct": 0.0,
+   "avg_label": "2.3 d (obs, 3)"
   },
   "photon-planet": {
    "id": "photon-planet",
@@ -1991,29 +2011,31 @@
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 2.3,
-   "median_update_days": 2.0,
+   "avg_update_days": 2.0,
+   "median_update_days": 1.5,
    "min_interval_days": 1,
    "max_interval_days": 4,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
     1,
     4,
-    2
+    2,
+    1
    ],
    "snapshot_dates": [
     "2026-12-07",
     "2026-12-08",
     "2026-12-12",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
    ],
-   "latest_date": "2026-12-14",
-   "age_days": 1,
-   "next_expected_date": "2026-12-16",
-   "cycle_pct": 43.5,
-   "avg_label": "2.3 d (obs, 3)"
+   "latest_date": "2026-12-15",
+   "age_days": 0,
+   "next_expected_date": "2026-12-17",
+   "cycle_pct": 0.0,
+   "avg_label": "2.0 d (obs, 4)"
   },
   "faa-vfr-charts": {
    "id": "faa-vfr-charts",
@@ -8837,10 +8859,10 @@
     "2026-11-21",
     "2026-11-23"
    ],
-   "latest_date": "2026-11-23",
-   "age_days": 22,
-   "next_expected_date": "2026-11-25",
-   "cycle_pct": 1100.0,
+   "latest_date": "2026-11-21",
+   "age_days": 24,
+   "next_expected_date": "2026-11-23",
+   "cycle_pct": 1200.0,
    "avg_label": "2.0 d (obs, 1)"
   },
   "openscad-windows": {
@@ -10429,6 +10451,384 @@
    "next_expected_date": "2026-05-17",
    "cycle_pct": 411.8,
    "avg_label": "68 d (~2.2 mo) (obs, 9)"
+  },
+  "libretexts-human": {
+   "id": "libretexts-human",
+   "category": "education",
+   "cadence_bucket": "Periodic",
+   "source": "observed",
+   "avg_update_days": 559.0,
+   "median_update_days": 559.0,
+   "min_interval_days": 559,
+   "max_interval_days": 559,
+   "expected_interval_days": 120.0,
+   "observed_snapshots": 2,
+   "observed_intervals": 1,
+   "intervals_days": [
+    559
+   ],
+   "snapshot_dates": [
+    "2025-01-17",
+    "2026-07-30"
+   ],
+   "latest_date": "2026-07-30",
+   "age_days": 138,
+   "next_expected_date": "2028-02-09",
+   "cycle_pct": 24.7,
+   "avg_label": "559 d (~18.4 mo) (obs, 1)"
+  },
+  "libretexts-socialsci": {
+   "id": "libretexts-socialsci",
+   "category": "education",
+   "cadence_bucket": "Periodic",
+   "source": "stated",
+   "avg_update_days": 120.0,
+   "median_update_days": 120.0,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 120.0,
+   "observed_snapshots": 1,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [
+    "2025-01-17"
+   ],
+   "latest_date": "2025-01-17",
+   "age_days": 697,
+   "next_expected_date": "2025-05-17",
+   "cycle_pct": 580.8,
+   "avg_label": "~120 d (~3.9 mo) (est)"
+  },
+  "libretexts-biz": {
+   "id": "libretexts-biz",
+   "category": "education",
+   "cadence_bucket": "Periodic",
+   "source": "observed",
+   "avg_update_days": 365.0,
+   "median_update_days": 365.0,
+   "min_interval_days": 365,
+   "max_interval_days": 365,
+   "expected_interval_days": 120.0,
+   "observed_snapshots": 2,
+   "observed_intervals": 1,
+   "intervals_days": [
+    365
+   ],
+   "snapshot_dates": [
+    "2025-01-16",
+    "2026-01-16"
+   ],
+   "latest_date": "2026-01-16",
+   "age_days": 333,
+   "next_expected_date": "2027-01-16",
+   "cycle_pct": 91.2,
+   "avg_label": "365 d (~12.0 mo) (obs, 1)"
+  },
+  "libretexts-stats": {
+   "id": "libretexts-stats",
+   "category": "education",
+   "cadence_bucket": "Periodic",
+   "source": "observed",
+   "avg_update_days": 365.0,
+   "median_update_days": 365.0,
+   "min_interval_days": 365,
+   "max_interval_days": 365,
+   "expected_interval_days": 120.0,
+   "observed_snapshots": 2,
+   "observed_intervals": 1,
+   "intervals_days": [
+    365
+   ],
+   "snapshot_dates": [
+    "2025-01-16",
+    "2026-01-16"
+   ],
+   "latest_date": "2026-01-16",
+   "age_days": 333,
+   "next_expected_date": "2027-01-16",
+   "cycle_pct": 91.2,
+   "avg_label": "365 d (~12.0 mo) (obs, 1)"
+  },
+  "open-textbook-library": {
+   "id": "open-textbook-library",
+   "category": "education",
+   "cadence_bucket": "Monthly",
+   "source": "stated",
+   "avg_update_days": 30.4,
+   "median_update_days": 30.4,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 30.4,
+   "observed_snapshots": 1,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [
+    "2026-11-30"
+   ],
+   "latest_date": "2026-11-30",
+   "age_days": 15,
+   "next_expected_date": "2026-12-30",
+   "cycle_pct": 49.3,
+   "avg_label": "~30 d (est)"
+  },
+  "onemorelibrary-mul": {
+   "id": "onemorelibrary-mul",
+   "category": "books",
+   "cadence_bucket": "Monthly",
+   "source": "stated",
+   "avg_update_days": 30.4,
+   "median_update_days": 30.4,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 30.4,
+   "observed_snapshots": 1,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [
+    "2026-11-23"
+   ],
+   "latest_date": "2026-11-23",
+   "age_days": 22,
+   "next_expected_date": "2026-12-23",
+   "cycle_pct": 72.4,
+   "avg_label": "~30 d (est)"
+  },
+  "african-storybook": {
+   "id": "african-storybook",
+   "category": "books",
+   "cadence_bucket": "Periodic",
+   "source": "observed",
+   "avg_update_days": 90.0,
+   "median_update_days": 90.0,
+   "min_interval_days": 90,
+   "max_interval_days": 90,
+   "expected_interval_days": 120.0,
+   "observed_snapshots": 2,
+   "observed_intervals": 1,
+   "intervals_days": [
+    90
+   ],
+   "snapshot_dates": [
+    "2024-10-13",
+    "2025-01-11"
+   ],
+   "latest_date": "2025-01-11",
+   "age_days": 703,
+   "next_expected_date": "2025-04-11",
+   "cycle_pct": 781.1,
+   "avg_label": "90 d (~3.0 mo) (obs, 1)"
+  },
+  "prunelle-interactive-books": {
+   "id": "prunelle-interactive-books",
+   "category": "books",
+   "cadence_bucket": "Periodic",
+   "source": "stated",
+   "avg_update_days": 120.0,
+   "median_update_days": 120.0,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 120.0,
+   "observed_snapshots": 1,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [
+    "2025-02-14"
+   ],
+   "latest_date": "2025-02-14",
+   "age_days": 669,
+   "next_expected_date": "2025-06-14",
+   "cycle_pct": 557.5,
+   "avg_label": "~120 d (~3.9 mo) (est)"
+  },
+  "columbia-stacks-math": {
+   "id": "columbia-stacks-math",
+   "category": "science",
+   "cadence_bucket": "Periodic",
+   "source": "observed",
+   "avg_update_days": 181.0,
+   "median_update_days": 181.0,
+   "min_interval_days": 181,
+   "max_interval_days": 181,
+   "expected_interval_days": 120.0,
+   "observed_snapshots": 2,
+   "observed_intervals": 1,
+   "intervals_days": [
+    181
+   ],
+   "snapshot_dates": [
+    "2024-12-17",
+    "2025-06-16"
+   ],
+   "latest_date": "2025-06-16",
+   "age_days": 547,
+   "next_expected_date": "2025-12-14",
+   "cycle_pct": 302.2,
+   "avg_label": "181 d (~6.0 mo) (obs, 1)"
+  },
+  "planetmath": {
+   "id": "planetmath",
+   "category": "science",
+   "cadence_bucket": "Periodic",
+   "source": "observed",
+   "avg_update_days": 66.0,
+   "median_update_days": 66.0,
+   "min_interval_days": 66,
+   "max_interval_days": 66,
+   "expected_interval_days": 120.0,
+   "observed_snapshots": 2,
+   "observed_intervals": 1,
+   "intervals_days": [
+    66
+   ],
+   "snapshot_dates": [
+    "2026-09-17",
+    "2026-11-22"
+   ],
+   "latest_date": "2026-11-22",
+   "age_days": 23,
+   "next_expected_date": "2027-01-27",
+   "cycle_pct": 34.8,
+   "avg_label": "66 d (~2.2 mo) (obs, 1)"
+  },
+  "ia-folkscanomy-electronics": {
+   "id": "ia-folkscanomy-electronics",
+   "category": "tech",
+   "cadence_bucket": "Continuous",
+   "source": "stated",
+   "avg_update_days": 1.0,
+   "median_update_days": 1.0,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 1.0,
+   "observed_snapshots": 0,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [],
+   "latest_date": null,
+   "age_days": null,
+   "next_expected_date": null,
+   "cycle_pct": null,
+   "avg_label": "~1 d (est)"
+  },
+  "ia-folkscanomy-agriculture": {
+   "id": "ia-folkscanomy-agriculture",
+   "category": "survival",
+   "cadence_bucket": "Continuous",
+   "source": "stated",
+   "avg_update_days": 1.0,
+   "median_update_days": 1.0,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 1.0,
+   "observed_snapshots": 0,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [],
+   "latest_date": null,
+   "age_days": null,
+   "next_expected_date": null,
+   "cycle_pct": null,
+   "avg_label": "~1 d (est)"
+  },
+  "ia-folkscanomy-culinary": {
+   "id": "ia-folkscanomy-culinary",
+   "category": "survival",
+   "cadence_bucket": "Continuous",
+   "source": "stated",
+   "avg_update_days": 1.0,
+   "median_update_days": 1.0,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 1.0,
+   "observed_snapshots": 0,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [],
+   "latest_date": null,
+   "age_days": null,
+   "next_expected_date": null,
+   "cycle_pct": null,
+   "avg_label": "~1 d (est)"
+  },
+  "ia-folkscanomy-science": {
+   "id": "ia-folkscanomy-science",
+   "category": "science",
+   "cadence_bucket": "Continuous",
+   "source": "stated",
+   "avg_update_days": 1.0,
+   "median_update_days": 1.0,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 1.0,
+   "observed_snapshots": 0,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [],
+   "latest_date": null,
+   "age_days": null,
+   "next_expected_date": null,
+   "cycle_pct": null,
+   "avg_label": "~1 d (est)"
+  },
+  "ia-manuals-automotive": {
+   "id": "ia-manuals-automotive",
+   "category": "survival",
+   "cadence_bucket": "Continuous",
+   "source": "stated",
+   "avg_update_days": 1.0,
+   "median_update_days": 1.0,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 1.0,
+   "observed_snapshots": 0,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [],
+   "latest_date": null,
+   "age_days": null,
+   "next_expected_date": null,
+   "cycle_pct": null,
+   "avg_label": "~1 d (est)"
+  },
+  "ia-bitsavers": {
+   "id": "ia-bitsavers",
+   "category": "tech",
+   "cadence_bucket": "Continuous",
+   "source": "stated",
+   "avg_update_days": 1.0,
+   "median_update_days": 1.0,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 1.0,
+   "observed_snapshots": 0,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [],
+   "latest_date": null,
+   "age_days": null,
+   "next_expected_date": null,
+   "cycle_pct": null,
+   "avg_label": "~1 d (est)"
+  },
+  "ia-usda-nal": {
+   "id": "ia-usda-nal",
+   "category": "survival",
+   "cadence_bucket": "Continuous",
+   "source": "stated",
+   "avg_update_days": 1.0,
+   "median_update_days": 1.0,
+   "min_interval_days": null,
+   "max_interval_days": null,
+   "expected_interval_days": 1.0,
+   "observed_snapshots": 0,
+   "observed_intervals": 0,
+   "intervals_days": [],
+   "snapshot_dates": [],
+   "latest_date": null,
+   "age_days": null,
+   "next_expected_date": null,
+   "cycle_pct": null,
+   "avg_label": "~1 d (est)"
   }
  }
 }

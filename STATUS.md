@@ -1,10 +1,10 @@
 # Freshness & Update Cadence Status
 
-_Generated 2026-12-15 01:55 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
+_Generated 2026-12-15 10:06 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
 
-- Entries checked live: **343** resolved, **10** errors, **29** manual (app-managed or no machine-readable listing).
-- Entries newer than `catalog.yaml` at check time: **34** (auto-synced to `catalog.yaml` by CI when verified).
-- Observed update velocity (**254** repos with multi-snapshot history): mean **103.3 days**, median **72.4 days** between new releases.
+- Entries checked live: **362** resolved, **1** errors, **36** manual (app-managed or no machine-readable listing).
+- Entries newer than `catalog.yaml` at check time: **42** (auto-synced to `catalog.yaml` by CI when verified).
+- Observed update velocity (**260** repos with multi-snapshot history): mean **107.2 days**, median **74.2 days** between new releases.
 
 Columns: **Age** = days since newest published snapshot. **Avg update** = observed mean days between snapshots (marked `obs`, `n` intervals) or stated publisher cadence (`est`) when only 1 snapshot has been observed so far.
 
@@ -14,30 +14,38 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 |---|---|---|---|---|
 | Encyclopedias & reference | 34 | 31 | 104.0 d | 79.5 d |
 | Dictionaries & language | 3 | 2 | 79.0 d | 48.0 d |
-| Maps & geodata | 39 | 31 | 12.4 d | 100.8 d |
-| Books & literature | 12 | 5 | 176.1 d | 121.3 d |
-| Education | 22 | 16 | 195.9 d | 307.6 d |
+| Maps & geodata | 39 | 31 | 12.2 d | 100.4 d |
+| Books & literature | 15 | 6 | 161.7 d | 207.2 d |
+| Education | 27 | 19 | 232.8 d | 306.8 d |
 | Medical | 15 | 12 | 177.6 d | 271.8 d |
-| Practical, survival & repair | 28 | 20 | 155.1 d | 252.9 d |
-| Q&A, programming & sysadmin | 45 | 43 | 156.4 d | 75.8 d |
+| Practical, survival & repair | 32 | 20 | 155.1 d | 252.9 d |
+| Q&A, programming & sysadmin | 47 | 43 | 156.4 d | 75.8 d |
 | Software you need offline | 135 | 68 | 58.1 d | 161.8 d |
 | Offline AI & harnesses | 37 | 18 | 108.0 d | 153.1 d |
-| Science | 12 | 8 | 76.2 d | 69.0 d |
+| Science | 15 | 10 | 85.7 d | 112.2 d |
 
 ## New snapshots detected since previous catalog sync
 
 | id | catalog had | now published | date | size |
 |---|---|---|---|---|
 | `osm-planet-pbf` | planet-261130 (data as of Mon 2026-11-30, file modified 2026-12-03) | 261207 | 2026-12-07 | ? |
+| `geofabrik-north-america` | 2026-12-12T21:21:21Z | 2026-12-14T21:21:21Z | 2026-12-14 | ? |
+| `geofabrik-us` | 2026-12-12T21:21:21Z | 2026-12-14T21:21:21Z | 2026-12-14 | ? |
+| `geofabrik-europe` | 2026-12-12T21:21:21Z | 2026-12-14T21:21:21Z | 2026-12-14 | ? |
+| `geofabrik-asia` | 2026-12-12T21:21:21Z | 2026-12-14T21:21:21Z | 2026-12-14 | ? |
+| `geofabrik-africa` | 2026-12-12T21:21:21Z | 2026-12-14T21:21:21Z | 2026-12-14 | ? |
+| `geofabrik-south-america` | 2026-12-12T21:21:21Z | 2026-12-14T21:21:21Z | 2026-12-14 | ? |
+| `geofabrik-australia-oceania` | 2026-12-12T21:21:21Z | 2026-12-14T21:21:21Z | 2026-12-14 | ? |
+| `geofabrik-central-america` | 2026-12-12T21:21:21Z | 2026-12-14T21:21:21Z | 2026-12-14 | ? |
+| `geofabrik-california` | 2026-12-12T21:21:21Z | 2026-12-14T21:21:21Z | 2026-12-14 | ? |
+| `protomaps-planet` | 20261214 (v4.15.2) | 20261215 (v4.15.2) | 2026-12-15 | 140.4 GB |
+| `protomaps-region-extract` | 20261214 (v4.15.2) | 20261215 (v4.15.2) | 2026-12-15 | 140.4 GB |
 | `osm-routing-osrm-valhalla-graphhopper` | OSRM v26.11.0, Valhalla 3.9.3, GraphHopper 11.1 | v26.11.0 | 2026-11-01 | ? |
 | `organic-maps` | app 2026.12.02 (OSM data as of 2026-11-10 per App Store notes for prior release) | 2026.12.02-5-android | 2026-12-02 | ? |
 | `kolibri-khan` | Kolibri v0.19.5 (2026-07-13) | v0.19.5 | 2026-07-13 | ? |
 | `debian-dvd-iso` | see STATUS.md | debian-13.8.0-amd64-DVD-1.iso |  | ? |
 | `stellarium` | v26.3 (2026-09-28) | v26.3 | 2026-09-28 | ? |
 | `kiwix-apps` | kiwix-desktop 2.5.1, kiwix-android 4.0.1 | 4.0.1 | 2026-11-18 | ? |
-| `llama-cpp-windows` | b13269 | b13304 | 2026-12-15 | 27.3 MB |
-| `llama-cpp-linux` | b13269 | b13304 | 2026-12-15 | 24.3 MB |
-| `llama-cpp-macos-arm64` | b13269 | b13304 | 2026-12-15 | 17.6 MB |
 | `llm-pf-qwen4-35b-a3b-gguf` | 2026-12 | 2026-12-09 (3260a77d6f04) | 2026-12-09 | 23.7 GB |
 | `llm-pf-inkling2-mini-gguf` | 2026-12 | 2026-11-23 (8078d149286e) | 2026-11-23 | 16.6 GB |
 | `llm-pf-qwen38-27b-gguf` | 2026-12 | 2026-11-12 (4af51b3542f7) | 2026-11-12 | 16.6 GB |
@@ -116,28 +124,28 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 |---|---|---|---|---|---|---|---|
 | `openstreetmap-wiki` | 2026-10 | 2026-10-18 | 58 | 90 d (~3.0 mo) (obs, 1) | 533.7 MB | Quarterly | ok |
 | `osm-planet-pbf` | 261207 | 2026-12-07 | 8 | 26 d (obs, 19) | ? | Weekly | NEWER than catalog |
-| `geofabrik-north-america` | - | - | - | 3.0 d (obs, 2) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-us` | - | - | - | 3.0 d (obs, 2) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-europe` | - | - | - | 3.0 d (obs, 2) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-asia` | - | - | - | 3.0 d (obs, 2) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-africa` | - | - | - | 3.0 d (obs, 2) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-south-america` | - | - | - | 3.0 d (obs, 2) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-australia-oceania` | - | - | - | 3.0 d (obs, 2) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-central-america` | - | - | - | 3.0 d (obs, 2) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-california` | - | - | - | 3.0 d (obs, 2) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `protomaps-planet` | 20261214 (v4.15.2) | 2026-12-14 | 1 | 15 d (obs, 15) | 140.4 GB | Daily | ok |
-| `protomaps-region-extract` | 20261214 (v4.15.2) | 2026-12-14 | 1 | 15 d (obs, 15) | 140.4 GB | Daily | ok |
+| `geofabrik-north-america` | 2026-12-14T21:21:21Z | 2026-12-14 | 1 | 2.3 d (obs, 3) | ? | Daily | updated since catalog |
+| `geofabrik-us` | 2026-12-14T21:21:21Z | 2026-12-14 | 1 | 2.3 d (obs, 3) | ? | Daily | updated since catalog |
+| `geofabrik-europe` | 2026-12-14T21:21:21Z | 2026-12-14 | 1 | 2.3 d (obs, 3) | ? | Daily | updated since catalog |
+| `geofabrik-asia` | 2026-12-14T21:21:21Z | 2026-12-14 | 1 | 2.3 d (obs, 3) | ? | Daily | updated since catalog |
+| `geofabrik-africa` | 2026-12-14T21:21:21Z | 2026-12-14 | 1 | 2.3 d (obs, 3) | ? | Daily | updated since catalog |
+| `geofabrik-south-america` | 2026-12-14T21:21:21Z | 2026-12-14 | 1 | 2.3 d (obs, 3) | ? | Daily | updated since catalog |
+| `geofabrik-australia-oceania` | 2026-12-14T21:21:21Z | 2026-12-14 | 1 | 2.3 d (obs, 3) | ? | Daily | updated since catalog |
+| `geofabrik-central-america` | 2026-12-14T21:21:21Z | 2026-12-14 | 1 | 2.3 d (obs, 3) | ? | Daily | updated since catalog |
+| `geofabrik-california` | 2026-12-14T21:21:21Z | 2026-12-14 | 1 | 2.3 d (obs, 3) | ? | Daily | updated since catalog |
+| `protomaps-planet` | 20261215 (v4.15.2) | 2026-12-15 | 0 | 14 d (obs, 16) | 140.4 GB | Daily | updated since catalog |
+| `protomaps-region-extract` | 20261215 (v4.15.2) | 2026-12-15 | 0 | 14 d (obs, 16) | 140.4 GB | Daily | updated since catalog |
 | `mapterhorn-terrain` | 2026-09-11 | 2026-09-11 | 95 | Irregular | 355.6 GB | Irregular | ok |
 | `natural-earth-vector` | 2022-05-14 | 2022-05-14 | 1676 | Irregular | 587.0 MB | Irregular | ok |
 | `natural-earth-quickstart` | 2022-05-13 | 2022-05-13 | 1677 | Irregular | 219.7 MB | Irregular | ok |
 | `copernicus-dem-30` | bucket listing 2026-12-07 (catalog) | - | - | Irregular | - | Static | manual |
-| `geonames` | 2026-12-14 | 2026-12-14 | 1 | 3.0 d (obs, 2) | 422.6 MB | Daily | ok |
+| `geonames` | 2026-12-15 | 2026-12-15 | 0 | 2.3 d (obs, 3) | 422.6 MB | Daily | ok |
 | `photon-planet` | 2026-12-08 | 2026-12-08 | 7 | 7.0 d (obs, 1) | 63.6 GB | Periodic | ok |
 | `osm-routing-osrm-valhalla-graphhopper` | v26.11.0 | 2026-11-01 | 44 | 19 d (obs, 8) | ? | Self-built | NEWER than catalog |
 | `organic-maps` | 2026.12.02-5-android | 2026-12-02 | 13 | 21 d (obs, 10) | ? | Biweekly | NEWER than catalog |
 | `comaps` | app 2026.11.07 (catalog) | - | - | ~7.0 d (est) | - | Weekly | manual |
 | `osmand-maps` | monthly maps 2026-12-01 | 2026-12-01 | 14 | ~30 d (est) | ? | Monthly | ok |
-| `noaa-enc` | 2026-12-14 | 2026-12-14 | 1 | 2.3 d (obs, 3) | 798.8 MB | Daily | ok |
+| `noaa-enc` | 2026-12-15 | 2026-12-15 | 0 | 2.0 d (obs, 4) | 798.7 MB | Daily | ok |
 | `faa-vfr-charts` | see page (catalog) | - | - | ~56 d (est) | - | 56-day | manual |
 | `organic-maps-region-example` | map data 261214 | 2026-12-14 | 1 | 8.5 d (obs, 4) | 74.4 MB | Biweekly | ok |
 | `omaps-ca-bakersfield` | map data 261214 | 2026-12-14 | 1 | 8.5 d (obs, 4) | 45.5 MB | Biweekly | ok |
@@ -170,6 +178,9 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `onemorelibrary` | 2026-11 | 2026-11-16 | 29 | ~91 d (~3.0 mo) (est) | 4.0 GB | Quarterly | ok |
 | `mutopia` | 2026-11 | 2026-11-02 | 43 | 73 d (~2.4 mo) (obs, 1) | 6.7 GB | Quarterly | ok |
 | `librivox-curated-audio` | continuous (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
+| `onemorelibrary-mul` | 2026-11c | 2026-11-23 | 22 | ~30 d (est) | 6.9 GB | Monthly | ok |
+| `african-storybook` | 2025-01 | 2025-01-11 | 703 | 90 d (~3.0 mo) (obs, 1) | 8.7 GB | Periodic | ok |
+| `prunelle-interactive-books` | 2025-02 | 2025-02-14 | 669 | ~120 d (~3.9 mo) (est) | 376.4 MB | Periodic | ok |
 
 ## Education
 
@@ -197,6 +208,11 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `oer4schools-videos` | 2026-10 | 2026-10-12 | 64 | 370 d (~12.2 mo) (obs, 1) | 1.3 GB | Periodic | ok |
 | `blender-open-movies` | 2026-09 | 2026-09-26 | 80 | 90 d (~3.0 mo) (obs, 1) | 441.5 MB | Periodic | ok |
 | `mit-ocw-archive` | periodic (catalog) | - | - | ~120 d (~3.9 mo) (est) | - | Periodic | manual |
+| `libretexts-human` | 2026-07 | 2026-07-30 | 138 | 559 d (~18.4 mo) (obs, 1) | 4.4 GB | Periodic | ok |
+| `libretexts-socialsci` | 2025-01 | 2025-01-17 | 697 | ~120 d (~3.9 mo) (est) | 2.0 GB | Periodic | ok |
+| `libretexts-biz` | 2026-01 | 2026-01-16 | 333 | 365 d (~12.0 mo) (obs, 1) | 839.9 MB | Periodic | ok |
+| `libretexts-stats` | 2026-01 | 2026-01-16 | 333 | 365 d (~12.0 mo) (obs, 1) | 216.0 MB | Periodic | ok |
+| `open-textbook-library` | 2026-11c | 2026-11-30 | 15 | ~30 d (est) | 3.3 GB | Monthly | ok |
 
 ## Medical
 
@@ -250,6 +266,10 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `trex-field-manual-vault-citations` | 2026-11-18 | 2026-11-18 | 27 | ~120 d (~3.9 mo) (est) | 5.7 MB | Periodic | ok |
 | `trex-field-manual-vault-full-torrent` | 2026-11-18 | 2026-11-18 | 27 | ~120 d (~3.9 mo) (est) | 602.2 KB | Periodic | ok |
 | `se-woodworking` | 2026-10 | 2026-10-20 | 56 | 60 d (~2.0 mo) (obs, 1) | 107.0 MB | Periodic | ok |
+| `ia-folkscanomy-agriculture` | continuous (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
+| `ia-folkscanomy-culinary` | continuous (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
+| `ia-manuals-automotive` | continuous (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
+| `ia-usda-nal` | continuous (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
 
 ## Q&A, programming & sysadmin
 
@@ -300,6 +320,8 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `se-security` | 2026-10 | 2026-10-20 | 56 | 60 d (~2.0 mo) (obs, 1) | 439.4 MB | Periodic | ok |
 | `se-robotics` | 2026-10 | 2026-10-20 | 56 | 60 d (~2.0 mo) (obs, 1) | 243.3 MB | Periodic | ok |
 | `pypi-github-dev-vault` | periodic (catalog) | - | - | ~120 d (~3.9 mo) (est) | - | Periodic | manual |
+| `ia-folkscanomy-electronics` | continuous (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
+| `ia-bitsavers` | continuous (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
 
 ## Software you need offline
 
@@ -314,10 +336,10 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `organic-maps-apk` | 2026.12.02-5-android | 2026-12-02 | 13 | 24 d (obs, 13) | 66.1 MB | Monthly | ok |
 | `kiwix-tools-windows` | 3.8.1 | 2025-12-02 | 378 | ~120 d (~3.9 mo) (est) | 18.3 MB | Periodic | ok |
 | `pmtiles-cli-windows` | v1.31.2 | 2026-07-22 | 146 | 34 d (obs, 14) | 17.8 MB | Periodic | ok |
-| `llama-cpp-windows` | b13304 | 2026-12-15 | 0 | 1 d (obs, 6) | 27.3 MB | Continuous | NEWER than catalog |
-| `llama-cpp-linux` | b13304 | 2026-12-15 | 0 | 1 d (obs, 6) | 24.3 MB | Continuous | NEWER than catalog |
+| `llama-cpp-windows` | b13304 | 2026-12-15 | 0 | 1 d (obs, 6) | 27.3 MB | Continuous | ok |
+| `llama-cpp-linux` | b13304 | 2026-12-15 | 0 | 1 d (obs, 6) | 24.3 MB | Continuous | ok |
 | `kiwix-tools-macos` | 3.8.2 | 2026-03-02 | 288 | ~120 d (~3.9 mo) (est) | 10.8 MB | Periodic | ok |
-| `llama-cpp-macos-arm64` | b13304 | 2026-12-15 | 0 | 1 d (obs, 5) | 17.6 MB | Continuous | NEWER than catalog |
+| `llama-cpp-macos-arm64` | b13304 | 2026-12-15 | 0 | 1 d (obs, 5) | 17.6 MB | Continuous | ok |
 | `llama-cpp-macos-x64` | b13171 | 2026-12-11 | 4 | 1 d (obs, 3) | 12.9 MB | Continuous | ok |
 | `pmtiles-cli-macos-arm64` | v1.31.2 | 2026-07-22 | 146 | 34 d (obs, 14) | 16.0 MB | Periodic | ok |
 | `pmtiles-cli-macos-x64` | v1.31.2 | 2026-07-22 | 146 | 34 d (obs, 14) | 18.1 MB | Periodic | ok |
@@ -385,7 +407,7 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `freecad-linux-appimage` | 26.3 | 2026-12-03 | 12 | ~120 d (~3.9 mo) (est) | 767.3 MB | Periodic | ok |
 | `freecad-macos-arm64` | 26.3 | 2026-12-03 | 12 | ~120 d (~3.9 mo) (est) | 606.0 MB | Periodic | ok |
 | `kicad-windows` | https://downloads.kicad.org/kicad/wind | 2026-12-12 | 3 | ~30 d (est) | 974.0 MB | Monthly | ok |
-| `qgis-windows` | 2026-11-23 | 2026-11-23 | 22 | 2.0 d (obs, 1) | 630.3 MB | Monthly | ok |
+| `qgis-windows` | 2026-11-21 | 2026-11-21 | 24 | 2.0 d (obs, 1) | 630.3 MB | Monthly | ok |
 | `openscad-windows` | openscad-2021.01 | 2021-02-07 | 2137 | ~120 d (~3.9 mo) (est) | 21.9 MB | Periodic | ok |
 | `openscad-linux-appimage` | openscad-2021.01 | 2021-02-07 | 2137 | ~120 d (~3.9 mo) (est) | 40.8 MB | Periodic | ok |
 | `sdrplusplus-windows` | nightly | 2022-11-22 | 1484 | 96 d (~3.1 mo) (obs, 5) | 8.5 MB | Continuous | ok |
@@ -499,3 +521,6 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `openalex-snapshot` | monthly (catalog) | - | - | ~30 d (est) | - | Monthly | manual |
 | `arxiv-stem-subset` | monthly (catalog) | - | - | ~30 d (est) | - | Monthly | manual |
 | `smithsonian-open-access-media` | monthly (catalog) | - | - | ~30 d (est) | - | Monthly | manual |
+| `columbia-stacks-math` | 2025-06 | 2025-06-16 | 547 | 181 d (~6.0 mo) (obs, 1) | 154.1 MB | Periodic | ok |
+| `planetmath` | 2026-11 | 2026-11-22 | 23 | 66 d (~2.2 mo) (obs, 1) | 22.0 MB | Periodic | ok |
+| `ia-folkscanomy-science` | continuous (catalog) | - | - | ~1 d (est) | - | Continuous | manual |

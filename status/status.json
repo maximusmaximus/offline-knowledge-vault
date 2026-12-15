@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-15T01:55:48+00:00",
+ "checked_at": "2026-12-15T10:06:18+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -1408,11 +1408,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-12T21:21:21Z",
    "verified_on": "2026-12-13",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
-   "flag": ""
+   "latest": "2026-12-14T21:21:21Z",
+   "date": "2026-12-14",
+   "size": null,
+   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf",
+   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-us",
@@ -1422,11 +1425,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-12T21:21:21Z",
    "verified_on": "2026-12-13",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
-   "flag": ""
+   "latest": "2026-12-14T21:21:21Z",
+   "date": "2026-12-14",
+   "size": null,
+   "url": "https://download.geofabrik.de/north-america/us/us-261214.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/us/us-261214.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-europe",
@@ -1436,11 +1442,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-12T21:21:21Z",
    "verified_on": "2026-12-13",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
-   "flag": ""
+   "latest": "2026-12-14T21:21:21Z",
+   "date": "2026-12-14",
+   "size": null,
+   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf",
+   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-asia",
@@ -1450,11 +1459,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-12T21:21:21Z",
    "verified_on": "2026-12-13",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
-   "flag": ""
+   "latest": "2026-12-14T21:21:21Z",
+   "date": "2026-12-14",
+   "size": null,
+   "url": "https://download.geofabrik.de/asia/asia-261214.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/asia/asia-261214.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-africa",
@@ -1464,11 +1476,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-12T21:21:21Z",
    "verified_on": "2026-12-13",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
-   "flag": ""
+   "latest": "2026-12-14T21:21:21Z",
+   "date": "2026-12-14",
+   "size": null,
+   "url": "https://download.geofabrik.de/africa/africa-261214.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/africa/africa-261214.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-south-america",
@@ -1478,11 +1493,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-12T21:21:21Z",
    "verified_on": "2026-12-13",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
-   "flag": ""
+   "latest": "2026-12-14T21:21:21Z",
+   "date": "2026-12-14",
+   "size": null,
+   "url": "https://download.geofabrik.de/south-america/south-america-261214.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/south-america/south-america-261214.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-australia-oceania",
@@ -1492,11 +1510,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-12T21:21:21Z",
    "verified_on": "2026-12-13",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
-   "flag": ""
+   "latest": "2026-12-14T21:21:21Z",
+   "date": "2026-12-14",
+   "size": null,
+   "url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261214.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261214.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-central-america",
@@ -1506,11 +1527,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-12T21:21:21Z",
    "verified_on": "2026-12-13",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
-   "flag": ""
+   "latest": "2026-12-14T21:21:21Z",
+   "date": "2026-12-14",
+   "size": null,
+   "url": "https://download.geofabrik.de/central-america/central-america-261214.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/central-america/central-america-261214.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-california",
@@ -1520,11 +1544,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-12T21:21:21Z",
    "verified_on": "2026-12-13",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
-   "flag": ""
+   "latest": "2026-12-14T21:21:21Z",
+   "date": "2026-12-14",
+   "size": null,
+   "url": "https://download.geofabrik.de/north-america/us/california/california-261214.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/us/california/california-261214.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "protomaps-planet",
@@ -1534,13 +1561,12 @@
    "refresh": "Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).",
    "catalog_snapshot": "20261214 (v4.15.2)",
    "verified_on": "2026-12-14",
-   "latest": "20261214 (v4.15.2)",
-   "date": "2026-12-14",
-   "size": 140414102821,
-   "url": "https://build.protomaps.com/20261214.pmtiles",
-   "b3sum": "9b568a18a5e8198240c721215b9bfdab0688da2c386baa31c09d58663722d4ad",
+   "latest": "20261215 (v4.15.2)",
+   "date": "2026-12-15",
+   "size": 140430886525,
+   "url": "https://build.protomaps.com/20261215.pmtiles",
+   "b3sum": "3121353197471515cf41102d49197c936b01cd20ae9015d581b9ba46e854aa27",
    "history": [
-    "20260507",
     "20260519",
     "20260527",
     "20260707",
@@ -1553,14 +1579,10 @@
     "20261211",
     "20261212",
     "20261213",
-    "20261214"
+    "20261214",
+    "20261215"
    ],
    "history_dates": [
-    {
-     "version": "20260507",
-     "date": "2026-05-07",
-     "size": 135525204784
-    },
     {
      "version": "20260519",
      "date": "2026-05-19",
@@ -1625,11 +1647,16 @@
      "version": "20261214",
      "date": "2026-12-14",
      "size": 140414102821
+    },
+    {
+     "version": "20261215",
+     "date": "2026-12-15",
+     "size": 140430886525
     }
    ],
    "status": "ok",
-   "age_days": 1,
-   "flag": ""
+   "age_days": 0,
+   "flag": "updated since catalog"
   },
   {
    "id": "protomaps-region-extract",
@@ -1639,13 +1666,12 @@
    "refresh": "Every 3-6 months",
    "catalog_snapshot": "20261214 (v4.15.2)",
    "verified_on": "2026-12-14",
-   "latest": "20261214 (v4.15.2)",
-   "date": "2026-12-14",
-   "size": 140414102821,
-   "url": "https://build.protomaps.com/20261214.pmtiles",
-   "b3sum": "9b568a18a5e8198240c721215b9bfdab0688da2c386baa31c09d58663722d4ad",
+   "latest": "20261215 (v4.15.2)",
+   "date": "2026-12-15",
+   "size": 140430886525,
+   "url": "https://build.protomaps.com/20261215.pmtiles",
+   "b3sum": "3121353197471515cf41102d49197c936b01cd20ae9015d581b9ba46e854aa27",
    "history": [
-    "20260507",
     "20260519",
     "20260527",
     "20260707",
@@ -1658,14 +1684,10 @@
     "20261211",
     "20261212",
     "20261213",
-    "20261214"
+    "20261214",
+    "20261215"
    ],
    "history_dates": [
-    {
-     "version": "20260507",
-     "date": "2026-05-07",
-     "size": 135525204784
-    },
     {
      "version": "20260519",
      "date": "2026-05-19",
@@ -1730,11 +1752,16 @@
      "version": "20261214",
      "date": "2026-12-14",
      "size": 140414102821
+    },
+    {
+     "version": "20261215",
+     "date": "2026-12-15",
+     "size": 140430886525
     }
    ],
    "status": "ok",
-   "age_days": 1,
-   "flag": ""
+   "age_days": 0,
+   "flag": "updated since catalog"
   },
   {
    "id": "mapterhorn-terrain",
@@ -1808,13 +1835,13 @@
    "refresh": "Every 6-12 months",
    "catalog_snapshot": "2026-12-14",
    "verified_on": "2026-12-14",
-   "latest": "2026-12-14",
-   "date": "2026-12-14",
-   "size": 422599957,
+   "latest": "2026-12-15",
+   "date": "2026-12-15",
+   "size": 422599994,
    "url": "https://download.geonames.org/export/dump/allCountries.zip",
    "file_name": "allCountries.zip",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -2011,13 +2038,13 @@
    "refresh": "Before any voyage; not for navigation once outdated",
    "catalog_snapshot": "2026-12-14",
    "verified_on": "2026-12-14",
-   "latest": "2026-12-14",
-   "date": "2026-12-14",
-   "size": 798753848,
+   "latest": "2026-12-15",
+   "date": "2026-12-15",
+   "size": 798691238,
    "url": "https://charts.noaa.gov/ENCs/All_ENCs.zip",
    "file_name": "All_ENCs.zip",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -6062,8 +6089,8 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13269",
-   "verified_on": "2026-12-14",
+   "catalog_snapshot": "b13304",
+   "verified_on": "2026-12-15",
    "latest": "b13304",
    "date": "2026-12-15",
    "size": 27307322,
@@ -6166,7 +6193,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "llama-cpp-linux",
@@ -6174,8 +6201,8 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13269",
-   "verified_on": "2026-12-14",
+   "catalog_snapshot": "b13304",
+   "verified_on": "2026-12-15",
    "latest": "b13304",
    "date": "2026-12-15",
    "size": 24341592,
@@ -6278,7 +6305,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "kiwix-tools-macos",
@@ -6312,8 +6339,8 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13269",
-   "verified_on": "2026-12-14",
+   "catalog_snapshot": "b13304",
+   "verified_on": "2026-12-15",
    "latest": "b13304",
    "date": "2026-12-15",
    "size": 17586324,
@@ -6416,7 +6443,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "llama-cpp-macos-x64",
@@ -7399,7 +7426,7 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen4-35B-A3B-GGUF",
    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
-   "seeders": 148,
+   "seeders": 144,
    "magnet": "magnet:?xt=urn:btih:235f158a6f230d3447e7b7563e952997c712fccb&xt=urn:btmh:12209c770b7552f2467ec226a9ed9322bb1ef2cd80ca50268a5377634e11ef8bd4b9&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3ef64303abd0e81681d257437fc35d1ab0d49519%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3ef64303abd0e81681d257437fc35d1ab0d49519/",
    "status": "ok",
@@ -7512,7 +7539,7 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
    "sha256": "a502159b19bc58ad4b06ad4976676de5b16f1cbbe11c99640adf7816faafab06",
-   "seeders": 27,
+   "seeders": 28,
    "magnet": "magnet:?xt=urn:btih:c224ddbc265b4be59216cf9712625704b3367810&xt=urn:btmh:12200ed38e40f148c1c7fd18084c570f850fc3cc58f2c37e5bf254f0ff9412d69430&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2FAtomicChat%2FInkling-2-Mini-Uncensored-GGUF%2F8aa839e973c8447a9c594d329efd04c74d8db5ef%2F",
    "webseed": "https://pirateface.co/api/ws/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/8aa839e973c8447a9c594d329efd04c74d8db5ef/",
    "status": "ok",
@@ -11296,13 +11323,13 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "2026-11-21",
    "verified_on": "2026-12-13",
-   "latest": "2026-11-23",
-   "date": "2026-11-23",
+   "latest": "2026-11-21",
+   "date": "2026-11-21",
    "size": 630345728,
    "url": "https://download.qgis.org/downloads/QGIS-OSGeo4W-4.4.0-1.msi",
    "file_name": "QGIS-OSGeo4W-4.4.0-1.msi",
    "status": "ok",
-   "age_days": 22,
+   "age_days": 24,
    "flag": ""
   },
   {
@@ -13757,6 +13784,413 @@
    ],
    "status": "ok",
    "age_days": 280,
+   "flag": ""
+  },
+  {
+   "id": "libretexts-human",
+   "name": "LibreTexts Humanities \u2014 Open University Textbooks (History, Philosophy, Literature & Writing, ZIM)",
+   "category": "education",
+   "cadence": "Periodic Kiwix builds",
+   "refresh": "Kiwix auto-tracked",
+   "catalog_snapshot": "2026-07",
+   "verified_on": "2026-12-14",
+   "latest": "2026-07",
+   "date": "2026-07-30",
+   "size": 4402341478,
+   "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_human_2026-07.zim",
+   "checksum_url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_human_2026-07.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_human_2026-07.zim.meta4",
+   "history": [
+    "2025-01",
+    "2026-07"
+   ],
+   "history_dates": [
+    {
+     "version": "2025-01",
+     "date": "2025-01-17",
+     "size": 3758096384
+    },
+    {
+     "version": "2026-07",
+     "date": "2026-07-30",
+     "size": 4402341478
+    }
+   ],
+   "status": "ok",
+   "age_days": 138,
+   "flag": ""
+  },
+  {
+   "id": "libretexts-socialsci",
+   "name": "LibreTexts Social Sciences \u2014 Open University Textbooks (Economics, Psychology & Sociology, ZIM)",
+   "category": "education",
+   "cadence": "Periodic Kiwix builds",
+   "refresh": "Kiwix auto-tracked",
+   "catalog_snapshot": "2025-01",
+   "verified_on": "2026-12-14",
+   "latest": "2025-01",
+   "date": "2025-01-17",
+   "size": 2040109465,
+   "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_socialsci_2025-01.zim",
+   "checksum_url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_socialsci_2025-01.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_socialsci_2025-01.zim.meta4",
+   "history": [
+    "2025-01"
+   ],
+   "history_dates": [
+    {
+     "version": "2025-01",
+     "date": "2025-01-17",
+     "size": 2040109465
+    }
+   ],
+   "status": "ok",
+   "age_days": 697,
+   "flag": ""
+  },
+  {
+   "id": "libretexts-biz",
+   "name": "LibreTexts Business \u2014 Open University Textbooks (Accounting, Finance & Management, ZIM)",
+   "category": "education",
+   "cadence": "Periodic Kiwix builds",
+   "refresh": "Kiwix auto-tracked",
+   "catalog_snapshot": "2026-01",
+   "verified_on": "2026-12-14",
+   "latest": "2026-01",
+   "date": "2026-01-16",
+   "size": 839909376,
+   "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_biz_2026-01.zim",
+   "checksum_url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_biz_2026-01.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_biz_2026-01.zim.meta4",
+   "history": [
+    "2025-01",
+    "2026-01"
+   ],
+   "history_dates": [
+    {
+     "version": "2025-01",
+     "date": "2025-01-16",
+     "size": 808452096
+    },
+    {
+     "version": "2026-01",
+     "date": "2026-01-16",
+     "size": 839909376
+    }
+   ],
+   "status": "ok",
+   "age_days": 333,
+   "flag": ""
+  },
+  {
+   "id": "libretexts-stats",
+   "name": "LibreTexts Statistics \u2014 Open University Textbooks (Probability & Biostatistics, ZIM)",
+   "category": "education",
+   "cadence": "Periodic Kiwix builds",
+   "refresh": "Kiwix auto-tracked",
+   "catalog_snapshot": "2026-01",
+   "verified_on": "2026-12-14",
+   "latest": "2026-01",
+   "date": "2026-01-16",
+   "size": 216006656,
+   "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_stats_2026-01.zim",
+   "checksum_url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_stats_2026-01.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_stats_2026-01.zim.meta4",
+   "history": [
+    "2025-01",
+    "2026-01"
+   ],
+   "history_dates": [
+    {
+     "version": "2025-01",
+     "date": "2025-01-16",
+     "size": 188743680
+    },
+    {
+     "version": "2026-01",
+     "date": "2026-01-16",
+     "size": 216006656
+    }
+   ],
+   "status": "ok",
+   "age_days": 333,
+   "flag": ""
+  },
+  {
+   "id": "open-textbook-library",
+   "name": "Open Textbook Library \u2014 Peer-Reviewed Open College Textbooks (Univ. of Minnesota OEN, ZIM)",
+   "category": "education",
+   "cadence": "Monthly Kiwix builds",
+   "refresh": "Kiwix auto-tracked",
+   "catalog_snapshot": "2026-11c",
+   "verified_on": "2026-12-14",
+   "latest": "2026-11c",
+   "date": "2026-11-30",
+   "size": 3328599654,
+   "url": "https://download.kiwix.org/zim/other/open-textbook-library_en_all_2026-11c.zim",
+   "checksum_url": "https://download.kiwix.org/zim/other/open-textbook-library_en_all_2026-11c.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/other/open-textbook-library_en_all_2026-11c.zim.meta4",
+   "history": [
+    "2026-11c"
+   ],
+   "history_dates": [
+    {
+     "version": "2026-11c",
+     "date": "2026-11-30",
+     "size": 3328599654
+    }
+   ],
+   "status": "ok",
+   "age_days": 15,
+   "flag": ""
+  },
+  {
+   "id": "onemorelibrary-mul",
+   "name": "OneMoreLibrary \u2014 Multilingual Public-Domain Classic Books (ZIM)",
+   "category": "books",
+   "cadence": "Monthly Kiwix builds",
+   "refresh": "Kiwix auto-tracked",
+   "catalog_snapshot": "2026-11c",
+   "verified_on": "2026-12-14",
+   "latest": "2026-11c",
+   "date": "2026-11-23",
+   "size": 6871947673,
+   "url": "https://download.kiwix.org/zim/other/onemorelibrary.com_mul_all_2026-11c.zim",
+   "checksum_url": "https://download.kiwix.org/zim/other/onemorelibrary.com_mul_all_2026-11c.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/other/onemorelibrary.com_mul_all_2026-11c.zim.meta4",
+   "history": [
+    "2026-11c"
+   ],
+   "history_dates": [
+    {
+     "version": "2026-11c",
+     "date": "2026-11-23",
+     "size": 6871947673
+    }
+   ],
+   "status": "ok",
+   "age_days": 22,
+   "flag": ""
+  },
+  {
+   "id": "african-storybook",
+   "name": "African Storybook \u2014 Multilingual Illustrated Children's Literacy Library (ZIM)",
+   "category": "books",
+   "cadence": "Periodic Kiwix builds",
+   "refresh": "Kiwix auto-tracked",
+   "catalog_snapshot": "2025-01",
+   "verified_on": "2026-12-14",
+   "latest": "2025-01",
+   "date": "2025-01-11",
+   "size": 8697308774,
+   "url": "https://download.kiwix.org/zim/other/africanstorybook.org_mul_all_2025-01.zim",
+   "checksum_url": "https://download.kiwix.org/zim/other/africanstorybook.org_mul_all_2025-01.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/other/africanstorybook.org_mul_all_2025-01.zim.meta4",
+   "history": [
+    "2024-10",
+    "2025-01"
+   ],
+   "history_dates": [
+    {
+     "version": "2024-10",
+     "date": "2024-10-13",
+     "size": 8697308774
+    },
+    {
+     "version": "2025-01",
+     "date": "2025-01-11",
+     "size": 8697308774
+    }
+   ],
+   "status": "ok",
+   "age_days": 703,
+   "flag": ""
+  },
+  {
+   "id": "prunelle-interactive-books",
+   "name": "Prunelle \u2014 Accessible Interactive Books Collection (EN, ZIM)",
+   "category": "books",
+   "cadence": "Periodic Kiwix builds",
+   "refresh": "Kiwix auto-tracked",
+   "catalog_snapshot": "2025-02",
+   "verified_on": "2026-12-14",
+   "latest": "2025-02",
+   "date": "2025-02-14",
+   "size": 376438784,
+   "url": "https://download.kiwix.org/zim/other/prunelle_en_interactive-books_2025-02.zim",
+   "checksum_url": "https://download.kiwix.org/zim/other/prunelle_en_interactive-books_2025-02.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/other/prunelle_en_interactive-books_2025-02.zim.meta4",
+   "history": [
+    "2025-02"
+   ],
+   "history_dates": [
+    {
+     "version": "2025-02",
+     "date": "2025-02-14",
+     "size": 376438784
+    }
+   ],
+   "status": "ok",
+   "age_days": 669,
+   "flag": ""
+  },
+  {
+   "id": "columbia-stacks-math",
+   "name": "Columbia Stacks Project \u2014 Graduate Algebraic Geometry Reference (ZIM)",
+   "category": "science",
+   "cadence": "Periodic Kiwix builds",
+   "refresh": "Kiwix auto-tracked",
+   "catalog_snapshot": "2025-06",
+   "verified_on": "2026-12-14",
+   "latest": "2025-06",
+   "date": "2025-06-16",
+   "size": 154140672,
+   "url": "https://download.kiwix.org/zim/zimit/stacks.math.columbia.edu_en_all_2025-06.zim",
+   "checksum_url": "https://download.kiwix.org/zim/zimit/stacks.math.columbia.edu_en_all_2025-06.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/zimit/stacks.math.columbia.edu_en_all_2025-06.zim.meta4",
+   "history": [
+    "2024-12",
+    "2025-06"
+   ],
+   "history_dates": [
+    {
+     "version": "2024-12",
+     "date": "2024-12-17",
+     "size": 154140672
+    },
+    {
+     "version": "2025-06",
+     "date": "2025-06-16",
+     "size": 154140672
+    }
+   ],
+   "status": "ok",
+   "age_days": 547,
+   "flag": ""
+  },
+  {
+   "id": "planetmath",
+   "name": "PlanetMath \u2014 Collaborative Open Mathematics Encyclopedia (ZIM)",
+   "category": "science",
+   "cadence": "Periodic Kiwix builds",
+   "refresh": "Kiwix auto-tracked",
+   "catalog_snapshot": "2026-11",
+   "verified_on": "2026-12-14",
+   "latest": "2026-11",
+   "date": "2026-11-22",
+   "size": 22020096,
+   "url": "https://download.kiwix.org/zim/zimit/planetmath.org_en_all_2026-11.zim",
+   "checksum_url": "https://download.kiwix.org/zim/zimit/planetmath.org_en_all_2026-11.zim.sha256",
+   "meta4": "https://download.kiwix.org/zim/zimit/planetmath.org_en_all_2026-11.zim.meta4",
+   "history": [
+    "2026-08",
+    "2026-11"
+   ],
+   "history_dates": [
+    {
+     "version": "2026-08",
+     "date": "2026-09-17",
+     "size": 22020096
+    },
+    {
+     "version": "2026-11",
+     "date": "2026-11-22",
+     "size": 22020096
+    }
+   ],
+   "status": "ok",
+   "age_days": 23,
+   "flag": ""
+  },
+  {
+   "id": "ia-folkscanomy-electronics",
+   "name": "Internet Archive \u2014 Folkscanomy Electronics (Circuits, Ham Radio & Repair Manuals Subset)",
+   "category": "tech",
+   "cadence": "Continuous community curation",
+   "refresh": "okv archive-sync --id ia-folkscanomy-electronics --vault <drive>",
+   "catalog_snapshot": "continuous",
+   "verified_on": "2026-12-14",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-folkscanomy-agriculture",
+   "name": "Internet Archive \u2014 Folkscanomy Agriculture (Crops, Soil, Livestock & Homesteading)",
+   "category": "survival",
+   "cadence": "Continuous community curation",
+   "refresh": "okv archive-sync --id ia-folkscanomy-agriculture --vault <drive>",
+   "catalog_snapshot": "continuous",
+   "verified_on": "2026-12-14",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-folkscanomy-culinary",
+   "name": "Internet Archive \u2014 Folkscanomy Culinary Arts (Canning, Fermentation & Preservation)",
+   "category": "survival",
+   "cadence": "Continuous community curation",
+   "refresh": "okv archive-sync --id ia-folkscanomy-culinary --vault <drive>",
+   "catalog_snapshot": "continuous",
+   "verified_on": "2026-12-14",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-folkscanomy-science",
+   "name": "Internet Archive \u2014 Folkscanomy Science (Foundational Chemistry, Physics & Metallurgy)",
+   "category": "science",
+   "cadence": "Continuous community curation",
+   "refresh": "okv archive-sync --id ia-folkscanomy-science --vault <drive>",
+   "catalog_snapshot": "continuous",
+   "verified_on": "2026-12-14",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-manuals-automotive",
+   "name": "Internet Archive \u2014 Automotive & Engine Service Manuals (Curated Open Subset)",
+   "category": "survival",
+   "cadence": "Continuous community curation",
+   "refresh": "okv archive-sync --id ia-manuals-automotive --vault <drive>",
+   "catalog_snapshot": "continuous",
+   "verified_on": "2026-12-14",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-bitsavers",
+   "name": "Internet Archive \u2014 Bitsavers Hardware, IC Datasheets & Systems Manuals (Curated Subset)",
+   "category": "tech",
+   "cadence": "Continuous archival updates",
+   "refresh": "okv archive-sync --id ia-bitsavers --vault <drive>",
+   "catalog_snapshot": "continuous",
+   "verified_on": "2026-12-14",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-usda-nal",
+   "name": "Internet Archive \u2014 USDA National Agricultural Library Public-Domain Bulletins (Subset)",
+   "category": "survival",
+   "cadence": "Continuous government digitization",
+   "refresh": "okv archive-sync --id ia-usda-nal --vault <drive>",
+   "catalog_snapshot": "continuous",
+   "verified_on": "2026-12-14",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   }
  ]

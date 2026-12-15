@@ -1001,7 +1001,7 @@ entries:
   check:
     type: geofabrik
     region: north-america
-  snapshot_seen: '2026-12-12T21:21:21Z'
+  snapshot_seen: '2026-12-14T21:21:21Z'
   size_gb: 18.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1012,9 +1012,10 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
+  - '2026-12-12T21:21:21Z'
 - id: geofabrik-us
   name: Geofabrik OSM extract - United States (PBF)
   category: maps
@@ -1024,7 +1025,7 @@ entries:
   check:
     type: geofabrik
     region: us
-  snapshot_seen: '2026-12-12T21:21:21Z'
+  snapshot_seen: '2026-12-14T21:21:21Z'
   size_gb: 11.5
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1032,9 +1033,10 @@ entries:
   license: ODbL 1.0
   tiers: []
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
+  - '2026-12-12T21:21:21Z'
 - id: geofabrik-europe
   name: Geofabrik OSM extract - Europe (PBF)
   category: maps
@@ -1044,7 +1046,7 @@ entries:
   check:
     type: geofabrik
     region: europe
-  snapshot_seen: '2026-12-12T21:21:21Z'
+  snapshot_seen: '2026-12-14T21:21:21Z'
   size_gb: 33.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1053,9 +1055,10 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
+  - '2026-12-12T21:21:21Z'
 - id: geofabrik-asia
   name: Geofabrik OSM extract - Asia (PBF)
   category: maps
@@ -1065,7 +1068,7 @@ entries:
   check:
     type: geofabrik
     region: asia
-  snapshot_seen: '2026-12-12T21:21:21Z'
+  snapshot_seen: '2026-12-14T21:21:21Z'
   size_gb: 15.4
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1074,9 +1077,10 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
+  - '2026-12-12T21:21:21Z'
 - id: geofabrik-africa
   name: Geofabrik OSM extract - Africa (PBF)
   category: maps
@@ -1086,7 +1090,7 @@ entries:
   check:
     type: geofabrik
     region: africa
-  snapshot_seen: '2026-12-12T21:21:21Z'
+  snapshot_seen: '2026-12-14T21:21:21Z'
   size_gb: 7.4
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1095,9 +1099,10 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
+  - '2026-12-12T21:21:21Z'
 - id: geofabrik-south-america
   name: Geofabrik OSM extract - South America (PBF)
   category: maps
@@ -1107,7 +1112,7 @@ entries:
   check:
     type: geofabrik
     region: south-america
-  snapshot_seen: '2026-12-12T21:21:21Z'
+  snapshot_seen: '2026-12-14T21:21:21Z'
   size_gb: 3.9
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1116,9 +1121,10 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
+  - '2026-12-12T21:21:21Z'
 - id: geofabrik-australia-oceania
   name: Geofabrik OSM extract - Australia-Oceania (PBF)
   category: maps
@@ -1128,7 +1134,7 @@ entries:
   check:
     type: geofabrik
     region: australia-oceania
-  snapshot_seen: '2026-12-12T21:21:21Z'
+  snapshot_seen: '2026-12-14T21:21:21Z'
   size_gb: 1.5
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1137,9 +1143,10 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
+  - '2026-12-12T21:21:21Z'
 - id: geofabrik-central-america
   name: Geofabrik OSM extract - Central America (PBF)
   category: maps
@@ -1149,7 +1156,7 @@ entries:
   check:
     type: geofabrik
     region: central-america
-  snapshot_seen: '2026-12-12T21:21:21Z'
+  snapshot_seen: '2026-12-14T21:21:21Z'
   size_gb: 0.76
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1158,9 +1165,10 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
+  - '2026-12-12T21:21:21Z'
 - id: geofabrik-california
   name: Geofabrik OSM extract - California (example US state) (PBF)
   category: maps
@@ -1170,7 +1178,7 @@ entries:
   check:
     type: geofabrik
     region: us/california
-  snapshot_seen: '2026-12-12T21:21:21Z'
+  snapshot_seen: '2026-12-14T21:21:21Z'
   size_gb: 1.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1179,18 +1187,19 @@ entries:
   tiers:
   - 64
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
+  - '2026-12-12T21:21:21Z'
 - id: protomaps-planet
   name: Protomaps basemap - whole planet vector tiles (PMTiles, z0-15)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261214.pmtiles
+  url: https://build.protomaps.com/20261215.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261214 (v4.15.2)
+  snapshot_seen: 20261215 (v4.15.2)
   size_gb: 130.8
   cadence: Daily builds; bucket retains every build from the past week plus the latest build of each patch version
   refresh: Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).
@@ -1201,10 +1210,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://docs.protomaps.com/basemaps/downloads
-  verified_on: '2026-12-14'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
-  - '20260720'
-  - '20260722'
   - '20260811'
   - '20261207'
   - '20261208'
@@ -1215,15 +1222,17 @@ entries:
   - '20261213'
   - 20261213 (v4.15.2)
   - '20261214'
+  - 20261214 (v4.15.2)
+  - '20261215'
 - id: protomaps-region-extract
   name: Protomaps regional extract (your area, via pmtiles extract)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261214.pmtiles
+  url: https://build.protomaps.com/20261215.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261214 (v4.15.2)
+  snapshot_seen: 20261215 (v4.15.2)
   size_gb: 5
   size_note: Depends on bbox/maxzoom; 5 GB is a planning placeholder for a US state to z15 (unverified estimate)
   cadence: Daily (source builds)
@@ -1233,10 +1242,8 @@ entries:
   tiers:
   - 64
   - 256
-  verified_on: '2026-12-14'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
-  - '20261207'
-  - '20260720'
   - '20260722'
   - '20260811'
   - '20261208'
@@ -1247,6 +1254,8 @@ entries:
   - '20261213'
   - 20261213 (v4.15.2)
   - '20261214'
+  - 20261214 (v4.15.2)
+  - '20261215'
 - id: mapterhorn-terrain
   name: Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12)
   category: maps
@@ -1338,7 +1347,7 @@ entries:
   check:
     type: http
     url: https://download.geonames.org/export/dump/allCountries.zip
-  snapshot_seen: '2026-12-14'
+  snapshot_seen: '2026-12-15'
   size_gb: 0.394
   cadence: Daily (files regenerated daily; daily modification files provided)
   refresh: Every 6-12 months
@@ -1350,10 +1359,11 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geonames.org/export/dump/readme.txt
-  verified_on: '2026-12-14'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - 2026-12-08 03:48 (server time)
   - '2026-12-13'
+  - '2026-12-14'
 - id: photon-planet
   name: Photon geocoder planet database (ready-to-run search index for OSM)
   category: maps
@@ -1470,7 +1480,7 @@ entries:
   check:
     type: http
     url: https://charts.noaa.gov/ENCs/All_ENCs.zip
-  snapshot_seen: '2026-12-14'
+  snapshot_seen: '2026-12-15'
   size_gb: 0.744
   cadence: Continuously corrected; bundle regenerated daily (One Day / One Week / Ten Days update zips also offered)
   refresh: Before any voyage; not for navigation once outdated
@@ -1482,11 +1492,12 @@ entries:
   - 4000
   - 8000
   cadence_source: https://charts.noaa.gov/ENCs/ENCs.shtml
-  verified_on: '2026-12-14'
+  verified_on: '2026-12-15'
   previous_snapshots_seen:
   - 2026-12-07 05:49
   - '2026-12-08'
   - '2026-12-12'
+  - '2026-12-14'
 - id: faa-vfr-charts
   name: FAA VFR sectional / terminal area charts (GeoTIFF)
   category: maps

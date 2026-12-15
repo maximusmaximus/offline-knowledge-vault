@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-15T01:55:48+00:00",
+ "updated_at": "2026-12-15T10:06:18+00:00",
  "entries": {
   "3d-bosl2-openscad": [
    {
@@ -394,6 +394,22 @@
     "date": "2026-11-07",
     "exact_date": true,
     "size": 1659704,
+    "source": "history_exact"
+   }
+  ],
+  "african-storybook": [
+   {
+    "version": "2024-10",
+    "date": "2024-10-13",
+    "exact_date": true,
+    "size": 8697308774,
+    "source": "history_exact"
+   },
+   {
+    "version": "2025-01",
+    "date": "2025-01-11",
+    "exact_date": true,
+    "size": 8697308774,
     "source": "history_exact"
    }
   ],
@@ -966,6 +982,22 @@
     "source": "catalog_seen"
    }
   ],
+  "columbia-stacks-math": [
+   {
+    "version": "2024-12",
+    "date": "2024-12-17",
+    "exact_date": true,
+    "size": 154140672,
+    "source": "history_exact"
+   },
+   {
+    "version": "2025-06",
+    "date": "2025-06-16",
+    "exact_date": true,
+    "size": 154140672,
+    "source": "history_exact"
+   }
+  ],
   "comaps": [
    {
     "version": "app 2026.11.07",
@@ -1447,6 +1479,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-14T21:21:21Z",
+    "date": "2026-12-14",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-asia": [
@@ -1474,6 +1513,13 @@
    {
     "version": "2026-12-13T21:20:59Z",
     "date": "2026-12-13",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-14T21:21:21Z",
+    "date": "2026-12-14",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1507,6 +1553,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-14T21:21:21Z",
+    "date": "2026-12-14",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-california": [
@@ -1534,6 +1587,13 @@
    {
     "version": "2026-12-13T21:20:59Z",
     "date": "2026-12-13",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-14T21:21:21Z",
+    "date": "2026-12-14",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1567,6 +1627,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-14T21:21:21Z",
+    "date": "2026-12-14",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-europe": [
@@ -1594,6 +1661,13 @@
    {
     "version": "2026-12-13T21:20:59Z",
     "date": "2026-12-13",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-14T21:21:21Z",
+    "date": "2026-12-14",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1627,6 +1701,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-14T21:21:21Z",
+    "date": "2026-12-14",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-south-america": [
@@ -1654,6 +1735,13 @@
    {
     "version": "2026-12-13T21:20:59Z",
     "date": "2026-12-13",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-14T21:21:21Z",
+    "date": "2026-12-14",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1687,6 +1775,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-14T21:21:21Z",
+    "date": "2026-12-14",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geonames": [
@@ -1716,6 +1811,13 @@
     "date": "2026-12-14",
     "exact_date": true,
     "size": 422599957,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-15",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 422599994,
     "source": "live"
    }
   ],
@@ -2295,6 +2397,69 @@
     "exact_date": true,
     "size": null,
     "source": "history_exact"
+   }
+  ],
+  "ia-bitsavers": [
+   {
+    "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-folkscanomy-agriculture": [
+   {
+    "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-folkscanomy-culinary": [
+   {
+    "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-folkscanomy-electronics": [
+   {
+    "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-folkscanomy-science": [
+   {
+    "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-manuals-automotive": [
+   {
+    "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-usda-nal": [
+   {
+    "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
    }
   ],
   "ifixit": [
@@ -3549,6 +3714,22 @@
     "source": "history_label"
    }
   ],
+  "libretexts-biz": [
+   {
+    "version": "2025-01",
+    "date": "2025-01-16",
+    "exact_date": true,
+    "size": 808452096,
+    "source": "history_exact"
+   },
+   {
+    "version": "2026-01",
+    "date": "2026-01-16",
+    "exact_date": true,
+    "size": 839909376,
+    "source": "history_exact"
+   }
+  ],
   "libretexts-chem": [
    {
     "version": "2025-01",
@@ -3581,6 +3762,22 @@
     "exact_date": true,
     "size": 1181116006,
     "source": "history_label"
+   }
+  ],
+  "libretexts-human": [
+   {
+    "version": "2025-01",
+    "date": "2025-01-17",
+    "exact_date": true,
+    "size": 3758096384,
+    "source": "history_exact"
+   },
+   {
+    "version": "2026-07",
+    "date": "2026-07-30",
+    "exact_date": true,
+    "size": 4402341478,
+    "source": "history_exact"
    }
   ],
   "libretexts-k12": [
@@ -3638,6 +3835,31 @@
     "exact_date": true,
     "size": 559939584,
     "source": "history_label"
+   }
+  ],
+  "libretexts-socialsci": [
+   {
+    "version": "2025-01",
+    "date": "2025-01-17",
+    "exact_date": true,
+    "size": 2040109465,
+    "source": "history_exact"
+   }
+  ],
+  "libretexts-stats": [
+   {
+    "version": "2025-01",
+    "date": "2025-01-16",
+    "exact_date": true,
+    "size": 188743680,
+    "source": "history_exact"
+   },
+   {
+    "version": "2026-01",
+    "date": "2026-01-16",
+    "exact_date": true,
+    "size": 216006656,
+    "source": "history_exact"
    }
   ],
   "libretexts-workforce": [
@@ -5590,6 +5812,13 @@
     "exact_date": true,
     "size": 798753848,
     "source": "live"
+   },
+   {
+    "version": "2026-12-15",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 798691238,
+    "source": "live"
    }
   ],
   "obs-studio-macos": [
@@ -6135,6 +6364,15 @@
     "source": "history_label"
    }
   ],
+  "onemorelibrary-mul": [
+   {
+    "version": "2026-11c",
+    "date": "2026-11-23",
+    "exact_date": true,
+    "size": 6871947673,
+    "source": "history_exact"
+   }
+  ],
   "open-library-dump": [
    {
     "version": "ol_dump_2026-02-28",
@@ -6205,6 +6443,15 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   }
+  ],
+  "open-textbook-library": [
+   {
+    "version": "2026-11c",
+    "date": "2026-11-30",
+    "exact_date": true,
+    "size": 3328599654,
+    "source": "history_exact"
    }
   ],
   "openalex-snapshot": [
@@ -7006,6 +7253,22 @@
     "source": "live"
    }
   ],
+  "planetmath": [
+   {
+    "version": "2026-08",
+    "date": "2026-09-17",
+    "exact_date": true,
+    "size": 22020096,
+    "source": "history_exact"
+   },
+   {
+    "version": "2026-11",
+    "date": "2026-11-22",
+    "exact_date": true,
+    "size": 22020096,
+    "source": "history_exact"
+   }
+  ],
   "pmtiles-cli": [
    {
     "version": "v1.27.0",
@@ -7674,6 +7937,20 @@
     "exact_date": true,
     "size": 140414102821,
     "source": "live"
+   },
+   {
+    "version": "20261215",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 140430886525,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "20261215 (v4.15.2)",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 140430886525,
+    "source": "live"
    }
   ],
   "protomaps-region-extract": [
@@ -7809,6 +8086,29 @@
     "exact_date": true,
     "size": 140414102821,
     "source": "live"
+   },
+   {
+    "version": "20261215",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 140430886525,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "20261215 (v4.15.2)",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 140430886525,
+    "source": "live"
+   }
+  ],
+  "prunelle-interactive-books": [
+   {
+    "version": "2025-02",
+    "date": "2025-02-14",
+    "exact_date": true,
+    "size": 376438784,
+    "source": "history_exact"
    }
   ],
   "prusaslicer-macos": [
