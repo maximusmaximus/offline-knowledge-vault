@@ -492,12 +492,12 @@
       ],
     },
     cat_education: {
-      title: "Books, STEM Courses &amp; Dev Docs — Specs",
-      summary: "Archival literature, video/interactive curricula, academic paper corpora, and full offline software documentation.",
+      title: "Books, LibreTexts, Open Libraries &amp; Internet Archive — Specs",
+      summary: "All 13/13 English LibreTexts libraries, Open Textbook Library, archival literature, academic paper corpora, and curated public-domain Internet Archive subsets.",
       bullets: [
-        "<strong>Books &amp; Audio:</strong> Project Gutenberg (English &amp; multilingual ZIMs + catalog), LibriVox audiobooks, Wikisource &amp; OpenStax textbooks.",
-        "<strong>Courses &amp; Labs:</strong> Khan Academy (ZIM + Kolibri), MIT OpenCourseWare, CrashCourse, TED Talks &amp; PhET interactive science simulations.",
-        "<strong>Science &amp; Code:</strong> Stack Overflow, Stack Exchange, PubMed Central OA, arXiv STEM, OpenAlex, DevDocs &amp; ArchWiki.",
+        "<strong>LibreTexts &amp; Open Textbooks:</strong> Complete 13/13 LibreTexts ZIMs (Bio, Chem, Eng, Geo, K-12, Math, Med, Phys, Workforce, Humanities, Social Sciences, Business &amp; Stats) + Open Textbook Library (1,500+ peer-reviewed textbooks) &amp; OpenStax.",
+        "<strong>Books &amp; Courses:</strong> Project Gutenberg (EN &amp; multilingual), OneMoreLibrary Multilingual, African Storybook, LibriVox, Khan Academy, MIT OCW, CrashCourse, TED &amp; PhET labs.",
+        "<strong>Internet Archive &amp; Dev Docs:</strong> Curated open-download subsets via <code>okv archive-sync</code> (Folkscanomy Electronics/Agriculture/Culinary/Science, Automotive Manuals, Bitsavers &amp; USDA Agricultural) plus Stack Overflow, PubMed, arXiv, Columbia Stacks, PlanetMath &amp; DevDocs.",
       ],
     },
     cat_os: {

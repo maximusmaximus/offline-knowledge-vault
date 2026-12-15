@@ -8890,4 +8890,423 @@ entries:
   verified_on: '2026-12-13'
   notes: Compact open-source llama.cpp Android chat APK (arm64-v8a with optional Qualcomm Hexagon NPU acceleration) for running phone-sized GGUF
     models off the vault drive.
+- id: libretexts-human
+  name: LibreTexts Humanities — Open University Textbooks (History, Philosophy, Literature & Writing, ZIM)
+  category: education
+  publisher: LibreTexts / Kiwix
+  format: ZIM
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_human_2026-07.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_human
+  snapshot_seen: 2026-07
+  size_gb: 4.1
+  size_bytes: 4402341478
+  cadence: Periodic Kiwix builds
+  refresh: Kiwix auto-tracked
+  checksum: .sha256 + .meta4
+  license: CC-BY / Open Educational Resources
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Complete LibreTexts Humanities library covering world history, philosophy, literature, art history, rhetoric, and composition.
+- id: libretexts-socialsci
+  name: LibreTexts Social Sciences — Open University Textbooks (Economics, Psychology & Sociology, ZIM)
+  category: education
+  publisher: LibreTexts / Kiwix
+  format: ZIM
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_socialsci_2025-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_socialsci
+  snapshot_seen: 2025-01
+  size_gb: 1.9
+  size_bytes: 2040109465
+  cadence: Periodic Kiwix builds
+  refresh: Kiwix auto-tracked
+  checksum: .sha256 + .meta4
+  license: CC-BY / Open Educational Resources
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Complete LibreTexts Social Sciences library covering economics, psychology, sociology, anthropology, political science, and human geography.
+- id: libretexts-biz
+  name: LibreTexts Business — Open University Textbooks (Accounting, Finance & Management, ZIM)
+  category: education
+  publisher: LibreTexts / Kiwix
+  format: ZIM
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_biz_2026-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_biz
+  snapshot_seen: 2026-01
+  size_gb: 0.782
+  size_bytes: 839909376
+  cadence: Periodic Kiwix builds
+  refresh: Kiwix auto-tracked
+  checksum: .sha256 + .meta4
+  license: CC-BY / Open Educational Resources
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Complete LibreTexts Business library covering accounting, finance, operations, business law, and entrepreneurship.
+- id: libretexts-stats
+  name: LibreTexts Statistics — Open University Textbooks (Probability & Biostatistics, ZIM)
+  category: education
+  publisher: LibreTexts / Kiwix
+  format: ZIM
+  url: https://download.kiwix.org/zim/libretexts/libretexts.org_en_stats_2026-01.zim
+  check:
+    type: kiwix
+    dir: libretexts
+    prefix: libretexts.org_en_stats
+  snapshot_seen: 2026-01
+  size_gb: 0.201
+  size_bytes: 216006656
+  cadence: Periodic Kiwix builds
+  refresh: Kiwix auto-tracked
+  checksum: .sha256 + .meta4
+  license: CC-BY / Open Educational Resources
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Complete LibreTexts Statistics library covering probability, inference, experimental design, and biostatistics (completes all 13/13 English
+    LibreTexts libraries).
+- id: open-textbook-library
+  name: Open Textbook Library — Peer-Reviewed Open College Textbooks (Univ. of Minnesota OEN, ZIM)
+  category: education
+  publisher: Open Education Network / Kiwix
+  format: ZIM
+  url: https://download.kiwix.org/zim/other/open-textbook-library_en_all_2026-11c.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: open-textbook-library_en_all
+  snapshot_seen: 2026-11c
+  size_gb: 3.1
+  size_bytes: 3328599654
+  cadence: Monthly Kiwix builds
+  refresh: Kiwix auto-tracked
+  checksum: .sha256 + .meta4
+  license: CC-BY / Open Educational Resources
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: 1,500+ peer-reviewed, faculty-authored open college textbooks across engineering, computer science, math, sciences, law, and humanities.
+- id: onemorelibrary-mul
+  name: OneMoreLibrary — Multilingual Public-Domain Classic Books (ZIM)
+  category: books
+  publisher: OneMoreLibrary / Kiwix
+  format: ZIM
+  url: https://download.kiwix.org/zim/other/onemorelibrary.com_mul_all_2026-11c.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: onemorelibrary.com_mul_all
+  snapshot_seen: 2026-11c
+  size_gb: 6.4
+  size_bytes: 6871947673
+  cadence: Monthly Kiwix builds
+  refresh: Kiwix auto-tracked
+  checksum: .sha256 + .meta4
+  license: Public Domain / Open License
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Multilingual curated library of classic literature, history, philosophy, and reference books across English, Spanish, French, German,
+    Italian, Latin, and more.
+- id: african-storybook
+  name: African Storybook — Multilingual Illustrated Children's Literacy Library (ZIM)
+  category: books
+  publisher: African Storybook / Kiwix
+  format: ZIM
+  url: https://download.kiwix.org/zim/other/africanstorybook.org_mul_all_2025-01.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: africanstorybook.org_mul_all
+  snapshot_seen: 2025-01
+  size_gb: 8.1
+  size_bytes: 8697308774
+  cadence: Periodic Kiwix builds
+  refresh: Kiwix auto-tracked
+  checksum: .sha256 + .meta4
+  license: CC-BY 4.0
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Thousands of illustrated, openly licensed children's storybooks for early reading and literacy across dozens of languages.
+- id: prunelle-interactive-books
+  name: Prunelle — Accessible Interactive Books Collection (EN, ZIM)
+  category: books
+  publisher: Prunelle / Kiwix
+  format: ZIM
+  url: https://download.kiwix.org/zim/other/prunelle_en_interactive-books_2025-02.zim
+  check:
+    type: kiwix
+    dir: other
+    prefix: prunelle_en_interactive-books
+  snapshot_seen: 2025-02
+  size_gb: 0.351
+  size_bytes: 376438784
+  cadence: Periodic Kiwix builds
+  refresh: Kiwix auto-tracked
+  checksum: .sha256 + .meta4
+  license: CC-BY-SA / Open License
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Compact offline collection of accessible, illustrated interactive educational books in English.
+- id: columbia-stacks-math
+  name: Columbia Stacks Project — Graduate Algebraic Geometry Reference (ZIM)
+  category: science
+  publisher: Columbia University / Kiwix
+  format: ZIM
+  url: https://download.kiwix.org/zim/zimit/stacks.math.columbia.edu_en_all_2025-06.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: stacks.math.columbia.edu_en_all
+  snapshot_seen: 2025-06
+  size_gb: 0.144
+  size_bytes: 154140672
+  cadence: Periodic Kiwix builds
+  refresh: Kiwix auto-tracked
+  checksum: .sha256 + .meta4
+  license: GFDL / Open Source
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Authoritative open-source graduate mathematics encyclopedia covering algebra, category theory, topology, and algebraic geometry.
+- id: planetmath
+  name: PlanetMath — Collaborative Open Mathematics Encyclopedia (ZIM)
+  category: science
+  publisher: PlanetMath / Kiwix
+  format: ZIM
+  url: https://download.kiwix.org/zim/zimit/planetmath.org_en_all_2026-11.zim
+  check:
+    type: kiwix
+    dir: zimit
+    prefix: planetmath.org_en_all
+  snapshot_seen: 2026-11
+  size_gb: 0.021
+  size_bytes: 22020096
+  cadence: Periodic Kiwix builds
+  refresh: Kiwix auto-tracked
+  checksum: .sha256 + .meta4
+  license: CC-BY-SA / GFDL
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Compact peer-reviewed mathematics reference with formal definitions, proofs, and theorems across pure and applied math.
+- id: ia-folkscanomy-electronics
+  name: Internet Archive — Folkscanomy Electronics (Circuits, Ham Radio & Repair Manuals Subset)
+  category: tech
+  publisher: Internet Archive (Public Domain / Open Access)
+  format: PDF / EPUB (archive.org subset)
+  url: https://archive.org/details/folkscanomy_electronics
+  check:
+    type: none
+  archive_org:
+    collection: folkscanomy_electronics
+    max_gb: 25.0
+    preferred_formats:
+    - pdf
+    - epub
+    - txt
+    skip_borrow_only: true
+  snapshot_seen: continuous
+  size_gb: 25.0
+  cadence: Continuous community curation
+  refresh: okv archive-sync --id ia-folkscanomy-electronics --vault <drive>
+  checksum: Internet Archive MD5 verified by okv archive-sync
+  license: Public Domain / Open Access (borrow-only excluded)
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Curated 25 GiB open-download subset of archive.org/details/folkscanomy_electronics (2,502 items covering circuits, RF/ham radio, schematics,
+    and electronics repair).
+- id: ia-folkscanomy-agriculture
+  name: Internet Archive — Folkscanomy Agriculture (Crops, Soil, Livestock & Homesteading)
+  category: survival
+  publisher: Internet Archive (Public Domain / Open Access)
+  format: PDF / EPUB (archive.org subset)
+  url: https://archive.org/details/folkscanomy_agriculture
+  check:
+    type: none
+  archive_org:
+    collection: folkscanomy_agriculture
+    max_gb: 12.0
+    preferred_formats:
+    - pdf
+    - epub
+    - txt
+    skip_borrow_only: true
+  snapshot_seen: continuous
+  size_gb: 12.0
+  cadence: Continuous community curation
+  refresh: okv archive-sync --id ia-folkscanomy-agriculture --vault <drive>
+  checksum: Internet Archive MD5 verified by okv archive-sync
+  license: Public Domain / Open Access (borrow-only excluded)
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Open-download subset of archive.org/details/folkscanomy_agriculture (418 items on soil fertility, crop cultivation, livestock care, irrigation,
+    and farm engineering).
+- id: ia-folkscanomy-culinary
+  name: Internet Archive — Folkscanomy Culinary Arts (Canning, Fermentation & Preservation)
+  category: survival
+  publisher: Internet Archive (Public Domain / Open Access)
+  format: PDF / EPUB (archive.org subset)
+  url: https://archive.org/details/folkscanomy_culinary
+  check:
+    type: none
+  archive_org:
+    collection: folkscanomy_culinary
+    max_gb: 18.0
+    preferred_formats:
+    - pdf
+    - epub
+    - txt
+    skip_borrow_only: true
+  snapshot_seen: continuous
+  size_gb: 18.0
+  cadence: Continuous community curation
+  refresh: okv archive-sync --id ia-folkscanomy-culinary --vault <drive>
+  checksum: Internet Archive MD5 verified by okv archive-sync
+  license: Public Domain / Open Access (borrow-only excluded)
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Curated 18 GiB open-download subset of archive.org/details/folkscanomy_culinary (1,878 items covering classic cooking, canning, drying,
+    smoking, fermentation & nutrition).
+- id: ia-folkscanomy-science
+  name: Internet Archive — Folkscanomy Science (Foundational Chemistry, Physics & Metallurgy)
+  category: science
+  publisher: Internet Archive (Public Domain / Open Access)
+  format: PDF / EPUB (archive.org subset)
+  url: https://archive.org/details/folkscanomy_science
+  check:
+    type: none
+  archive_org:
+    collection: folkscanomy_science
+    max_gb: 30.0
+    preferred_formats:
+    - pdf
+    - epub
+    - txt
+    skip_borrow_only: true
+  snapshot_seen: continuous
+  size_gb: 30.0
+  cadence: Continuous community curation
+  refresh: okv archive-sync --id ia-folkscanomy-science --vault <drive>
+  checksum: Internet Archive MD5 verified by okv archive-sync
+  license: Public Domain / Open Access (borrow-only excluded)
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Curated 30 GiB open-download subset of archive.org/details/folkscanomy_science (4,477 items on practical chemistry, physics, optics,
+    metallurgy, and engineering).
+- id: ia-manuals-automotive
+  name: Internet Archive — Automotive & Engine Service Manuals (Curated Open Subset)
+  category: survival
+  publisher: Internet Archive (Public Domain / Open Access)
+  format: PDF (archive.org subset)
+  url: https://archive.org/details/manuals_automotive
+  check:
+    type: none
+  archive_org:
+    collection: manuals_automotive
+    max_gb: 75.0
+    preferred_formats:
+    - pdf
+    skip_borrow_only: true
+  snapshot_seen: continuous
+  size_gb: 75.0
+  cadence: Continuous community curation
+  refresh: okv archive-sync --id ia-manuals-automotive --vault <drive>
+  checksum: Internet Archive MD5 verified by okv archive-sync
+  license: Public Domain / Open Access (borrow-only excluded)
+  tiers:
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Curated 75 GiB subset of archive.org/details/manuals_automotive (12,597 vehicle, diesel/gas engine, electrical, and mechanical workshop
+    service manuals).
+- id: ia-bitsavers
+  name: Internet Archive — Bitsavers Hardware, IC Datasheets & Systems Manuals (Curated Subset)
+  category: tech
+  publisher: Bitsavers / Internet Archive
+  format: PDF (archive.org subset)
+  url: https://archive.org/details/bitsavers
+  check:
+    type: none
+  archive_org:
+    collection: bitsavers
+    max_gb: 135.0
+    preferred_formats:
+    - pdf
+    - txt
+    skip_borrow_only: true
+  snapshot_seen: continuous
+  size_gb: 135.0
+  cadence: Continuous archival updates
+  refresh: okv archive-sync --id ia-bitsavers --vault <drive>
+  checksum: Internet Archive MD5 verified by okv archive-sync
+  license: Open Archival / Public Reference
+  tiers:
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Curated 135 GiB PDF subset of archive.org/details/bitsavers (91,430 items of microprocessor/IC datasheets, schematics, UNIX/C manuals,
+    and computer hardware reference).
+- id: ia-usda-nal
+  name: Internet Archive — USDA National Agricultural Library Public-Domain Bulletins (Subset)
+  category: survival
+  publisher: USDA National Agricultural Library / Internet Archive
+  format: PDF / EPUB (archive.org subset)
+  url: https://archive.org/details/usdanationalagriculturallibrary
+  check:
+    type: none
+  archive_org:
+    collection: usdanationalagriculturallibrary
+    max_gb: 110.0
+    preferred_formats:
+    - pdf
+    - epub
+    - txt
+    skip_borrow_only: true
+  snapshot_seen: continuous
+  size_gb: 110.0
+  cadence: Continuous government digitization
+  refresh: okv archive-sync --id ia-usda-nal --vault <drive>
+  checksum: Internet Archive MD5 verified by okv archive-sync
+  license: Public Domain (U.S. Government)
+  tiers:
+  - 8000
+  verified_on: '2026-12-14'
+  notes: Curated 110 GiB public-domain subset of archive.org/details/usdanationalagriculturallibrary (269,685 USDA bulletins on farming, veterinary
+    medicine, food safety, water & forestry).
 last_auto_synced_on: '2026-12-15'

@@ -242,7 +242,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 
 Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-planet vector basemap, continent-scale OSM data, and the full offline AI model suite.
 
-**168 items, 831.4 GB** (catalog sizes; leave 10% headroom for updates).
+**175 items, 841.7 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -263,14 +263,19 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `gutenberg-catalog` | Project Gutenberg catalog (CSV + RDF metadata) | 0.01 GB | books |
 | `kolibri-khan` | Kolibri (Learning Equality) + Khan Academy English channel | 61.00 GB | education |
 | `wikibooks-en-maxi` | Wikibooks English, with images | 4.40 GB | education |
+| `libretexts-human` | LibreTexts Humanities — Open University Textbooks (History, Philosophy, Literature & Writing, ZIM) | 4.10 GB | education |
+| `open-textbook-library` | Open Textbook Library — Peer-Reviewed Open College Textbooks (Univ. of Minnesota OEN, ZIM) | 3.10 GB | education |
 | `libretexts-bio` | LibreTexts Biology | 2.10 GB | education |
 | `wikiversity-en` | Wikiversity English (learning resources) | 2.00 GB | education |
 | `libretexts-chem` | LibreTexts Chemistry | 2.00 GB | education |
+| `libretexts-socialsci` | LibreTexts Social Sciences — Open University Textbooks (Economics, Psychology & Sociology, ZIM) | 1.90 GB | education |
 | `libretexts-geo` | LibreTexts Geosciences | 1.10 GB | education |
+| `libretexts-biz` | LibreTexts Business — Open University Textbooks (Accounting, Finance & Management, ZIM) | 0.78 GB | education |
 | `libretexts-math` | LibreTexts Mathematics | 0.77 GB | education |
 | `libretexts-eng` | LibreTexts Engineering | 0.63 GB | education |
 | `libretexts-phys` | LibreTexts Physics | 0.52 GB | education |
 | `libretexts-k12` | LibreTexts K-12 | 0.34 GB | education |
+| `libretexts-stats` | LibreTexts Statistics — Open University Textbooks (Probability & Biostatistics, ZIM) | 216.0 MB | education |
 | `phet-en` | PhET interactive science & math simulations (English) | 0.11 GB | education |
 | `vikidia-en` | Vikidia English (encyclopedia for 8-13 year olds) | 0.07 GB | education |
 | `wiktionary-en` | Wiktionary English (dictionary + thesaurus, all languages defined in English) | 14.00 GB | language |
@@ -303,6 +308,8 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `apod` | NASA Astronomy Picture of the Day archive | 16.00 GB | science |
 | `wikispecies` | Wikispecies (taxonomy of life), no images | 1.60 GB | science |
 | `stellarium` | Stellarium planetarium + star catalogs | 0.50 GB | science |
+| `columbia-stacks-math` | Columbia Stacks Project — Graduate Algebraic Geometry Reference (ZIM) | 154.1 MB | science |
+| `planetmath` | PlanetMath — Collaborative Open Mathematics Encyclopedia (ZIM) | 22.0 MB | science |
 | `debian-dvd-iso` | Debian install ISO (netinst + DVD-1) | 4.00 GB | software |
 | `haos-generic-x86-64` | Home Assistant OS — Generic x86-64 Bare-Metal Image | 0.50 GB | software |
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
@@ -419,7 +426,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**262 items, 2586.7 GB** (catalog sizes; leave 10% headroom for updates).
+**276 items, 2696.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -450,9 +457,12 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `gutenberg-en` | Project Gutenberg - all English books (ZIM, with covers) | 206.00 GB | books |
 | `open-library-dump` | Open Library full data dump (editions, works, authors) | 18.38 GB | books |
 | `gutenberg-txt-zip` | Project Gutenberg - all plain-text books (single zip) | 11.33 GB | books |
+| `african-storybook` | African Storybook — Multilingual Illustrated Children's Literacy Library (ZIM) | 8.10 GB | books |
+| `onemorelibrary-mul` | OneMoreLibrary — Multilingual Public-Domain Classic Books (ZIM) | 6.40 GB | books |
 | `mutopia` | Mutopia Project (public-domain sheet music) | 6.20 GB | books |
 | `onemorelibrary` | One More Library (free public-domain books) | 3.70 GB | books |
 | `wikisource-en` | Wikisource English (public-domain source texts), no images | 3.60 GB | books |
+| `prunelle-interactive-books` | Prunelle — Accessible Interactive Books Collection (EN, ZIM) | 376.4 MB | books |
 | `gutenberg-catalog` | Project Gutenberg catalog (CSV + RDF metadata) | 0.01 GB | books |
 | `gutenberg-rsync` | Project Gutenberg rsync mirror (raw collection, all formats) | app-managed / varies | books |
 | `khan-academy-zim` | Khan Academy English (videos + exercises, ZIM) | 168.00 GB | education |
@@ -460,15 +470,20 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `kolibri-khan` | Kolibri (Learning Equality) + Khan Academy English channel | 61.00 GB | education |
 | `crashcourse` | Crash Course (all series, video ZIM) | 23.00 GB | education |
 | `wikibooks-en-maxi` | Wikibooks English, with images | 4.40 GB | education |
+| `libretexts-human` | LibreTexts Humanities — Open University Textbooks (History, Philosophy, Literature & Writing, ZIM) | 4.10 GB | education |
+| `open-textbook-library` | Open Textbook Library — Peer-Reviewed Open College Textbooks (Univ. of Minnesota OEN, ZIM) | 3.10 GB | education |
 | `libretexts-bio` | LibreTexts Biology | 2.10 GB | education |
 | `wikiversity-en` | Wikiversity English (learning resources) | 2.00 GB | education |
 | `libretexts-chem` | LibreTexts Chemistry | 2.00 GB | education |
+| `libretexts-socialsci` | LibreTexts Social Sciences — Open University Textbooks (Economics, Psychology & Sociology, ZIM) | 1.90 GB | education |
 | `milne-open-textbooks` | Milne Open Textbooks (SUNY) | 1.50 GB | education |
 | `libretexts-geo` | LibreTexts Geosciences | 1.10 GB | education |
+| `libretexts-biz` | LibreTexts Business — Open University Textbooks (Accounting, Finance & Management, ZIM) | 0.78 GB | education |
 | `libretexts-math` | LibreTexts Mathematics | 0.77 GB | education |
 | `libretexts-eng` | LibreTexts Engineering | 0.63 GB | education |
 | `libretexts-phys` | LibreTexts Physics | 0.52 GB | education |
 | `libretexts-k12` | LibreTexts K-12 | 0.34 GB | education |
+| `libretexts-stats` | LibreTexts Statistics — Open University Textbooks (Probability & Biostatistics, ZIM) | 216.0 MB | education |
 | `phet-en` | PhET interactive science & math simulations (English) | 0.11 GB | education |
 | `vikidia-en` | Vikidia English (encyclopedia for 8-13 year olds) | 0.07 GB | education |
 | `wiktionary-en` | Wiktionary English (dictionary + thesaurus, all languages defined in English) | 14.00 GB | language |
@@ -504,9 +519,12 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
 | `world-factbook` | CIA World Factbook - final edition (discontinued 4 Feb 2026) | 0.38 GB | reference |
 | `internet-encyclopedia-philosophy` | Internet Encyclopedia of Philosophy | 0.12 GB | reference |
+| `ia-folkscanomy-science` | Internet Archive — Folkscanomy Science (Foundational Chemistry, Physics & Metallurgy) | 30.00 GB | science |
 | `apod` | NASA Astronomy Picture of the Day archive | 16.00 GB | science |
 | `wikispecies` | Wikispecies (taxonomy of life), no images | 1.60 GB | science |
 | `stellarium` | Stellarium planetarium + star catalogs | 0.50 GB | science |
+| `columbia-stacks-math` | Columbia Stacks Project — Graduate Algebraic Geometry Reference (ZIM) | 154.1 MB | science |
+| `planetmath` | PlanetMath — Collaborative Open Mathematics Encyclopedia (ZIM) | 22.0 MB | science |
 | `3d-thingi10k-stl` | Thingi10K — 10,000 3D-Printable STL Meshes Archive (Hugging Face) | 8.96 GB | software |
 | `ubuntu-2604-desktop-iso` | Ubuntu 26.04 LTS Desktop Live/Install ISO (amd64) | 6.04 GB | software |
 | `xubuntu-2604-iso` | Xubuntu 26.04 LTS (Lightweight Xfce Desktop ISO, amd64) | 4.83 GB | software |
@@ -623,6 +641,8 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `survivorlibrary` | Survivor Library (pre-industrial how-to books) | 205.00 GB | survival |
 | `trex-field-manual-vault-full-torrent` | T.REX ARMS Field Manual Vault — Full Archive Torrent (66 GB PDFs + 41 GB EPUBs + MD + PAR2) | 111.74 GB | survival |
 | `trex-field-manual-vault-zim` | T.REX ARMS Field Manual Vault — 6,472 U.S. Military Manuals (Kiwix ZIM) | 20.29 GB | survival |
+| `ia-folkscanomy-culinary` | Internet Archive — Folkscanomy Culinary Arts (Canning, Fermentation & Preservation) | 18.00 GB | survival |
+| `ia-folkscanomy-agriculture` | Internet Archive — Folkscanomy Agriculture (Crops, Soil, Livestock & Homesteading) | 12.00 GB | survival |
 | `armypubs` | US Army publications (field manuals, ATPs, TMs - public release) | 7.70 GB | survival |
 | `ifixit` | iFixit repair guides (English) | 4.00 GB | survival |
 | `lrnselfreliance` | Learn Self Reliance (videos) | 3.70 GB | survival |
@@ -647,6 +667,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `trex-field-manual-vault-citations` | T.REX ARMS Field Manual Vault — Citation Map RDF (159k Cross-References) & index.csv | 5.7 MB | survival |
 | `se-stackoverflow` | Stack Exchange - stackoverflow.com | 107.00 GB | tech |
 | `stackexchange-data-dump` | Stack Exchange data dump (all sites, XML 7z) - community re-release | 99.00 GB | tech |
+| `ia-folkscanomy-electronics` | Internet Archive — Folkscanomy Electronics (Circuits, Ham Radio & Repair Manuals Subset) | 25.00 GB | tech |
 | `cheatography` | Cheatography cheat sheets | 11.00 GB | tech |
 | `se-math` | Stack Exchange - math.stackexchange.com | 6.90 GB | tech |
 | `se-electronics` | Stack Exchange - electronics.stackexchange.com | 4.00 GB | tech |
@@ -690,7 +711,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**326 items, 6732.2 GB** (catalog sizes; leave 10% headroom for updates).
+**343 items, 7162.3 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -730,9 +751,12 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `librivox-curated-audio` | LibriVox Public-Domain Audiobooks — Curated Classics, History & Science (MP3/OGG) | 200.00 GB | books |
 | `open-library-dump` | Open Library full data dump (editions, works, authors) | 18.38 GB | books |
 | `gutenberg-txt-zip` | Project Gutenberg - all plain-text books (single zip) | 11.33 GB | books |
+| `african-storybook` | African Storybook — Multilingual Illustrated Children's Literacy Library (ZIM) | 8.10 GB | books |
+| `onemorelibrary-mul` | OneMoreLibrary — Multilingual Public-Domain Classic Books (ZIM) | 6.40 GB | books |
 | `mutopia` | Mutopia Project (public-domain sheet music) | 6.20 GB | books |
 | `onemorelibrary` | One More Library (free public-domain books) | 3.70 GB | books |
 | `wikisource-en` | Wikisource English (public-domain source texts), no images | 3.60 GB | books |
+| `prunelle-interactive-books` | Prunelle — Accessible Interactive Books Collection (EN, ZIM) | 376.4 MB | books |
 | `gutenberg-catalog` | Project Gutenberg catalog (CSV + RDF metadata) | 0.01 GB | books |
 | `gutenberg-rsync` | Project Gutenberg rsync mirror (raw collection, all formats) | app-managed / varies | books |
 | `standard-ebooks` | Standard Ebooks (carefully typeset public-domain ebooks) | app-managed / varies | books |
@@ -743,17 +767,22 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `crashcourse` | Crash Course (all series, video ZIM) | 23.00 GB | education |
 | `voa-learning-videos` | VOA Learning English — Video Education Series (ZIM) | 6.60 GB | education |
 | `wikibooks-en-maxi` | Wikibooks English, with images | 4.40 GB | education |
+| `libretexts-human` | LibreTexts Humanities — Open University Textbooks (History, Philosophy, Literature & Writing, ZIM) | 4.10 GB | education |
+| `open-textbook-library` | Open Textbook Library — Peer-Reviewed Open College Textbooks (Univ. of Minnesota OEN, ZIM) | 3.10 GB | education |
 | `libretexts-bio` | LibreTexts Biology | 2.10 GB | education |
 | `wikiversity-en` | Wikiversity English (learning resources) | 2.00 GB | education |
 | `libretexts-chem` | LibreTexts Chemistry | 2.00 GB | education |
+| `libretexts-socialsci` | LibreTexts Social Sciences — Open University Textbooks (Economics, Psychology & Sociology, ZIM) | 1.90 GB | education |
 | `milne-open-textbooks` | Milne Open Textbooks (SUNY) | 1.50 GB | education |
 | `oer4schools-videos` | OER4Schools — Open Educational Video Curriculum (ZIM) | 1.15 GB | education |
 | `libretexts-geo` | LibreTexts Geosciences | 1.10 GB | education |
+| `libretexts-biz` | LibreTexts Business — Open University Textbooks (Accounting, Finance & Management, ZIM) | 0.78 GB | education |
 | `libretexts-math` | LibreTexts Mathematics | 0.77 GB | education |
 | `libretexts-eng` | LibreTexts Engineering | 0.63 GB | education |
 | `libretexts-phys` | LibreTexts Physics | 0.52 GB | education |
 | `blender-open-movies` | Blender Studio Open Movies — Creative Commons 3D Films (ZIM) | 440.0 MB | education |
 | `libretexts-k12` | LibreTexts K-12 | 0.34 GB | education |
+| `libretexts-stats` | LibreTexts Statistics — Open University Textbooks (Probability & Biostatistics, ZIM) | 216.0 MB | education |
 | `phet-en` | PhET interactive science & math simulations (English) | 0.11 GB | education |
 | `vikidia-en` | Vikidia English (encyclopedia for 8-13 year olds) | 0.07 GB | education |
 | `openstax` | OpenStax textbooks (free peer-reviewed college textbooks, PDF per book) | app-managed / varies | education |
@@ -808,6 +837,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `arxiv-stem-subset` | arXiv Targeted CS / Physics / Math / Bio Bulk Subset (S3 / Kaggle) | 400.00 GB | science |
 | `openalex-snapshot` | OpenAlex Global Scholarly Works & Citations Snapshot (AWS S3) | 380.00 GB | science |
 | `smithsonian-open-access-media` | Smithsonian Open Access — CC0 Museum Specimens, Artifacts & 2D/3D Media (AWS S3) | 120.00 GB | science |
+| `ia-folkscanomy-science` | Internet Archive — Folkscanomy Science (Foundational Chemistry, Physics & Metallurgy) | 30.00 GB | science |
 | `apod` | NASA Astronomy Picture of the Day archive | 16.00 GB | science |
 | `wikispecies-maxi` | Wikispecies Full Taxonomy of Life WITH Images (maxi ZIM) | 3.31 GB | science |
 | `wikispecies` | Wikispecies (taxonomy of life), no images | 1.60 GB | science |
@@ -815,7 +845,9 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `se-biology` | Stack Exchange — biology.stackexchange.com (ZIM) | 424.0 MB | science |
 | `se-space` | Stack Exchange — space.stackexchange.com (ZIM) | 399.0 MB | science |
 | `se-astronomy` | Stack Exchange — astronomy.stackexchange.com (ZIM) | 197.0 MB | science |
+| `columbia-stacks-math` | Columbia Stacks Project — Graduate Algebraic Geometry Reference (ZIM) | 154.1 MB | science |
 | `se-earthscience` | Stack Exchange — earthscience.stackexchange.com (ZIM) | 133.0 MB | science |
+| `planetmath` | PlanetMath — Collaborative Open Mathematics Encyclopedia (ZIM) | 22.0 MB | science |
 | `debian-mirror` | Debian package mirror (amd64 + all + source) for offline installs | 1394.00 GB | software |
 | `3d-objaverse-subset` | Objaverse Curated 3D Objects Subset (Hugging Face Creative Commons GLB) | 100.00 GB | software |
 | `3d-polyhaven-cc0-models` | Poly Haven 3D Models — 522+ Studio-Grade CC0 Public-Domain Assets (API Sync) | 20.00 GB | software |
@@ -951,7 +983,11 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `survivorlibrary` | Survivor Library (pre-industrial how-to books) | 205.00 GB | survival |
 | `trex-field-manual-vault-full-torrent` | T.REX ARMS Field Manual Vault — Full Archive Torrent (66 GB PDFs + 41 GB EPUBs + MD + PAR2) | 111.74 GB | survival |
+| `ia-usda-nal` | Internet Archive — USDA National Agricultural Library Public-Domain Bulletins (Subset) | 110.00 GB | survival |
+| `ia-manuals-automotive` | Internet Archive — Automotive & Engine Service Manuals (Curated Open Subset) | 75.00 GB | survival |
 | `trex-field-manual-vault-zim` | T.REX ARMS Field Manual Vault — 6,472 U.S. Military Manuals (Kiwix ZIM) | 20.29 GB | survival |
+| `ia-folkscanomy-culinary` | Internet Archive — Folkscanomy Culinary Arts (Canning, Fermentation & Preservation) | 18.00 GB | survival |
+| `ia-folkscanomy-agriculture` | Internet Archive — Folkscanomy Agriculture (Crops, Soil, Livestock & Homesteading) | 12.00 GB | survival |
 | `armypubs` | US Army publications (field manuals, ATPs, TMs - public release) | 7.70 GB | survival |
 | `ifixit` | iFixit repair guides (English) | 4.00 GB | survival |
 | `lrnselfreliance` | Learn Self Reliance (videos) | 3.70 GB | survival |
@@ -976,8 +1012,10 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `wikipedia-en-knots` | Wikipedia English - knots subset | 0.01 GB | survival |
 | `trex-field-manual-vault-citations` | T.REX ARMS Field Manual Vault — Citation Map RDF (159k Cross-References) & index.csv | 5.7 MB | survival |
 | `pypi-github-dev-vault` | Offline Developer Vault — Top PyPI Wheels, Linux Toolchains & Top Open-Source Git Repos | 200.00 GB | tech |
+| `ia-bitsavers` | Internet Archive — Bitsavers Hardware, IC Datasheets & Systems Manuals (Curated Subset) | 135.00 GB | tech |
 | `se-stackoverflow` | Stack Exchange - stackoverflow.com | 107.00 GB | tech |
 | `stackexchange-data-dump` | Stack Exchange data dump (all sites, XML 7z) - community re-release | 99.00 GB | tech |
+| `ia-folkscanomy-electronics` | Internet Archive — Folkscanomy Electronics (Circuits, Ham Radio & Repair Manuals Subset) | 25.00 GB | tech |
 | `cheatography` | Cheatography cheat sheets | 11.00 GB | tech |
 | `se-math` | Stack Exchange - math.stackexchange.com | 6.90 GB | tech |
 | `se-electronics` | Stack Exchange - electronics.stackexchange.com | 4.00 GB | tech |

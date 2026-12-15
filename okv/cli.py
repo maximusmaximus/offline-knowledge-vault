@@ -1405,6 +1405,49 @@ def cmd_onboard(a: argparse.Namespace) -> None:
     print(f"  3) Open guided Web UI:        okv serve --vault \"{vp or '<VAULT_DIR>'}\"  (open Machine Setup tab)")
 
 
+def cmd_archive_sync(a: argparse.Namespace) -> None:
+    from .archive_org import list_archive_collections, sync_archive_collection
+
+    p = _paths(a)
+    vp = Path(a.vault).expanduser() if a.vault else None
+    cols = list_archive_collections(catalog_file=p["catalog"], vault_dir=vp)
+    if a.list or (not a.id and not a.all):
+        if a.json:
+            print(json.dumps({"collections": cols}, indent=2, ensure_ascii=False))
+            return
+        print(f"Internet Archive Public-Domain Subset Collections ({len(cols)}):")
+        for c in cols:
+            loc = f" | on disk: {c['local_items']} files ({c['local_human']})" if vp else ""
+            print(f"  {c['id']:<30} {c['collection']:<32} cap={c['default_max_gb']:>5.1f} GiB  ({c['category']}){loc}")
+        print("\nSync one:  okv archive-sync --id ia-folkscanomy-agriculture --vault <VAULT_DIR> [--dry-run]")
+        print("Sync all:  okv archive-sync --all --vault <VAULT_DIR> [--max-items 200]")
+        return
+
+    if not vp:
+        sys.exit("--vault is required when syncing Internet Archive collections.")
+    targets = [c["id"] for c in cols] if a.all else [x.strip() for chunk in (a.id or []) for x in chunk.split(",") if x.strip()]
+    reports = []
+    for tid in targets:
+        rep = sync_archive_collection(
+            tid,
+            vp,
+            catalog_file=p["catalog"],
+            max_gb=a.max_gb,
+            max_items=int(a.max_items or 120),
+            dry_run=bool(a.dry_run),
+            verify=not a.no_verify,
+            on_log=None if a.json else (lambda m: print(" ", m)),
+        )
+        reports.append(rep)
+        if not a.json:
+            print(
+                f"[{rep['collection']}] downloaded={rep['downloaded']} skipped={rep['skipped']} "
+                f"failed={rep['failed']} total={rep['total_human']} -> {rep['dest_dir']}"
+            )
+    if a.json:
+        print(json.dumps({"reports": reports}, indent=2, ensure_ascii=False))
+
+
 def cmd_autostart(a: argparse.Namespace) -> None:
     exe = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" -m okv.cli'
     info = generate_autostart_files(exe)
@@ -1676,6 +1719,17 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--serial", help="optional target ADB device serial")
     s.add_argument("--dry-run", action="store_true", help="preview ADB install commands")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_android)
+
+    s = sub.add_parser("archive-sync", help="sync curated public-domain PDF/EPUB subsets from Internet Archive (borrow-only excluded)")
+    s.add_argument("--list", action="store_true", help="list all catalogued Internet Archive public-domain collections")
+    s.add_argument("--id", "--collection", dest="id", action="append", help="catalog id or archive.org collection name (comma-separated)")
+    s.add_argument("--all", action="store_true", help="sync all catalogued Internet Archive public-domain collections")
+    s.add_argument("--vault", help="destination vault directory")
+    s.add_argument("--max-gb", type=float, help="override per-collection cap in GiB")
+    s.add_argument("--max-items", type=int, default=120, help="max top-downloaded items to evaluate per collection (default: 120)")
+    s.add_argument("--dry-run", action="store_true", help="preview open files without downloading")
+    s.add_argument("--no-verify", action="store_true", help="skip MD5/SHA-256 verification")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_archive_sync)
 
     return p
 
