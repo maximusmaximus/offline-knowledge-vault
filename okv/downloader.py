@@ -86,17 +86,52 @@ def _url_host(url: str) -> str:
     return host
 
 
-def fetch_metalink_mirrors(meta4_url: str, *, timeout: int = 15) -> list[str]:
-    """Fetch and priority-sort HTTP(S) mirror URLs from an RFC 5854 Metalink v4 (.meta4) document."""
+def _extract_metalink_urls_regex(raw: str) -> list[str]:
+    """Fallback mirror URL extractor when a very large Metalink XML is truncated or malformed."""
+    # Strip <publisher>...</publisher> so publisher homepage URLs are never treated as mirrors
+    cleaned = re.sub(r"<publisher\b[^>]*>.*?</publisher>", "", raw, flags=re.IGNORECASE | re.DOTALL)
+    ranked: list[tuple[int, int, str]] = []
+    seen: set[str] = set()
+    for idx, m in enumerate(re.finditer(r"<url\b([^>]*)>([^<]+)</url>", cleaned, flags=re.IGNORECASE)):
+        attrs, body = m.group(1), m.group(2).strip()
+        if not body.startswith(("http://", "https://")) or body in seen:
+            continue
+        seen.add(body)
+        pm = re.search(r'priority\s*=\s*["\'](\d+)["\']', attrs, flags=re.IGNORECASE)
+        prio = int(pm.group(1)) if pm else 9999
+        ranked.append((prio, idx, body))
+    ranked.sort(key=lambda x: (x[0], x[1]))
+    return [u for _, _, u in ranked]
+
+
+def fetch_metalink_mirrors(meta4_url: str, *, timeout: int = 20, max_bytes: int = 32 * 1024 * 1024) -> list[str]:
+    """Fetch and priority-sort HTTP(S) mirror URLs from an RFC 5854 Metalink v4 (.meta4) document.
+
+    Large Kiwix archives (180-350+ GB) produce 2.5-5+ MB `.meta4` files full of piece hashes before
+    the trailing `<url>` mirror tags, so we read up to `max_bytes` (default 32 MiB) in chunks and
+    fall back to regex extraction if XML parsing fails.
+    """
     if not meta4_url:
         return []
     try:
         req = urllib.request.Request(meta4_url, headers={"User-Agent": UA})
+        chunks: list[bytes] = []
+        total = 0
         with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
-            raw = resp.read(2 * 1024 * 1024).decode("utf-8", "replace")
-        root = ET.fromstring(raw)
+            while total < max_bytes:
+                buf = resp.read(min(262144, max_bytes - total))
+                if not buf:
+                    break
+                chunks.append(buf)
+                total += len(buf)
+        raw = b"".join(chunks).decode("utf-8", "replace")
     except Exception:
         return []
+
+    try:
+        root = ET.fromstring(raw)
+    except Exception:
+        return _extract_metalink_urls_regex(raw)
 
     ns = {"m": "urn:ietf:params:xml:ns:metalink"}
     nodes = root.findall(".//m:file/m:url", ns)
@@ -375,7 +410,7 @@ def stream_download_resumable(
     if mirror_urls:
         base_candidates.extend(u for u in mirror_urls if u)
     if meta4_url:
-        m_list = fetch_metalink_mirrors(meta4_url, timeout=min(timeout, 15))
+        m_list = fetch_metalink_mirrors(meta4_url, timeout=min(timeout, 25))
         if m_list:
             base_candidates.extend(m_list)
             if on_event:

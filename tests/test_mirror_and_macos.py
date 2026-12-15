@@ -67,6 +67,60 @@ class MirrorRetryTests(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_fetch_metalink_mirrors_handles_large_over_2mb_meta4_and_regex_fallback(self):
+        """Regression: 180-350+ GB Kiwix ZIM .meta4 files exceed 2 MB of piece hashes before <url> mirrors."""
+        pieces = "<hash>" + ("0" * 64) + "</hash>\n"
+        # ~3.0 MB of piece hashes, exceeding the old 2 MiB cap
+        padding = pieces * 40_000
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<metalink xmlns="urn:ietf:params:xml:ns:metalink">\n'
+            '  <publisher><name>Kiwix</name><url>https://kiwix.org</url></publisher>\n'
+            '  <file name="khanacademy_en_all_2023-03.zim">\n'
+            '    <pieces length="1048576" type="sha-256">\n'
+            + padding
+            + '    </pieces>\n'
+            '    <url location="nl" priority="3">https://ftp.nluug.nl/khan.zim</url>\n'
+            '    <url location="us" priority="1">https://ny.mirror.driftle.ss/khan.zim</url>\n'
+            '    <url location="dk" priority="2">https://mirrors.dotsrc.org/khan.zim</url>\n'
+            '  </file>\n'
+            '</metalink>\n'
+        ).encode("utf-8")
+        self.assertGreater(len(xml), 2 * 1024 * 1024)
+
+        class H(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/metalink4+xml")
+                self.send_header("Content-Length", str(len(xml)))
+                self.end_headers()
+                self.wfile.write(xml)
+
+        srv, port = _start_mock_server(H)
+        try:
+            urls = downloader.fetch_metalink_mirrors(f"http://127.0.0.1:{port}/khan.zim.meta4")
+            self.assertEqual(urls, [
+                "https://ny.mirror.driftle.ss/khan.zim",
+                "https://mirrors.dotsrc.org/khan.zim",
+                "https://ftp.nluug.nl/khan.zim",
+            ])
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+        # Verify regex fallback strips <publisher> URLs even on truncated/malformed XML
+        broken = (
+            '<metalink><publisher><url>https://kiwix.org</url></publisher>'
+            '<file><url priority="2">https://b.example/x.zim</url>'
+            '<url priority="1">https://a.example/x.zim</url><unclosed'
+        )
+        self.assertEqual(
+            downloader._extract_metalink_urls_regex(broken),
+            ["https://a.example/x.zim", "https://b.example/x.zim"],
+        )
+
     def test_mirror_health_tracker_ranking_and_recovery(self):
         tr = downloader.MirrorHealthTracker(slow_cooldown=600, fail_cooldown=300)
         u_a = "https://slow1.example.com/file.zim"
