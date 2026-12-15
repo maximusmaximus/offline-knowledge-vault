@@ -426,7 +426,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**276 items, 2696.8 GB** (catalog sizes; leave 10% headroom for updates).
+**276 items, 2686.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -519,7 +519,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
 | `world-factbook` | CIA World Factbook - final edition (discontinued 4 Feb 2026) | 0.38 GB | reference |
 | `internet-encyclopedia-philosophy` | Internet Encyclopedia of Philosophy | 0.12 GB | reference |
-| `ia-folkscanomy-science` | Internet Archive — Folkscanomy Science (Foundational Chemistry, Physics & Metallurgy) | 30.00 GB | science |
+| `ia-folkscanomy-science` | Internet Archive — Folkscanomy Science (Foundational Chemistry, Physics & Metallurgy) | 20.00 GB | science |
 | `apod` | NASA Astronomy Picture of the Day archive | 16.00 GB | science |
 | `wikispecies` | Wikispecies (taxonomy of life), no images | 1.60 GB | science |
 | `stellarium` | Stellarium planetarium + star catalogs | 0.50 GB | science |
@@ -711,7 +711,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**343 items, 7162.3 GB** (catalog sizes; leave 10% headroom for updates).
+**343 items, 7002.3 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -837,7 +837,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `arxiv-stem-subset` | arXiv Targeted CS / Physics / Math / Bio Bulk Subset (S3 / Kaggle) | 400.00 GB | science |
 | `openalex-snapshot` | OpenAlex Global Scholarly Works & Citations Snapshot (AWS S3) | 380.00 GB | science |
 | `smithsonian-open-access-media` | Smithsonian Open Access — CC0 Museum Specimens, Artifacts & 2D/3D Media (AWS S3) | 120.00 GB | science |
-| `ia-folkscanomy-science` | Internet Archive — Folkscanomy Science (Foundational Chemistry, Physics & Metallurgy) | 30.00 GB | science |
+| `ia-folkscanomy-science` | Internet Archive — Folkscanomy Science (Foundational Chemistry, Physics & Metallurgy) | 20.00 GB | science |
 | `apod` | NASA Astronomy Picture of the Day archive | 16.00 GB | science |
 | `wikispecies-maxi` | Wikispecies Full Taxonomy of Life WITH Images (maxi ZIM) | 3.31 GB | science |
 | `wikispecies` | Wikispecies (taxonomy of life), no images | 1.60 GB | science |
@@ -983,8 +983,8 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `survivorlibrary` | Survivor Library (pre-industrial how-to books) | 205.00 GB | survival |
 | `trex-field-manual-vault-full-torrent` | T.REX ARMS Field Manual Vault — Full Archive Torrent (66 GB PDFs + 41 GB EPUBs + MD + PAR2) | 111.74 GB | survival |
-| `ia-usda-nal` | Internet Archive — USDA National Agricultural Library Public-Domain Bulletins (Subset) | 110.00 GB | survival |
-| `ia-manuals-automotive` | Internet Archive — Automotive & Engine Service Manuals (Curated Open Subset) | 75.00 GB | survival |
+| `ia-usda-nal` | Internet Archive — USDA National Agricultural Library Public-Domain Bulletins (Subset) | 55.00 GB | survival |
+| `ia-manuals-automotive` | Internet Archive — Automotive & Engine Service Manuals (Curated Open Subset) | 40.00 GB | survival |
 | `trex-field-manual-vault-zim` | T.REX ARMS Field Manual Vault — 6,472 U.S. Military Manuals (Kiwix ZIM) | 20.29 GB | survival |
 | `ia-folkscanomy-culinary` | Internet Archive — Folkscanomy Culinary Arts (Canning, Fermentation & Preservation) | 18.00 GB | survival |
 | `ia-folkscanomy-agriculture` | Internet Archive — Folkscanomy Agriculture (Crops, Soil, Livestock & Homesteading) | 12.00 GB | survival |
@@ -1012,9 +1012,9 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `wikipedia-en-knots` | Wikipedia English - knots subset | 0.01 GB | survival |
 | `trex-field-manual-vault-citations` | T.REX ARMS Field Manual Vault — Citation Map RDF (159k Cross-References) & index.csv | 5.7 MB | survival |
 | `pypi-github-dev-vault` | Offline Developer Vault — Top PyPI Wheels, Linux Toolchains & Top Open-Source Git Repos | 200.00 GB | tech |
-| `ia-bitsavers` | Internet Archive — Bitsavers Hardware, IC Datasheets & Systems Manuals (Curated Subset) | 135.00 GB | tech |
 | `se-stackoverflow` | Stack Exchange - stackoverflow.com | 107.00 GB | tech |
 | `stackexchange-data-dump` | Stack Exchange data dump (all sites, XML 7z) - community re-release | 99.00 GB | tech |
+| `ia-bitsavers` | Internet Archive — Bitsavers Hardware, IC Datasheets & Systems Manuals (Curated Subset) | 75.00 GB | tech |
 | `ia-folkscanomy-electronics` | Internet Archive — Folkscanomy Electronics (Circuits, Ham Radio & Repair Manuals Subset) | 25.00 GB | tech |
 | `cheatography` | Cheatography cheat sheets | 11.00 GB | tech |
 | `se-math` | Stack Exchange - math.stackexchange.com | 6.90 GB | tech |

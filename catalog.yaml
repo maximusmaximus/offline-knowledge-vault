@@ -9213,14 +9213,14 @@ entries:
     type: none
   archive_org:
     collection: folkscanomy_science
-    max_gb: 30.0
+    max_gb: 20.0
     preferred_formats:
     - pdf
     - epub
     - txt
     skip_borrow_only: true
   snapshot_seen: continuous
-  size_gb: 30.0
+  size_gb: 20.0
   cadence: Continuous community curation
   refresh: okv archive-sync --id ia-folkscanomy-science --vault <drive>
   checksum: Internet Archive MD5 verified by okv archive-sync
@@ -9229,7 +9229,7 @@ entries:
   - 4000
   - 8000
   verified_on: '2026-12-14'
-  notes: Curated 30 GiB open-download subset of archive.org/details/folkscanomy_science (4,477 items on practical chemistry, physics, optics,
+  notes: Curated 20 GiB open-download subset of archive.org/details/folkscanomy_science (4,477 items on practical chemistry, physics, optics,
     metallurgy, and engineering).
 - id: ia-manuals-automotive
   name: Internet Archive — Automotive & Engine Service Manuals (Curated Open Subset)
@@ -9241,12 +9241,12 @@ entries:
     type: none
   archive_org:
     collection: manuals_automotive
-    max_gb: 75.0
+    max_gb: 40.0
     preferred_formats:
     - pdf
     skip_borrow_only: true
   snapshot_seen: continuous
-  size_gb: 75.0
+  size_gb: 40.0
   cadence: Continuous community curation
   refresh: okv archive-sync --id ia-manuals-automotive --vault <drive>
   checksum: Internet Archive MD5 verified by okv archive-sync
@@ -9254,7 +9254,7 @@ entries:
   tiers:
   - 8000
   verified_on: '2026-12-14'
-  notes: Curated 75 GiB subset of archive.org/details/manuals_automotive (12,597 vehicle, diesel/gas engine, electrical, and mechanical workshop
+  notes: Curated 40 GiB subset of archive.org/details/manuals_automotive (12,597 vehicle, diesel/gas engine, electrical, and mechanical workshop
     service manuals).
 - id: ia-bitsavers
   name: Internet Archive — Bitsavers Hardware, IC Datasheets & Systems Manuals (Curated Subset)
@@ -9266,13 +9266,13 @@ entries:
     type: none
   archive_org:
     collection: bitsavers
-    max_gb: 135.0
+    max_gb: 75.0
     preferred_formats:
     - pdf
     - txt
     skip_borrow_only: true
   snapshot_seen: continuous
-  size_gb: 135.0
+  size_gb: 75.0
   cadence: Continuous archival updates
   refresh: okv archive-sync --id ia-bitsavers --vault <drive>
   checksum: Internet Archive MD5 verified by okv archive-sync
@@ -9280,7 +9280,7 @@ entries:
   tiers:
   - 8000
   verified_on: '2026-12-14'
-  notes: Curated 135 GiB PDF subset of archive.org/details/bitsavers (91,430 items of microprocessor/IC datasheets, schematics, UNIX/C manuals,
+  notes: Curated 75 GiB PDF subset of archive.org/details/bitsavers (91,430 items of microprocessor/IC datasheets, schematics, UNIX/C manuals,
     and computer hardware reference).
 - id: ia-usda-nal
   name: Internet Archive — USDA National Agricultural Library Public-Domain Bulletins (Subset)
@@ -9292,14 +9292,14 @@ entries:
     type: none
   archive_org:
     collection: usdanationalagriculturallibrary
-    max_gb: 110.0
+    max_gb: 55.0
     preferred_formats:
     - pdf
     - epub
     - txt
     skip_borrow_only: true
   snapshot_seen: continuous
-  size_gb: 110.0
+  size_gb: 55.0
   cadence: Continuous government digitization
   refresh: okv archive-sync --id ia-usda-nal --vault <drive>
   checksum: Internet Archive MD5 verified by okv archive-sync
@@ -9307,6 +9307,6 @@ entries:
   tiers:
   - 8000
   verified_on: '2026-12-14'
-  notes: Curated 110 GiB public-domain subset of archive.org/details/usdanationalagriculturallibrary (269,685 USDA bulletins on farming, veterinary
+  notes: Curated 55 GiB public-domain subset of archive.org/details/usdanationalagriculturallibrary (269,685 USDA bulletins on farming, veterinary
     medicine, food safety, water & forestry).
 last_auto_synced_on: '2026-12-15'
