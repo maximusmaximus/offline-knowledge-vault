@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-14T19:50:20+00:00",
+ "updated_at": "2026-12-15T01:55:48+00:00",
  "entries": {
   "3d-bosl2-openscad": [
    {
@@ -3919,6 +3919,34 @@
     "exact_date": true,
     "size": 24235618,
     "source": "history_exact"
+   },
+   {
+    "version": "b13298",
+    "date": "2026-12-14",
+    "exact_date": true,
+    "size": 24341678,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13299",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 24342082,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13302",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 24340839,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13304",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 24341592,
+    "source": "history_exact"
    }
   ],
   "llama-cpp-macos-arm64": [
@@ -4165,6 +4193,34 @@
     "date": "2026-12-14",
     "exact_date": true,
     "size": 17542085,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13298",
+    "date": "2026-12-14",
+    "exact_date": true,
+    "size": 17586549,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13299",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 17586416,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13302",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 17586496,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13304",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 17586324,
     "source": "history_exact"
    }
   ],
@@ -4624,6 +4680,34 @@
     "date": "2026-12-14",
     "exact_date": true,
     "size": 27236400,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13298",
+    "date": "2026-12-14",
+    "exact_date": true,
+    "size": 27307413,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13299",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 27307313,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13302",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 27307601,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13304",
+    "date": "2026-12-15",
+    "exact_date": true,
+    "size": 27307322,
     "source": "history_exact"
    }
   ],

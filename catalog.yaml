@@ -4387,15 +4387,15 @@ entries:
   category: software
   publisher: ggml-org
   format: zip
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13269/llama-b13269-bin-win-cpu-x64.zip
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13304/llama-b13304-bin-win-cpu-x64.zip
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-win-cpu-x64\.zip$
     include_prerelease: true
-  snapshot_seen: b13269
+  snapshot_seen: b13304
   size_gb: 0.025
-  size_bytes: 27236400
+  size_bytes: 27307322
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4407,14 +4407,10 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-14'
-  sizes_rechecked_on: '2026-12-14'
+  verified_on: '2026-12-15'
+  sizes_rechecked_on: '2026-12-15'
   notes: Zero-install portable Windows CPU inference runtime for every GGUF model. Auto-extracted into runtime/windows/llama.cpp.
   previous_snapshots_seen:
-  - b13132
-  - b13141
-  - b13144
-  - b13145
   - b13146
   - b13159
   - b13170
@@ -4423,20 +4419,24 @@ entries:
   - b13264
   - b13265
   - b13267
+  - b13269
+  - b13298
+  - b13299
+  - b13302
 - id: llama-cpp-linux
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13269/llama-b13269-bin-ubuntu-x64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13304/llama-b13304-bin-ubuntu-x64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-ubuntu-x64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13269
+  snapshot_seen: b13304
   size_gb: 0.023
-  size_bytes: 24235618
+  size_bytes: 24341592
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4448,14 +4448,10 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-14'
-  sizes_rechecked_on: '2026-12-14'
+  verified_on: '2026-12-15'
+  sizes_rechecked_on: '2026-12-15'
   notes: Portable Linux x64 CPU inference runtime for every GGUF model. Auto-extracted into runtime/linux/llama.cpp.
   previous_snapshots_seen:
-  - b13132
-  - b13141
-  - b13144
-  - b13145
   - b13146
   - b13159
   - b13170
@@ -4464,6 +4460,10 @@ entries:
   - b13264
   - b13265
   - b13267
+  - b13269
+  - b13298
+  - b13299
+  - b13302
 - id: kiwix-tools-macos
   name: kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2)
   category: software
@@ -4498,15 +4498,15 @@ entries:
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13269/llama-b13269-bin-macos-arm64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13304/llama-b13304-bin-macos-arm64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-macos-arm64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13269
+  snapshot_seen: b13304
   size_gb: 0.016
-  size_bytes: 17542085
+  size_bytes: 17586324
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4517,14 +4517,10 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-14'
-  sizes_rechecked_on: '2026-12-14'
+  verified_on: '2026-12-15'
+  sizes_rechecked_on: '2026-12-15'
   notes: Portable macOS arm64 inference runtime with Metal GPU acceleration for Apple Silicon (M1–M4). Auto-extracted into runtime/macos/llama.cpp-arm64.
   previous_snapshots_seen:
-  - b13132
-  - b13141
-  - b13144
-  - b13145
   - b13146
   - b13159
   - b13170
@@ -4533,6 +4529,10 @@ entries:
   - b13264
   - b13265
   - b13267
+  - b13269
+  - b13298
+  - b13299
+  - b13302
 - id: llama-cpp-macos-x64
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64
   category: software
@@ -8890,4 +8890,4 @@ entries:
   verified_on: '2026-12-13'
   notes: Compact open-source llama.cpp Android chat APK (arm64-v8a with optional Qualcomm Hexagon NPU acceleration) for running phone-sized GGUF
     models off the vault drive.
-last_auto_synced_on: '2026-12-14'
+last_auto_synced_on: '2026-12-15'
