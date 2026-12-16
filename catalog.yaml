@@ -1373,8 +1373,8 @@ entries:
   check:
     type: http
     url: https://download1.graphhopper.com/public/photon-db-planet-1.0-latest.tar.bz2
-  snapshot_seen: '2026-12-08'
-  size_gb: 59.2
+  snapshot_seen: '2026-12-15'
+  size_gb: 59.3
   cadence: Recurring rebuilds (1.x DB 2026-12-01, master 2026-12-03); exact schedule not stated - unverified
   refresh: Every 6 months, matching your Photon major version (1.3.0 latest release)
   checksum: .md5 sidecar
@@ -1383,9 +1383,10 @@ entries:
   - 4000
   - 8000
   notes: Regional DB dumps exist per continent on the same page; supports EN/DE/FR + local names only.
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-16'
   previous_snapshots_seen:
   - 2026-12-01 (1.x DB)
+  - '2026-12-08'
 - id: osm-routing-osrm-valhalla-graphhopper
   name: Offline routing engines (OSRM / Valhalla / GraphHopper) - build from a Geofabrik extract
   category: maps
@@ -4398,15 +4399,15 @@ entries:
   category: software
   publisher: ggml-org
   format: zip
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13304/llama-b13304-bin-win-cpu-x64.zip
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13358/llama-b13358-bin-win-cpu-x64.zip
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-win-cpu-x64\.zip$
     include_prerelease: true
-  snapshot_seen: b13304
+  snapshot_seen: b13358
   size_gb: 0.025
-  size_bytes: 27307322
+  size_bytes: 27351433
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4418,36 +4419,36 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-15'
-  sizes_rechecked_on: '2026-12-15'
+  verified_on: '2026-12-16'
+  sizes_rechecked_on: '2026-12-16'
   notes: Zero-install portable Windows CPU inference runtime for every GGUF model. Auto-extracted into runtime/windows/llama.cpp.
   previous_snapshots_seen:
-  - b13146
-  - b13159
-  - b13170
-  - b13171
-  - b13263
-  - b13264
-  - b13265
-  - b13267
-  - b13269
-  - b13298
   - b13299
   - b13302
+  - b13304
+  - b13342
+  - b13343
+  - b13344
+  - b13345
+  - b13346
+  - b13350
+  - b13355
+  - b13356
+  - b13357
 - id: llama-cpp-linux
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13304/llama-b13304-bin-ubuntu-x64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13358/llama-b13358-bin-ubuntu-x64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-ubuntu-x64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13304
+  snapshot_seen: b13358
   size_gb: 0.023
-  size_bytes: 24341592
+  size_bytes: 24399188
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4459,22 +4460,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-15'
-  sizes_rechecked_on: '2026-12-15'
+  verified_on: '2026-12-16'
+  sizes_rechecked_on: '2026-12-16'
   notes: Portable Linux x64 CPU inference runtime for every GGUF model. Auto-extracted into runtime/linux/llama.cpp.
   previous_snapshots_seen:
-  - b13146
-  - b13159
-  - b13170
-  - b13171
-  - b13263
-  - b13264
-  - b13265
-  - b13267
-  - b13269
-  - b13298
   - b13299
   - b13302
+  - b13304
+  - b13342
+  - b13343
+  - b13344
+  - b13345
+  - b13346
+  - b13350
+  - b13355
+  - b13356
+  - b13357
 - id: kiwix-tools-macos
   name: kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2)
   category: software
@@ -4509,15 +4510,15 @@ entries:
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13304/llama-b13304-bin-macos-arm64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13358/llama-b13358-bin-macos-arm64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-macos-arm64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13304
+  snapshot_seen: b13358
   size_gb: 0.016
-  size_bytes: 17586324
+  size_bytes: 17622588
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4528,22 +4529,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-15'
-  sizes_rechecked_on: '2026-12-15'
+  verified_on: '2026-12-16'
+  sizes_rechecked_on: '2026-12-16'
   notes: Portable macOS arm64 inference runtime with Metal GPU acceleration for Apple Silicon (M1–M4). Auto-extracted into runtime/macos/llama.cpp-arm64.
   previous_snapshots_seen:
-  - b13146
-  - b13159
-  - b13170
-  - b13171
-  - b13263
-  - b13264
-  - b13265
-  - b13267
-  - b13269
-  - b13298
   - b13299
   - b13302
+  - b13304
+  - b13342
+  - b13343
+  - b13344
+  - b13345
+  - b13346
+  - b13350
+  - b13355
+  - b13356
+  - b13357
 - id: llama-cpp-macos-x64
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64
   category: software
@@ -5668,12 +5669,12 @@ entries:
 - id: sd-cpp-windows-vulkan
   name: stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU)
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1247-bb5af6a/sd-master-bb5af6a-bin-win-vulkan-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1248-c48ce01/sd-master-c48ce01-bin-win-vulkan-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 32690540
+  size_bytes: 32690988
   size_gb: 0.03
-  snapshot_seen: master-1247-bb5af6a
-  verified_on: '2026-12-14'
+  snapshot_seen: master-1248-c48ce01
+  verified_on: '2026-12-16'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5687,7 +5688,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-vulkan-x64\.zip$
   previous_snapshots_seen:
-  - master-1234-066b4a5
   - master-1235-64fc2ba
   - master-1236-da52b0f
   - master-1237-98f6b26
@@ -5699,16 +5699,17 @@ entries:
   - master-1243-999f489
   - master-1244-40ed8c4
   - master-1245-42c0a99
-  sizes_rechecked_on: '2026-12-14'
+  - master-1247-bb5af6a
+  sizes_rechecked_on: '2026-12-16'
 - id: sd-cpp-windows-cpu
   name: stable-diffusion.cpp — Windows x64 CPU Fallback
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1247-bb5af6a/sd-master-bb5af6a-bin-win-cpu-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1248-c48ce01/sd-master-c48ce01-bin-win-cpu-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 20659824
+  size_bytes: 20657513
   size_gb: 0.019
-  snapshot_seen: master-1247-bb5af6a
-  verified_on: '2026-12-14'
+  snapshot_seen: master-1248-c48ce01
+  verified_on: '2026-12-16'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5722,7 +5723,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-cpu-x64\.zip$
   previous_snapshots_seen:
-  - master-1234-066b4a5
   - master-1235-64fc2ba
   - master-1236-da52b0f
   - master-1237-98f6b26
@@ -5734,16 +5734,17 @@ entries:
   - master-1243-999f489
   - master-1244-40ed8c4
   - master-1245-42c0a99
-  sizes_rechecked_on: '2026-12-14'
+  - master-1247-bb5af6a
+  sizes_rechecked_on: '2026-12-16'
 - id: sd-cpp-windows-cuda12
   name: stable-diffusion.cpp — Windows x64 NVIDIA CUDA 12
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1247-bb5af6a/sd-master-bb5af6a-bin-win-cuda12-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1248-c48ce01/sd-master-c48ce01-bin-win-cuda12-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 443914093
+  size_bytes: 443914317
   size_gb: 0.413
-  snapshot_seen: master-1247-bb5af6a
-  verified_on: '2026-12-14'
+  snapshot_seen: master-1248-c48ce01
+  verified_on: '2026-12-16'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5756,7 +5757,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-cuda12-x64\.zip$
   previous_snapshots_seen:
-  - master-1234-066b4a5
   - master-1235-64fc2ba
   - master-1236-da52b0f
   - master-1237-98f6b26
@@ -5768,16 +5768,17 @@ entries:
   - master-1243-999f489
   - master-1244-40ed8c4
   - master-1245-42c0a99
-  sizes_rechecked_on: '2026-12-14'
+  - master-1247-bb5af6a
+  sizes_rechecked_on: '2026-12-16'
 - id: sd-cpp-linux-vulkan
   name: stable-diffusion.cpp — Linux x86_64 Vulkan
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1247-bb5af6a/sd-master-bb5af6a-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1248-c48ce01/sd-master-c48ce01-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
   format: ZIP (Linux binary)
-  size_bytes: 45991965
+  size_bytes: 45990592
   size_gb: 0.043
-  snapshot_seen: master-1247-bb5af6a
-  verified_on: '2026-12-14'
+  snapshot_seen: master-1248-c48ce01
+  verified_on: '2026-12-16'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5791,7 +5792,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-Linux-Ubuntu-.*-x86_64-vulkan\.zip$
   previous_snapshots_seen:
-  - master-1234-066b4a5
   - master-1235-64fc2ba
   - master-1236-da52b0f
   - master-1237-98f6b26
@@ -5803,16 +5803,17 @@ entries:
   - master-1243-999f489
   - master-1244-40ed8c4
   - master-1245-42c0a99
-  sizes_rechecked_on: '2026-12-14'
+  - master-1247-bb5af6a
+  sizes_rechecked_on: '2026-12-16'
 - id: sd-cpp-macos-arm64
   name: stable-diffusion.cpp — macOS Apple Silicon (Metal arm64)
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1247-bb5af6a/sd-master-bb5af6a-bin-Darwin-macOS-26.7.3-arm64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1248-c48ce01/sd-master-c48ce01-bin-Darwin-macOS-26.7.3-arm64.zip
   format: ZIP (macOS binary)
-  size_bytes: 48617939
+  size_bytes: 48616222
   size_gb: 0.045
-  snapshot_seen: master-1247-bb5af6a
-  verified_on: '2026-12-14'
+  snapshot_seen: master-1248-c48ce01
+  verified_on: '2026-12-16'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5826,7 +5827,6 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-Darwin-macOS-.*-arm64\.zip$
   previous_snapshots_seen:
-  - master-1234-066b4a5
   - master-1235-64fc2ba
   - master-1236-da52b0f
   - master-1237-98f6b26
@@ -5838,7 +5838,8 @@ entries:
   - master-1243-999f489
   - master-1244-40ed8c4
   - master-1245-42c0a99
-  sizes_rechecked_on: '2026-12-14'
+  - master-1247-bb5af6a
+  sizes_rechecked_on: '2026-12-16'
 - id: flux2-vae-safetensors
   name: FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated)
   category: software
@@ -6064,12 +6065,12 @@ entries:
 - id: alpine-extended-iso
   name: Alpine Linux Extended ISO (x86_64 · Offline Rescue & Router OS)
   category: software
-  url: https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-extended-3.25.0-x86_64.iso
+  url: https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-extended-3.25.1-x86_64.iso
   format: ISO
-  size_bytes: 1573978112
-  size_gb: 1.466
-  snapshot_seen: alpine-extended-3.25.0-x86_64.iso
-  verified_on: '2026-12-13'
+  size_bytes: 1575518208
+  size_gb: 1.467
+  snapshot_seen: alpine-extended-3.25.1-x86_64.iso
+  verified_on: '2026-12-16'
   cadence: Periodic (~6 months)
   refresh: Dirlist auto-tracked
   checksum: .sha256 sidecar
@@ -6085,7 +6086,8 @@ entries:
     probe_size: true
   previous_snapshots_seen:
   - 3.25.0
-  sizes_rechecked_on: '2026-12-13'
+  - alpine-extended-3.25.0-x86_64.iso
+  sizes_rechecked_on: '2026-12-16'
 - id: wikispecies-maxi
   name: Wikispecies Full Taxonomy of Life WITH Images (maxi ZIM)
   category: science
@@ -9320,4 +9322,4 @@ entries:
   verified_on: '2026-12-14'
   notes: Curated 55 GiB public-domain subset of archive.org/details/usdanationalagriculturallibrary (269,685 USDA bulletins on farming, veterinary
     medicine, food safety, water & forestry).
-last_auto_synced_on: '2026-12-15'
+last_auto_synced_on: '2026-12-16'
