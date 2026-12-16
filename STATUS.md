@@ -1,10 +1,10 @@
 # Freshness & Update Cadence Status
 
-_Generated 2026-12-16 02:27 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
+_Generated 2026-12-16 17:18 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
 
-- Entries checked live: **359** resolved, **4** errors, **36** manual (app-managed or no machine-readable listing).
-- Entries newer than `catalog.yaml` at check time: **41** (auto-synced to `catalog.yaml` by CI when verified).
-- Observed update velocity (**262** repos with multi-snapshot history): mean **106.4 days**, median **73.0 days** between new releases.
+- Entries checked live: **361** resolved, **2** errors, **36** manual (app-managed or no machine-readable listing).
+- Entries newer than `catalog.yaml` at check time: **55** (auto-synced to `catalog.yaml` by CI when verified).
+- Observed update velocity (**262** repos with multi-snapshot history): mean **106.3 days**, median **73.0 days** between new releases.
 
 Columns: **Age** = days since newest published snapshot. **Avg update** = observed mean days between snapshots (marked `obs`, `n` intervals) or stated publisher cadence (`est`) when only 1 snapshot has been observed so far.
 
@@ -12,15 +12,15 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 
 | Category | Entries | With observed history | Avg observed interval | Avg current age |
 |---|---|---|---|---|
-| Encyclopedias & reference | 34 | 32 | 100.8 d | 80.5 d |
+| Encyclopedias & reference | 34 | 32 | 100.8 d | 80.2 d |
 | Dictionaries & language | 3 | 2 | 79.0 d | 49.0 d |
-| Maps & geodata | 39 | 31 | 12.1 d | 101.0 d |
+| Maps & geodata | 39 | 31 | 11.5 d | 100.2 d |
 | Books & literature | 15 | 6 | 161.7 d | 208.2 d |
 | Education | 27 | 19 | 232.8 d | 307.8 d |
 | Medical | 15 | 12 | 177.6 d | 272.8 d |
 | Practical, survival & repair | 32 | 20 | 155.1 d | 253.9 d |
 | Q&A, programming & sysadmin | 47 | 43 | 156.4 d | 76.8 d |
-| Software you need offline | 135 | 69 | 57.4 d | 162.7 d |
+| Software you need offline | 135 | 69 | 57.4 d | 162.6 d |
 | Offline AI & harnesses | 37 | 18 | 108.0 d | 154.1 d |
 | Science | 15 | 10 | 85.7 d | 113.2 d |
 
@@ -28,17 +28,31 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 
 | id | catalog had | now published | date | size |
 |---|---|---|---|---|
+| `wikidata-json` | 2026-12-08 | 2026-12-15 | 2026-12-15 | 104.4 GB |
 | `osm-planet-pbf` | planet-261130 (data as of Mon 2026-11-30, file modified 2026-12-03) | 261207 | 2026-12-07 | ? |
-| `photon-planet` | 2026-12-08 | 2026-12-15 | 2026-12-15 | 63.7 GB |
+| `protomaps-planet` | 20261215 (v4.15.2) | 20261216 (v4.15.2) | 2026-12-16 | 140.4 GB |
+| `protomaps-region-extract` | 20261215 (v4.15.2) | 20261216 (v4.15.2) | 2026-12-16 | 140.4 GB |
 | `osm-routing-osrm-valhalla-graphhopper` | OSRM v26.11.0, Valhalla 3.9.3, GraphHopper 11.1 | v26.11.0 | 2026-11-01 | ? |
 | `organic-maps` | app 2026.12.02 (OSM data as of 2026-11-10 per App Store notes for prior release) | 2026.12.02-5-android | 2026-12-02 | ? |
 | `kolibri-khan` | Kolibri v0.19.5 (2026-07-13) | v0.19.5 | 2026-07-13 | ? |
 | `debian-dvd-iso` | see STATUS.md | debian-13.8.0-amd64-DVD-1.iso |  | ? |
 | `stellarium` | v26.3 (2026-09-28) | v26.3 | 2026-09-28 | ? |
 | `kiwix-apps` | kiwix-desktop 2.5.1, kiwix-android 4.0.1 | 4.0.1 | 2026-11-18 | ? |
-| `llama-cpp-windows` | b13304 | b13358 | 2026-12-15 | 27.4 MB |
-| `llama-cpp-linux` | b13304 | b13358 | 2026-12-15 | 24.4 MB |
-| `llama-cpp-macos-arm64` | b13304 | b13358 | 2026-12-15 | 17.6 MB |
+| `organic-maps-region-example` | map data 261214 | map data 261216 | 2026-12-16 | 74.4 MB |
+| `llama-cpp-windows` | b13358 | b13378 | 2026-12-16 | 27.5 MB |
+| `llama-cpp-linux` | b13358 | b13378 | 2026-12-16 | 24.6 MB |
+| `llama-cpp-macos-arm64` | b13358 | b13378 | 2026-12-16 | 17.7 MB |
+| `omaps-ca-bakersfield` | map data 261214 | map data 261216 | 2026-12-16 | 45.5 MB |
+| `omaps-ca-lancaster` | map data 261214 | map data 261216 | 2026-12-16 | 57.7 MB |
+| `omaps-ca-chico` | map data 261214 | map data 261216 | 2026-12-16 | 45.7 MB |
+| `omaps-ca-la-north` | map data 261214 | map data 261216 | 2026-12-16 | 84.4 MB |
+| `omaps-ca-la` | map data 261214 | map data 261216 | 2026-12-16 | 294.6 MB |
+| `omaps-ca-redding` | map data 261214 | map data 261216 | 2026-12-16 | 53.4 MB |
+| `omaps-ca-fresno` | map data 261214 | map data 261216 | 2026-12-16 | 58.8 MB |
+| `omaps-ca-stockton` | map data 261214 | map data 261216 | 2026-12-16 | 66.7 MB |
+| `omaps-ca-san-diego` | map data 261214 | map data 261216 | 2026-12-16 | 110.2 MB |
+| `omaps-ca-bay-palo-alto` | map data 261214 | map data 261216 | 2026-12-16 | 212.2 MB |
+| `omaps-ca-santa-cruz` | map data 261214 | map data 261216 | 2026-12-16 | 35.7 MB |
 | `llm-pf-qwen4-35b-a3b-gguf` | 2026-12 | 2026-12-09 (3260a77d6f04) | 2026-12-09 | 23.7 GB |
 | `llm-pf-inkling2-mini-gguf` | 2026-12 | 2026-11-23 (8078d149286e) | 2026-11-23 | 16.6 GB |
 | `llm-pf-qwen38-27b-gguf` | 2026-12 | 2026-11-12 (4af51b3542f7) | 2026-11-12 | 16.6 GB |
@@ -57,17 +71,17 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `img-qwen-image-21-turbo-gguf` | 2026-12 | 2026-11-11 (bd53e520a644) | 2026-11-11 | 4.2 GB |
 | `img-siglip2-vision-onnx` | 2026-12 | 2026-12-07 (dedd1e350003) | 2026-12-07 | 94.6 MB |
 | `img-siglip2-text-onnx` | 2026-12 | 2026-12-07 (dedd1e350003) | 2026-12-07 | 283.4 MB |
-| `sd-cpp-windows-vulkan` | master-1247-bb5af6a | master-1248-c48ce01 | 2026-12-15 | 32.7 MB |
-| `sd-cpp-windows-cpu` | master-1247-bb5af6a | master-1248-c48ce01 | 2026-12-15 | 20.7 MB |
-| `sd-cpp-windows-cuda12` | master-1247-bb5af6a | master-1248-c48ce01 | 2026-12-15 | 443.9 MB |
-| `sd-cpp-linux-vulkan` | master-1247-bb5af6a | master-1248-c48ce01 | 2026-12-15 | 46.0 MB |
-| `sd-cpp-macos-arm64` | master-1247-bb5af6a | master-1248-c48ce01 | 2026-12-15 | 48.6 MB |
+| `hermes-agent-src` | v1.0.4 | v1.0.5 | 2026-12-16 | ? |
+| `sd-cpp-windows-vulkan` | master-1248-c48ce01 | master-1251-8cdedc4 | 2026-12-16 | 32.7 MB |
+| `sd-cpp-windows-cpu` | master-1248-c48ce01 | master-1251-8cdedc4 | 2026-12-16 | 20.7 MB |
+| `sd-cpp-windows-cuda12` | master-1248-c48ce01 | master-1251-8cdedc4 | 2026-12-16 | 443.9 MB |
+| `sd-cpp-linux-vulkan` | master-1248-c48ce01 | master-1251-8cdedc4 | 2026-12-16 | 46.0 MB |
+| `sd-cpp-macos-arm64` | master-1248-c48ce01 | master-1251-8cdedc4 | 2026-12-16 | 48.6 MB |
 | `flux2-vae-safetensors` | 2026-12 | 2026-10-28 (9630c1b4b6e6) | 2026-10-28 | 336.2 MB |
 | `z-image-vae-safetensors` | 2026-12 | 2026-09-23 (6fc90a3b1b65) | 2026-09-23 | 335.3 MB |
 | `qwen-image-vae-safetensors` | 2026-12 | 2026-09-23 (1f12b17be14c) | 2026-09-23 | 253.8 MB |
 | `qwen3-vl-4b-mmproj` | 2026-12 | 2025-11-01 (1cd86afb9a95) | 2025-11-01 | 454.0 MB |
 | `minicpm-o-45-vision-mmproj` | 2026-12 | 2026-11-09 (47eeee5b8771) | 2026-11-09 | 1.1 GB |
-| `alpine-extended-iso` | alpine-extended-3.25.0-x86_64.iso | alpine-extended-3.25.1-x86_64.iso | 2026-12-15 | 1.6 GB |
 | `okv-android-apk` | v2.0.0 | v2.0.0 | 2026-12-14 | 45.7 KB |
 
 ## Encyclopedias & reference
@@ -101,9 +115,9 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `wikiquote-en` | 2026-10 | 2026-10-14 | 63 | 90 d (~3.0 mo) (obs, 1) | 999.3 MB | Quarterly | ok |
 | `world-factbook` | 2026-02 | 2026-02-06 | 313 | Frozen | 406.8 MB | FROZEN | ok |
 | `internet-encyclopedia-philosophy` | 2026-11 | 2026-11-24 | 22 | 180 d (~5.9 mo) (obs, 1) | 123.7 MB | Quarterly | ok |
-| `enwiki-dump-articles` | - | - | - | 2.0 d (obs, 1) | - | Monthly | error: URLError: <urlopen error timed out> |
-| `mediawiki-content-current` | - | - | - | 30 d (obs, 4) | - | Monthly | error: URLError: <urlopen error timed out> |
-| `wikidata-json` | - | - | - | 6.0 d (obs, 1) | - | Weekly | error: URLError: <urlopen error timed out> |
+| `enwiki-dump-articles` | 2026-12-03 | 2026-12-03 | 13 | 2.0 d (obs, 1) | 27.1 GB | Monthly | ok |
+| `mediawiki-content-current` | 2026-12-01 | 2026-12-01 | 15 | 30 d (obs, 4) | ? | Monthly | ok |
+| `wikidata-json` | 2026-12-15 | 2026-12-15 | 1 | 6.5 d (obs, 2) | 104.4 GB | Weekly | updated since catalog |
 | `wikidata-truthy-nt` | 2026-12-11 | 2026-12-11 | 5 | 7.0 d (obs, 1) | 43.9 GB | Weekly | ok |
 | `wikipedia-en-top-mini` | 2026-09 | 2026-09-18 | 89 | 94 d (~3.1 mo) (obs, 1) | 296.7 MB | Quarterly | ok |
 | `wikivoyage-en-nopic` | 2026-12 | 2026-12-12 | 4 | 90 d (~3.0 mo) (obs, 2) | 278.9 MB | Quarterly | ok |
@@ -132,32 +146,32 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `geofabrik-australia-oceania` | 2026-12-15T21:21:14Z | 2026-12-15 | 1 | 2.0 d (obs, 4) | ? | Daily | ok |
 | `geofabrik-central-america` | 2026-12-15T21:21:14Z | 2026-12-15 | 1 | 2.0 d (obs, 4) | ? | Daily | ok |
 | `geofabrik-california` | 2026-12-15T21:21:14Z | 2026-12-15 | 1 | 2.0 d (obs, 4) | ? | Daily | ok |
-| `protomaps-planet` | 20261215 (v4.15.2) | 2026-12-15 | 1 | 14 d (obs, 16) | 140.4 GB | Daily | ok |
-| `protomaps-region-extract` | 20261215 (v4.15.2) | 2026-12-15 | 1 | 14 d (obs, 16) | 140.4 GB | Daily | ok |
+| `protomaps-planet` | 20261216 (v4.15.2) | 2026-12-16 | 0 | 13 d (obs, 17) | 140.4 GB | Daily | updated since catalog |
+| `protomaps-region-extract` | 20261216 (v4.15.2) | 2026-12-16 | 0 | 13 d (obs, 17) | 140.4 GB | Daily | updated since catalog |
 | `mapterhorn-terrain` | 2026-09-11 | 2026-09-11 | 96 | Irregular | 355.6 GB | Irregular | ok |
 | `natural-earth-vector` | 2022-05-14 | 2022-05-14 | 1677 | Irregular | 587.0 MB | Irregular | ok |
 | `natural-earth-quickstart` | 2022-05-13 | 2022-05-13 | 1678 | Irregular | 219.7 MB | Irregular | ok |
 | `copernicus-dem-30` | bucket listing 2026-12-07 (catalog) | - | - | Irregular | - | Static | manual |
-| `geonames` | 2026-12-15 | 2026-12-15 | 1 | 2.3 d (obs, 3) | 422.6 MB | Daily | ok |
-| `photon-planet` | 2026-12-15 | 2026-12-15 | 1 | 7.0 d (obs, 2) | 63.7 GB | Periodic | updated since catalog |
+| `geonames` | 2026-12-16 | 2026-12-16 | 0 | 2.0 d (obs, 4) | 422.6 MB | Daily | ok |
+| `photon-planet` | 2026-12-15 | 2026-12-15 | 1 | 7.0 d (obs, 2) | 63.7 GB | Periodic | ok |
 | `osm-routing-osrm-valhalla-graphhopper` | v26.11.0 | 2026-11-01 | 45 | 19 d (obs, 8) | ? | Self-built | NEWER than catalog |
 | `organic-maps` | 2026.12.02-5-android | 2026-12-02 | 14 | 21 d (obs, 10) | ? | Biweekly | NEWER than catalog |
 | `comaps` | app 2026.11.07 (catalog) | - | - | ~7.0 d (est) | - | Weekly | manual |
 | `osmand-maps` | monthly maps 2026-12-01 | 2026-12-01 | 15 | ~30 d (est) | ? | Monthly | ok |
-| `noaa-enc` | 2026-12-15 | 2026-12-15 | 1 | 2.0 d (obs, 4) | 798.7 MB | Daily | ok |
+| `noaa-enc` | 2026-12-16 | 2026-12-16 | 0 | 1.8 d (obs, 5) | 797.9 MB | Daily | ok |
 | `faa-vfr-charts` | see page (catalog) | - | - | ~56 d (est) | - | 56-day | manual |
-| `organic-maps-region-example` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 74.4 MB | Biweekly | ok |
-| `omaps-ca-bakersfield` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 45.5 MB | Biweekly | ok |
-| `omaps-ca-lancaster` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 57.7 MB | Biweekly | ok |
-| `omaps-ca-chico` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 45.7 MB | Biweekly | ok |
-| `omaps-ca-la-north` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 84.4 MB | Biweekly | ok |
-| `omaps-ca-la` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 294.8 MB | Biweekly | ok |
-| `omaps-ca-redding` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 53.4 MB | Biweekly | ok |
-| `omaps-ca-fresno` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 58.8 MB | Biweekly | ok |
-| `omaps-ca-stockton` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 66.7 MB | Biweekly | ok |
-| `omaps-ca-san-diego` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 110.2 MB | Biweekly | ok |
-| `omaps-ca-bay-palo-alto` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 212.3 MB | Biweekly | ok |
-| `omaps-ca-santa-cruz` | map data 261214 | 2026-12-14 | 2 | 8.5 d (obs, 4) | 35.7 MB | Biweekly | ok |
+| `organic-maps-region-example` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 74.4 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-bakersfield` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 45.5 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-lancaster` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 57.7 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-chico` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 45.7 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-la-north` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 84.4 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-la` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 294.6 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-redding` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 53.4 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-fresno` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 58.8 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-stockton` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 66.7 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-san-diego` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 110.2 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-bay-palo-alto` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 212.2 MB | Biweekly | NEWER than catalog |
+| `omaps-ca-santa-cruz` | map data 261216 | 2026-12-16 | 0 | 7.2 d (obs, 5) | 35.7 MB | Biweekly | NEWER than catalog |
 | `se-gis` | 2026-10 | 2026-10-19 | 58 | 59 d (obs, 1) | 2.1 GB | Periodic | ok |
 | `usgs-topo-quads` | continuous (catalog) | - | - | ~91 d (~3.0 mo) (est) | - | Quarterly | manual |
 
@@ -335,19 +349,19 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `organic-maps-apk` | 2026.12.02-5-android | 2026-12-02 | 14 | 24 d (obs, 13) | 66.1 MB | Monthly | ok |
 | `kiwix-tools-windows` | 3.8.1 | 2025-12-02 | 379 | ~120 d (~3.9 mo) (est) | 18.3 MB | Periodic | ok |
 | `pmtiles-cli-windows` | v1.31.2 | 2026-07-22 | 147 | 34 d (obs, 14) | 17.8 MB | Periodic | ok |
-| `llama-cpp-windows` | b13358 | 2026-12-15 | 1 | 1 d (obs, 6) | 27.4 MB | Continuous | NEWER than catalog |
-| `llama-cpp-linux` | b13358 | 2026-12-15 | 1 | 1 d (obs, 6) | 24.4 MB | Continuous | NEWER than catalog |
+| `llama-cpp-windows` | b13378 | 2026-12-16 | 0 | 1 d (obs, 7) | 27.5 MB | Continuous | NEWER than catalog |
+| `llama-cpp-linux` | b13378 | 2026-12-16 | 0 | 1 d (obs, 7) | 24.6 MB | Continuous | NEWER than catalog |
 | `kiwix-tools-macos` | 3.8.2 | 2026-03-02 | 289 | ~120 d (~3.9 mo) (est) | 10.8 MB | Periodic | ok |
-| `llama-cpp-macos-arm64` | b13358 | 2026-12-15 | 1 | 1 d (obs, 5) | 17.6 MB | Continuous | NEWER than catalog |
+| `llama-cpp-macos-arm64` | b13378 | 2026-12-16 | 0 | 1 d (obs, 5) | 17.7 MB | Continuous | NEWER than catalog |
 | `llama-cpp-macos-x64` | - | - | - | 1 d (obs, 3) | - | Continuous | error: RuntimeError: no release asset matching ^llama-b\d+-bin-maco |
 | `pmtiles-cli-macos-arm64` | v1.31.2 | 2026-07-22 | 147 | 34 d (obs, 14) | 16.0 MB | Periodic | ok |
 | `pmtiles-cli-macos-x64` | v1.31.2 | 2026-07-22 | 147 | 34 d (obs, 14) | 18.1 MB | Periodic | ok |
-| `hermes-agent-src` | v1.0.4 | 2026-12-14 | 2 | 1.5 d (obs, 2) | ? | Frequent GitHub releases | ok |
-| `sd-cpp-windows-vulkan` | master-1248-c48ce01 | 2026-12-15 | 1 | 1 d (obs, 4) | 32.7 MB | Continuous | NEWER than catalog |
-| `sd-cpp-windows-cpu` | master-1248-c48ce01 | 2026-12-15 | 1 | 1 d (obs, 4) | 20.7 MB | Continuous | NEWER than catalog |
-| `sd-cpp-windows-cuda12` | master-1248-c48ce01 | 2026-12-15 | 1 | 1 d (obs, 4) | 443.9 MB | Continuous | NEWER than catalog |
-| `sd-cpp-linux-vulkan` | master-1248-c48ce01 | 2026-12-15 | 1 | 1 d (obs, 4) | 46.0 MB | Continuous | NEWER than catalog |
-| `sd-cpp-macos-arm64` | master-1248-c48ce01 | 2026-12-15 | 1 | 1 d (obs, 4) | 48.6 MB | Continuous | NEWER than catalog |
+| `hermes-agent-src` | v1.0.5 | 2026-12-16 | 0 | 1.7 d (obs, 3) | ? | Frequent GitHub releases | NEWER than catalog |
+| `sd-cpp-windows-vulkan` | master-1251-8cdedc4 | 2026-12-16 | 0 | 1 d (obs, 5) | 32.7 MB | Continuous | NEWER than catalog |
+| `sd-cpp-windows-cpu` | master-1251-8cdedc4 | 2026-12-16 | 0 | 1 d (obs, 5) | 20.7 MB | Continuous | NEWER than catalog |
+| `sd-cpp-windows-cuda12` | master-1251-8cdedc4 | 2026-12-16 | 0 | 1 d (obs, 5) | 443.9 MB | Continuous | NEWER than catalog |
+| `sd-cpp-linux-vulkan` | master-1251-8cdedc4 | 2026-12-16 | 0 | 1 d (obs, 5) | 46.0 MB | Continuous | NEWER than catalog |
+| `sd-cpp-macos-arm64` | master-1251-8cdedc4 | 2026-12-16 | 0 | 1 d (obs, 5) | 48.6 MB | Continuous | NEWER than catalog |
 | `flux2-vae-safetensors` | 2026-10-28 (9630c1b4b6e6) | 2026-10-28 | 49 | 48 d (obs, 1) | 336.2 MB | Static | NEWER than catalog |
 | `z-image-vae-safetensors` | 2026-09-23 (6fc90a3b1b65) | 2026-09-23 | 84 | 83 d (~2.7 mo) (obs, 1) | 335.3 MB | Static | NEWER than catalog |
 | `qwen-image-vae-safetensors` | 2026-09-23 (1f12b17be14c) | 2026-09-23 | 84 | 83 d (~2.7 mo) (obs, 1) | 253.8 MB | Static | NEWER than catalog |
@@ -358,7 +372,7 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `ventoy-linux` | v1.1.19 | 2026-12-04 | 12 | 59 d (obs, 11) | 20.3 MB | Periodic | ok |
 | `ubuntu-2404-desktop-iso` | ubuntu-24.04.4-desktop-amd64.iso | 2026-02-10 | 309 | Irregular | 6.7 GB | Point releases (~6 month | ok |
 | `ubuntu-2404-server-iso` | ubuntu-24.04.5-live-server-amd64.iso | 2026-09-09 | 98 | Irregular | 4.1 GB | Point releases (~6 month | ok |
-| `alpine-extended-iso` | alpine-extended-3.25.1-x86_64.iso | 2026-12-15 | 1 | 12 d (obs, 1) | 1.6 GB | Periodic | NEWER than catalog |
+| `alpine-extended-iso` | alpine-extended-3.25.1-x86_64.iso | 2026-12-15 | 1 | 12 d (obs, 1) | 1.6 GB | Periodic | ok |
 | `haos-generic-x86-64` | 18.4 | 2026-10-27 | 50 | 44 d (obs, 2) | 538.8 MB | Monthly | ok |
 | `haos-rpi5-64` | 18.5 | 2026-11-06 | 40 | 33 d (obs, 3) | 342.2 MB | Monthly | ok |
 | `haos-rpi4-64` | 18.5 | 2026-11-06 | 40 | 33 d (obs, 3) | 332.1 MB | Monthly | ok |
@@ -415,8 +429,8 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `chirp-radio-reference` | latest (catalog) | - | - | ~7.0 d (est) | - | Weekly | manual |
 | `vlc-windows` | vlc-3.0.24-win64.exe | 2026-09-21 | 86 | ~120 d (~3.9 mo) (est) | 46.3 MB | Periodic | ok |
 | `vlc-android-apk` | VLC-Android-3.7.2-arm64-v8a.apk | 2026-10-14 | 63 | ~120 d (~3.9 mo) (est) | 49.6 MB | Periodic | ok |
-| `ffmpeg-windows` | latest | 2026-12-15 | 1 | ~1 d (est) | 205.7 MB | Daily | ok |
-| `ffmpeg-linux` | latest | 2026-12-15 | 1 | ~1 d (est) | 64.8 MB | Daily | ok |
+| `ffmpeg-windows` | latest | 2026-12-16 | 0 | ~1 d (est) | 205.7 MB | Daily | ok |
+| `ffmpeg-linux` | latest | 2026-12-16 | 0 | ~1 d (est) | 65.0 MB | Daily | ok |
 | `gimp-windows` | gimp-3.2.8-setup.exe | 2026-11-03 | 43 | ~120 d (~3.9 mo) (est) | 185.8 MB | Periodic | ok |
 | `inkscape-windows` | latest (catalog) | - | - | ~120 d (~3.9 mo) (est) | - | Periodic | manual |
 | `blender-windows` | blender-5.3.1-windows-x64.msi | 2026-12-08 | 8 | ~91 d (~3.0 mo) (est) | 383.6 MB | Quarterly | ok |
@@ -441,7 +455,7 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `par2cmdline-linux` | v2.0.0 | 2026-11-21 | 25 | 95 d (~3.1 mo) (obs, 6) | 1.1 MB | Periodic | ok |
 | `rufus-windows` | v4.16 | 2026-11-17 | 29 | 86 d (~2.8 mo) (obs, 14) | 2.0 MB | Periodic | ok |
 | `testdisk-windows` | 2024-02-02 | 2024-02-02 | 1048 | ~120 d (~3.9 mo) (est) | 27.4 MB | Periodic | ok |
-| `wireshark-windows` | Wireshark-5.0.0-x64.exe | 2026-12-02 | 14 | ~30 d (est) | 98.6 MB | Monthly | ok |
+| `wireshark-windows` | - | - | - | ~30 d (est) | - | Monthly | error: RuntimeError: no match in listing https://2.na.dl.wireshark. |
 | `termux-android-apk` | v0.118.3 | 2025-05-22 | 573 | 410 d (~13.5 mo) (obs, 3) | 117.8 MB | Periodic | ok |
 | `orcaslicer-windows` | v2.5.4 | 2026-12-14 | 2 | 28 d (obs, 6) | 202.1 MB | Periodic | ok |
 | `orcaslicer-linux-appimage` | v2.5.4 | 2026-12-14 | 2 | 33 d (obs, 8) | 201.2 MB | Periodic | ok |
