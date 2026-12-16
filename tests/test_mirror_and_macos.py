@@ -121,6 +121,92 @@ class MirrorRetryTests(unittest.TestCase):
             ["https://a.example/x.zim", "https://b.example/x.zim"],
         )
 
+    def test_fetch_metalink_mirrors_retries_transient_503(self):
+        """Regression: momentary Metalink server blips must retry instead of dropping all mirrors."""
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<metalink xmlns="urn:ietf:params:xml:ns:metalink">'
+            '<file name="wiki.zim"><url priority="1">https://m1.example/wiki.zim</url></file>'
+            '</metalink>'
+        ).encode("utf-8")
+        hits = {"n": 0}
+
+        class FlakyMetaHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                hits["n"] += 1
+                if hits["n"] < 3:
+                    self.send_response(503)
+                    self.end_headers()
+                    return
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(xml)))
+                self.end_headers()
+                self.wfile.write(xml)
+
+        srv, port = _start_mock_server(FlakyMetaHandler)
+        try:
+            urls = downloader.fetch_metalink_mirrors(
+                f"http://127.0.0.1:{port}/wiki.zim.meta4",
+                retries=3,
+                retry_delay=0.05,
+            )
+            self.assertEqual(urls, ["https://m1.example/wiki.zim"])
+            self.assertEqual(hits["n"], 3)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_progress_resets_retry_budget_across_many_truncated_streams(self):
+        """Regression: huge files making multi-GB forward progress before TCP drops must not exhaust max_attempts."""
+        payload = os.urandom(256 * 1024)
+        want_sha = hashlib.sha256(payload).hexdigest()
+        req_count = {"n": 0}
+
+        class ChoppyHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                req_count["n"] += 1
+                rng = self.headers.get("Range") or ""
+                start = int(rng.split("=", 1)[1].split("-", 1)[0]) if rng.startswith("bytes=") else 0
+                end = min(len(payload), start + 32 * 1024)  # Drop connection after every 32 KB (8 chunks total!)
+                if start > 0:
+                    self.send_response(206)
+                    self.send_header("Content-Range", f"bytes {start}-{len(payload)-1}/{len(payload)}")
+                    self.send_header("Content-Length", str(len(payload) - start))
+                else:
+                    self.send_response(200)
+                    self.send_header("Content-Length", str(len(payload)))
+                self.send_header("Accept-Ranges", "bytes")
+                self.end_headers()
+                self.wfile.write(payload[start:end])
+                self.wfile.flush()
+
+        srv, port = _start_mock_server(ChoppyHandler)
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "big.zim"
+                tr = downloader.MirrorHealthTracker()
+                with mock.patch("okv.downloader.time.sleep", return_value=None):
+                    sz = downloader.stream_download_resumable(
+                        f"http://127.0.0.1:{port}/big.zim",
+                        out,
+                        expected_size=len(payload),
+                        retries=3,
+                        max_mirror_switches=2,
+                        min_speed_bps=0,
+                        progress_reset_bytes=16 * 1024,
+                        mirror_tracker=tr,
+                    )
+                self.assertEqual(sz, len(payload))
+                self.assertEqual(hashlib.sha256(out.read_bytes()).hexdigest(), want_sha)
+                self.assertEqual(req_count["n"], 8)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
     def test_mirror_health_tracker_ranking_and_recovery(self):
         tr = downloader.MirrorHealthTracker(slow_cooldown=600, fail_cooldown=300)
         u_a = "https://slow1.example.com/file.zim"

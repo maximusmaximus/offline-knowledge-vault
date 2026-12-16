@@ -104,28 +104,49 @@ def _extract_metalink_urls_regex(raw: str) -> list[str]:
     return [u for _, _, u in ranked]
 
 
-def fetch_metalink_mirrors(meta4_url: str, *, timeout: int = 20, max_bytes: int = 32 * 1024 * 1024) -> list[str]:
+def fetch_metalink_mirrors(
+    meta4_url: str,
+    *,
+    timeout: int = 20,
+    max_bytes: int = 32 * 1024 * 1024,
+    retries: int = 3,
+    retry_delay: float = 1.5,
+) -> list[str]:
     """Fetch and priority-sort HTTP(S) mirror URLs from an RFC 5854 Metalink v4 (.meta4) document.
 
     Large Kiwix archives (180-350+ GB) produce 2.5-5+ MB `.meta4` files full of piece hashes before
-    the trailing `<url>` mirror tags, so we read up to `max_bytes` (default 32 MiB) in chunks and
-    fall back to regex extraction if XML parsing fails.
+    the trailing `<url>` mirror tags, so we read up to `max_bytes` (default 32 MiB) in chunks,
+    retry transient network blips (`retries=3`), and fall back to regex extraction if XML parsing fails.
     """
     if not meta4_url:
         return []
-    try:
-        req = urllib.request.Request(meta4_url, headers={"User-Agent": UA})
-        chunks: list[bytes] = []
-        total = 0
-        with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
-            while total < max_bytes:
-                buf = resp.read(min(262144, max_bytes - total))
-                if not buf:
-                    break
-                chunks.append(buf)
-                total += len(buf)
-        raw = b"".join(chunks).decode("utf-8", "replace")
-    except Exception:
+    raw: str | None = None
+    attempts = max(1, int(retries))
+    for idx in range(attempts):
+        try:
+            req = urllib.request.Request(meta4_url, headers={"User-Agent": UA})
+            chunks: list[bytes] = []
+            total = 0
+            with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
+                while total < max_bytes:
+                    buf = resp.read(min(262144, max_bytes - total))
+                    if not buf:
+                        break
+                    chunks.append(buf)
+                    total += len(buf)
+            raw = b"".join(chunks).decode("utf-8", "replace")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 404, 410) or idx + 1 >= attempts:
+                return []
+            if retry_delay > 0:
+                time.sleep(min(retry_delay * (idx + 1), 6.0))
+        except Exception:
+            if idx + 1 >= attempts:
+                return []
+            if retry_delay > 0:
+                time.sleep(min(retry_delay * (idx + 1), 6.0))
+    if not raw:
         return []
 
     try:
@@ -394,6 +415,7 @@ def stream_download_resumable(
     speed_window_seconds: float = DEFAULT_SPEED_WINDOW_SECONDS,
     min_switch_remaining_bytes: int = MIN_BYTES_FOR_MIRROR_SWITCH,
     max_mirror_switches: int = 10,
+    progress_reset_bytes: int = 4 * 1024 * 1024,
     on_mirror: Callable[[str, int], None] | None = None,
     on_event: Callable[[str], None] | None = None,
 ) -> int:
@@ -428,9 +450,12 @@ def stream_download_resumable(
     force_relaxed = False
     mirror_switches = 0
     max_attempts = max(retries, min(len(unique_candidates) + max_mirror_switches, 18))
+    max_total_attempts = max(max_attempts * 4, 48)
+    attempt = 0
+    stalled_attempts = 0
     last_err: Exception | None = None
 
-    for attempt in range(max_attempts):
+    while stalled_attempts < max_attempts and attempt < max_total_attempts:
         if cancel_evt and cancel_evt.is_set():
             raise InterruptedError("Download cancelled by user")
 
@@ -675,7 +700,7 @@ def stream_download_resumable(
                 on_event(f"HTTP {e.code} from {active_host}; trying fallback mirror/retry")
             if e.code == 429:
                 ra = e.headers.get("Retry-After") if e.headers else None
-                wait_s = float(ra) if (ra and ra.isdigit()) else min(4.0 * (attempt + 1), 15.0)
+                wait_s = float(ra) if (ra and ra.isdigit()) else min(4.0 * (stalled_attempts + 1), 15.0)
                 time.sleep(min(wait_s, 15.0))
                 continue
         except Exception as e:
@@ -685,7 +710,14 @@ def stream_download_resumable(
             last_err = e
             if on_event:
                 on_event(f"{type(e).__name__} on {active_host} ({str(e)[:80]}); switching mirror/retrying")
-        time.sleep(min(1.5 * (attempt + 1), 8.0))
+        finally:
+            attempt += 1
+            cur_part_size = part.stat().st_size if part.exists() else 0
+            if progress_reset_bytes > 0 and (cur_part_size - existing) >= progress_reset_bytes:
+                stalled_attempts = 0
+            else:
+                stalled_attempts += 1
+        time.sleep(min(1.5 * max(1, stalled_attempts), 8.0))
     assert last_err is not None
     raise last_err
 
