@@ -78,6 +78,15 @@ MIN_BYTES_FOR_MIRROR_SWITCH = 16 * 1024 * 1024  # Avoid pointless reconnects whe
 PRESERVE_PART_MIN_BYTES = 4 * 1024 * 1024    # Refuse 200-OK restart wiping > 4 MB .part while alt mirrors remain
 
 
+def _sort_deferred_entries(deferred_items: list[tuple[bool, float, int, dict]]) -> list[dict]:
+    """Order deferred slow items so multi-mirror/Metalink and faster hosts retry before slow single-mirror crawlers."""
+    ordered = sorted(
+        deferred_items,
+        key=lambda tup: (not tup[0], -float(tup[1] or 0.0), int(tup[2] or 0)),
+    )
+    return [item[3] for item in ordered]
+
+
 def _url_host(url: str) -> str:
     parsed = urllib.parse.urlparse(url)
     host = (parsed.hostname or "").lower()
@@ -2034,11 +2043,24 @@ class TransferManager:
             last_disk_refresh = time.monotonic()
             item_lookup = {it["id"]: it for it in job["items"]}
             deferred_once: set[str] = set()
+            deferred_queue: list[tuple[bool, float, int, dict]] = []
             replaced_old_ids: set[str] = set()
 
             if not stage_only:
                 pending: deque[dict] = deque(selected)
-                while pending:
+                while pending or deferred_queue:
+                    if not pending and deferred_queue:
+                        ordered_def = _sort_deferred_entries(deferred_queue)
+                        deferred_queue.clear()
+                        pending.extend(ordered_def)
+                        with self._lock:
+                            self._log(
+                                job,
+                                f"[defer] starting priority retry pass for {len(ordered_def)} item(s) "
+                                f"(multi-mirror & fastest observed first: {', '.join(x['id'] for x in ordered_def[:5])}"
+                                f"{'...' if len(ordered_def) > 5 else ''})",
+                            )
+                        self._emit("transfer_progress", job)
                     e = pending.popleft()
                     if cancel_evt.is_set():
                         raise InterruptedError("Cancelled by user")
@@ -2286,7 +2308,7 @@ class TransferManager:
                                 last_disk_refresh = now
                         self._emit("transfer_progress", job)
 
-                    can_defer = defer_below_bps > 0 and eid not in deferred_once and len(pending) > 0
+                    can_defer = defer_below_bps > 0 and eid not in deferred_once and (len(pending) > 0 or len(deferred_queue) > 0)
                     try:
                         actual_sz = stream_download_resumable(
                             r["url"],
@@ -2305,13 +2327,15 @@ class TransferManager:
                         raise
                     except DeferredSlowDownload as df:
                         deferred_once.add(eid)
-                        pending.append(e)
                         saved_part = part_file.stat().st_size if part_file.exists() else initial_part_bytes
+                        rem_after = max(0, (exp_sz or saved_part) - saved_part)
+                        has_multi = bool(r.get("meta4"))
+                        deferred_queue.append((has_multi, float(df.bps or 0.0), rem_after, e))
                         session_wire_base += max(0, saved_part - initial_part_bytes)
                         with self._lock:
                             it_rec["status"] = "deferred"
                             it_rec["transferred_bytes"] = saved_part
-                            it_rec["remaining_bytes"] = max(0, (exp_sz or saved_part) - saved_part)
+                            it_rec["remaining_bytes"] = rem_after
                             it_rec["mirror"] = df.host
                             it_rec["speed_bps"] = df.bps
                             it_rec["message"] = (
@@ -2323,7 +2347,7 @@ class TransferManager:
                             self._log(
                                 job,
                                 f"[defer] {eid}: {human_bytes(df.bps)}/s via {df.host} (< {human_bytes(defer_below_bps)}/s) — "
-                                f"kept {human_bytes(saved_part)} .part & moved behind {len(pending) - 1} item(s)",
+                                f"kept {human_bytes(saved_part)} .part & queued for priority retry ({len(pending)} main + {len(deferred_queue)} deferred)",
                             )
                         self._emit("transfer_progress", job)
                         continue

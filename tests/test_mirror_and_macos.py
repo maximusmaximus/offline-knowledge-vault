@@ -207,6 +207,27 @@ class MirrorRetryTests(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_deferred_priority_sort_puts_metalink_and_faster_mirrors_before_slow_single_hosts(self):
+        """Regression: 150 KB/s single-mirror crawlers must not block 6-mirror Kiwix ZIMs in the deferred pass."""
+        deferred = [
+            (False, 180_000.0, 9_000_000_000, {"id": "gutenberg-txt-zip"}),
+            (False, 940_000.0, 12_000_000_000, {"id": "geofabrik-europe"}),
+            (True, 840_000.0, 170_000_000_000, {"id": "survivorlibrary"}),
+            (True, 995_000.0, 3_200_000_000, {"id": "onemorelibrary-mul"}),
+            (True, 995_000.0, 200_000_000, {"id": "open-textbook-library"}),
+        ]
+        ordered = [e["id"] for e in downloader._sort_deferred_entries(deferred)]
+        self.assertEqual(
+            ordered,
+            [
+                "open-textbook-library",
+                "onemorelibrary-mul",
+                "survivorlibrary",
+                "geofabrik-europe",
+                "gutenberg-txt-zip",
+            ],
+        )
+
     def test_mirror_health_tracker_ranking_and_recovery(self):
         tr = downloader.MirrorHealthTracker(slow_cooldown=600, fail_cooldown=300)
         u_a = "https://slow1.example.com/file.zim"
