@@ -652,9 +652,14 @@ def compute_vault_updates(
         latest_date = str(r.get("date") or "")
         latest_size = r.get("size") or entry_bytes(e)
 
-        if not rec or not (vault_path / str(rec.get("file") or "")).exists():
+        if not rec or str(rec.get("verify") or "").upper() == "FAILED" or not (vault_path / str(rec.get("file") or "")).exists():
             ctype = (e.get("check") or {}).get("type", "none")
             if ctype != "none" and eid != "protomaps-region-extract":
+                reason = (
+                    "checksum_failed"
+                    if (rec and str(rec.get("verify") or "").upper() == "FAILED")
+                    else ("missing_on_disk" if rec else "not_downloaded")
+                )
                 missing.append({
                     "id": eid,
                     "name": e["name"],
@@ -662,7 +667,7 @@ def compute_vault_updates(
                     "latest_version": latest_ver,
                     "size_bytes": int(latest_size) if latest_size else None,
                     "size_human": human_bytes(latest_size),
-                    "reason": "missing_on_disk" if rec else "not_downloaded",
+                    "reason": reason,
                 })
             continue
 
@@ -1021,9 +1026,10 @@ def plan_drive_sync(
         new_sz = _entry_size(e)
         rel = str((rec or {}).get("file") or "")
         exists_on_disk = bool(rec and rel and (vp / rel).exists())
+        verify_failed = bool(rec and str(rec.get("verify") or "").upper() == "FAILED")
 
-        if not exists_on_disk:
-            reason = "missing_on_disk" if rec else "not_downloaded"
+        if not exists_on_disk or verify_failed:
+            reason = "checksum_failed" if verify_failed else ("missing_on_disk" if rec else "not_downloaded")
             missing_candidates.append((new_sz, e, reason))
             continue
 

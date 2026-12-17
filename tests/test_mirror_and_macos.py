@@ -228,6 +228,116 @@ class MirrorRetryTests(unittest.TestCase):
             ],
         )
 
+    def test_mutable_latest_url_if_range_and_size_change_restarts_cleanly(self):
+        """Regression: resuming a mutable -latest URL across a daily rebuild must never splice Day 1 + Day 2 bytes."""
+        day1 = b"A" * (64 * 1024)
+        day2 = b"B" * (80 * 1024)
+        want_day2_sha = hashlib.sha256(day2).hexdigest()
+        state = {"version": 1, "honor_if_range": True, "seen_if_range": []}
+
+        class MutableLatestHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                ver = state["version"]
+                data = day1 if ver == 1 else day2
+                etag = f'"v{ver}"'
+                rng = self.headers.get("Range") or ""
+                ifr = self.headers.get("If-Range")
+                if ifr:
+                    state["seen_if_range"].append(ifr)
+                if rng.startswith("bytes=") and (not state["honor_if_range"] or not ifr or ifr == etag):
+                    start = int(rng.split("=", 1)[1].split("-", 1)[0])
+                    self.send_response(206)
+                    self.send_header("ETag", etag)
+                    self.send_header("Content-Range", f"bytes {start}-{len(data)-1}/{len(data)}")
+                    self.send_header("Content-Length", str(len(data) - start))
+                    self.end_headers()
+                    self.wfile.write(data[start:])
+                    return
+                self.send_response(200)
+                self.send_header("ETag", etag)
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                if ver == 1:
+                    # Drop halfway on Day 1 so .part + .part.meta remain
+                    self.wfile.write(data[:32 * 1024])
+                    self.wfile.flush()
+                    state["version"] = 2
+                else:
+                    self.wfile.write(data)
+
+        srv, port = _start_mock_server(MutableLatestHandler)
+        try:
+            # Case A: Server honors RFC 9110 If-Range -> 200 OK clean restart on Day 2
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "europe-latest.osm.pbf"
+                with mock.patch("okv.downloader.time.sleep", return_value=None):
+                    sz = downloader.stream_download_resumable(
+                        f"http://127.0.0.1:{port}/europe-latest.osm.pbf",
+                        out,
+                        min_speed_bps=0,
+                        mirror_tracker=downloader.MirrorHealthTracker(),
+                    )
+                self.assertEqual(sz, len(day2))
+                self.assertEqual(hashlib.sha256(out.read_bytes()).hexdigest(), want_day2_sha)
+                self.assertIn('"v1"', state["seen_if_range"])
+                self.assertFalse(out.with_name(out.name + ".part.meta").exists())
+
+            # Case B: Server ignores If-Range and sends 206 with Day 2's different Content-Range total -> discard stale .part & restart cleanly
+            state["version"] = 1
+            state["honor_if_range"] = False
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "europe-latest.osm.pbf"
+                with mock.patch("okv.downloader.time.sleep", return_value=None):
+                    sz = downloader.stream_download_resumable(
+                        f"http://127.0.0.1:{port}/europe-latest.osm.pbf",
+                        out,
+                        min_speed_bps=0,
+                        mirror_tracker=downloader.MirrorHealthTracker(),
+                    )
+                self.assertEqual(sz, len(day2))
+                self.assertEqual(hashlib.sha256(out.read_bytes()).hexdigest(), want_day2_sha)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_verify_failed_state_flagged_for_repair_in_drive_sync(self):
+        """Regression: any item recorded with verify=FAILED must be flagged for re-download, never skipped as up-to-date."""
+        with tempfile.TemporaryDirectory() as td:
+            vp = Path(td)
+            (vp / "maps").mkdir()
+            bad = vp / "maps" / "europe-latest.osm.pbf"
+            bad.write_bytes(b"corrupted")
+            (vp / okv.STATE_FILE).write_text(
+                '{"geofabrik-europe": {"version": "2026-12-15T21:21:14Z", "file": "maps/europe-latest.osm.pbf", "verify": "FAILED"}}',
+                encoding="utf-8",
+            )
+            drives.save_manifest(vp, {"kit": 8000, "selected_ids": ["geofabrik-europe"]})
+            entries = [{
+                "id": "geofabrik-europe",
+                "name": "Geofabrik Europe",
+                "category": "maps",
+                "url": "https://download.geofabrik.de/europe-latest.osm.pbf",
+                "check": {"type": "geofabrik", "region": "europe"},
+                "size_gb": 1.0,
+                "tiers": [8000],
+            }]
+            rows = [{"id": "geofabrik-europe", "latest": "2026-12-15T21:21:14Z", "size": 1000000}]
+            upd = drives.compute_vault_updates(vp, entries, rows)
+            self.assertEqual(len(upd["missing"]), 1)
+            self.assertEqual(upd["missing"][0]["reason"], "checksum_failed")
+            plan = drives.plan_drive_sync(
+                vp, entries, rows,
+                override_free_bytes=50 * 1000**3,
+                override_total_bytes=100 * 1000**3,
+                override_filesystem="EXFAT",
+            )
+            self.assertEqual(len(plan["repairs"]), 1)
+            self.assertEqual(plan["repairs"][0]["id"], "geofabrik-europe")
+            self.assertEqual(plan["repairs"][0]["reason"], "checksum_failed")
+
     def test_mirror_health_tracker_ranking_and_recovery(self):
         tr = downloader.MirrorHealthTracker(slow_cooldown=600, fail_cooldown=300)
         u_a = "https://slow1.example.com/file.zim"

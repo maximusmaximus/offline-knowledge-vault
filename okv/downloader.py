@@ -431,7 +431,9 @@ def stream_download_resumable(
     """Pure-Python resumable HTTP downloader with Metalink/redirect mirror retry, slow-mirror failover & cancellation."""
     out.parent.mkdir(parents=True, exist_ok=True)
     part = out.with_name(out.name + ".part")
+    part_meta_file = out.with_name(out.name + ".part.meta")
     if out.exists() and not part.exists() and expected_size and out.stat().st_size == expected_size:
+        part_meta_file.unlink(missing_ok=True)
         if on_progress:
             on_progress(expected_size, expected_size, 0.0)
         return expected_size
@@ -509,9 +511,24 @@ def stream_download_resumable(
 
         attempted_urls_count[target_url] = attempted_urls_count.get(target_url, 0) + 1
         existing = part.stat().st_size if part.exists() else 0
+        part_meta: dict[str, Any] = {}
+        if existing > 0 and part_meta_file.is_file():
+            try:
+                loaded_pm = json.loads(part_meta_file.read_text(encoding="utf-8"))
+                if isinstance(loaded_pm, dict):
+                    part_meta = loaded_pm
+            except Exception:
+                part_meta = {}
         hdrs = {"User-Agent": UA}
+        sent_if_range = False
         if existing > 0:
             hdrs["Range"] = f"bytes={existing}-"
+            # Guard mutable -latest URLs (e.g. europe-latest.osm.pbf) against cross-day byte splicing:
+            # send RFC 9110 If-Range when resuming against the same host (or single-mirror URL).
+            if_range_val = part_meta.get("etag") or part_meta.get("last_modified")
+            if if_range_val and (not has_explicit_alts or part_meta.get("host") == _url_host(target_url)):
+                hdrs["If-Range"] = str(if_range_val)
+                sent_if_range = True
         if "huggingface.co" in target_url and os.environ.get("HF_TOKEN"):
             hdrs["Authorization"] = "Bearer " + os.environ["HF_TOKEN"]
         if "github.com" in target_url and os.environ.get("GITHUB_TOKEN"):
@@ -564,6 +581,8 @@ def stream_download_resumable(
                     on_mirror(active_host, mirror_switches)
 
                 status = getattr(resp, "status", 200)
+                resp_etag = (resp.headers.get("ETag") or "").strip() or None
+                resp_lm = (resp.headers.get("Last-Modified") or "").strip() or None
                 exact_total: int | None = None
                 if status == 206:
                     mode = "ab"
@@ -574,24 +593,65 @@ def stream_download_resumable(
                         cl2 = resp.headers.get("Content-Length")
                         if cl2 and cl2.isdigit():
                             exact_total = existing + int(cl2)
+                    # Detect upstream mutable file rollover even if server ignored If-Range
+                    saved_total = part_meta.get("total")
+                    size_changed = bool(saved_total and exact_total is not None and int(saved_total) != int(exact_total))
+                    etag_changed = bool(
+                        part_meta.get("host") == active_host
+                        and part_meta.get("etag")
+                        and resp_etag
+                        and resp_etag != part_meta.get("etag")
+                    )
+                    if size_changed or etag_changed:
+                        part.unlink(missing_ok=True)
+                        part_meta_file.unlink(missing_ok=True)
+                        if on_event:
+                            why = (
+                                f"size changed ({human_bytes(int(saved_total))} -> {human_bytes(exact_total)})"
+                                if size_changed
+                                else "ETag changed"
+                            )
+                            on_event(f"upstream file changed on {active_host} ({why}); discarding stale .part and restarting")
+                        continue
                     total = exact_total if exact_total is not None else expected_size
                     done = existing
                 else:
-                    # Do not wipe a sizable partial file when another candidate mirror may honor HTTP Range.
-                    # If a redirector keeps sending us back to the SAME non-Range host (e.g. github.com -> codeload.github.com),
-                    # fall through to a clean full download instead of looping on _RangeUnsupportedError.
-                    other_range_alts = [
-                        u for u in unique_candidates
-                        if u != target_url and _url_host(u) not in tried_no_range_hosts and _url_host(u) != active_host
-                    ]
-                    can_try_other_redirect = redirected and active_host not in tried_no_range_hosts and mirror_switches < max_mirror_switches
-                    if existing >= PRESERVE_PART_MIN_BYTES and (other_range_alts or can_try_other_redirect):
-                        raise _RangeUnsupportedError(active_host)
+                    # If we sent If-Range and the server replied 200 OK, the upstream mutable file genuinely changed:
+                    # restart cleanly from byte 0 instead of raising _RangeUnsupportedError.
+                    if sent_if_range and existing > 0:
+                        part_meta_file.unlink(missing_ok=True)
+                        if on_event:
+                            on_event(f"upstream file changed on {active_host} (If-Range); restarting cleanly from byte 0")
+                    else:
+                        # Do not wipe a sizable partial file when another candidate mirror may honor HTTP Range.
+                        # If a redirector keeps sending us back to the SAME non-Range host (e.g. github.com -> codeload.github.com),
+                        # fall through to a clean full download instead of looping on _RangeUnsupportedError.
+                        other_range_alts = [
+                            u for u in unique_candidates
+                            if u != target_url and _url_host(u) not in tried_no_range_hosts and _url_host(u) != active_host
+                        ]
+                        can_try_other_redirect = redirected and active_host not in tried_no_range_hosts and mirror_switches < max_mirror_switches
+                        if existing >= PRESERVE_PART_MIN_BYTES and (other_range_alts or can_try_other_redirect):
+                            raise _RangeUnsupportedError(active_host)
                     mode = "wb"
                     cl = resp.headers.get("Content-Length")
                     exact_total = int(cl) if cl and cl.isdigit() else None
                     total = exact_total if exact_total is not None else expected_size
                     done = 0
+
+                if exact_total is not None or resp_etag or resp_lm:
+                    try:
+                        part_meta_file.write_text(
+                            json.dumps({
+                                "etag": resp_etag,
+                                "last_modified": resp_lm,
+                                "total": exact_total,
+                                "host": active_host,
+                            }),
+                            encoding="utf-8",
+                        )
+                    except OSError:
+                        pass
 
                 if on_event and existing > 0 and status == 206 and attempt == 0:
                     on_event(f"resuming from {human_bytes(existing)} via {active_host}")
@@ -669,6 +729,7 @@ def stream_download_resumable(
                         tracker.mark_healthy(active_host, avg_run_bps)
 
             os.replace(part, out)
+            part_meta_file.unlink(missing_ok=True)
             if on_progress:
                 final_sz = out.stat().st_size
                 on_progress(final_sz, total or final_sz, 0.0)
@@ -849,7 +910,7 @@ PROTECTED_CATEGORY_FILES = {
 
 
 def _is_temp_part_file(path: Path) -> bool:
-    return path.name.lower().endswith((".part", ".tmp", ".aria2"))
+    return path.name.lower().endswith((".part", ".part.meta", ".tmp", ".aria2"))
 
 
 def _is_dataset_orphan_candidate(path: Path) -> bool:
@@ -2131,7 +2192,7 @@ class TransferManager:
 
                     ver = str(r["latest"])
                     sha_changed = bool(r.get("sha256") and have_v.get("sha256") and str(r["sha256"]).lower() != str(have_v["sha256"]).lower())
-                    if have_v.get("version") == ver and not sha_changed and local_exists and local_path is not None:
+                    if have_v.get("version") == ver and str(have_v.get("verify") or "").upper() != "FAILED" and not sha_changed and local_exists and local_path is not None:
                         sz = int(r.get("size") or have_v.get("size_bytes") or local_path.stat().st_size or entry_bytes(e) or 0)
                         completed_bytes_base += sz
                         with self._lock:
@@ -2389,8 +2450,26 @@ class TransferManager:
                             rec[algo] = got
                             if got != want:
                                 rec["verify"] = "FAILED"
+                                # Never keep a corrupted / mismatched file on disk or mark it verified in state
+                                try:
+                                    out_file.unlink(missing_ok=True)
+                                    out_file.with_name(out_file.name + ".part.meta").unlink(missing_ok=True)
+                                except OSError:
+                                    pass
+                                completed_bytes_base = max(0, completed_bytes_base - actual_sz)
                                 with self._lock:
-                                    self._log(job, f"[WARN] checksum mismatch for {eid} ({algo})")
+                                    it_rec["status"] = "error"
+                                    it_rec["remaining_bytes"] = actual_sz
+                                    it_rec["message"] = f"Checksum mismatch ({algo}: got {got[:12]} != {want[:12]}); removed corrupted file"
+                                    job["failed_items"] += 1
+                                    job["completed_items"] += 1
+                                    job["session_downloaded_bytes"] = session_wire_base
+                                    job["avg_speed_bps"] = session_wire_base / active_dl_seconds if session_wire_base > 0 else 0.0
+                                    self._refresh_disk_unlocked(job, dest)
+                                    self._update_totals_unlocked(job, completed_bytes_base, live_bps=0.0)
+                                    self._log(job, f"[error] checksum mismatch for {eid} ({algo}: got {got[:12]} != {want[:12]}); removed corrupted file")
+                                self._emit("transfer_progress", job)
+                                continue
                             else:
                                 rec["verify"] = "ok"
                         else:
