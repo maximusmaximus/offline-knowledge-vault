@@ -8,6 +8,7 @@ headroom, verifies MD5/SHA-256 hashes, and persists resumable per-collection sta
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -59,9 +60,18 @@ def _ia_get_json(url: str, *, timeout: int = 25) -> dict[str, Any]:
         return json.loads(resp.read().decode("utf-8", "replace"))
 
 
-def _safe_filename(name: str, fallback: str) -> str:
+def _safe_filename(name: str, fallback: str, *, max_len: int = 120) -> str:
     clean = re.sub(r'[<>:"/\\|?*\x00-\x1f]+', "_", Path(name).name).strip(" .")
-    return clean if clean and clean not in (".", "..") else fallback
+    if not clean or clean in (".", ".."):
+        clean = fallback
+    if len(clean) > max_len:
+        p = Path(clean)
+        ext = p.suffix if len(p.suffix) <= 12 else ""
+        stem = p.stem if ext else clean
+        digest = hashlib.sha1(name.encode("utf-8", "replace")).hexdigest()[:8]
+        keep = max(16, max_len - len(ext) - len(digest) - 1)
+        clean = f"{stem[:keep].rstrip(' ._')}_{digest}{ext}"
+    return clean
 
 
 def _load_ia_state(col_dir: Path) -> dict[str, Any]:

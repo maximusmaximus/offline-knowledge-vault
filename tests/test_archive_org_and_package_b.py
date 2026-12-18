@@ -177,6 +177,25 @@ class TestArchiveOrgSubsetSync(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_safe_filename_caps_length_for_windows_max_path_without_collisions(self):
+        """Regression: long Internet Archive identifier__title filenames must stay under Windows MAX_PATH (260 chars)."""
+        long_id = "Principles_of_Virology_4th_Edition_2_Vol_set_by_S._Jane_Flint_Lynn_W._Enquist_Vi"
+        name_v1 = f"{long_id}__{long_id}_Vincent_R._Racaniello_Glenn_F._Rall_Anna-Marie_Skalka_Vol1.pdf"
+        name_v2 = f"{long_id}__{long_id}_Vincent_R._Racaniello_Glenn_F._Rall_Anna-Marie_Skalka_Vol2.pdf"
+        s1 = archive_org._safe_filename(name_v1, "fallback.pdf")
+        s2 = archive_org._safe_filename(name_v2, "fallback.pdf")
+        self.assertLessEqual(len(s1), 120)
+        self.assertLessEqual(len(s2), 120)
+        self.assertTrue(s1.endswith(".pdf"))
+        self.assertTrue(s2.endswith(".pdf"))
+        self.assertNotEqual(s1, s2)
+        with tempfile.TemporaryDirectory() as td:
+            deep = Path(td) / "survival" / "archive-org" / "usdanationalagriculturallibrary"
+            deep.mkdir(parents=True)
+            p1 = deep / (s1 + ".part.meta")
+            p1.write_text("ok", encoding="utf-8")
+            self.assertTrue(p1.is_file())
+
     def test_cli_and_http_archive_collections_endpoints(self):
         out = subprocess.check_output(
             [sys.executable, str(ROOT / "scripts" / "okv.py"), "archive-sync", "--list", "--json"],
