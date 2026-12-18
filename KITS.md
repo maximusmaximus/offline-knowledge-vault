@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**23 items, 1.905 GB** (1,905,039,380 bytes, decimal GB = 1.774 GiB). A 2 GB drive (2.0 GB decimal) keeps **95.0 MB (4.7%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**23 items, 1.905 GB** (1,905,087,343 bytes, decimal GB = 1.774 GiB). A 2 GB drive (2.0 GB decimal) keeps **94.9 MB (4.7%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -549,7 +549,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `haos-ova-qcow2` | Home Assistant OS — Virtual Machine Image (KVM / Proxmox QCOW2) | 508.5 MB | software |
 | `freecad-windows` | FreeCAD Parametric 3D CAD Modeler — Windows (x64 Installer) | 451.8 MB | software |
 | `qwen3-vl-4b-mmproj` | Qwen 3 VL 4B Vision Projector (mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf) | 454.0 MB | software |
-| `calibre-macos` | Calibre eBook Library & Converter — macOS (Universal DMG) | 414.9 MB | software |
+| `calibre-macos` | Calibre eBook Library & Converter — macOS (Universal DMG) | 419.1 MB | software |
 | `blender-windows` | Blender 5.3 3D Creation Suite — Windows (x64 MSI) | 383.6 MB | software |
 | `libreoffice-windows` | LibreOffice Full Office Suite — Windows (x64 MSI) | 376.3 MB | software |
 | `joplin-windows` | Joplin Offline Markdown Note-Taking — Windows (Setup EXE) | 368.9 MB | software |
@@ -560,9 +560,9 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `haos-rpi4-64` | Home Assistant OS — Raspberry Pi 4 (64-bit) Image | 332.1 MB | software |
 | `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `libreoffice-macos-arm64` | LibreOffice Full Office Suite — macOS (Apple Silicon DMG) | 300.7 MB | software |
-| `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 296.7 MB | software |
+| `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 296.9 MB | software |
 | `tinycore-coreplus-iso` | Tiny Core Linux CorePlus ISO (Ultra-Tiny RAM-Bootable Linux) | 287.3 MB | software |
-| `calibre-linux` | Calibre eBook Library & Converter — Linux (x86_64 TXZ) | 249.5 MB | software |
+| `calibre-linux` | Calibre eBook Library & Converter — Linux (x86_64 TXZ) | 249.7 MB | software |
 | `kdenlive-linux-appimage` | Kdenlive Non-Linear Video Editor — Linux (x86_64 AppImage) | 214.3 MB | software |
 | `joplin-macos-arm64` | Joplin Offline Markdown Note-Taking — macOS (Apple Silicon DMG) | 212.1 MB | software |
 | `joplin-linux-appimage` | Joplin Offline Markdown Note-Taking — Linux (AppImage) | 207.4 MB | software |
@@ -595,7 +595,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
 | `vlc-android-apk` | VLC Media Player — Android (arm64-v8a APK) | 49.6 MB | software |
 | `audacity-windows` | Audacity Multi-Track Audio Editor — Windows (x64 MSI) | 49.8 MB | software |
-| `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 48.6 MB | software |
+| `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 48.7 MB | software |
 | `keepassxc-macos-arm64` | KeePassXC Offline Password Manager — macOS (Apple Silicon DMG) | 47.3 MB | software |
 | `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 46.0 MB | software |
 | `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 46.3 MB | software |
@@ -884,7 +884,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `freecad-windows` | FreeCAD Parametric 3D CAD Modeler — Windows (x64 Installer) | 451.8 MB | software |
 | `qwen3-vl-4b-mmproj` | Qwen 3 VL 4B Vision Projector (mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf) | 454.0 MB | software |
 | `sd-cpp-windows-cuda12` | stable-diffusion.cpp — Windows x64 NVIDIA CUDA 12 | 443.9 MB | software |
-| `calibre-macos` | Calibre eBook Library & Converter — macOS (Universal DMG) | 414.9 MB | software |
+| `calibre-macos` | Calibre eBook Library & Converter — macOS (Universal DMG) | 419.1 MB | software |
 | `blender-linux` | Blender 5.3 3D Creation Suite — Linux (x64 TAR.XZ) | 405.9 MB | software |
 | `blender-windows` | Blender 5.3 3D Creation Suite — Windows (x64 MSI) | 383.6 MB | software |
 | `libreoffice-windows` | LibreOffice Full Office Suite — Windows (x64 MSI) | 376.3 MB | software |
@@ -897,10 +897,10 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `haos-rpi4-64` | Home Assistant OS — Raspberry Pi 4 (64-bit) Image | 332.1 MB | software |
 | `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `libreoffice-macos-arm64` | LibreOffice Full Office Suite — macOS (Apple Silicon DMG) | 300.7 MB | software |
-| `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 296.7 MB | software |
+| `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 296.9 MB | software |
 | `tinycore-coreplus-iso` | Tiny Core Linux CorePlus ISO (Ultra-Tiny RAM-Bootable Linux) | 287.3 MB | software |
 | `qwen-image-vae-safetensors` | Qwen-Image-2.1 Shared VAE (qwen_image_vae.safetensors · Ungated) | 254.0 MB | software |
-| `calibre-linux` | Calibre eBook Library & Converter — Linux (x86_64 TXZ) | 249.5 MB | software |
+| `calibre-linux` | Calibre eBook Library & Converter — Linux (x86_64 TXZ) | 249.7 MB | software |
 | `kdenlive-linux-appimage` | Kdenlive Non-Linear Video Editor — Linux (x86_64 AppImage) | 214.3 MB | software |
 | `joplin-macos-arm64` | Joplin Offline Markdown Note-Taking — macOS (Apple Silicon DMG) | 212.1 MB | software |
 | `obs-studio-macos` | OBS Studio Screen Recording & Capture — macOS (Apple Silicon DMG) | 209.6 MB | software |
@@ -935,7 +935,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
 | `vlc-android-apk` | VLC Media Player — Android (arm64-v8a APK) | 49.6 MB | software |
 | `audacity-windows` | Audacity Multi-Track Audio Editor — Windows (x64 MSI) | 49.8 MB | software |
-| `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 48.6 MB | software |
+| `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 48.7 MB | software |
 | `keepassxc-macos-arm64` | KeePassXC Offline Password Manager — macOS (Apple Silicon DMG) | 47.3 MB | software |
 | `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 46.0 MB | software |
 | `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 46.3 MB | software |
