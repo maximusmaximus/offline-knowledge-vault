@@ -775,19 +775,42 @@ def find_sd_cli(vault_dir: Path | None, *, prefer_backend: str = "auto") -> dict
     candidates: list[tuple[str, Path]] = []
 
     if vault_dir and Path(vault_dir).exists():
-        rt = Path(vault_dir) / "runtime" / plat / "stable-diffusion.cpp"
-        order = ["cuda", "vulkan", "metal", "cpu", ""] if prefer_backend != "cpu" else ["cpu", "vulkan", "cuda", ""]
-        for sub in order:
-            base = (rt / sub) if sub else rt
+        plat_rt = Path(vault_dir) / "runtime" / plat
+        sd_roots: list[tuple[str, Path]] = []
+        if prefer_backend == "cpu":
+            sd_roots.extend([
+                ("cpu", plat_rt / "sd.cpp-cpu"),
+                ("cpu", plat_rt / "stable-diffusion.cpp" / "cpu"),
+                ("vulkan", plat_rt / "sd.cpp"),
+                ("vulkan", plat_rt / "stable-diffusion.cpp" / "vulkan"),
+                ("metal", plat_rt / "sd.cpp-arm64"),
+                ("metal", plat_rt / "stable-diffusion.cpp" / "metal"),
+                ("cuda", plat_rt / "sd.cpp-cuda12"),
+                ("cuda", plat_rt / "stable-diffusion.cpp" / "cuda"),
+                ("default", plat_rt / "stable-diffusion.cpp"),
+            ])
+        else:
+            sd_roots.extend([
+                ("cuda", plat_rt / "sd.cpp-cuda12"),
+                ("cuda", plat_rt / "stable-diffusion.cpp" / "cuda"),
+                ("vulkan", plat_rt / "sd.cpp"),
+                ("vulkan", plat_rt / "stable-diffusion.cpp" / "vulkan"),
+                ("metal", plat_rt / "sd.cpp-arm64"),
+                ("metal", plat_rt / "stable-diffusion.cpp" / "metal"),
+                ("cpu", plat_rt / "sd.cpp-cpu"),
+                ("cpu", plat_rt / "stable-diffusion.cpp" / "cpu"),
+                ("default", plat_rt / "stable-diffusion.cpp"),
+            ])
+        for bk, base in sd_roots:
             if not base.exists():
                 continue
             for nm in exe_names:
                 direct = base / nm
                 if direct.is_file():
-                    candidates.append((sub or "default", direct))
+                    candidates.append((bk, direct))
                 for found in base.rglob(nm):
                     if found.is_file() and found != direct:
-                        candidates.append((sub or "default", found))
+                        candidates.append((bk, found))
 
     for nm in exe_names:
         w = shutil.which(nm)

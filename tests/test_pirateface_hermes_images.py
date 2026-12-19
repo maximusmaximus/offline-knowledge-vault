@@ -271,6 +271,23 @@ class TestHermesAgentFieldManualsAndServerEndpoints(unittest.TestCase):
                 srv.shutdown()
                 srv.server_close()
 
+    def test_find_sd_cli_detects_extracted_sd_cpp_runtime_dirs(self):
+        from okv.image_search import find_sd_cli
+        plat = "windows" if sys.platform == "win32" else ("macos" if sys.platform == "darwin" else "linux")
+        exe = "sd-cli.exe" if sys.platform == "win32" else "sd-cli"
+        with tempfile.TemporaryDirectory() as td:
+            vp = Path(td)
+            (vp / "runtime" / plat / "sd.cpp").mkdir(parents=True)
+            (vp / "runtime" / plat / "sd.cpp-cpu").mkdir(parents=True)
+            (vp / "runtime" / plat / "sd.cpp" / exe).write_bytes(b"bin")
+            (vp / "runtime" / plat / "sd.cpp-cpu" / exe).write_bytes(b"bin")
+            found_gpu = find_sd_cli(vp)
+            self.assertTrue(found_gpu["installed"])
+            self.assertEqual(found_gpu["primary"]["backend"], "vulkan")
+            found_cpu = find_sd_cli(vp, prefer_backend="cpu")
+            self.assertTrue(found_cpu["installed"])
+            self.assertEqual(found_cpu["primary"]["backend"], "cpu")
+
 
 if __name__ == "__main__":
     unittest.main()
