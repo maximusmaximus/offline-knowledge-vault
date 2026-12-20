@@ -1008,7 +1008,7 @@ entries:
   check:
     type: geofabrik
     region: north-america
-  snapshot_seen: '2026-12-17T21:20:51Z'
+  snapshot_seen: '2026-12-19T21:20:56Z'
   size_gb: 18.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1019,11 +1019,12 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
   - '2026-12-14T21:21:21Z'
+  - '2026-12-17T21:20:51Z'
 - id: geofabrik-us
   name: Geofabrik OSM extract - United States (PBF)
   category: maps
@@ -1033,7 +1034,7 @@ entries:
   check:
     type: geofabrik
     region: us
-  snapshot_seen: '2026-12-17T21:20:51Z'
+  snapshot_seen: '2026-12-19T21:20:56Z'
   size_gb: 11.5
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1041,11 +1042,12 @@ entries:
   license: ODbL 1.0
   tiers: []
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
   - '2026-12-14T21:21:21Z'
+  - '2026-12-17T21:20:51Z'
 - id: geofabrik-europe
   name: Geofabrik OSM extract - Europe (PBF)
   category: maps
@@ -1055,7 +1057,7 @@ entries:
   check:
     type: geofabrik
     region: europe
-  snapshot_seen: '2026-12-17T21:20:51Z'
+  snapshot_seen: '2026-12-19T21:20:56Z'
   size_gb: 33.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1064,11 +1066,12 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
   - '2026-12-14T21:21:21Z'
+  - '2026-12-17T21:20:51Z'
 - id: geofabrik-asia
   name: Geofabrik OSM extract - Asia (PBF)
   category: maps
@@ -1078,7 +1081,7 @@ entries:
   check:
     type: geofabrik
     region: asia
-  snapshot_seen: '2026-12-17T21:20:51Z'
+  snapshot_seen: '2026-12-19T21:20:56Z'
   size_gb: 15.4
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1087,11 +1090,12 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
   - '2026-12-14T21:21:21Z'
+  - '2026-12-17T21:20:51Z'
 - id: geofabrik-africa
   name: Geofabrik OSM extract - Africa (PBF)
   category: maps
@@ -1101,7 +1105,7 @@ entries:
   check:
     type: geofabrik
     region: africa
-  snapshot_seen: '2026-12-17T21:20:51Z'
+  snapshot_seen: '2026-12-19T21:20:56Z'
   size_gb: 7.4
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1110,11 +1114,12 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
   - '2026-12-14T21:21:21Z'
+  - '2026-12-17T21:20:51Z'
 - id: geofabrik-south-america
   name: Geofabrik OSM extract - South America (PBF)
   category: maps
@@ -1124,7 +1129,7 @@ entries:
   check:
     type: geofabrik
     region: south-america
-  snapshot_seen: '2026-12-17T21:20:51Z'
+  snapshot_seen: '2026-12-19T21:20:56Z'
   size_gb: 3.9
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1133,11 +1138,12 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
   - '2026-12-14T21:21:21Z'
+  - '2026-12-17T21:20:51Z'
 - id: geofabrik-australia-oceania
   name: Geofabrik OSM extract - Australia-Oceania (PBF)
   category: maps
@@ -1147,7 +1153,7 @@ entries:
   check:
     type: geofabrik
     region: australia-oceania
-  snapshot_seen: '2026-12-17T21:20:51Z'
+  snapshot_seen: '2026-12-19T21:20:56Z'
   size_gb: 1.5
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1156,11 +1162,12 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
   - '2026-12-14T21:21:21Z'
+  - '2026-12-17T21:20:51Z'
 - id: geofabrik-central-america
   name: Geofabrik OSM extract - Central America (PBF)
   category: maps
@@ -1170,7 +1177,7 @@ entries:
   check:
     type: geofabrik
     region: central-america
-  snapshot_seen: '2026-12-17T21:20:51Z'
+  snapshot_seen: '2026-12-19T21:20:56Z'
   size_gb: 0.76
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1179,11 +1186,12 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
   - '2026-12-14T21:21:21Z'
+  - '2026-12-17T21:20:51Z'
 - id: geofabrik-california
   name: Geofabrik OSM extract - California (example US state) (PBF)
   category: maps
@@ -1193,7 +1201,7 @@ entries:
   check:
     type: geofabrik
     region: us/california
-  snapshot_seen: '2026-12-17T21:20:51Z'
+  snapshot_seen: '2026-12-19T21:20:56Z'
   size_gb: 1.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1202,20 +1210,21 @@ entries:
   tiers:
   - 64
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
   - '2026-12-14T21:21:21Z'
+  - '2026-12-17T21:20:51Z'
 - id: protomaps-planet
   name: Protomaps basemap - whole planet vector tiles (PMTiles, z0-15)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261219.pmtiles
+  url: https://build.protomaps.com/20261220.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261219 (v4.15.2)
+  snapshot_seen: 20261220 (v4.15.2)
   size_gb: 130.8
   cadence: Daily builds; bucket retains every build from the past week plus the latest build of each patch version
   refresh: Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).
@@ -1226,12 +1235,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://docs.protomaps.com/basemaps/downloads
-  verified_on: '2026-12-19'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
-  - '20260722'
-  - '20261216'
-  - 20261216 (v4.15.2)
-  - '20260811'
   - '20261217'
   - 20261217 (v4.15.2)
   - '20261212'
@@ -1240,15 +1245,19 @@ entries:
   - '20261213'
   - '20261214'
   - '20261219'
+  - 20261219 (v4.15.2)
+  - '20260720'
+  - '20261215'
+  - '20261220'
 - id: protomaps-region-extract
   name: Protomaps regional extract (your area, via pmtiles extract)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261219.pmtiles
+  url: https://build.protomaps.com/20261220.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261219 (v4.15.2)
+  snapshot_seen: 20261220 (v4.15.2)
   size_gb: 5
   size_note: Depends on bbox/maxzoom; 5 GB is a planning placeholder for a US state to z15 (unverified estimate)
   cadence: Daily (source builds)
@@ -1258,12 +1267,8 @@ entries:
   tiers:
   - 64
   - 256
-  verified_on: '2026-12-19'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
-  - '20261216'
-  - 20261216 (v4.15.2)
-  - '20260722'
-  - '20260811'
   - '20261217'
   - 20261217 (v4.15.2)
   - '20261212'
@@ -1272,6 +1277,10 @@ entries:
   - '20261213'
   - '20261214'
   - '20261219'
+  - 20261219 (v4.15.2)
+  - '20260720'
+  - '20261215'
+  - '20261220'
 - id: mapterhorn-terrain
   name: Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12)
   category: maps
@@ -1363,7 +1372,7 @@ entries:
   check:
     type: http
     url: https://download.geonames.org/export/dump/allCountries.zip
-  snapshot_seen: '2026-12-19'
+  snapshot_seen: '2026-12-20'
   size_gb: 0.394
   cadence: Daily (files regenerated daily; daily modification files provided)
   refresh: Every 6-12 months
@@ -1375,7 +1384,7 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geonames.org/export/dump/readme.txt
-  verified_on: '2026-12-19'
+  verified_on: '2026-12-20'
   previous_snapshots_seen:
   - 2026-12-08 03:48 (server time)
   - '2026-12-13'
@@ -1384,6 +1393,7 @@ entries:
   - '2026-12-16'
   - '2026-12-17'
   - '2026-12-18'
+  - '2026-12-19'
 - id: photon-planet
   name: Photon geocoder planet database (ready-to-run search index for OSM)
   category: maps
@@ -4338,20 +4348,20 @@ entries:
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_Sacramento_Sacramento.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_Sacramento_Sacramento.mwm
   check:
     type: omaps
     file: US_California_Sacramento_Sacramento.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.069
-  size_bytes: 74369643
+  size_bytes: 74446790
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy the .mwm into the phone's Organic Maps folder or just download it in the app
   checksum: none published
   license: ODbL
   tiers:
   - 2
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: 'Example only. The whole of California is 12 Organic Maps files totalling 1.14 GB, which does not fit the 2 GB kit; one metro area does.
     Small US states as one file: Delaware 30.6 MB, Hawaii 33.5 MB, Rhode Island 42.0 MB, Vermont 44.0 MB. Sizes from the mirror listing 261206.'
   previous_snapshots_seen:
@@ -4361,7 +4371,8 @@ entries:
   - map data 261214
   - map data 261216
   - map data 261217
-  sizes_rechecked_on: '2026-12-18'
+  - map data 261218
+  sizes_rechecked_on: '2026-12-20'
 - id: kiwix-tools-windows
   name: kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64
   category: software
@@ -4425,15 +4436,15 @@ entries:
   category: software
   publisher: ggml-org
   format: zip
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13507/llama-b13507-bin-win-cpu-x64.zip
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13544/llama-b13544-bin-win-cpu-x64.zip
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-win-cpu-x64\.zip$
     include_prerelease: true
-  snapshot_seen: b13507
+  snapshot_seen: b13544
   size_gb: 0.026
-  size_bytes: 27716872
+  size_bytes: 27730936
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4445,36 +4456,36 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-19'
-  sizes_rechecked_on: '2026-12-19'
+  verified_on: '2026-12-20'
+  sizes_rechecked_on: '2026-12-20'
   notes: Zero-install portable Windows CPU inference runtime for every GGUF model. Auto-extracted into runtime/windows/llama.cpp.
   previous_snapshots_seen:
-  - b13432
-  - b13433
-  - b13435
-  - b13489
-  - b13491
-  - b13492
-  - b13494
-  - b13501
-  - b13502
-  - b13504
   - b13505
   - b13506
+  - b13507
+  - b13535
+  - b13536
+  - b13537
+  - b13538
+  - b13539
+  - b13540
+  - b13541
+  - b13542
+  - b13543
 - id: llama-cpp-linux
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13507/llama-b13507-bin-ubuntu-x64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13544/llama-b13544-bin-ubuntu-x64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-ubuntu-x64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13507
+  snapshot_seen: b13544
   size_gb: 0.023
-  size_bytes: 24788675
+  size_bytes: 24803605
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4486,22 +4497,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-19'
-  sizes_rechecked_on: '2026-12-19'
+  verified_on: '2026-12-20'
+  sizes_rechecked_on: '2026-12-20'
   notes: Portable Linux x64 CPU inference runtime for every GGUF model. Auto-extracted into runtime/linux/llama.cpp.
   previous_snapshots_seen:
-  - b13432
-  - b13433
-  - b13435
-  - b13489
-  - b13491
-  - b13492
-  - b13494
-  - b13501
-  - b13502
-  - b13504
   - b13505
   - b13506
+  - b13507
+  - b13535
+  - b13536
+  - b13537
+  - b13538
+  - b13539
+  - b13540
+  - b13541
+  - b13542
+  - b13543
 - id: kiwix-tools-macos
   name: kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2)
   category: software
@@ -4536,15 +4547,15 @@ entries:
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13507/llama-b13507-bin-macos-arm64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13544/llama-b13544-bin-macos-arm64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-macos-arm64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13507
+  snapshot_seen: b13544
   size_gb: 0.017
-  size_bytes: 17854582
+  size_bytes: 17874315
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4555,22 +4566,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-19'
-  sizes_rechecked_on: '2026-12-19'
+  verified_on: '2026-12-20'
+  sizes_rechecked_on: '2026-12-20'
   notes: Portable macOS arm64 inference runtime with Metal GPU acceleration for Apple Silicon (M1–M4). Auto-extracted into runtime/macos/llama.cpp-arm64.
   previous_snapshots_seen:
-  - b13432
-  - b13433
-  - b13435
-  - b13489
-  - b13491
-  - b13492
-  - b13494
-  - b13501
-  - b13502
-  - b13504
   - b13505
   - b13506
+  - b13507
+  - b13535
+  - b13536
+  - b13537
+  - b13538
+  - b13539
+  - b13540
+  - b13541
+  - b13542
+  - b13543
 - id: llama-cpp-macos-x64
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64
   category: software
@@ -4947,287 +4958,298 @@ entries:
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_Bakersfield_Bakersfield.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_Bakersfield_Bakersfield.mwm
   check:
     type: omaps
     file: US_California_Bakersfield_Bakersfield.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.042
-  size_bytes: 45459634
+  size_bytes: 45463852
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: omaps-ca-lancaster
   name: 'Organic Maps — California: Lancaster'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_Bakersfield_Lancaster.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_Bakersfield_Lancaster.mwm
   check:
     type: omaps
     file: US_California_Bakersfield_Lancaster.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.054
-  size_bytes: 57661725
+  size_bytes: 57707835
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: omaps-ca-chico
   name: 'Organic Maps — California: Chico'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_Chico.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_Chico.mwm
   check:
     type: omaps
     file: US_California_Chico.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.043
-  size_bytes: 45721833
+  size_bytes: 45733093
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: omaps-ca-la-north
   name: 'Organic Maps — California: Los Angeles North'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_LA%20North.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_LA%20North.mwm
   check:
     type: omaps
     file: US_California_LA North.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.079
-  size_bytes: 84430602
+  size_bytes: 84490342
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: omaps-ca-la
   name: 'Organic Maps — California: Los Angeles'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_LA.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_LA.mwm
   check:
     type: omaps
     file: US_California_LA.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.274
-  size_bytes: 294645268
+  size_bytes: 294725640
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: omaps-ca-redding
   name: 'Organic Maps — California: Redding'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_Redding.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_Redding.mwm
   check:
     type: omaps
     file: US_California_Redding.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.05
-  size_bytes: 53378754
+  size_bytes: 53401849
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: omaps-ca-fresno
   name: 'Organic Maps — California: Fresno'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_Sacramento_Fresno.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_Sacramento_Fresno.mwm
   check:
     type: omaps
     file: US_California_Sacramento_Fresno.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.055
-  size_bytes: 58792286
+  size_bytes: 58880036
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: omaps-ca-stockton
   name: 'Organic Maps — California: Stockton'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_Sacramento_Stockton.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_Sacramento_Stockton.mwm
   check:
     type: omaps
     file: US_California_Sacramento_Stockton.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.062
-  size_bytes: 66698815
+  size_bytes: 66715819
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: omaps-ca-san-diego
   name: 'Organic Maps — California: San Diego'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_San%20Diego.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_San%20Diego.mwm
   check:
     type: omaps
     file: US_California_San Diego.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.103
-  size_bytes: 110167375
+  size_bytes: 110230000
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: omaps-ca-bay-palo-alto
   name: 'Organic Maps — California: SF Bay Area / Palo Alto'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_Santa_Clara_Palo%20Alto.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_Santa_Clara_Palo%20Alto.mwm
   check:
     type: omaps
     file: US_California_Santa_Clara_Palo Alto.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.198
-  size_bytes: 212245117
+  size_bytes: 212394542
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: omaps-ca-santa-cruz
   name: 'Organic Maps — California: Santa Cruz'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261218/US_California_Santa_Clara_Santa%20Cruz.mwm
+  url: https://omaps.webfreak.org/maps/261219/US_California_Santa_Clara_Santa%20Cruz.mwm
   check:
     type: omaps
     file: US_California_Santa_Clara_Santa Cruz.mwm
-  snapshot_seen: map data 261218
+  snapshot_seen: map data 261219
   size_gb: 0.033
-  size_bytes: 35663949
+  size_bytes: 35664827
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-18'
+  verified_on: '2026-12-20'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-18'
+  sizes_rechecked_on: '2026-12-20'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
   - map data 261214
   - map data 261216
   - map data 261217
+  - map data 261218
 - id: trex-field-manual-vault-zim
   name: T.REX ARMS Field Manual Vault — 6,472 U.S. Military Manuals (Kiwix ZIM)
   category: survival
@@ -5707,8 +5729,8 @@ entries:
   format: GitHub Release (tar.gz)
   size_bytes: 117000000
   size_gb: 0.11
-  snapshot_seen: v1.0.7
-  verified_on: '2026-12-18'
+  snapshot_seen: v1.0.8
+  verified_on: '2026-12-20'
   cadence: Frequent GitHub releases
   refresh: Auto-checked via GitHub Releases
   checksum: GitHub tag archive
@@ -5728,15 +5750,16 @@ entries:
   - v1.0.4
   - v1.0.5
   - v1.0.6
+  - v1.0.7
 - id: sd-cpp-windows-vulkan
   name: stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU)
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1265-7138cbe/sd-master-7138cbe-bin-win-vulkan-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1274-31912cc/sd-master-31912cc-bin-win-vulkan-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 32737141
-  size_gb: 0.03
-  snapshot_seen: master-1265-7138cbe
-  verified_on: '2026-12-19'
+  size_bytes: 32788879
+  size_gb: 0.031
+  snapshot_seen: master-1274-31912cc
+  verified_on: '2026-12-20'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5750,28 +5773,28 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-vulkan-x64\.zip$
   previous_snapshots_seen:
-  - master-1253-725cb14
-  - master-1254-25168e5
-  - master-1255-4e8a6eb
-  - master-1256-f2b804a
-  - master-1257-9496c7b
-  - master-1258-b6f8f93
-  - master-1259-e1a2d6a
   - master-1260-4aaf34b
   - master-1261-c6293da
   - master-1262-a288875
   - master-1263-a4c03b6
   - master-1264-83a4084
-  sizes_rechecked_on: '2026-12-19'
+  - master-1265-7138cbe
+  - master-1266-da36a8e
+  - master-1269-91cca69
+  - master-1270-ff73b3f
+  - master-1271-7ada0b7
+  - master-1272-cfe66d9
+  - master-1273-498aef0
+  sizes_rechecked_on: '2026-12-20'
 - id: sd-cpp-windows-cpu
   name: stable-diffusion.cpp — Windows x64 CPU Fallback
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1265-7138cbe/sd-master-7138cbe-bin-win-cpu-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1274-31912cc/sd-master-31912cc-bin-win-cpu-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 20698279
+  size_bytes: 20709471
   size_gb: 0.019
-  snapshot_seen: master-1265-7138cbe
-  verified_on: '2026-12-19'
+  snapshot_seen: master-1274-31912cc
+  verified_on: '2026-12-20'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5785,28 +5808,28 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-cpu-x64\.zip$
   previous_snapshots_seen:
-  - master-1253-725cb14
-  - master-1254-25168e5
-  - master-1255-4e8a6eb
-  - master-1256-f2b804a
-  - master-1257-9496c7b
-  - master-1258-b6f8f93
-  - master-1259-e1a2d6a
   - master-1260-4aaf34b
   - master-1261-c6293da
   - master-1262-a288875
   - master-1263-a4c03b6
   - master-1264-83a4084
-  sizes_rechecked_on: '2026-12-19'
+  - master-1265-7138cbe
+  - master-1266-da36a8e
+  - master-1269-91cca69
+  - master-1270-ff73b3f
+  - master-1271-7ada0b7
+  - master-1272-cfe66d9
+  - master-1273-498aef0
+  sizes_rechecked_on: '2026-12-20'
 - id: sd-cpp-windows-cuda12
   name: stable-diffusion.cpp — Windows x64 NVIDIA CUDA 12
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1265-7138cbe/sd-master-7138cbe-bin-win-cuda12-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1274-31912cc/sd-master-31912cc-bin-win-cuda12-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 444002024
-  size_gb: 0.414
-  snapshot_seen: master-1265-7138cbe
-  verified_on: '2026-12-19'
+  size_bytes: 445927574
+  size_gb: 0.415
+  snapshot_seen: master-1274-31912cc
+  verified_on: '2026-12-20'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5819,28 +5842,28 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-cuda12-x64\.zip$
   previous_snapshots_seen:
-  - master-1253-725cb14
-  - master-1254-25168e5
-  - master-1255-4e8a6eb
-  - master-1256-f2b804a
-  - master-1257-9496c7b
-  - master-1258-b6f8f93
-  - master-1259-e1a2d6a
   - master-1260-4aaf34b
   - master-1261-c6293da
   - master-1262-a288875
   - master-1263-a4c03b6
   - master-1264-83a4084
-  sizes_rechecked_on: '2026-12-19'
+  - master-1265-7138cbe
+  - master-1266-da36a8e
+  - master-1269-91cca69
+  - master-1270-ff73b3f
+  - master-1271-7ada0b7
+  - master-1272-cfe66d9
+  - master-1273-498aef0
+  sizes_rechecked_on: '2026-12-20'
 - id: sd-cpp-linux-vulkan
   name: stable-diffusion.cpp — Linux x86_64 Vulkan
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1265-7138cbe/sd-master-7138cbe-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1274-31912cc/sd-master-31912cc-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
   format: ZIP (Linux binary)
-  size_bytes: 46088518
-  size_gb: 0.043
-  snapshot_seen: master-1265-7138cbe
-  verified_on: '2026-12-19'
+  size_bytes: 48686402
+  size_gb: 0.045
+  snapshot_seen: master-1274-31912cc
+  verified_on: '2026-12-20'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5854,28 +5877,28 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-Linux-Ubuntu-.*-x86_64-vulkan\.zip$
   previous_snapshots_seen:
-  - master-1253-725cb14
-  - master-1254-25168e5
-  - master-1255-4e8a6eb
-  - master-1256-f2b804a
-  - master-1257-9496c7b
-  - master-1258-b6f8f93
-  - master-1259-e1a2d6a
   - master-1260-4aaf34b
   - master-1261-c6293da
   - master-1262-a288875
   - master-1263-a4c03b6
   - master-1264-83a4084
-  sizes_rechecked_on: '2026-12-19'
+  - master-1265-7138cbe
+  - master-1266-da36a8e
+  - master-1269-91cca69
+  - master-1270-ff73b3f
+  - master-1271-7ada0b7
+  - master-1272-cfe66d9
+  - master-1273-498aef0
+  sizes_rechecked_on: '2026-12-20'
 - id: sd-cpp-macos-arm64
   name: stable-diffusion.cpp — macOS Apple Silicon (Metal arm64)
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1265-7138cbe/sd-master-7138cbe-bin-Darwin-macOS-26.7.3-arm64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1274-31912cc/sd-master-31912cc-bin-Darwin-macOS-26.7.3-arm64.zip
   format: ZIP (macOS binary)
-  size_bytes: 48739002
+  size_bytes: 48757107
   size_gb: 0.045
-  snapshot_seen: master-1265-7138cbe
-  verified_on: '2026-12-19'
+  snapshot_seen: master-1274-31912cc
+  verified_on: '2026-12-20'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
   checksum: GitHub release asset
@@ -5889,19 +5912,19 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-Darwin-macOS-.*-arm64\.zip$
   previous_snapshots_seen:
-  - master-1253-725cb14
-  - master-1254-25168e5
-  - master-1255-4e8a6eb
-  - master-1256-f2b804a
-  - master-1257-9496c7b
-  - master-1258-b6f8f93
-  - master-1259-e1a2d6a
   - master-1260-4aaf34b
   - master-1261-c6293da
   - master-1262-a288875
   - master-1263-a4c03b6
   - master-1264-83a4084
-  sizes_rechecked_on: '2026-12-19'
+  - master-1265-7138cbe
+  - master-1266-da36a8e
+  - master-1269-91cca69
+  - master-1270-ff73b3f
+  - master-1271-7ada0b7
+  - master-1272-cfe66d9
+  - master-1273-498aef0
+  sizes_rechecked_on: '2026-12-20'
 - id: flux2-vae-safetensors
   name: FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated)
   category: software
@@ -6749,7 +6772,7 @@ entries:
   check:
     type: github_release
     repo: home-assistant/core
-  snapshot_seen: 2026.12.2
+  snapshot_seen: 2026.12.3
   size_gb: 0.05
   cadence: Monthly releases
   refresh: Auto-tracked
@@ -6758,8 +6781,12 @@ entries:
   tiers:
   - 4000
   - 8000
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-20'
   notes: Open-source Python home automation engine (3,000+ local integrations, zero cloud required).
+  previous_snapshots_seen:
+  - 2026.12.2
+  - 2026.12.0
+  - 2026.12.1
 - id: home-assistant-android-minimal
   name: Home Assistant Companion — Android FOSS Minimal APK
   category: software
@@ -9413,4 +9440,4 @@ entries:
   verified_on: '2026-12-14'
   notes: Curated 55 GiB public-domain subset of archive.org/details/usdanationalagriculturallibrary (269,685 USDA bulletins on farming, veterinary
     medicine, food safety, water & forestry).
-last_auto_synced_on: '2026-12-19'
+last_auto_synced_on: '2026-12-20'
