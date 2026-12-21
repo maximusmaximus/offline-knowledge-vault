@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**23 items, 1.905 GB** (1,905,371,549 bytes, decimal GB = 1.775 GiB). A 2 GB drive (2.0 GB decimal) keeps **94.6 MB (4.7%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**23 items, 1.905 GB** (1,905,395,599 bytes, decimal GB = 1.775 GiB). A 2 GB drive (2.0 GB decimal) keeps **94.6 MB (4.7%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -323,10 +323,10 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
 | `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
+| `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 78.2 MB | software |
 | `git-windows` | Git for Windows (64-bit Installer + Git Bash) | 75.2 MB | software |
 | `keepassxc-windows` | KeePassXC Offline Password Manager — Windows (x64 MSI) | 69.4 MB | software |
 | `sdrplusplus-android-apk` | SDR++ Software Defined Radio — Android APK (USB-OTG RTL-SDR) | 63.8 MB | software |
-| `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 55.1 MB | software |
 | `keepassxc-linux-appimage` | KeePassXC Offline Password Manager — Linux (x86_64 AppImage) | 52.1 MB | software |
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
 | `vlc-android-apk` | VLC Media Player — Android (arm64-v8a APK) | 49.6 MB | software |
@@ -426,7 +426,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**276 items, 2687.0 GB** (catalog sizes; leave 10% headroom for updates).
+**276 items, 2687.1 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -584,12 +584,12 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `audacity-macos` | Audacity Multi-Track Audio Editor — macOS (Universal DMG) | 92.0 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
 | `thunderbird-windows` | Mozilla Thunderbird Offline Email & Calendar — Windows (x64) | 90.0 MB | software |
+| `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 78.2 MB | software |
 | `git-windows` | Git for Windows (64-bit Installer + Git Bash) | 75.2 MB | software |
 | `audacity-linux-appimage` | Audacity Multi-Track Audio Editor — Linux (x86_64 AppImage) | 73.7 MB | software |
 | `keepassxc-windows` | KeePassXC Offline Password Manager — Windows (x64 MSI) | 69.4 MB | software |
 | `ffmpeg-linux` | FFmpeg Static GPL Builds — Linux (x64 TAR.XZ) | 64.8 MB | software |
 | `sdrplusplus-android-apk` | SDR++ Software Defined Radio — Android APK (USB-OTG RTL-SDR) | 63.8 MB | software |
-| `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 55.1 MB | software |
 | `home-assistant-core` | Home Assistant Core — Source & Release Tracker | 0.05 GB | software |
 | `keepassxc-linux-appimage` | KeePassXC Offline Password Manager — Linux (x86_64 AppImage) | 52.1 MB | software |
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
@@ -607,8 +607,8 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
 | `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.7 MB | software |
+| `handbrake-windows` | HandBrake Video Transcoder — Windows (x64 Installer) | 26.8 MB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
-| `handbrake-windows` | HandBrake Video Transcoder — Windows (x64 Installer) | 25.3 MB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
@@ -924,12 +924,12 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `audacity-macos` | Audacity Multi-Track Audio Editor — macOS (Universal DMG) | 92.0 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
 | `thunderbird-windows` | Mozilla Thunderbird Offline Email & Calendar — Windows (x64) | 90.0 MB | software |
+| `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 78.2 MB | software |
 | `git-windows` | Git for Windows (64-bit Installer + Git Bash) | 75.2 MB | software |
 | `audacity-linux-appimage` | Audacity Multi-Track Audio Editor — Linux (x86_64 AppImage) | 73.7 MB | software |
 | `keepassxc-windows` | KeePassXC Offline Password Manager — Windows (x64 MSI) | 69.4 MB | software |
 | `ffmpeg-linux` | FFmpeg Static GPL Builds — Linux (x64 TAR.XZ) | 64.8 MB | software |
 | `sdrplusplus-android-apk` | SDR++ Software Defined Radio — Android APK (USB-OTG RTL-SDR) | 63.8 MB | software |
-| `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 55.1 MB | software |
 | `home-assistant-core` | Home Assistant Core — Source & Release Tracker | 0.05 GB | software |
 | `keepassxc-linux-appimage` | KeePassXC Offline Password Manager — Linux (x86_64 AppImage) | 52.1 MB | software |
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
@@ -947,8 +947,8 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
 | `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.7 MB | software |
+| `handbrake-windows` | HandBrake Video Transcoder — Windows (x64 Installer) | 26.8 MB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
-| `handbrake-windows` | HandBrake Video Transcoder — Windows (x64 Installer) | 25.3 MB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 21.7 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
