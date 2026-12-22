@@ -41,11 +41,14 @@ from .agent_registry import (
     stop_subagent,
     toggle_modular_skill,
 )
+from .bulk_sync import search_bulk_knowledge
 from .hermes import search_field_manuals
 from .image_search import generate_offline_image, search_offline_images, select_best_image_model
+from .media_sync import search_audio_library
 from .metrics import load_metrics
 from .pirateface import get_pirateface_models
 from .resilience_sync import search_resilience_guides
+from .voice import discover_voice_stack, speak_offline_text, transcribe_offline_audio
 from .skills import (
     build_skill_pack,
     list_model_profiles,
@@ -308,6 +311,77 @@ def openai_tool_schemas(*, allow_sql: bool = True) -> list[dict[str, Any]]:
         {
             "type": "function",
             "function": {
+                "name": "search_audio_library",
+                "description": "Search offline synced public-domain audiobooks (LibriVox), classical/Great 78 music, FSI spoken language courses, NASA/OTR historical audio, and birdsong field recordings.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string", "description": "Audio search query (title, author, composer, language, species, or mission)"},
+                        "collection": {"type": "string", "default": "all", "description": "Optional collection ID filter"},
+                        "limit": {"type": "integer", "default": 12},
+                    },
+                    "required": ["query"],
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "search_bulk_knowledge",
+                "description": "Search synced PubMed Central OA biomedical papers, arXiv STEM papers, MIT OpenCourseWare courses, USGS 1:24k Topo Quads, Copernicus 30m DEM tiles, Stack Exchange/Open Library dumps, and Offline PyPI packages.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string", "description": "Paper, course, topographic quad, DEM tile, or Python package query"},
+                        "collection": {"type": "string", "default": "all", "description": "Optional collection ID filter"},
+                        "limit": {"type": "integer", "default": 12},
+                    },
+                    "required": ["query"],
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "get_voice_stack",
+                "description": "Inspect bundled offline Whisper.cpp Speech-to-Text (STT) and Piper Text-to-Speech (TTS) binaries and neural voice models.",
+                "parameters": {"type": "object", "properties": {}},
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "transcribe_offline_audio",
+                "description": "Transcribe a local audio file 100% offline using bundled whisper.cpp and local Whisper GGML/GGUF models.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "audio_path": {"type": "string", "description": "Path to local WAV audio file"},
+                        "model_hint": {"type": "string", "default": ""},
+                        "language": {"type": "string", "default": "auto"},
+                    },
+                    "required": ["audio_path"],
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "speak_offline_text",
+                "description": "Synthesize natural spoken WAV audio 100% offline using bundled Piper TTS and local ONNX voice models.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "text": {"type": "string", "description": "Text to synthesize into spoken offline WAV"},
+                        "voice_hint": {"type": "string", "default": ""},
+                    },
+                    "required": ["text"],
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
                 "name": "list_agent_skills",
                 "description": "List all organized modular OKV skills across domains with live ON/OFF status for the coordinator or a specialized sub-agent.",
                 "parameters": {
@@ -349,7 +423,8 @@ def openai_tool_schemas(*, allow_sql: bool = True) -> list[dict[str, Any]]:
                             "enum": [
                                 "visual-analyst", "home-automation", "sysadmin-linux", "field-ops",
                                 "creative-media", "security-crypto", "village-health-worker",
-                                "farmer-mentor", "energy-advisor", "coordinator",
+                                "farmer-mentor", "energy-advisor", "media-curator",
+                                "science-researcher", "coordinator",
                             ],
                             "description": "Specialized SOUL.md template",
                         },
@@ -1050,6 +1125,39 @@ class AIHarness:
                     limit=max(1, min(25, int(args.get("limit") or 8))),
                 )
                 out = {"ok": True, **res_g}
+            elif name == "search_audio_library":
+                res_a = search_audio_library(
+                    str(args.get("query") or ""),
+                    self.vault_dir,
+                    collection=str(args.get("collection") or "all"),
+                    limit=max(1, min(30, int(args.get("limit") or 12))),
+                    catalog_file=cf,
+                )
+                out = {"ok": True, **res_a}
+            elif name == "search_bulk_knowledge":
+                res_b = search_bulk_knowledge(
+                    str(args.get("query") or ""),
+                    self.vault_dir,
+                    collection=str(args.get("collection") or "all"),
+                    limit=max(1, min(30, int(args.get("limit") or 12))),
+                    catalog_file=cf,
+                )
+                out = {"ok": True, **res_b}
+            elif name == "get_voice_stack":
+                out = discover_voice_stack(self.vault_dir)
+            elif name == "transcribe_offline_audio":
+                out = transcribe_offline_audio(
+                    str(args.get("audio_path") or ""),
+                    self.vault_dir,
+                    model_hint=str(args.get("model_hint") or ""),
+                    language=str(args.get("language") or "auto"),
+                )
+            elif name == "speak_offline_text":
+                out = speak_offline_text(
+                    str(args.get("text") or ""),
+                    self.vault_dir,
+                    voice_hint=str(args.get("voice_hint") or ""),
+                )
             elif name == "list_agent_skills":
                 out = list_modular_skills(
                     self.vault_dir,
@@ -1483,6 +1591,16 @@ class AIHarness:
                     sn = f": {rg['snippet'][:180]}" if rg.get("snippet") else ""
                     reply_lines.append(f"- **[{rg['source']}] {rg['title']}**{bk} (`{rg['rel_path']}`){sn}")
                 reply_lines.append("")
+            elif tname == "search_audio_library" and res.get("ok") and res.get("results"):
+                reply_lines.append(f"**Offline Audio Library Hits ({res.get('total_matches', len(res['results']))}):**")
+                for ra in res["results"][:6]:
+                    reply_lines.append(f"- **[{ra['collection']}] {ra['title']}** ({ra.get('creator') or 'PD'}) — `{ra['rel_path']}` ({ra.get('size_human', '')})")
+                reply_lines.append("")
+            elif tname == "search_bulk_knowledge" and res.get("ok") and res.get("results"):
+                reply_lines.append(f"**Science / GIS / Courseware Vault Hits ({res.get('total_matches', len(res['results']))}):**")
+                for rb in res["results"][:6]:
+                    reply_lines.append(f"- **[{rb['collection']}] {rb['title']}** — `{rb['rel_path']}` ({rb.get('size_human', '')})")
+                reply_lines.append("")
             elif tname == "search_local_docs" and res.get("ok") and res.get("documents"):
                 reply_lines.append(f"**Local Vault Document Hits ({res['count']}):**")
                 for ld in res["documents"]:
@@ -1563,6 +1681,12 @@ class AIHarness:
             return f"{res.get('count', 0)} local document(s)"
         if t == "search_resilience_guides":
             return f"{res.get('total_matches', 0)} guide hit(s) ({res.get('source', 'all')})"
+        if t == "search_audio_library":
+            return f"{res.get('total_matches', 0)} audio track(s)"
+        if t == "search_bulk_knowledge":
+            return f"{res.get('total_matches', 0)} bulk vault item(s)"
+        if t == "get_voice_stack":
+            return f"stt_ready={(res.get('stt') or {}).get('ready')}, tts_ready={(res.get('tts') or {}).get('ready')}"
         if t == "get_cadence_metrics":
             if res.get("entry"):
                 return f"{res['entry']['id']}: {res['entry'].get('avg_label')}"
@@ -1593,6 +1717,10 @@ class AIHarness:
                     f"[{x['source']}] {x['title']} ({x['rel_path']}): {(x.get('snippet') or '')[:110]}"
                     for x in r["results"][:5]
                 )
+            elif t == "search_audio_library" and r.get("results"):
+                chunk = "Audio tracks: " + " | ".join(f"[{x['collection']}] {x['title']} ({x['rel_path']})" for x in r["results"][:5])
+            elif t == "search_bulk_knowledge" and r.get("results"):
+                chunk = "Science/GIS/OCW: " + " | ".join(f"[{x['collection']}] {x['title']} ({x['rel_path']})" for x in r["results"][:5])
             elif t == "pull_links" and r.get("links"):
                 chunk = "Links: " + " ; ".join(f"[{l['link_type']}] {l['url']}" for l in r["links"][:6])
             elif t == "get_cadence_metrics":

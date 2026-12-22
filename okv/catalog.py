@@ -727,8 +727,12 @@ def r_huggingface(c: dict) -> dict:
     web_base = f"https://huggingface.co/{'datasets/' if is_dataset else ''}{repo}"
     info = json.loads(_get_text(api_base))
     want_file = c.get("file")
-    need_recursive = bool(c.get("recursive")) or bool(want_file and "/" in str(want_file))
-    tree_url = f"{api_base}/tree/{rev}" + ("?recursive=true" if need_recursive else "")
+    if want_file and "/" in str(want_file):
+        parent_dir = str(want_file).rsplit("/", 1)[0]
+        tree_url = f"{api_base}/tree/{rev}/{urllib.parse.quote(parent_dir)}"
+    else:
+        need_recursive = bool(c.get("recursive"))
+        tree_url = f"{api_base}/tree/{rev}" + ("?recursive=true" if need_recursive else "")
     tree = json.loads(_get_text(tree_url))
     rx = re.compile(c["file_regex"]) if c.get("file_regex") else None
     hit = None

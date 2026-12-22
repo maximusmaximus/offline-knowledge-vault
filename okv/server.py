@@ -1014,6 +1014,47 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     lim = int(qs.get("limit") or 8)
                     self._send_json({"ok": True, **search_resilience_guides(q, vp, source=src, limit=lim)})
                     return
+                if path == "/api/media/collections":
+                    from .media_sync import list_media_collections
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    kind = qs.get("kind") or None
+                    cols = [{k: v for k, v in c.items() if k != "config"} for c in list_media_collections(state.catalog_file, vp, media_kind=kind)]
+                    self._send_json({"collections": cols})
+                    return
+                if path == "/api/media/search":
+                    from .media_sync import search_audio_library, search_visual_archives
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    q = qs.get("q") or ""
+                    kind = (qs.get("kind") or "audio").lower()
+                    col = qs.get("collection") or "all"
+                    lim = int(qs.get("limit") or 12)
+                    fn = search_visual_archives if kind == "image" else search_audio_library
+                    self._send_json({"ok": True, **fn(q, vp, collection=col, limit=lim, catalog_file=state.catalog_file)})
+                    return
+                if path == "/api/bulk/collections":
+                    from .bulk_sync import list_bulk_collections
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    cols = [{k: v for k, v in c.items() if k not in ("entry", "config")} for c in list_bulk_collections(state.catalog_file, vp)]
+                    self._send_json({"collections": cols})
+                    return
+                if path == "/api/bulk/search":
+                    from .bulk_sync import search_bulk_knowledge
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    q = qs.get("q") or ""
+                    col = qs.get("collection") or "all"
+                    lim = int(qs.get("limit") or 12)
+                    self._send_json({"ok": True, **search_bulk_knowledge(q, vp, collection=col, limit=lim, catalog_file=state.catalog_file)})
+                    return
+                if path == "/api/voice/status":
+                    from .voice import discover_voice_stack
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    self._send_json(discover_voice_stack(vp))
+                    return
                 if path == "/api/browsers":
                     self._send_json({"browsers": detect_browsers()})
                     return
@@ -1683,6 +1724,79 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         verify=bool(body.get("verify", True)),
                     )
                     self._send_json(res)
+                    return
+                if path == "/api/media/sync":
+                    from .media_sync import list_media_collections, sync_media_collection
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    if not vp:
+                        self._send_json({"error": "No vault_path specified"}, 400)
+                        return
+                    col_id = str(body.get("id") or body.get("collection") or "").strip()
+                    if col_id.lower() == "all" or body.get("all"):
+                        cols = list_media_collections(state.catalog_file, vp, media_kind=body.get("kind") or None)
+                        reports = [
+                            sync_media_collection(
+                                c["id"], vp, catalog_file=state.catalog_file,
+                                max_gb=float(body["max_gb"]) if body.get("max_gb") not in (None, "") else None,
+                                max_items=int(body["max_items"]) if body.get("max_items") not in (None, "") else None,
+                                dry_run=bool(body.get("dry_run", True)), verify=bool(body.get("verify", True)),
+                            )
+                            for c in cols
+                        ]
+                        self._send_json({"ok": True, "reports": reports})
+                        return
+                    if not col_id:
+                        self._send_json({"error": "Missing id, collection, or all=true"}, 400)
+                        return
+                    self._send_json(sync_media_collection(
+                        col_id, vp, catalog_file=state.catalog_file,
+                        max_gb=float(body["max_gb"]) if body.get("max_gb") not in (None, "") else None,
+                        max_items=int(body["max_items"]) if body.get("max_items") not in (None, "") else None,
+                        dry_run=bool(body.get("dry_run", True)), verify=bool(body.get("verify", True)),
+                    ))
+                    return
+                if path == "/api/bulk/sync":
+                    from .bulk_sync import list_bulk_collections, sync_bulk_collection
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    if not vp:
+                        self._send_json({"error": "No vault_path specified"}, 400)
+                        return
+                    col_id = str(body.get("id") or body.get("collection") or "").strip()
+                    if col_id.lower() == "all" or body.get("all"):
+                        cols = list_bulk_collections(state.catalog_file, vp)
+                        reports = [
+                            sync_bulk_collection(
+                                c["id"], vp, catalog_file=state.catalog_file,
+                                max_gb=float(body["max_gb"]) if body.get("max_gb") not in (None, "") else None,
+                                max_items=int(body["max_items"]) if body.get("max_items") not in (None, "") else None,
+                                dry_run=bool(body.get("dry_run", True)), verify=bool(body.get("verify", True)),
+                            )
+                            for c in cols
+                        ]
+                        self._send_json({"ok": True, "reports": reports})
+                        return
+                    if not col_id:
+                        self._send_json({"error": "Missing id, collection, or all=true"}, 400)
+                        return
+                    self._send_json(sync_bulk_collection(
+                        col_id, vp, catalog_file=state.catalog_file,
+                        max_gb=float(body["max_gb"]) if body.get("max_gb") not in (None, "") else None,
+                        max_items=int(body["max_items"]) if body.get("max_items") not in (None, "") else None,
+                        dry_run=bool(body.get("dry_run", True)), verify=bool(body.get("verify", True)),
+                    ))
+                    return
+                if path == "/api/voice/speak":
+                    from .voice import speak_offline_text
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    self._send_json(speak_offline_text(str(body.get("text") or ""), vp, voice_hint=str(body.get("voice") or "")))
+                    return
+                if path == "/api/voice/transcribe":
+                    from .voice import transcribe_offline_audio
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    self._send_json(transcribe_offline_audio(
+                        str(body.get("audio_path") or ""), vp,
+                        model_hint=str(body.get("model") or ""), language=str(body.get("language") or "auto"),
+                    ))
                     return
                 if path == "/api/config":
                     allowed = {

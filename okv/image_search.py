@@ -553,6 +553,32 @@ def search_offline_images(
     idx = ImageSearchIndex(target_db) if target_db else None
     hits: list[dict[str, Any]] = idx.search(query, source=source, book=book, limit=limit) if idx else []
 
+    # Merge <15 ms FTS5 results from synced offline visual archives (Wikimedia Commons, Art Museums CC0, NASA, Smithsonian 2D, Poly Haven)
+    if vault_dir and query.strip() and len(hits) < limit and source in (None, "", "local", "visual_archive"):
+        try:
+            from .media_sync import search_visual_archives
+            va = search_visual_archives(query, Path(vault_dir), limit=limit)
+            seen_p = {h.get("path_or_url") for h in hits}
+            for item in va.get("results") or []:
+                rp = item.get("rel_path") or item.get("path") or ""
+                if not rp or rp in seen_p:
+                    continue
+                seen_p.add(rp)
+                hits.append({
+                    "source_kind": "visual_archive",
+                    "path_or_url": rp,
+                    "title": item.get("title") or "",
+                    "caption": item.get("description") or item.get("creator") or "",
+                    "tags": item.get("tags") or "",
+                    "book": item.get("collection") or "",
+                    "license": item.get("license") or "",
+                    "size_human": item.get("size_human") or "",
+                })
+                if len(hits) >= limit:
+                    break
+        except Exception:
+            pass
+
     live_hits: list[dict[str, Any]] = []
     if live_kiwix_fallback and kiwix_url and query.strip() and len(hits) < limit and source in (None, "", "kiwix_zim"):
         need = limit - len(hits)

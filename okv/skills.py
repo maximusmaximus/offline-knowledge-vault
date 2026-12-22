@@ -454,6 +454,67 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "direct_gguf": False,
         "filename_hints": ["text_model_int8.onnx"],
     },
+    # --- Offline Voice AI (Whisper STT + Piper TTS) ---
+    "stt-whisper-base-en-gguf": {
+        "id": "stt-whisper-base-en-gguf",
+        "label": "Whisper Base EN (GGML · Fast 148 MB Offline Speech-to-Text)",
+        "tier": "tiny",
+        "params_b": 0.07,
+        "default_kit": 64,
+        "context_tokens": 4096,
+        "skill_budget_chars": 2400,
+        "ram_gb": 0.5,
+        "direct_gguf": False,
+        "filename_hints": ["ggml-base.en.bin"],
+    },
+    "stt-whisper-large-v3-turbo-gguf": {
+        "id": "stt-whisper-large-v3-turbo-gguf",
+        "label": "Whisper Large-v3-Turbo Q5_0 (GGML · Multilingual Offline STT)",
+        "tier": "small",
+        "params_b": 0.8,
+        "default_kit": 256,
+        "context_tokens": 4096,
+        "skill_budget_chars": 3200,
+        "ram_gb": 1.5,
+        "direct_gguf": False,
+        "filename_hints": ["ggml-large-v3-turbo-q5_0.bin"],
+    },
+    "tts-piper-en-amy-medium": {
+        "id": "tts-piper-en-amy-medium",
+        "label": "Piper TTS Voice — en_US Amy Medium (ONNX · Offline Speech Synthesis)",
+        "tier": "tiny",
+        "params_b": 0.03,
+        "default_kit": 64,
+        "context_tokens": 2048,
+        "skill_budget_chars": 2000,
+        "ram_gb": 0.3,
+        "direct_gguf": False,
+        "filename_hints": ["en_us-amy-medium.onnx"],
+    },
+    "tts-piper-en-ryan-high": {
+        "id": "tts-piper-en-ryan-high",
+        "label": "Piper TTS Voice — en_US Ryan High (ONNX · Studio Offline Speech)",
+        "tier": "tiny",
+        "params_b": 0.06,
+        "default_kit": 256,
+        "context_tokens": 2048,
+        "skill_budget_chars": 2000,
+        "ram_gb": 0.4,
+        "direct_gguf": False,
+        "filename_hints": ["en_us-ryan-high.onnx"],
+    },
+    "tts-piper-en-lessac-high": {
+        "id": "tts-piper-en-lessac-high",
+        "label": "Piper TTS Voice — en_US Lessac High (ONNX · Natural Offline Speech)",
+        "tier": "tiny",
+        "params_b": 0.06,
+        "default_kit": 256,
+        "context_tokens": 2048,
+        "skill_budget_chars": 2000,
+        "ram_gb": 0.4,
+        "direct_gguf": False,
+        "filename_hints": ["en_us-lessac-high.onnx"],
+    },
     "llm-gemma3-4b": {
         "id": "llm-gemma3-4b",
         "label": "Gemma 3 4B (Ollama · 256 GB Kit)",
@@ -1587,6 +1648,12 @@ def route_skills(
             "medical" if any(k in p_low for k in ("hesperian", "doctor", "who", "eml", "medicine", "health", "midwife", "bleeding", "dehydration")) else "all"
         )
         pre_tools.append({"name": "search_resilience_guides", "arguments": {"query": search_terms or " ".join(words[:5]), "source": src_hint, "limit": 6}})
+
+    if any(k in p_low for k in ("audiobook", "librivox", "classical music", "symphony", "78rpm", "fsi language", "birdsong", "old time radio", "apollo audio", "listen")):
+        pre_tools.append({"name": "search_audio_library", "arguments": {"query": search_terms or " ".join(words[:5]), "limit": 8}})
+
+    if any(k in p_low for k in ("pubmed", "pmc", "arxiv", "mit ocw", "opencourseware", "usgs topo", "copernicus dem", "elevation tile", "pypi wheel", "offline pip")):
+        pre_tools.append({"name": "search_bulk_knowledge", "arguments": {"query": search_terms or " ".join(words[:5]), "limit": 8}})
 
     # Always run vault search (and Kiwix search if a ZIM skill matched)
     if search_terms:

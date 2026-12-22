@@ -868,6 +868,11 @@ def extract_runtime_archive(entry_id: str, archive_path: Path, dest_vault: Path)
         "sd-cpp-windows-cuda12": ("windows", "sd.cpp-cuda12"),
         "sd-cpp-linux-vulkan": ("linux", "sd.cpp"),
         "sd-cpp-macos-arm64": ("macos", "sd.cpp-arm64"),
+        "whisper-cpp-windows": ("windows", "whisper.cpp"),
+        "whisper-cpp-linux": ("linux", "whisper.cpp"),
+        "piper-tts-windows": ("windows", "piper"),
+        "piper-tts-linux": ("linux", "piper"),
+        "piper-tts-macos-arm64": ("macos", "piper"),
     }
     spec = mapping.get(entry_id)
     if not spec or not archive_path.exists():

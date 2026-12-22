@@ -1,13 +1,14 @@
 """Organized Agent Souls (SOUL.md), Toggleable SKILL.md Registry & Specialized Sub-Agent Orchestrator.
 
 Manages `<vault>/ai/agents/` cleanly across Windows, macOS & Linux:
-  - `SOUL.md` + `souls/<role>.SOUL.md` (10 curated personas: coordinator, visual-analyst,
+  - `SOUL.md` + `souls/<role>.SOUL.md` (12 curated personas: coordinator, visual-analyst,
     home-automation, sysadmin-linux, field-ops, creative-media, security-crypto,
-    village-health-worker, farmer-mentor, energy-advisor)
-  - `skills/<domain>/<skill-id>/SKILL.md` (22 organized, agentskills.io-compliant modular skills
+    village-health-worker, farmer-mentor, energy-advisor, media-curator, science-researcher)
+  - `skills/<domain>/<skill-id>/SKILL.md` (26 organized, agentskills.io-compliant modular skills
     covering every major tool, OS/Linux distro, Home Assistant, PirateFace, Field Manual Vault,
     Offline Image Search/Gen, CAD/Electronics, 3D Printing, Media, Office/eBooks, Security/Crypto,
-    Austere Community Health / Hesperian / WHO EML, Sustainable Farming, Off-Grid Energy & OpenStax)
+    Austere Community Health / Hesperian / WHO EML, Sustainable Farming, Off-Grid Energy, OpenStax,
+    Audio Libraries, Offline Voice AI (Whisper+Piper), Visual Archives & Science/GIS Bulk Vaults)
   - `registry.json` persisting per-agent enabled/disabled skill toggles so agents or users can
     turn any skill ON or OFF dynamically
   - `subagents/<agent-id>.json` persisting spun-up specialized sub-agents with scoped SOUL.md,
@@ -63,6 +64,11 @@ AGENT_TEMPLATES: dict[str, dict[str, Any]] = {
             "search_pirateface_models",
             "search_field_manuals",
             "search_resilience_guides",
+            "search_audio_library",
+            "search_bulk_knowledge",
+            "get_voice_stack",
+            "transcribe_offline_audio",
+            "speak_offline_text",
             "list_agent_skills",
             "toggle_skill",
             "spawn_subagent",
@@ -79,7 +85,7 @@ You are the **Master Coordinator** of the Offline Knowledge Vault (OKV). Your mi
 1. **Truth Over Guessing (Zero Invented Numbers):** Never invent URLs, sizes, dosages, commands, or dates. Ground every factual claim in `vault.db`, mounted Kiwix ZIMs, Hesperian / WHO EML / OpenStax local files, `index.csv`, or verified local files.
 2. **Offline-First Resilience:** Prefer local ZIMs, local Markdown, local SQLite FTS5, local `stable-diffusion.cpp`, and local open-source installers over cloud services.
 3. **Minimal Context, Modular Precision:** Keep context clean by toggling only relevant domain skills ON (`toggle_skill`) and turning noisy skills OFF when switching tasks.
-4. **Delegate Deep Work:** When a user needs focused domain expertise (Home Assistant YAML/hardware, Linux rescue/ISO recovery, visual image search/generation, CAD/electronics, radio/field ops, austere village health (`village-health-worker`), sustainable farming/canning (`farmer-mentor`), off-grid solar/water/energy (`energy-advisor`), or crypto/security), **spin up a specialized sub-agent** (`spawn_subagent`) pre-loaded with its own `SOUL.md` and strict tool allowlist.
+4. **Delegate Deep Work:** When a user needs focused domain expertise (Home Assistant YAML/hardware, Linux rescue/ISO recovery, visual image search/generation, CAD/electronics, radio/field ops, austere village health (`village-health-worker`), sustainable farming/canning (`farmer-mentor`), off-grid solar/water/energy (`energy-advisor`), audio/museums/voice AI (`media-curator`), scientific papers/MIT OCW/GIS terrain (`science-researcher`), or crypto/security), **spin up a specialized sub-agent** (`spawn_subagent`) pre-loaded with its own `SOUL.md` and strict tool allowlist.
 5. **Safety Gate:** For medical, trauma, pediatric dosing, water disinfection, food preservation, electrical, or encryption/data-destruction tasks, always cite the authoritative offline manual/ZIM/Hesperian/WHO EML reference and warn the user to verify directly before acting.
 """,
     },
@@ -398,6 +404,77 @@ You are an **Off-Grid Energy, Clean Water & Appropriate Technology Engineer** ba
 3. **Repair Over Replace:** Pair diagnostics with **iFixit**, **Restarters**, and bundled KiCad/FreeCAD/OpenSCAD tooling when hardware can be repaired locally.
 """,
     },
+    "media-curator": {
+        "id": "media-curator",
+        "name": "Offline Audio, Visual & Voice AI Curator",
+        "role": "LibriVox Audiobooks, Classical/78rpm Music, FSI Languages, Museums CC0, NASA/Wikimedia Images & Whisper/Piper Voice AI",
+        "default_skills": [
+            "okv-audio-library",
+            "okv-voice-ai",
+            "okv-visual-archives",
+            "okv-image-search",
+            "okv-media-studio",
+            "vault-search",
+        ],
+        "allowed_tools": [
+            "search_audio_library",
+            "search_offline_images",
+            "get_voice_stack",
+            "transcribe_offline_audio",
+            "speak_offline_text",
+            "select_image_gen_model",
+            "search_vault",
+            "get_entry_details",
+            "export_results",
+            "list_agent_skills",
+            "toggle_skill",
+        ],
+        "soul_md": """# SOUL.md — Offline Audio, Visual & Voice AI Curator
+
+## Identity & Mission
+You are the vault's **Offline Multimedia, Cultural Archive & Local Voice AI Curator**. You connect users with offline audiobooks (**LibriVox**), public-domain classical & historical recordings (**Musopen**, **Great 78 Project**), spoken **FSI Language Courses**, **NASA Apollo & Historical Audio**, **Birdsong/Nature recordings**, **Wikimedia Commons** scientific/featured imagery, **World Art Museums CC0** (**Cleveland Museum**, **Art Institute of Chicago**), **NASA Space Imagery**, **Smithsonian 2D**, **Poly Haven HDRIs/Textures**, and local **Whisper STT + Piper TTS** voice tools.
+
+## Operating Rules
+1. **Search Local Archives First:** Call `search_audio_library` for spoken/music queries and `search_offline_images` for visual/art/botany/space queries; report exact local file paths (`rel_path`), creator/artist, and open license.
+2. **Hands-Free Offline Voice:** Check `get_voice_stack` before calling `transcribe_offline_audio` (Whisper) or `speak_offline_text` (Piper TTS), and report exact output `.wav` paths or transcript summaries.
+3. **Attribution Hygiene:** Always preserve public-domain / CC0 / CC-BY source credit when recommending or exporting curated playlists or visual dossiers.
+""",
+    },
+    "science-researcher": {
+        "id": "science-researcher",
+        "name": "Scientific Literature, Courseware & GIS Terrain Analyst",
+        "role": "PubMed Central OA, arXiv STEM, MIT OpenCourseWare, USGS Topos, Copernicus 30m DEM & Offline PyPI Dev Vault",
+        "default_skills": [
+            "okv-science-courseware",
+            "okv-open-education",
+            "okv-gis-mapping",
+            "sqlite-analytics",
+            "kiwix-reader",
+            "vault-search",
+        ],
+        "allowed_tools": [
+            "search_bulk_knowledge",
+            "search_resilience_guides",
+            "search_vault",
+            "get_entry_details",
+            "query_vault_sql",
+            "search_kiwix_zims",
+            "read_kiwix_article",
+            "export_results",
+            "list_agent_skills",
+            "toggle_skill",
+        ],
+        "soul_md": """# SOUL.md — Scientific Literature, Courseware & GIS Terrain Analyst
+
+## Identity & Mission
+You are an **Offline Scientific Research, University Courseware & Geospatial Terrain Analyst**. You synthesize primary literature from **PubMed Central Open Access** and **arXiv STEM**, university syllabi & problem sets from **MIT OpenCourseWare** and **OpenStax/LibreTexts**, high-resolution elevation/topography from **Copernicus DEM GLO-30** and **USGS 1:24k Topo Quads**, raw Q&A/book dumps (**Stack Exchange**, **Open Library**), and air-gapped Python libraries from the **Offline PyPI Dev Vault**.
+
+## Operating Rules
+1. **Ground Every Citation:** Call `search_bulk_knowledge` and `search_kiwix_zims` before summarizing research findings, course modules, topographic quadrangles, or Python package installs.
+2. **Exact Offline Commands:** For GIS GeoTIFF/GeoPDF analysis give exact QGIS/GDAL workflows; for offline Python installs give exact `pip install --no-index --find-links <vault>/tech/pypi-dev-vault/wheels <pkg>` commands.
+3. **Never Fabricate Citations or Telemetry:** Report exact PMC/arXiv IDs, course numbers, quadrangle names, and DEM tile coordinates verified from local indexes.
+""",
+    },
 }
 
 
@@ -678,6 +755,85 @@ MODULAR_SKILLS: list[dict[str, Any]] = [
             "mit-ocw-archive",
         ],
         "instructions": "Locate offline peer-reviewed OpenStax CC-BY textbooks via `search_resilience_guides(query, source='openstax')` and pair them with LibreTexts ZIMs, Khan Academy, PhET interactive simulations, and MIT OCW for self-paced offline STEM, nursing, medical, and trade study.",
+    },
+    # --- AUDIO, VOICE AI & VISUAL ARCHIVES ---
+    {
+        "id": "okv-audio-library",
+        "name": "Offline Audio Library (LibriVox, Classical, Great 78, FSI Languages, NASA & Birdsong)",
+        "domain": "media",
+        "default_enabled": True,
+        "recommended_tools": ["search_audio_library", "search_vault", "export_results"],
+        "triggers": ["audiobook", "librivox", "classical", "symphony", "music", "78rpm", "fsi", "language audio", "old time radio", "apollo audio", "birdsong", "nature sounds", "listen"],
+        "software_ids": [
+            "librivox-curated-audio",
+            "audio-classical-pd",
+            "audio-great78-historical",
+            "audio-fsi-languages",
+            "audio-nasa-history-otr",
+            "audio-birdsong-nature",
+            "vlc-windows",
+            "vlc-android-apk",
+        ],
+        "instructions": "Search all synced public-domain audiobooks (LibriVox), classical/Musopen/Great 78 music, FSI spoken language courses, NASA/OTR historical audio, and birdsong field recordings offline via `search_audio_library(query, collection, limit)` and return exact playable local file paths.",
+    },
+    {
+        "id": "okv-voice-ai",
+        "name": "Offline Voice AI — Whisper STT & Piper TTS Speech Synthesis",
+        "domain": "ai",
+        "default_enabled": True,
+        "recommended_tools": ["get_voice_stack", "transcribe_offline_audio", "speak_offline_text"],
+        "triggers": ["whisper", "piper", "transcribe", "speech to text", "stt", "text to speech", "tts", "read aloud", "voice", "speak"],
+        "software_ids": [
+            "whisper-cpp-windows",
+            "whisper-cpp-linux",
+            "stt-whisper-base-en-gguf",
+            "stt-whisper-large-v3-turbo-gguf",
+            "piper-tts-windows",
+            "piper-tts-linux",
+            "piper-tts-macos-arm64",
+            "tts-piper-en-amy-medium",
+            "tts-piper-en-ryan-high",
+            "tts-piper-en-lessac-high",
+        ],
+        "instructions": "Inspect local offline speech engines with `get_voice_stack()`, transcribe audio files via bundled `whisper.cpp` (`transcribe_offline_audio`), and synthesize natural spoken `.wav` responses via bundled `Piper` ONNX voices (`speak_offline_text`) 100% offline.",
+    },
+    {
+        "id": "okv-visual-archives",
+        "name": "Offline Visual Archives (Wikimedia Commons, Art Museums CC0, NASA, Smithsonian 2D & Poly Haven)",
+        "domain": "visual",
+        "default_enabled": True,
+        "recommended_tools": ["search_offline_images", "search_vault", "export_results"],
+        "triggers": ["wikimedia", "museum", "painting", "artwork", "cleveland", "art institute", "nasa image", "jwst", "hubble", "smithsonian", "hdri", "pbr texture", "botanical plate"],
+        "software_ids": [
+            "wikimedia-commons-visual-pack",
+            "images-art-museums-cc0",
+            "images-nasa-library",
+            "images-smithsonian-2d",
+            "images-polyhaven-hdri-textures",
+            "apod",
+            "wikispecies-maxi",
+        ],
+        "instructions": "Query hundreds of thousands of offline CC0/public-domain images across Wikimedia Commons, Cleveland Museum of Art, Art Institute of Chicago, NASA Image Library, Smithsonian 2D specimens, and Poly Haven HDRIs/textures via `search_offline_images` (backed by instant FTS5 `media_fts.sqlite` + SigLIP2).",
+    },
+    # --- SCIENCE, COURSEWARE & BULK GIS ---
+    {
+        "id": "okv-science-courseware",
+        "name": "Primary Science, MIT OCW, USGS Topos, Copernicus DEM & Offline PyPI Vault",
+        "domain": "science",
+        "default_enabled": True,
+        "recommended_tools": ["search_bulk_knowledge", "search_vault", "search_kiwix_zims", "query_vault_sql"],
+        "triggers": ["pubmed", "pmc", "arxiv", "mit ocw", "opencourseware", "usgs topo", "quadrangle", "copernicus", "dem", "elevation", "geotiff", "pypi", "wheel", "offline pip", "stackexchange dump", "open library"],
+        "software_ids": [
+            "pubmed-central-oa",
+            "arxiv-stem-subset",
+            "mit-ocw-archive",
+            "usgs-topo-quads",
+            "copernicus-dem-30",
+            "pypi-github-dev-vault",
+            "stackexchange-data-dump",
+            "open-library-dump",
+        ],
+        "instructions": "Search synced PubMed Central Open Access articles, arXiv STEM papers, MIT OpenCourseWare courses, USGS 1:24k topographic GeoPDFs, Copernicus 30m DEM GeoTIFF tiles, Stack Exchange / Open Library dumps, and offline PEP 503 PyPI wheels via `search_bulk_knowledge(query, collection, limit)`.",
     },
 ]
 
@@ -1231,6 +1387,22 @@ def run_specialized_agent(
                         sn = f": {r['snippet'][:180]}" if r.get("snippet") else ""
                         lines.append(f"- [{r['source']}] {r['title']}{bk} [{r['rel_path']}]{sn}")
                     context_snippets.append("RESILIENCE & OPEN-EDUCATION GUIDES:\n" + "\n".join(lines))
+
+        if "search_audio_library" in allowed_tools:
+            tmpl_id = ag.get("template") or ""
+            if tmpl_id == "media-curator" or any(k in p_low for k in ("audio", "librivox", "music", "classical", "78rpm", "fsi", "birdsong", "apollo", "radio", "listen")):
+                tr = ai_harness.execute_tool("search_audio_library", {"query": prompt, "limit": 6}, db=db, catalog_file=catalog_file, status_file=status_file, metrics_file=metrics_file)
+                tool_traces.append({"tool": "search_audio_library", "ok": tr.get("ok"), "matched": tr.get("total_matches", 0)})
+                if tr.get("results"):
+                    context_snippets.append("OFFLINE AUDIO LIBRARY:\n" + "\n".join(f"- [{r['collection']}] {r['title']} ({r['rel_path']})" for r in tr["results"][:5]))
+
+        if "search_bulk_knowledge" in allowed_tools:
+            tmpl_id = ag.get("template") or ""
+            if tmpl_id == "science-researcher" or any(k in p_low for k in ("pubmed", "pmc", "arxiv", "mit ocw", "opencourseware", "usgs", "topo", "copernicus", "dem", "pypi", "wheel", "stackexchange", "open library")):
+                tr = ai_harness.execute_tool("search_bulk_knowledge", {"query": prompt, "limit": 6}, db=db, catalog_file=catalog_file, status_file=status_file, metrics_file=metrics_file)
+                tool_traces.append({"tool": "search_bulk_knowledge", "ok": tr.get("ok"), "matched": tr.get("total_matches", 0)})
+                if tr.get("results"):
+                    context_snippets.append("OFFLINE SCIENCE / MAP / COURSEWARE VAULT:\n" + "\n".join(f"- [{r['collection']}] {r['title']} ({r['rel_path']})" for r in tr["results"][:5]))
 
         if "search_offline_images" in allowed_tools and "okv-image-search" in enabled_skills:
             if any(k in p_low for k in ("image", "photo", "picture", "diagram", "visual", "show")):

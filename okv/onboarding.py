@@ -986,6 +986,10 @@ def recommend_agent_setup(
             highlights.append("Appropedia, Gardenology, USDA 2015 Canning & OpenStax Biology ready" if has_openstax else "Ready for sustainable farming, seed saving & USDA home canning guidance")
         elif tid == "energy-advisor":
             highlights.append("Energypedia, Appropedia, Low-Tech Magazine, zimgit-water & iFixit ready")
+        elif tid == "media-curator":
+            highlights.append("Offline audio (LibriVox, Classical/78rpm, FSI, NASA, Birdsong), Art Museums CC0, Wikimedia & Whisper/Piper Voice AI ready")
+        elif tid == "science-researcher":
+            highlights.append("PubMed Central OA, arXiv STEM, MIT OCW, USGS Topo Quads, Copernicus DEM & Offline PyPI ready")
 
         agents_out.append({
             "id": tid,

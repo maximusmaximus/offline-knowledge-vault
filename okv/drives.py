@@ -1444,6 +1444,34 @@ def plan_drive_sync(
     except Exception:
         pass
 
+    supported_media: list[dict[str, Any]] = []
+    skipped_media: list[dict[str, Any]] = []
+    supported_bulk: list[dict[str, Any]] = []
+    skipped_bulk: list[dict[str, Any]] = []
+    try:
+        usable_gb = int(budget["usable_free_bytes"]) / (1024**3)
+        for e in entries:
+            cfgm = e.get("sync_media")
+            if isinstance(cfgm, dict) and cfgm.get("provider"):
+                min_gb = float(cfgm.get("min_free_gb") or 2.0)
+                recm = {
+                    "id": e["id"], "name": e["name"], "media_kind": cfgm.get("media_kind", "audio"),
+                    "provider": cfgm["provider"], "default_max_gb": float(cfgm.get("max_gb") or e.get("size_gb") or 50.0),
+                    "min_free_gb": min_gb,
+                }
+                (supported_media if usable_gb >= min_gb else skipped_media).append(recm)
+            cfgb = e.get("sync_bulk")
+            if isinstance(cfgb, dict) and cfgb.get("provider"):
+                min_gb = float(cfgb.get("min_free_gb") or 5.0)
+                recb = {
+                    "id": e["id"], "name": e["name"], "provider": cfgb["provider"],
+                    "default_max_gb": float(cfgb.get("max_gb") or e.get("size_gb") or 100.0),
+                    "min_free_gb": min_gb,
+                }
+                (supported_bulk if usable_gb >= min_gb else skipped_bulk).append(recb)
+    except Exception:
+        pass
+
     return {
         "vault_path": str(vp),
         "kit": kit,
@@ -1460,6 +1488,10 @@ def plan_drive_sync(
         "skipped_3d_collections": skipped_3d,
         "supported_resilience_collections": supported_resilience,
         "skipped_resilience_collections": skipped_resilience,
+        "supported_media_collections": supported_media,
+        "skipped_media_collections": skipped_media,
+        "supported_bulk_collections": supported_bulk,
+        "skipped_bulk_collections": skipped_bulk,
         "actions": actions,
         "action_ids": [a["id"] for a in actions],
         "replaces_map": replaces_map,

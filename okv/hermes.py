@@ -28,8 +28,11 @@ from .image_search import (
     search_offline_images,
     select_best_image_model,
 )
+from .bulk_sync import search_bulk_knowledge
+from .media_sync import search_audio_library
 from .pirateface import get_pirateface_models
 from .resilience_sync import search_resilience_guides
+from .voice import discover_voice_stack
 
 
 # ----------------------------------------------------------------- Field Manual Vault Search
@@ -310,6 +313,62 @@ Use this skill to find offline peer-reviewed college & K-12 textbooks across mat
 - Tool: `search_resilience_guides(query="...", source="openstax", limit=8)`
 - Portable CLI: `python ai/hermes/okv_hermes_tools.py resilience-search --query "<query>" --source openstax`
 """,
+        "okv-audio-library/SKILL.md": """---
+name: okv-audio-library
+description: Search offline public-domain audiobooks (LibriVox), classical/Great 78 music, FSI spoken language courses, NASA Apollo & Old Time Radio audio, and birdsong field recordings.
+version: 2.0.0
+tags: [audio, librivox, music, classical, fsi, languages, birdsong, radio]
+---
+# OKV Offline Audio Library Skill
+
+Use this skill whenever the user wants to find audiobooks, classical/historical music, language audio courses, historical speeches, Apollo mission audio, or wildlife/birdsong recordings offline.
+
+## Tools & CLI Commands
+- Tool: `search_audio_library(query="...", collection="all", limit=12)`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py audio-search --query "<query>"`
+""",
+        "okv-voice-ai/SKILL.md": """---
+name: okv-voice-ai
+description: 100% offline Speech-to-Text (whisper.cpp) and natural Text-to-Speech (Piper ONNX voices) for hands-free agent interaction and audio transcription.
+version: 2.0.0
+tags: [voice, whisper, piper, stt, tts, speech, audio]
+---
+# OKV Offline Voice AI Skill (Whisper STT + Piper TTS)
+
+Use this skill to check offline voice readiness, transcribe local audio files, or generate spoken WAV responses offline.
+
+## Tools & CLI Commands
+- Tool: `get_voice_stack()`, `transcribe_offline_audio(audio_path="...")`, `speak_offline_text(text="...")`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py voice-stack`
+""",
+        "okv-visual-archives/SKILL.md": """---
+name: okv-visual-archives
+description: Search hundreds of thousands of offline CC0/public-domain images across Wikimedia Commons, Cleveland Museum of Art, Art Institute of Chicago, NASA Images, Smithsonian 2D & Poly Haven HDRIs/Textures.
+version: 2.0.0
+tags: [images, museums, wikimedia, nasa, smithsonian, cc0, art, hdri, textures]
+---
+# OKV Offline Visual Archives Skill
+
+Use this skill to locate high-resolution offline artworks, botanical/medical plates, NASA spaceflight photos, Smithsonian specimens, and Poly Haven HDRIs/PBR textures.
+
+## Tools & CLI Commands
+- Tool: `search_offline_images(query="...", source="visual_archive", limit=12)`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py image-search --query "<query>" --source visual_archive`
+""",
+        "okv-science-courseware/SKILL.md": """---
+name: okv-science-courseware
+description: Search offline PubMed Central OA biomedical papers, arXiv STEM PDFs, MIT OpenCourseWare courses, USGS 1:24k Topo Quads, Copernicus 30m DEM elevation tiles, Stack Exchange/Open Library dumps & Offline PyPI wheels.
+version: 2.0.0
+tags: [pubmed, arxiv, mit-ocw, usgs, copernicus, dem, pypi, science, gis]
+---
+# OKV Science, Courseware, GIS Terrain & Dev Vault Skill
+
+Use this skill to search primary biomedical & STEM literature, MIT university courses, topographic/elevation GIS datasets, and air-gapped Python wheels.
+
+## Tools & CLI Commands
+- Tool: `search_bulk_knowledge(query="...", collection="all", limit=12)`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py bulk-search --query "<query>"`
+""",
     }
 
 
@@ -329,6 +388,7 @@ APP_DIR = VAULT_DIR / "app"
 if APP_DIR.exists() and str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
+from okv.bulk_sync import search_bulk_knowledge  # noqa: E402
 from okv.hermes import search_field_manuals  # noqa: E402
 from okv.image_search import (  # noqa: E402
     discover_image_gen_stack,
@@ -337,8 +397,10 @@ from okv.image_search import (  # noqa: E402
     search_offline_images,
     select_best_image_model,
 )
+from okv.media_sync import search_audio_library  # noqa: E402
 from okv.pirateface import get_pirateface_models  # noqa: E402
 from okv.resilience_sync import search_resilience_guides  # noqa: E402
+from okv.voice import discover_voice_stack  # noqa: E402
 
 
 def main() -> int:
@@ -383,6 +445,18 @@ def main() -> int:
     p7.add_argument("--source", default="all")
     p7.add_argument("--limit", type=int, default=8)
 
+    p8 = sub.add_parser("audio-search")
+    p8.add_argument("--query", required=True)
+    p8.add_argument("--collection", default="all")
+    p8.add_argument("--limit", type=int, default=12)
+
+    p9 = sub.add_parser("bulk-search")
+    p9.add_argument("--query", required=True)
+    p9.add_argument("--collection", default="all")
+    p9.add_argument("--limit", type=int, default=12)
+
+    sub.add_parser("voice-stack")
+
     sub.add_parser("stack")
 
     args = ap.parse_args()
@@ -408,6 +482,12 @@ def main() -> int:
         res = search_field_manuals(args.query, vp, branch=args.branch or None, family=args.family or None, limit=args.limit)
     elif args.cmd == "resilience-search":
         res = search_resilience_guides(args.query, vp, source=args.source, limit=args.limit)
+    elif args.cmd == "audio-search":
+        res = search_audio_library(args.query, vp, collection=args.collection, limit=args.limit)
+    elif args.cmd == "bulk-search":
+        res = search_bulk_knowledge(args.query, vp, collection=args.collection, limit=args.limit)
+    elif args.cmd == "voice-stack":
+        res = discover_voice_stack(vp)
     else:
         res = discover_image_gen_stack(vp)
 
@@ -627,6 +707,8 @@ def run_hermes_agent_task(
         r"\b(hesperian|where there is no doctor|who eml|essential medicines?|village health|midwife|childbirth|dehydration|bleeding|wound|antibiotic|triage|openstax|textbook|anatomy|nursing|canning|farming|solar|energypedia)\b",
         p_low,
     ))
+    wants_audio = bool(re.search(r"\b(audiobooks?|librivox|classical music|symphony|78rpm|fsi language|birdsong|old time radio|apollo audio|listen)\b", p_low))
+    wants_bulk = bool(re.search(r"\b(pubmed|pmc|arxiv|mit ocw|opencourseware|usgs topo|copernicus|dem|elevation|pypi|wheel|stackexchange dump|open library)\b", p_low))
 
     image_results = None
     image_selection = None
@@ -634,6 +716,8 @@ def run_hermes_agent_task(
     pirateface_data = None
     field_manual_results = None
     resilience_results = None
+    audio_results = None
+    bulk_results = None
 
     if wants_img_search or wants_gen:
         # Clean search terms for image lookup
@@ -680,6 +764,14 @@ def run_hermes_agent_task(
             "source": src_hint,
             "matched": resilience_results.get("total_matches", 0),
         })
+
+    if wants_audio and vault_dir:
+        audio_results = search_audio_library(prompt, vault_dir, limit=8)
+        actions.append({"tool": "search_audio_library", "matched": audio_results.get("total_matches", 0)})
+
+    if wants_bulk and vault_dir:
+        bulk_results = search_bulk_knowledge(prompt, vault_dir, limit=8)
+        actions.append({"tool": "search_bulk_knowledge", "matched": bulk_results.get("total_matches", 0)})
 
     # If local LLM harness is provided, synthesize a grounded Hermes response using tool context
     llm_reply = None
@@ -742,11 +834,15 @@ def run_hermes_agent_task(
             summary_lines.append(
                 f"Matched {resilience_results['total_matches']} resilience/open-education guide(s) across Hesperian, WHO EML & OpenStax."
             )
+        if audio_results and audio_results.get("results"):
+            summary_lines.append(f"Matched {audio_results['total_matches']} offline audio track(s).")
+        if bulk_results and bulk_results.get("results"):
+            summary_lines.append(f"Matched {bulk_results['total_matches']} offline science/courseware/GIS vault item(s).")
         if pirateface_data:
             summary_lines.append(
                 f"PirateFace tracker loaded ({len(pirateface_data.get('stock', []))} stock, {len(pirateface_data.get('uncensored', []))} uncensored)."
             )
-        answer = "\n".join(summary_lines) or "Hermes Agent ready. Ask to search offline images, pick/run an image-gen model, inspect PirateFace models, query Field Manuals, or search Hesperian/WHO EML/OpenStax resilience guides."
+        answer = "\n".join(summary_lines) or "Hermes Agent ready. Ask to search offline images, pick/run an image-gen model, inspect PirateFace models, query Field Manuals, or search Hesperian/WHO EML/OpenStax/Audio/Science vaults."
 
     return {
         "ok": True,
@@ -760,5 +856,7 @@ def run_hermes_agent_task(
         "pirateface": pirateface_data,
         "field_manuals": field_manual_results,
         "resilience_guides": resilience_results,
+        "audio_library": audio_results,
+        "bulk_knowledge": bulk_results,
         "llm_meta": {k: v for k, v in (llm_reply or {}).items() if k != "answer"},
     }

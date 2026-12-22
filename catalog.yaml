@@ -1372,6 +1372,23 @@ entries:
   tiers: []
   notes: 'For most users: download only the tiles for your area, or use Mapterhorn/OsmAnd contour lines instead.'
   verified_on: '2026-12-07'
+  sync_bulk:
+    provider: s3_prefix
+    s3_base: https://copernicus-dem-30m.s3.amazonaws.com
+    folder: copernicus-dem-30
+    prefixes:
+    - Copernicus_DSM_COG_10_N3
+    - Copernicus_DSM_COG_10_N4
+    - Copernicus_DSM_COG_10_N5
+    - Copernicus_DSM_COG_10_N2
+    - Copernicus_DSM_COG_10_S
+    suffixes:
+    - _DEM.tif
+    max_gb: 750.0
+    min_free_gb: 25.0
+    default_max_items: 25000
+    keep_subdirs: 0
+
 - id: geonames
   name: GeoNames gazetteer (allCountries + cities + alternate names)
   category: maps
@@ -1712,6 +1729,18 @@ entries:
   - 8000
   cadence_source: https://openlibrary.org/developers/dumps
   verified_on: '2026-12-07'
+  sync_bulk:
+    provider: ia_item_files
+    folder: open-library-dump
+    extensions:
+    - .txt.gz
+    exclude_substrings:
+    - history/
+    - '~'
+    max_gb: 30.0
+    min_free_gb: 5.0
+    default_max_items: 25
+
 - id: arxiv-bulk
   name: arXiv bulk full text (PDF + source, AWS requester-pays S3)
   category: science
@@ -3368,6 +3397,18 @@ entries:
   - 8000
   notes: Unofficial community release replacing the discontinued official archive.org upload (per item description).
   verified_on: '2026-12-07'
+  sync_bulk:
+    provider: ia_item_files
+    folder: stackexchange-dump
+    extensions:
+    - .7z
+    exclude_substrings:
+    - .meta.
+    - history/
+    max_gb: 115.0
+    min_free_gb: 10.0
+    default_max_items: 250
+
 - id: devdocs-python
   name: DevDocs - python
   category: tech
@@ -6676,6 +6717,20 @@ entries:
   notes: Millions of peer-reviewed open-access biomedical & clinical research articles via free unsigned AWS S3 sync (s3://pmc-oa-opendata).
   check:
     type: none
+  sync_bulk:
+    provider: s3_prefix
+    s3_base: https://pmc-oa-opendata.s3.amazonaws.com
+    folder: pubmed-central-oa
+    prefixes:
+    - PMC
+    suffixes:
+    - .pdf
+    - .txt
+    max_gb: 450.0
+    min_free_gb: 10.0
+    default_max_items: 250000
+    keep_subdirs: 1
+
 - id: openalex-snapshot
   name: OpenAlex Global Scholarly Works & Citations Snapshot (AWS S3)
   category: science
@@ -6710,6 +6765,17 @@ entries:
   notes: Right-sized ~400 GB STEM subset of arXiv (rather than the full 9.9 TB archive) sized for 8 TB Expedition vaults.
   check:
     type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: arxiv-stem
+    query: 'collection:arxiv AND mediatype:texts'
+    extensions:
+    - .pdf
+    max_gb: 400.0
+    min_free_gb: 10.0
+    default_max_items: 100000
+    max_files_per_item: 2
+
 - id: wikimedia-commons-visual-pack
   name: Wikimedia Commons Featured, Quality & Scientific Pictures Pack (Offline Image Search)
   category: reference
@@ -6728,6 +6794,15 @@ entries:
     offline image search.
   check:
     type: none
+  sync_media:
+    media_kind: image
+    provider: wikimedia_commons
+    folder: wikimedia-commons
+    max_gb: 200.0
+    min_free_gb: 5.0
+    default_max_items: 60000
+    thumb_width: 1600
+
 - id: smithsonian-open-access-media
   name: Smithsonian Open Access — CC0 Museum Specimens, Artifacts & 2D/3D Media (AWS S3)
   category: science
@@ -6769,6 +6844,19 @@ entries:
   notes: 2,500+ MIT undergraduate & graduate courses across EECS, Mechanical/Civil Engineering, Physics, Math, Biology, and Medicine.
   check:
     type: none
+  sync_bulk:
+    provider: ia_courseware
+    folder: mit-ocw
+    query: 'collection:mit_ocw'
+    extensions:
+    - .zip
+    - .pdf
+    - .mp3
+    max_gb: 220.0
+    min_free_gb: 10.0
+    default_max_items: 550
+    max_files_per_item: 30
+
 - id: librivox-curated-audio
   name: LibriVox Public-Domain Audiobooks — Curated Classics, History & Science (MP3/OGG)
   category: books
@@ -6786,6 +6874,16 @@ entries:
   notes: Curated 200 GB public-domain audiobook library spanning philosophy, history, literature, and science.
   check:
     type: none
+  sync_media:
+    media_kind: audio
+    provider: ia_audio
+    folder: librivox-audio
+    query: 'collection:librivoxaudio AND mediatype:audio'
+    max_gb: 250.0
+    min_free_gb: 5.0
+    default_max_items: 800
+    max_files_per_item: 50
+
 - id: usgs-topo-quads
   name: USGS US Topo & Historical Topographic Quadrangle Maps (GeoPDF / GeoTIFF)
   category: maps
@@ -6803,6 +6901,19 @@ entries:
   notes: 1:24,000 high-resolution topographic maps with contour lines, hydrology, trails, and public lands.
   check:
     type: none
+  sync_bulk:
+    provider: s3_prefix
+    s3_base: https://prd-tnm.s3.amazonaws.com
+    folder: usgs-topo-quads
+    prefixes:
+    - StagedProducts/Maps/USTopo/PDF/
+    suffixes:
+    - _TM_geo.pdf
+    max_gb: 250.0
+    min_free_gb: 10.0
+    default_max_items: 15000
+    keep_subdirs: 1
+
 - id: pypi-github-dev-vault
   name: Offline Developer Vault — Top PyPI Wheels, Linux Toolchains & Top Open-Source Git Repos
   category: tech
@@ -6821,6 +6932,13 @@ entries:
     core open-source repos).'
   check:
     type: none
+  sync_bulk:
+    provider: pypi_wheels
+    folder: pypi-dev-vault
+    max_gb: 200.0
+    min_free_gb: 5.0
+    default_max_items: 250
+
 - id: haos-generic-x86-64
   name: Home Assistant OS — Generic x86-64 Bare-Metal Image
   category: software
@@ -9658,4 +9776,486 @@ entries:
   verified_on: '2026-12-14'
   notes: Curated 55 GiB public-domain subset of archive.org/details/usdanationalagriculturallibrary (269,685 USDA bulletins on farming, veterinary
     medicine, food safety, water & forestry).
+- id: whisper-cpp-windows
+  name: whisper.cpp Offline Speech-to-Text Engine (Windows x64 ZIP)
+  category: software
+  publisher: ggml-org / Georgi Gerganov
+  format: zip
+  url: https://github.com/ggml-org/whisper.cpp/releases
+  check:
+    type: github_release_asset
+    repo: ggml-org/whisper.cpp
+    asset_regex: ^whisper-bin-x64\.zip$
+    include_prerelease: true
+  snapshot_seen: b5907
+  size_gb: 0.015
+  cadence: Continuous releases
+  refresh: Quarterly
+  checksum: GitHub release asset
+  license: MIT
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Zero-dependency offline speech-to-text CLI (whisper-cli.exe) auto-extracted into runtime/windows/whisper.cpp.
+  verified_on: '2026-12-22'
+- id: whisper-cpp-linux
+  name: whisper.cpp Offline Speech-to-Text Engine (Linux x64 tar.gz)
+  category: software
+  publisher: ggml-org / Georgi Gerganov
+  format: tar.gz
+  url: https://github.com/ggml-org/whisper.cpp/releases
+  check:
+    type: github_release_asset
+    repo: ggml-org/whisper.cpp
+    asset_regex: ^whisper-bin-ubuntu-x64\.tar\.gz$
+    include_prerelease: true
+  snapshot_seen: b5907
+  size_gb: 0.015
+  cadence: Continuous releases
+  refresh: Quarterly
+  checksum: GitHub release asset
+  license: MIT
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Zero-dependency Linux x86_64 whisper-cli binary auto-extracted into runtime/linux/whisper.cpp.
+  verified_on: '2026-12-22'
+- id: piper-tts-windows
+  name: Piper Neural Text-to-Speech Engine (Windows x64 ZIP)
+  category: software
+  publisher: Rhasspy / Open Home Foundation
+  format: zip
+  url: https://github.com/rhasspy/piper/releases
+  check:
+    type: github_release_asset
+    repo: rhasspy/piper
+    asset_regex: ^piper_windows_amd64\.zip$
+  snapshot_seen: 2023.11.14-2
+  size_gb: 0.025
+  cadence: Stable releases
+  refresh: Yearly
+  checksum: GitHub release asset
+  license: MIT
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Fast local neural TTS runtime (piper.exe) auto-extracted into runtime/windows/piper for hands-free offline speech synthesis.
+  verified_on: '2026-12-22'
+- id: piper-tts-linux
+  name: Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz)
+  category: software
+  publisher: Rhasspy / Open Home Foundation
+  format: tar.gz
+  url: https://github.com/rhasspy/piper/releases
+  check:
+    type: github_release_asset
+    repo: rhasspy/piper
+    asset_regex: ^piper_linux_x86_64\.tar\.gz$
+  snapshot_seen: 2023.11.14-2
+  size_gb: 0.025
+  cadence: Stable releases
+  refresh: Yearly
+  checksum: GitHub release asset
+  license: MIT
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Fast local neural TTS runtime for Linux x86_64 auto-extracted into runtime/linux/piper.
+  verified_on: '2026-12-22'
+- id: piper-tts-macos-arm64
+  name: Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz)
+  category: software
+  publisher: Rhasspy / Open Home Foundation
+  format: tar.gz
+  url: https://github.com/rhasspy/piper/releases
+  check:
+    type: github_release_asset
+    repo: rhasspy/piper
+    asset_regex: ^piper_macos_aarch64\.tar\.gz$
+  snapshot_seen: 2023.11.14-2
+  size_gb: 0.025
+  cadence: Stable releases
+  refresh: Yearly
+  checksum: GitHub release asset
+  license: MIT
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Fast local neural TTS runtime for Apple Silicon Macs auto-extracted into runtime/macos/piper.
+  verified_on: '2026-12-22'
+- id: stt-whisper-base-en-gguf
+  name: Whisper Base English Speech-to-Text Model (GGML 148 MB)
+  category: ai
+  publisher: OpenAI / ggml-org
+  format: bin
+  url: https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
+  check:
+    type: huggingface
+    repo: ggerganov/whisper.cpp
+    file: ggml-base.en.bin
+  snapshot_seen: main
+  size_bytes: 147964211
+  size_gb: 0.148
+  cadence: Stable open weights
+  refresh: Once
+  checksum: Hugging Face LFS SHA-256
+  license: MIT
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Fast 148 MB English Whisper model running real-time on CPU via whisper.cpp for offline voice input & transcription.
+  verified_on: '2026-12-22'
+- id: stt-whisper-large-v3-turbo-gguf
+  name: Whisper Large-v3-Turbo Q5_0 Multilingual STT Model (GGML 574 MB)
+  category: ai
+  publisher: OpenAI / ggml-org
+  format: bin
+  url: https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
+  check:
+    type: huggingface
+    repo: ggerganov/whisper.cpp
+    file: ggml-large-v3-turbo-q5_0.bin
+  snapshot_seen: main
+  size_bytes: 574041195
+  size_gb: 0.574
+  cadence: Stable open weights
+  refresh: Once
+  checksum: Hugging Face LFS SHA-256
+  license: MIT
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: High-accuracy quantized multilingual Whisper Large-v3-Turbo (99+ languages) for offline transcription of lectures, radio & LibriVox audio.
+  verified_on: '2026-12-22'
+- id: tts-piper-en-amy-medium
+  name: Piper Offline Voice — en_US Amy Medium (ONNX 63 MB)
+  category: ai
+  publisher: Rhasspy / Piper Voices
+  format: onnx
+  url: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx
+  check:
+    type: huggingface
+    repo: rhasspy/piper-voices
+    file: en/en_US/amy/medium/en_US-amy-medium.onnx
+  snapshot_seen: main
+  size_bytes: 63221984
+  size_gb: 0.063
+  cadence: Stable voice release
+  refresh: Once
+  checksum: Hugging Face LFS SHA-256
+  license: MIT / Open Voice
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Clear, fast English female neural TTS voice for Piper (pair with en_US-amy-medium.onnx.json).
+  verified_on: '2026-12-22'
+- id: tts-piper-en-ryan-high
+  name: Piper Offline Voice — en_US Ryan High (ONNX 121 MB)
+  category: ai
+  publisher: Rhasspy / Piper Voices
+  format: onnx
+  url: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx
+  check:
+    type: huggingface
+    repo: rhasspy/piper-voices
+    file: en/en_US/ryan/high/en_US-ryan-high.onnx
+  snapshot_seen: main
+  size_bytes: 120786792
+  size_gb: 0.121
+  cadence: Stable voice release
+  refresh: Once
+  checksum: Hugging Face LFS SHA-256
+  license: MIT / Open Voice
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Studio-quality English male neural TTS voice for offline spoken OKV agent responses and eBook read-aloud.
+  verified_on: '2026-12-22'
+- id: tts-piper-en-lessac-high
+  name: Piper Offline Voice — en_US Lessac High (ONNX 114 MB)
+  category: ai
+  publisher: Rhasspy / Piper Voices
+  format: onnx
+  url: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/high/en_US-lessac-high.onnx
+  check:
+    type: huggingface
+    repo: rhasspy/piper-voices
+    file: en/en_US/lessac/high/en_US-lessac-high.onnx
+  snapshot_seen: main
+  size_bytes: 113895201
+  size_gb: 0.114
+  cadence: Stable voice release
+  refresh: Once
+  checksum: Hugging Face LFS SHA-256
+  license: MIT / Open Voice
+  tiers:
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Natural studio-quality English female neural TTS voice for Piper offline speech synthesis.
+  verified_on: '2026-12-22'
+- id: audio-classical-pd
+  name: Public-Domain Classical & Orchestral Music Archive (Musopen + IA PD Classical)
+  category: books
+  publisher: Musopen / Internet Archive
+  format: MP3 / OGG
+  url: https://archive.org/details/musopen
+  check:
+    type: none
+  sync_media:
+    media_kind: audio
+    provider: ia_audio
+    folder: classical-music
+    queries:
+    - 'collection:musopen'
+    - 'collection:audio_music AND subject:classical AND licenseurl:*publicdomain*'
+    max_gb: 60.0
+    min_free_gb: 5.0
+    default_max_items: 400
+    max_files_per_item: 30
+  snapshot_seen: live-ia
+  size_gb: 60.0
+  cadence: Rolling community uploads
+  refresh: okv media-sync --id audio-classical-pd --vault <drive>
+  checksum: Internet Archive MD5 per track
+  license: CC0 / Public Domain
+  tiers: []
+  notes: Auto-syncable public-domain symphonies, concertos, chamber works & solo piano recordings paired with Mutopia sheet music.
+  verified_on: '2026-12-22'
+- id: audio-great78-historical
+  name: Great 78 Project — Historical Jazz, Blues, Folk & Early Recordings (Internet Archive)
+  category: books
+  publisher: George Blood / Internet Archive
+  format: MP3 / OGG
+  url: https://archive.org/details/georgeblood
+  check:
+    type: none
+  sync_media:
+    media_kind: audio
+    provider: ia_audio
+    folder: great78-music
+    query: 'collection:georgeblood AND mediatype:audio'
+    max_gb: 90.0
+    min_free_gb: 5.0
+    default_max_items: 1500
+    max_files_per_item: 4
+  snapshot_seen: live-ia
+  size_gb: 90.0
+  cadence: Continuous digitization (187k+ tracks)
+  refresh: okv media-sync --id audio-great78-historical --vault <drive>
+  checksum: Internet Archive MD5 per track
+  license: Public Domain / Open Preservation
+  tiers: []
+  notes: Curated top-downloaded early 20th-century jazz, blues, folk, classical & world recordings digitized from 78rpm discs.
+  verified_on: '2026-12-22'
+- id: audio-fsi-languages
+  name: Foreign Service Institute (FSI) Spoken Language Audio Courses (49 PD Courses)
+  category: language
+  publisher: U.S. Foreign Service Institute / Internet Archive
+  format: MP3 + PDF
+  url: https://archive.org/search?query=title%3A%22Foreign+Service+Institute%22+AND+mediatype%3Aaudio
+  check:
+    type: none
+  sync_media:
+    media_kind: audio
+    provider: ia_audio
+    folder: fsi-audio
+    query: 'title:("FSI" OR "Foreign Service Institute") AND mediatype:audio'
+    include_pdf: true
+    max_gb: 30.0
+    min_free_gb: 2.0
+    default_max_items: 60
+    max_files_per_item: 80
+  snapshot_seen: live-ia
+  size_gb: 30.0
+  cadence: Static US Government Public Domain
+  refresh: okv media-sync --id audio-fsi-languages --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain (U.S. Government)
+  tiers:
+  - 4000
+  - 8000
+  notes: Complete spoken audio + drill PDF courses for Spanish, French, German, Mandarin, Arabic, Russian, Japanese & more.
+  verified_on: '2026-12-22'
+- id: audio-nasa-history-otr
+  name: NASA Apollo Mission Audio, Historical Speeches & Old Time Radio Archive
+  category: reference
+  publisher: NASA / Internet Archive
+  format: MP3 / OGG
+  url: https://archive.org/details/nasaaudiocollection
+  check:
+    type: none
+  sync_media:
+    media_kind: audio
+    provider: ia_audio
+    folder: historical-audio
+    queries:
+    - 'collection:nasaaudiocollection AND mediatype:audio'
+    - 'collection:audio_news AND mediatype:audio'
+    - 'collection:oldtimeradio AND mediatype:audio'
+    max_gb: 100.0
+    min_free_gb: 5.0
+    default_max_items: 800
+    max_files_per_item: 20
+  snapshot_seen: live-ia
+  size_gb: 100.0
+  cadence: Rolling archival collections
+  refresh: okv media-sync --id audio-nasa-history-otr --vault <drive>
+  checksum: Internet Archive MD5 per track
+  license: Public Domain / Open Preservation
+  tiers: []
+  notes: Apollo & Shuttle mission audio (5,680+ clips), historical news broadcasts/speeches (42k+), and classic Old Time Radio dramas.
+  verified_on: '2026-12-22'
+- id: audio-birdsong-nature
+  name: Birdsong, Wildlife & Natural Soundscape Field Audio Archive
+  category: science
+  publisher: Internet Archive Audio Contributors
+  format: MP3 / OGG
+  url: https://archive.org/search?query=subject%3Abirdsong+AND+mediatype%3Aaudio
+  check:
+    type: none
+  sync_media:
+    media_kind: audio
+    provider: ia_audio
+    folder: nature-audio
+    query: 'mediatype:audio AND (subject:birdsong OR subject:"bird songs" OR subject:"nature sounds")'
+    max_gb: 20.0
+    min_free_gb: 2.0
+    default_max_items: 400
+    max_files_per_item: 20
+  snapshot_seen: live-ia
+  size_gb: 20.0
+  cadence: Rolling wildlife recordings
+  refresh: okv media-sync --id audio-birdsong-nature --vault <drive>
+  checksum: Internet Archive MD5 per track
+  license: Public Domain / CC-BY
+  tiers:
+  - 8000
+  notes: Offline acoustic field identification recordings for birds, amphibians & natural environments paired with Wikispecies.
+  verified_on: '2026-12-22'
+- id: images-art-museums-cc0
+  name: World Art Museums CC0 Collection (Cleveland Museum of Art + Art Institute of Chicago)
+  category: reference
+  publisher: Cleveland Museum of Art / Art Institute of Chicago
+  format: JPEG + FTS5 metadata
+  url: https://openaccess-api.clevelandart.org/
+  check:
+    type: none
+  sync_media:
+    media_kind: image
+    provider: museum_cc0
+    folder: art-museums-cc0
+    max_gb: 200.0
+    min_free_gb: 5.0
+    default_max_items: 80000
+  snapshot_seen: live-api
+  size_gb: 200.0
+  cadence: Continuous museum open-access additions
+  refresh: okv media-sync --id images-art-museums-cc0 --vault <drive>
+  checksum: SHA-256 recorded per JPEG
+  license: CC0 1.0 Public Domain
+  tiers: []
+  notes: Auto-syncable high-resolution CC0 paintings, sculpture, historical tools & textiles from CMA (41k+) & Art Institute of Chicago (133k+ IIIF), auto-indexed for offline visual search.
+  verified_on: '2026-12-22'
+- id: images-nasa-library
+  name: NASA Public-Domain Spaceflight, Hubble, JWST, Mars & Earth Imagery Library
+  category: science
+  publisher: NASA
+  format: JPEG + FTS5 metadata
+  url: https://images.nasa.gov/
+  check:
+    type: none
+  sync_media:
+    media_kind: image
+    provider: nasa_images
+    folder: nasa-images
+    max_gb: 75.0
+    min_free_gb: 5.0
+    default_max_items: 30000
+  snapshot_seen: live-api
+  size_gb: 75.0
+  cadence: Continuous mission imagery releases
+  refresh: okv media-sync --id images-nasa-library --vault <drive>
+  checksum: SHA-256 recorded per JPEG
+  license: Public Domain (NASA)
+  tiers: []
+  notes: Full-resolution searchable NASA mission photography across Apollo, James Webb, Hubble, Mars Rovers, Cassini, ISS & Earth observation.
+  verified_on: '2026-12-22'
+- id: images-smithsonian-2d
+  name: Smithsonian Open Access 2D Natural History, Aerospace & Cultural Imagery (AWS S3)
+  category: science
+  publisher: Smithsonian Institution
+  format: JPEG (AWS S3)
+  url: https://smithsonian-open-access.s3.amazonaws.com/
+  check:
+    type: none
+  sync_media:
+    media_kind: image
+    provider: smithsonian_2d_s3
+    folder: smithsonian-2d
+    max_gb: 100.0
+    min_free_gb: 5.0
+    default_max_items: 50000
+  snapshot_seen: live-s3
+  size_gb: 100.0
+  cadence: Rolling museum digitization
+  refresh: okv media-sync --id images-smithsonian-2d --vault <drive>
+  checksum: S3 ETag MD5
+  license: CC0 1.0 Public Domain
+  tiers: []
+  notes: Unsigned AWS S3 sync of CC0 specimens (botany, birds, insects, minerals), National Air & Space Museum & American History photographs.
+  verified_on: '2026-12-22'
+- id: images-polyhaven-hdri-textures
+  name: Poly Haven CC0 HDRIs (1,005) & PBR Surface Textures (877) Studio Pack
+  category: software
+  publisher: Poly Haven
+  format: HDR / EXR / JPEG
+  url: https://polyhaven.com/
+  check:
+    type: none
+  sync_media:
+    media_kind: image
+    provider: polyhaven_visual
+    folder: polyhaven-visuals
+    asset_types:
+    - hdris
+    - textures
+    resolution: 2k
+    max_gb: 75.0
+    min_free_gb: 5.0
+    default_max_items: 2000
+  snapshot_seen: live-api
+  size_gb: 75.0
+  cadence: Continuous CC0 studio releases
+  refresh: okv media-sync --id images-polyhaven-hdri-textures --vault <drive>
+  checksum: Poly Haven MD5 per asset
+  license: CC0 1.0 Public Domain
+  tiers: []
+  notes: Studio-grade CC0 2K spherical HDRI lighting environments & PBR material textures complementing the 522 Poly Haven 3D models for offline Blender/CAD rendering.
+  verified_on: '2026-12-22'
 last_auto_synced_on: '2026-12-22'

@@ -44,11 +44,13 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 
 Intro-only full Wikipedia plus every high-value medical, survival, repair & how-to collection, regional maps, Windows & Linux reader/map/AI runtimes, and Qwen 3.5 2B GGUF offline AI.
 
-**79 items, 50.4 GB** (catalog sizes; leave 10% headroom for updates).
+**85 items, 50.7 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
 | `llm-qwen35-2b-gguf` | Qwen 3.5 2B (GGUF Q4_K_M) — Direct Offline AI for 64 GB+ Kits | 1.19 GB | ai |
+| `stt-whisper-base-en-gguf` | Whisper Base English Speech-to-Text Model (GGML 148 MB) | 148.0 MB | ai |
+| `tts-piper-en-amy-medium` | Piper Offline Voice — en_US Amy Medium (ONNX 63 MB) | 63.2 MB | ai |
 | `gutenberg-catalog` | Project Gutenberg catalog (CSV + RDF metadata) | 0.01 GB | books |
 | `wikibooks-en-nopic` | Wikibooks English (open textbooks & manuals), no images | 3.30 GB | education |
 | `libretexts-k12` | LibreTexts K-12 | 0.34 GB | education |
@@ -80,6 +82,8 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 | `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
+| `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
+| `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
@@ -87,6 +91,8 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
+| `whisper-cpp-windows` | whisper.cpp Offline Speech-to-Text Engine (Windows x64 ZIP) | 0.01 GB | software |
+| `whisper-cpp-linux` | whisper.cpp Offline Speech-to-Text Engine (Linux x64 tar.gz) | 0.01 GB | software |
 | `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.9 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.7 MB | software |
 | `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
@@ -132,13 +138,18 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 
 Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open textbooks, practical Stack Exchange sites, field manuals, regional maps, cross-platform runtimes, and Qwen 3.5 4B + Gemma 4 E2B GGUF local AI models.
 
-**109 items, 223.3 GB** (catalog sizes; leave 10% headroom for updates).
+**119 items, 224.4 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
 | `llm-gemma3-4b` | Offline LLM via Ollama - gemma3:4b | 3.40 GB | ai |
 | `llm-gemma4-e2b-gguf` | Gemma 4 E2B Instruct (GGUF Q4_K_M) — Latest Apache-2.0 Offline AI | 2.89 GB | ai |
 | `llm-qwen35-4b-gguf` | Qwen 3.5 4B (GGUF Q4_K_M) — Direct Offline AI for 256 GB+ Kits | 2.55 GB | ai |
+| `stt-whisper-large-v3-turbo-gguf` | Whisper Large-v3-Turbo Q5_0 Multilingual STT Model (GGML 574 MB) | 0.57 GB | ai |
+| `stt-whisper-base-en-gguf` | Whisper Base English Speech-to-Text Model (GGML 148 MB) | 148.0 MB | ai |
+| `tts-piper-en-ryan-high` | Piper Offline Voice — en_US Ryan High (ONNX 121 MB) | 120.8 MB | ai |
+| `tts-piper-en-lessac-high` | Piper Offline Voice — en_US Lessac High (ONNX 114 MB) | 113.9 MB | ai |
+| `tts-piper-en-amy-medium` | Piper Offline Voice — en_US Amy Medium (ONNX 63 MB) | 63.2 MB | ai |
 | `gutenberg-txt-zip` | Project Gutenberg - all plain-text books (single zip) | 11.33 GB | books |
 | `wikisource-en` | Wikisource English (public-domain source texts), no images | 3.60 GB | books |
 | `gutenberg-catalog` | Project Gutenberg catalog (CSV + RDF metadata) | 0.01 GB | books |
@@ -189,6 +200,9 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
+| `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
+| `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
+| `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
@@ -196,6 +210,8 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
+| `whisper-cpp-windows` | whisper.cpp Offline Speech-to-Text Engine (Windows x64 ZIP) | 0.01 GB | software |
+| `whisper-cpp-linux` | whisper.cpp Offline Speech-to-Text Engine (Linux x64 tar.gz) | 0.01 GB | software |
 | `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.9 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.7 MB | software |
 | `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
@@ -250,7 +266,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 
 Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-planet vector basemap, continent-scale OSM data, and the full offline AI model suite.
 
-**179 items, 850.6 GB** (catalog sizes; leave 10% headroom for updates).
+**189 items, 851.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -264,6 +280,11 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `llm-gemma4-e2b-gguf` | Gemma 4 E2B Instruct (GGUF Q4_K_M) — Latest Apache-2.0 Offline AI | 2.89 GB | ai |
 | `llm-qwen35-4b-gguf` | Qwen 3.5 4B (GGUF Q4_K_M) — Direct Offline AI for 256 GB+ Kits | 2.55 GB | ai |
 | `llm-qwen35-2b-gguf` | Qwen 3.5 2B (GGUF Q4_K_M) — Direct Offline AI for 64 GB+ Kits | 1.19 GB | ai |
+| `stt-whisper-large-v3-turbo-gguf` | Whisper Large-v3-Turbo Q5_0 Multilingual STT Model (GGML 574 MB) | 0.57 GB | ai |
+| `stt-whisper-base-en-gguf` | Whisper Base English Speech-to-Text Model (GGML 148 MB) | 148.0 MB | ai |
+| `tts-piper-en-ryan-high` | Piper Offline Voice — en_US Ryan High (ONNX 121 MB) | 120.8 MB | ai |
+| `tts-piper-en-lessac-high` | Piper Offline Voice — en_US Lessac High (ONNX 114 MB) | 113.9 MB | ai |
+| `tts-piper-en-amy-medium` | Piper Offline Voice — en_US Amy Medium (ONNX 63 MB) | 63.2 MB | ai |
 | `gutenberg-en` | Project Gutenberg - all English books (ZIM, with covers) | 206.00 GB | books |
 | `gutenberg-txt-zip` | Project Gutenberg - all plain-text books (single zip) | 11.33 GB | books |
 | `mutopia` | Mutopia Project (public-domain sheet music) | 6.20 GB | books |
@@ -351,6 +372,9 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
+| `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
+| `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
+| `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
 | `sqlitebrowser-windows` | DB Browser for SQLite — Windows (x64 MSI) | 19.9 MB | software |
@@ -361,6 +385,8 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `keepassdx-android-apk` | KeePassDX Libre — Android Offline Password Vault APK | 16.4 MB | software |
+| `whisper-cpp-windows` | whisper.cpp Offline Speech-to-Text Engine (Windows x64 ZIP) | 0.01 GB | software |
+| `whisper-cpp-linux` | whisper.cpp Offline Speech-to-Text Engine (Linux x64 tar.gz) | 0.01 GB | software |
 | `syncthing-windows` | Syncthing Peer-to-Peer LAN Folder Sync — Windows (amd64 ZIP) | 14.6 MB | software |
 | `veracrypt-linux-appimage` | VeraCrypt Disk & Container Encryption — Linux (x86_64 AppImage) | 13.8 MB | software |
 | `syncthing-linux` | Syncthing Peer-to-Peer LAN Folder Sync — Linux (amd64 TAR.GZ) | 14.4 MB | software |
@@ -438,7 +464,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**280 items, 2696.0 GB** (catalog sizes; leave 10% headroom for updates).
+**291 items, 2727.2 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -463,8 +489,13 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `llm-qwen3-4b-2507-gguf` | Qwen 3 4B Instruct 2507 (LLM + Z-Image / FLUX.2 Text Encoder · Q4_K_M) | 2.33 GB | ai |
 | `llm-pf-llama32-3b-uncensored-gguf` | Llama 3.2 3B Uncensored (PirateFace Fast Uncensored #5 · Q4_K_M) | 1.88 GB | ai |
 | `llm-qwen35-2b-gguf` | Qwen 3.5 2B (GGUF Q4_K_M) — Direct Offline AI for 64 GB+ Kits | 1.19 GB | ai |
+| `stt-whisper-large-v3-turbo-gguf` | Whisper Large-v3-Turbo Q5_0 Multilingual STT Model (GGML 574 MB) | 0.57 GB | ai |
 | `img-siglip2-text-onnx` | SigLIP2 Base Patch16-224 Text Encoder (ONNX INT8 · Offline Image Search) | 283.0 MB | ai |
+| `stt-whisper-base-en-gguf` | Whisper Base English Speech-to-Text Model (GGML 148 MB) | 148.0 MB | ai |
+| `tts-piper-en-ryan-high` | Piper Offline Voice — en_US Ryan High (ONNX 121 MB) | 120.8 MB | ai |
+| `tts-piper-en-lessac-high` | Piper Offline Voice — en_US Lessac High (ONNX 114 MB) | 113.9 MB | ai |
 | `img-siglip2-vision-onnx` | SigLIP2 Base Patch16-224 Vision Encoder (ONNX INT8 · Offline Image Search) | 95.0 MB | ai |
+| `tts-piper-en-amy-medium` | Piper Offline Voice — en_US Amy Medium (ONNX 63 MB) | 63.2 MB | ai |
 | `gutenberg-mul` | Project Gutenberg - all languages (ZIM) | 236.00 GB | books |
 | `gutenberg-en` | Project Gutenberg - all English books (ZIM, with covers) | 206.00 GB | books |
 | `open-library-dump` | Open Library full data dump (editions, works, authors) | 18.38 GB | books |
@@ -499,6 +530,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `libretexts-stats` | LibreTexts Statistics — Open University Textbooks (Probability & Biostatistics, ZIM) | 216.0 MB | education |
 | `phet-en` | PhET interactive science & math simulations (English) | 0.11 GB | education |
 | `vikidia-en` | Vikidia English (encyclopedia for 8-13 year olds) | 0.07 GB | education |
+| `audio-fsi-languages` | Foreign Service Institute (FSI) Spoken Language Audio Courses (49 PD Courses) | 30.00 GB | language |
 | `wiktionary-en` | Wiktionary English (dictionary + thesaurus, all languages defined in English) | 14.00 GB | language |
 | `argos-translate` | Argos Translate offline translation models (~100 language pairs) | 1.00 GB | language |
 | `wiktionary-en-simple` | Simple English Wiktionary | 0.03 GB | language |
@@ -626,6 +658,9 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
 | `handbrake-windows` | HandBrake Video Transcoder — Windows (x64 Installer) | 26.8 MB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
+| `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
+| `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
+| `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
 | `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 20.7 MB | software |
@@ -637,6 +672,8 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `keepassdx-android-apk` | KeePassDX Libre — Android Offline Password Vault APK | 16.4 MB | software |
+| `whisper-cpp-windows` | whisper.cpp Offline Speech-to-Text Engine (Windows x64 ZIP) | 0.01 GB | software |
+| `whisper-cpp-linux` | whisper.cpp Offline Speech-to-Text Engine (Linux x64 tar.gz) | 0.01 GB | software |
 | `syncthing-windows` | Syncthing Peer-to-Peer LAN Folder Sync — Windows (amd64 ZIP) | 14.6 MB | software |
 | `veracrypt-linux-appimage` | VeraCrypt Disk & Container Encryption — Linux (x86_64 AppImage) | 13.8 MB | software |
 | `syncthing-linux` | Syncthing Peer-to-Peer LAN Folder Sync — Linux (amd64 TAR.GZ) | 14.4 MB | software |
@@ -727,7 +764,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**346 items, 7011.5 GB** (catalog sizes; leave 10% headroom for updates).
+**358 items, 7062.6 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -760,8 +797,13 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `llm-qwen3-4b-2507-gguf` | Qwen 3 4B Instruct 2507 (LLM + Z-Image / FLUX.2 Text Encoder · Q4_K_M) | 2.33 GB | ai |
 | `llm-pf-llama32-3b-uncensored-gguf` | Llama 3.2 3B Uncensored (PirateFace Fast Uncensored #5 · Q4_K_M) | 1.88 GB | ai |
 | `llm-qwen35-2b-gguf` | Qwen 3.5 2B (GGUF Q4_K_M) — Direct Offline AI for 64 GB+ Kits | 1.19 GB | ai |
+| `stt-whisper-large-v3-turbo-gguf` | Whisper Large-v3-Turbo Q5_0 Multilingual STT Model (GGML 574 MB) | 0.57 GB | ai |
 | `img-siglip2-text-onnx` | SigLIP2 Base Patch16-224 Text Encoder (ONNX INT8 · Offline Image Search) | 283.0 MB | ai |
+| `stt-whisper-base-en-gguf` | Whisper Base English Speech-to-Text Model (GGML 148 MB) | 148.0 MB | ai |
+| `tts-piper-en-ryan-high` | Piper Offline Voice — en_US Ryan High (ONNX 121 MB) | 120.8 MB | ai |
+| `tts-piper-en-lessac-high` | Piper Offline Voice — en_US Lessac High (ONNX 114 MB) | 113.9 MB | ai |
 | `img-siglip2-vision-onnx` | SigLIP2 Base Patch16-224 Vision Encoder (ONNX INT8 · Offline Image Search) | 95.0 MB | ai |
+| `tts-piper-en-amy-medium` | Piper Offline Voice — en_US Amy Medium (ONNX 63 MB) | 63.2 MB | ai |
 | `gutenberg-mul` | Project Gutenberg - all languages (ZIM) | 236.00 GB | books |
 | `gutenberg-en` | Project Gutenberg - all English books (ZIM, with covers) | 206.00 GB | books |
 | `librivox-curated-audio` | LibriVox Public-Domain Audiobooks — Curated Classics, History & Science (MP3/OGG) | 200.00 GB | books |
@@ -802,6 +844,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `libretexts-stats` | LibreTexts Statistics — Open University Textbooks (Probability & Biostatistics, ZIM) | 216.0 MB | education |
 | `phet-en` | PhET interactive science & math simulations (English) | 0.11 GB | education |
 | `vikidia-en` | Vikidia English (encyclopedia for 8-13 year olds) | 0.07 GB | education |
+| `audio-fsi-languages` | Foreign Service Institute (FSI) Spoken Language Audio Courses (49 PD Courses) | 30.00 GB | language |
 | `wiktionary-en` | Wiktionary English (dictionary + thesaurus, all languages defined in English) | 14.00 GB | language |
 | `argos-translate` | Argos Translate offline translation models (~100 language pairs) | 1.00 GB | language |
 | `wiktionary-en-simple` | Simple English Wiktionary | 0.03 GB | language |
@@ -857,6 +900,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `openalex-snapshot` | OpenAlex Global Scholarly Works & Citations Snapshot (AWS S3) | 380.00 GB | science |
 | `smithsonian-open-access-media` | Smithsonian Open Access — CC0 Museum Specimens, Artifacts & 2D/3D Media (AWS S3) | 120.00 GB | science |
 | `ia-folkscanomy-science` | Internet Archive — Folkscanomy Science (Foundational Chemistry, Physics & Metallurgy) | 20.00 GB | science |
+| `audio-birdsong-nature` | Birdsong, Wildlife & Natural Soundscape Field Audio Archive | 20.00 GB | science |
 | `apod` | NASA Astronomy Picture of the Day archive | 16.00 GB | science |
 | `wikispecies-maxi` | Wikispecies Full Taxonomy of Life WITH Images (maxi ZIM) | 3.31 GB | science |
 | `wikispecies` | Wikispecies (taxonomy of life), no images | 1.60 GB | science |
@@ -969,6 +1013,9 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
 | `handbrake-windows` | HandBrake Video Transcoder — Windows (x64 Installer) | 26.8 MB | software |
 | `testdisk-windows` | TestDisk & PhotoRec Partition/File Recovery — Windows (x64 ZIP) | 27.4 MB | software |
+| `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
+| `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
+| `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
 | `chirp-radio-reference` | CHIRP Amateur/GMRS Radio Programming Tool (Reference Link) | 0.02 GB | software |
@@ -983,6 +1030,8 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `ventoy-windows` | Ventoy Multi-Boot USB Creator — Windows | 16.6 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `keepassdx-android-apk` | KeePassDX Libre — Android Offline Password Vault APK | 16.4 MB | software |
+| `whisper-cpp-windows` | whisper.cpp Offline Speech-to-Text Engine (Windows x64 ZIP) | 0.01 GB | software |
+| `whisper-cpp-linux` | whisper.cpp Offline Speech-to-Text Engine (Linux x64 tar.gz) | 0.01 GB | software |
 | `syncthing-windows` | Syncthing Peer-to-Peer LAN Folder Sync — Windows (amd64 ZIP) | 14.6 MB | software |
 | `veracrypt-linux-appimage` | VeraCrypt Disk & Container Encryption — Linux (x86_64 AppImage) | 13.8 MB | software |
 | `syncthing-linux` | Syncthing Peer-to-Peer LAN Folder Sync — Linux (amd64 TAR.GZ) | 14.4 MB | software |

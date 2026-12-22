@@ -1549,6 +1549,128 @@ def cmd_resilience_sync(a: argparse.Namespace) -> None:
         print(json.dumps({"reports": reports}, indent=2, ensure_ascii=False))
 
 
+def cmd_media_sync(a: argparse.Namespace) -> None:
+    from .media_sync import list_media_collections, sync_media_collection
+
+    p = _paths(a)
+    vp = Path(a.vault).expanduser() if a.vault else None
+    cols = list_media_collections(catalog_file=p["catalog"], vault_dir=vp, media_kind=a.kind or None)
+    if a.list or (not a.id and not a.all):
+        if a.json:
+            print(json.dumps({"collections": cols}, indent=2, ensure_ascii=False))
+            return
+        print(f"Auto-Syncable Audio & Visual Collections ({len(cols)}):")
+        for c in cols:
+            if vp:
+                sup = "SUPPORTED" if c["drive_supports"] else "SKIP (low space)"
+                loc = f" | {sup} | on disk: {c['local_items']} ({c['local_human']}) | cap={c['effective_max_gb']:.1f} GiB"
+            else:
+                loc = f" | default cap={c['default_max_gb']:.1f} GiB (min free {c['min_free_gb']:.1f} GiB)"
+            print(f"  {c['id']:<32} [{c['media_kind']:<5}/{c['provider']:<17}]{loc}")
+        print("\nSync one:  okv media-sync --id librivox-curated-audio --vault <VAULT_DIR> [--dry-run]")
+        print("Sync all:  okv media-sync --all [--kind audio|image] --vault <VAULT_DIR>")
+        return
+
+    if not vp:
+        sys.exit("--vault is required when syncing audio/visual collections.")
+    targets = [c["id"] for c in cols] if a.all else [x.strip() for chunk in (a.id or []) for x in chunk.split(",") if x.strip()]
+    reports = []
+    for tid in targets:
+        rep = sync_media_collection(
+            tid, vp,
+            catalog_file=p["catalog"],
+            max_gb=a.max_gb,
+            max_items=a.max_items,
+            dry_run=bool(a.dry_run),
+            verify=not a.no_verify,
+            on_log=None if a.json else (lambda m: print(" ", m)),
+        )
+        reports.append(rep)
+        if not a.json:
+            if rep.get("skipped_capacity"):
+                print(f"[{tid}] SKIPPED: {rep.get('reason')}")
+            else:
+                print(
+                    f"[{rep.get('provider', tid)}] downloaded={rep.get('downloaded', 0)} skipped={rep.get('skipped', 0)} "
+                    f"failed={rep.get('failed', 0)} total={rep.get('total_human', '0 B')} -> {rep.get('dest_dir', '')}"
+                )
+    if a.json:
+        print(json.dumps({"reports": reports}, indent=2, ensure_ascii=False))
+
+
+def cmd_bulk_sync(a: argparse.Namespace) -> None:
+    from .bulk_sync import list_bulk_collections, sync_bulk_collection
+
+    p = _paths(a)
+    vp = Path(a.vault).expanduser() if a.vault else None
+    cols = list_bulk_collections(catalog_file=p["catalog"], vault_dir=vp)
+    if a.list or (not a.id and not a.all):
+        if a.json:
+            print(json.dumps({"collections": [{k: v for k, v in c.items() if k != "entry"} for c in cols]}, indent=2, ensure_ascii=False))
+            return
+        print(f"Auto-Syncable Bulk Science, Map, Courseware & Dev Collections ({len(cols)}):")
+        for c in cols:
+            if vp:
+                sup = "SUPPORTED" if c["drive_supports"] else "SKIP (low space)"
+                loc = f" | {sup} | on disk: {c['local_items']} ({c['local_human']}) | cap={c['effective_max_gb']:.1f} GiB"
+            else:
+                loc = f" | default cap={c['default_max_gb']:.1f} GiB (min free {c['min_free_gb']:.1f} GiB)"
+            print(f"  {c['id']:<30} [{c['provider']:<14}]{loc}")
+        print("\nSync one:  okv bulk-sync --id mit-ocw-archive --vault <VAULT_DIR> [--dry-run]")
+        print("Sync all:  okv bulk-sync --all --vault <VAULT_DIR>")
+        return
+
+    if not vp:
+        sys.exit("--vault is required when syncing bulk collections.")
+    targets = [c["id"] for c in cols] if a.all else [x.strip() for chunk in (a.id or []) for x in chunk.split(",") if x.strip()]
+    reports = []
+    for tid in targets:
+        rep = sync_bulk_collection(
+            tid, vp,
+            catalog_file=p["catalog"],
+            max_gb=a.max_gb,
+            max_items=a.max_items,
+            dry_run=bool(a.dry_run),
+            verify=not a.no_verify,
+            on_log=None if a.json else (lambda m: print(" ", m)),
+        )
+        reports.append(rep)
+        if not a.json:
+            if rep.get("skipped_capacity"):
+                print(f"[{tid}] SKIPPED: {rep.get('reason')}")
+            else:
+                print(
+                    f"[{rep.get('provider', tid)}] downloaded={rep.get('downloaded', 0)} skipped={rep.get('skipped', 0)} "
+                    f"failed={rep.get('failed', 0)} total={rep.get('total_human', '0 B')} -> {rep.get('dest_dir', '')}"
+                )
+    if a.json:
+        print(json.dumps({"reports": reports}, indent=2, ensure_ascii=False))
+
+
+def cmd_voice(a: argparse.Namespace) -> None:
+    from .voice import discover_voice_stack, speak_offline_text, transcribe_offline_audio
+
+    vp = Path(a.vault).expanduser() if a.vault else None
+    if a.speak:
+        res = speak_offline_text(a.speak, vp, voice_hint=a.voice or "")
+    elif a.transcribe:
+        res = transcribe_offline_audio(a.transcribe, vp, model_hint=a.model or "")
+    else:
+        res = discover_voice_stack(vp)
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    if a.speak:
+        print(f"TTS: {res.get('wav_path')} ({res.get('size_human', '')})" if res.get("ok") else f"TTS error: {res.get('error')}")
+    elif a.transcribe:
+        print(res.get("transcript") if res.get("ok") else f"STT error: {res.get('error')}")
+    else:
+        stt, tts = res["stt"], res["tts"]
+        print(f"Offline Voice AI Stack ({vp or 'host PATH'}):")
+        print(f"  STT (whisper.cpp): ready={stt['ready']} binary={stt['binary'] or 'none'} models={len(stt['models'])}")
+        print(f"  TTS (piper):       ready={tts['ready']} binary={tts['binary'] or 'none'} voices={len(tts['voices'])}")
+
+
 def cmd_autostart(a: argparse.Namespace) -> None:
     exe = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" -m okv.cli'
     info = generate_autostart_files(exe)
@@ -1854,6 +1976,37 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--dry-run", action="store_true", help="preview chapters/books without downloading")
     s.add_argument("--no-verify", action="store_true", help="skip SHA-256 verification on PDFs")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_resilience_sync)
+
+    s = sub.add_parser("media-sync", help="auto-sync offline Audio & Visual archives (LibriVox, Classical/78rpm, FSI, Museums CC0, Wikimedia, NASA, Smithsonian 2D, Poly Haven)")
+    s.add_argument("--list", action="store_true", help="list auto-syncable audio & visual collections")
+    s.add_argument("--kind", choices=["audio", "image"], help="filter by media kind (audio or image)")
+    s.add_argument("--id", "--collection", dest="id", action="append", help="catalog id or provider (comma-separated)")
+    s.add_argument("--all", action="store_true", help="sync all supported audio/visual collections")
+    s.add_argument("--vault", help="destination vault directory")
+    s.add_argument("--max-gb", type=float, help="override per-collection cap in GiB")
+    s.add_argument("--max-items", type=int, help="override max items per collection")
+    s.add_argument("--dry-run", action="store_true", help="preview media items without downloading")
+    s.add_argument("--no-verify", action="store_true", help="skip MD5/SHA-256 verification")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_media_sync)
+
+    s = sub.add_parser("bulk-sync", help="auto-sync PMC OA, arXiv STEM, MIT OCW, USGS Topos, Copernicus DEM, StackExchange/OpenLibrary dumps & Offline PyPI")
+    s.add_argument("--list", action="store_true", help="list auto-syncable bulk collections")
+    s.add_argument("--id", "--collection", dest="id", action="append", help="catalog id or provider (comma-separated)")
+    s.add_argument("--all", action="store_true", help="sync all supported bulk collections")
+    s.add_argument("--vault", help="destination vault directory")
+    s.add_argument("--max-gb", type=float, help="override per-collection cap in GiB")
+    s.add_argument("--max-items", type=int, help="override max items per collection")
+    s.add_argument("--dry-run", action="store_true", help="preview bulk objects without downloading")
+    s.add_argument("--no-verify", action="store_true", help="skip MD5/ETag/SHA-256 verification")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_bulk_sync)
+
+    s = sub.add_parser("voice", help="inspect or run offline Whisper STT and Piper TTS voice stack")
+    s.add_argument("--vault", help="vault directory")
+    s.add_argument("--speak", help="synthesize text to offline WAV using Piper TTS")
+    s.add_argument("--voice", help="optional Piper voice name hint")
+    s.add_argument("--transcribe", help="transcribe local WAV audio file using whisper.cpp")
+    s.add_argument("--model", help="optional Whisper model hint")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_voice)
 
     return p
 
