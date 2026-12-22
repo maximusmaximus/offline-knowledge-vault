@@ -1579,6 +1579,15 @@ def route_skills(
     if any(k in p_low for k in ("my file", "my drive", "local doc", "local file", "note", "notes", "on disk", "boil")):
         pre_tools.append({"name": "search_local_docs", "arguments": {"query": search_terms or " ".join(words[:4]), "limit": 5}})
 
+    if any(k in p_low for k in (
+        "hesperian", "where there is no doctor", "who eml", "essential medicine", "village health",
+        "midwife", "austere", "bleeding", "dehydration", "openstax", "textbook",
+    )):
+        src_hint = "openstax" if ("openstax" in p_low or "textbook" in p_low) else (
+            "medical" if any(k in p_low for k in ("hesperian", "doctor", "who", "eml", "medicine", "health", "midwife", "bleeding", "dehydration")) else "all"
+        )
+        pre_tools.append({"name": "search_resilience_guides", "arguments": {"query": search_terms or " ".join(words[:5]), "source": src_hint, "limit": 6}})
+
     # Always run vault search (and Kiwix search if a ZIM skill matched)
     if search_terms:
         pre_tools.append({"name": "search_vault", "arguments": {"query": " OR ".join(search_terms.split()[:6]), "limit": int(profile["rag_top_k"])}})

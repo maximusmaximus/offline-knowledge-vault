@@ -355,8 +355,9 @@ def run_all() -> None:
                 png_b = urllib.request.urlopen(base + ch["exports"][0]["download_url"], timeout=5).read()
                 _assert(png_b.startswith(b"\x89PNG"), "downloaded agent PNG invalid")
                 # Onboarding inspection, selectable install & error diagnostics endpoints
+                from okv.agent_registry import AGENT_TEMPLATES as _AT
                 onb = json.loads(urllib.request.urlopen(f"{base}/api/onboarding/inspect", timeout=10).read())
-                _assert(onb["ok"] and len(onb["recommendation"]["agents"]) == 7, "onboarding inspect failed")
+                _assert(onb["ok"] and len(onb["recommendation"]["agents"]) == len(_AT), "onboarding inspect failed")
                 req_inst = urllib.request.Request(
                     f"{base}/api/onboarding/install",
                     data=json.dumps({"selected_ids": ["agent_workspace", "hermes_config", "missing_test_dep"]}).encode(),

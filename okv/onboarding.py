@@ -870,7 +870,7 @@ def recommend_agent_setup(
     zim_count: int | None = None,
     image_models_ready: int | None = None,
 ) -> dict[str, Any]:
-    """Score all local GGUF models & 7 SOUL.md agents against host RAM/GPU and installed drive content."""
+    """Score all local GGUF models & specialized SOUL.md agents against host RAM/GPU and installed drive content."""
     h = host or inspect_host_system()
     ram_gb = float(h["ram_gb"])
     vram_gb = float(h["vram_gb"])
@@ -933,6 +933,9 @@ def recommend_agent_setup(
     has_ha = bool(vp and (vp / "software" / "home-assistant").exists() and any((vp / "software" / "home-assistant").iterdir()))
     has_linux = bool(vp and (vp / "software" / "linux").exists() and any((vp / "software" / "linux").iterdir()))
     has_3d = bool(vp and (vp / "software" / "3d-models").exists() and any((vp / "software" / "3d-models").iterdir()))
+    has_hesperian = bool(vp and (vp / "medical" / "hesperian-health-guides").exists() and any((vp / "medical" / "hesperian-health-guides").iterdir()))
+    has_who_eml = bool(vp and (vp / "medical").exists() and any((vp / "medical").glob("*WHO*EML*.pdf")))
+    has_openstax = bool(vp and (vp / "education" / "openstax").exists() and any((vp / "education" / "openstax").iterdir()))
     has_fm = bool(vp and (
         (vp / "survival" / "field-manual-vault").exists()
         or ((vp / "survival").exists() and any((vp / "survival").glob("*field-manual*")))
@@ -969,6 +972,20 @@ def recommend_agent_setup(
             highlights.append("Thingi10K 10k STLs, BOSL2, OrcaSlicer, FreeCAD, KiCad & Blender ready" if has_3d else "Ready for CAD, 3D printing, media & eBook workflows")
         elif tid == "security-crypto":
             highlights.append("KeePassXC/DX, VeraCrypt, Gpg4win, Syncthing, Briar & Tails ready")
+        elif tid == "village-health-worker":
+            if has_hesperian or has_who_eml:
+                parts = []
+                if has_hesperian:
+                    parts.append("Hesperian Health Guides")
+                if has_who_eml:
+                    parts.append("WHO Essential Medicines Lists")
+                highlights.append(" + ".join(parts) + " installed on drive with austere safety guardrails")
+            else:
+                highlights.append("Ready for WikiMed/MedlinePlus; run `okv resilience-sync --id hesperian-health-guides` to mirror Hesperian offline")
+        elif tid == "farmer-mentor":
+            highlights.append("Appropedia, Gardenology, USDA 2015 Canning & OpenStax Biology ready" if has_openstax else "Ready for sustainable farming, seed saving & USDA home canning guidance")
+        elif tid == "energy-advisor":
+            highlights.append("Energypedia, Appropedia, Low-Tech Magazine, zimgit-water & iFixit ready")
 
         agents_out.append({
             "id": tid,
@@ -1117,7 +1134,7 @@ def install_selected_dependencies(
                     record(did, "Agent Souls, Skills & MCP", "error", "No valid vault directory connected.", exit_code=2, fix_hint="Connect your OKV drive first.")
                     continue
                 if dry_run:
-                    record(did, "Agent Souls, Skills & MCP", "dry_run", f"Would provision 7 SOUL.md personas, {len(MODULAR_SKILLS)} SKILL.md packs & MCP server into {vp / 'ai' / 'agents'}.")
+                    record(did, "Agent Souls, Skills & MCP", "dry_run", f"Would provision {len(AGENT_TEMPLATES)} SOUL.md personas, {len(MODULAR_SKILLS)} SKILL.md packs & MCP server into {vp / 'ai' / 'agents'}.")
                     continue
                 res = provision_agent_workspace(vp, ai_port=ai_port, kiwix_port=kiwix_port, okv_port=okv_port)
                 record(did, "Agent Souls, Skills & MCP", "installed", f"Provisioned {res['souls_count']} SOUL.md personas, {res['skills_count']} SKILL.md packs & MCP stdio server.")

@@ -6,7 +6,8 @@ MCP-compatible client — 100% offline with zero external pip dependencies.
 Exposes:
   - Tools: all OKV vault search, SQLite read-only SQL, Kiwix ZIM search/read, PDF/PNG export,
     Offline Image Search, Smart Image-Gen Model Selection & Synthesis, PirateFace tracker,
-    Field Manual Vault search, PLUS dynamic skill toggling (`list_agent_skills`, `toggle_skill`)
+    Field Manual Vault search, Resilience & Open-Education guide search (Hesperian, WHO EML, OpenStax),
+    PLUS dynamic skill toggling (`list_agent_skills`, `toggle_skill`)
     and specialized sub-agent orchestration (`spawn_subagent`, `run_subagent`, `list_subagents`,
     `stop_subagent`).
   - Resources: `okv://soul/<template>` for every SOUL.md and `okv://skill/<skill_id>` for every SKILL.md.

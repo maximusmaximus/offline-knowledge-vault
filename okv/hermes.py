@@ -29,6 +29,7 @@ from .image_search import (
     select_best_image_model,
 )
 from .pirateface import get_pirateface_models
+from .resilience_sync import search_resilience_guides
 
 
 # ----------------------------------------------------------------- Field Manual Vault Search
@@ -239,6 +240,76 @@ Use this skill for fieldcraft, land navigation, radio/communications, engineerin
 - Cite exact manual designation (e.g. `FM 4-25.11`, `TC 3-25.26`), edition date, and family/group.
 - Always advise verifying critical medical, electrical, or safety procedures directly against the original PDF/ZIM document.
 """,
+        "okv-village-health/SKILL.md": """---
+name: okv-village-health
+description: Offline austere community health & clinical reference using Hesperian Health Guides (~2,100 chapters), WHO Model Lists of Essential Medicines (23rd Adult & 9th Children), WikiMed, and Borden Institute manuals.
+version: 2.0.0
+tags: [medical, hesperian, who-eml, austere-medicine, village-health, triage]
+---
+# OKV Village Health & Austere Care Skill
+
+Use this skill for austere-setting health questions, first aid, dehydration/ORS, wound care, maternal/newborn warning signs, and essential medicines lookup **while offline**.
+
+## Tools & CLI Commands
+1. **Search Hesperian chapters & WHO Essential Medicines Lists:**
+   - Tool: `search_resilience_guides(query="...", source="medical", limit=8)`
+   - Portable CLI: `python ai/hermes/okv_hermes_tools.py resilience-search --query "<query>" --source medical`
+2. **Cross-check WikiMed / MedlinePlus ZIMs:**
+   - Tool: `search_kiwix_zims(query="...", book="mdwiki_en", limit=5)`
+
+## Mandatory Safety Rules
+- Lead with a clear disclaimer: educational reference only, not a substitute for professional care when reachable.
+- Screen immediately for life-threatening red flags (severe bleeding, airway/breathing failure, shock, unresponsiveness, chest pain, severe dehydration, obstetric hemorrhage/eclampsia, stiff neck with high fever).
+- NEVER invent or extrapolate drug dosages (especially pediatric/weight-based); cite exact Hesperian book/chapter or WHO EML list and instruct the user to verify the primary PDF/chapter directly.
+""",
+        "okv-farmer-mentor/SKILL.md": """---
+name: okv-farmer-mentor
+description: Offline regenerative agriculture, soil fertility, seed saving, livestock, and USDA home food preservation mentor using Appropedia, Gardenology, USDA 2015 Canning, USDA NAL, and Folkscanomy Agriculture.
+version: 2.0.0
+tags: [agriculture, farming, permaculture, canning, usda, food-preservation, seed-saving]
+---
+# OKV Sustainable Agriculture & Food Preservation Mentor
+
+Use this skill for crop planning, composting, irrigation, pest management, seed saving, livestock care, and home food preservation offline.
+
+## Tools & CLI Commands
+- Tool: `search_kiwix_zims(query="...", limit=6)` and `search_resilience_guides(query="...", source="all", limit=6)`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py resilience-search --query "<query>" --source all`
+
+## Safety Rules
+- Never guess low-acid pressure-canning times/PSI or wild plant/mushroom edibility; cite the verified **USDA 2015 Complete Guide to Home Canning** (`usda-2015`) or local botanical ZIMs directly.
+""",
+        "okv-energy-advisor/SKILL.md": """---
+name: okv-energy-advisor
+description: Offline off-grid solar PV, LiFePO4/lead-acid battery sizing, micro-hydro, biogas, potable water disinfection, and appropriate tech guidance backed by Energypedia, Appropedia, Low-Tech Magazine, iFixit, and zimgit-water.
+version: 2.0.0
+tags: [solar, off-grid, battery, energypedia, appropedia, water-purification, repair]
+---
+# OKV Off-Grid Energy, Water & Appropriate Tech Advisor
+
+Use this skill for solar PV/battery sizing, inverter/BMS wiring, micro-hydro, biogas, rainwater harvesting, water disinfection (boiling, chlorination, SODIS, biosand), and repair workflows.
+
+## Tools & CLI Commands
+- Tool: `search_kiwix_zims(query="...", limit=6)` and `search_resilience_guides(query="...", source="all", limit=6)`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py resilience-search --query "<query>" --source all`
+
+## Safety Rules
+- Show explicit Wh/day and fusing math; always include AC/DC electrical lockout, generator CO setback, and potable water disinfection safety warnings.
+""",
+        "okv-open-education/SKILL.md": """---
+name: okv-open-education
+description: Offline peer-reviewed OpenStax CC-BY textbooks, LibreTexts ZIMs, Khan Academy, PhET simulations, and MIT OCW curriculum search & tutoring.
+version: 2.0.0
+tags: [openstax, textbooks, stem, libretexts, education, curriculum, cc-by]
+---
+# OKV Open Education & OpenStax Textbook Skill
+
+Use this skill to find offline peer-reviewed college & K-12 textbooks across mathematics, physics, chemistry, biology, anatomy, nursing, engineering, and humanities.
+
+## Tools & CLI Commands
+- Tool: `search_resilience_guides(query="...", source="openstax", limit=8)`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py resilience-search --query "<query>" --source openstax`
+""",
     }
 
 
@@ -267,6 +338,7 @@ from okv.image_search import (  # noqa: E402
     select_best_image_model,
 )
 from okv.pirateface import get_pirateface_models  # noqa: E402
+from okv.resilience_sync import search_resilience_guides  # noqa: E402
 
 
 def main() -> int:
@@ -306,6 +378,11 @@ def main() -> int:
     p6.add_argument("--family", default="")
     p6.add_argument("--limit", type=int, default=12)
 
+    p7 = sub.add_parser("resilience-search")
+    p7.add_argument("--query", required=True)
+    p7.add_argument("--source", default="all")
+    p7.add_argument("--limit", type=int, default=8)
+
     sub.add_parser("stack")
 
     args = ap.parse_args()
@@ -329,6 +406,8 @@ def main() -> int:
             res = data
     elif args.cmd == "field-manuals":
         res = search_field_manuals(args.query, vp, branch=args.branch or None, family=args.family or None, limit=args.limit)
+    elif args.cmd == "resilience-search":
+        res = search_resilience_guides(args.query, vp, source=args.source, limit=args.limit)
     else:
         res = discover_image_gen_stack(vp)
 
@@ -544,12 +623,17 @@ def run_hermes_agent_task(
     wants_img_search = bool(re.search(r"\b(image|picture|photo|diagram|illustration|visual|show me|find images|search images|look like)\b", p_low))
     wants_pf = bool(re.search(r"\b(pirateface|uncensored|abliterated|obliterated|stock model|top models)\b", p_low))
     wants_fm = bool(re.search(r"\b(field manuals?|fm \d|atp \d|tc \d|tm \d|trex|t\.rex|tccc|doctrine|land nav|patrol|fieldcraft)\b", p_low))
+    wants_resil = bool(re.search(
+        r"\b(hesperian|where there is no doctor|who eml|essential medicines?|village health|midwife|childbirth|dehydration|bleeding|wound|antibiotic|triage|openstax|textbook|anatomy|nursing|canning|farming|solar|energypedia)\b",
+        p_low,
+    ))
 
     image_results = None
     image_selection = None
     generated_image = None
     pirateface_data = None
     field_manual_results = None
+    resilience_results = None
 
     if wants_img_search or wants_gen:
         # Clean search terms for image lookup
@@ -586,6 +670,17 @@ def run_hermes_agent_task(
         field_manual_results = search_field_manuals(q_fm, vault_dir, limit=8)
         actions.append({"tool": "search_field_manuals", "query": q_fm, "matched": field_manual_results.get("matched", 0)})
 
+    if wants_resil and vault_dir:
+        src_hint = "openstax" if ("openstax" in p_low or "textbook" in p_low) else (
+            "medical" if re.search(r"\b(hesperian|doctor|who|eml|medicine|health|midwife|bleeding|wound|dehydration|triage|antibiotic)\b", p_low) else "all"
+        )
+        resilience_results = search_resilience_guides(prompt, vault_dir, source=src_hint, limit=8)
+        actions.append({
+            "tool": "search_resilience_guides",
+            "source": src_hint,
+            "matched": resilience_results.get("total_matches", 0),
+        })
+
     # If local LLM harness is provided, synthesize a grounded Hermes response using tool context
     llm_reply = None
     if ai_harness is not None:
@@ -603,6 +698,12 @@ def run_hermes_agent_task(
         if field_manual_results and field_manual_results.get("results"):
             fml = [f"- {r['designation']} ({r['edition_date']}): {r['title']} [{r['family']}/{r['group']}]" for r in field_manual_results["results"][:6]]
             context_bits.append("FIELD MANUAL VAULT MATCHES:\n" + "\n".join(fml))
+        if resilience_results and resilience_results.get("results"):
+            rgl = [
+                f"- [{r['source']}] {r['title']} ({r['rel_path']}): {(r.get('snippet') or '')[:160]}"
+                for r in resilience_results["results"][:6]
+            ]
+            context_bits.append("RESILIENCE & OPEN-EDUCATION GUIDES:\n" + "\n".join(rgl))
         if pirateface_data:
             s_top = ", ".join(x["repo_id"] for x in (pirateface_data.get("stock") or [])[:5])
             u_top = ", ".join(x["repo_id"] for x in (pirateface_data.get("uncensored") or [])[:5])
@@ -637,11 +738,15 @@ def run_hermes_agent_task(
             summary_lines.append(f"Generated offline image at {generated_image['rel_path']}.")
         if field_manual_results and field_manual_results.get("results"):
             summary_lines.append(f"Matched {field_manual_results['matched']} publication(s) in the Field Manual Vault.")
+        if resilience_results and resilience_results.get("results"):
+            summary_lines.append(
+                f"Matched {resilience_results['total_matches']} resilience/open-education guide(s) across Hesperian, WHO EML & OpenStax."
+            )
         if pirateface_data:
             summary_lines.append(
                 f"PirateFace tracker loaded ({len(pirateface_data.get('stock', []))} stock, {len(pirateface_data.get('uncensored', []))} uncensored)."
             )
-        answer = "\n".join(summary_lines) or "Hermes Agent ready. Ask to search offline images, pick/run an image-gen model, inspect PirateFace models, or query Field Manuals."
+        answer = "\n".join(summary_lines) or "Hermes Agent ready. Ask to search offline images, pick/run an image-gen model, inspect PirateFace models, query Field Manuals, or search Hesperian/WHO EML/OpenStax resilience guides."
 
     return {
         "ok": True,
@@ -654,5 +759,6 @@ def run_hermes_agent_task(
         "generated_image": generated_image,
         "pirateface": pirateface_data,
         "field_manuals": field_manual_results,
+        "resilience_guides": resilience_results,
         "llm_meta": {k: v for k, v in (llm_reply or {}).items() if k != "answer"},
     }

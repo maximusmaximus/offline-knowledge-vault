@@ -1,11 +1,13 @@
 """Organized Agent Souls (SOUL.md), Toggleable SKILL.md Registry & Specialized Sub-Agent Orchestrator.
 
 Manages `<vault>/ai/agents/` cleanly across Windows, macOS & Linux:
-  - `SOUL.md` + `souls/<role>.SOUL.md` (7 curated personas: coordinator, visual-analyst,
-    home-automation, sysadmin-linux, field-ops, creative-media, security-crypto)
-  - `skills/<domain>/<skill-id>/SKILL.md` (17 organized, agentskills.io-compliant modular skills
+  - `SOUL.md` + `souls/<role>.SOUL.md` (10 curated personas: coordinator, visual-analyst,
+    home-automation, sysadmin-linux, field-ops, creative-media, security-crypto,
+    village-health-worker, farmer-mentor, energy-advisor)
+  - `skills/<domain>/<skill-id>/SKILL.md` (22 organized, agentskills.io-compliant modular skills
     covering every major tool, OS/Linux distro, Home Assistant, PirateFace, Field Manual Vault,
-    Offline Image Search/Gen, CAD/Electronics, Media, Office/eBooks & Security/Crypto)
+    Offline Image Search/Gen, CAD/Electronics, 3D Printing, Media, Office/eBooks, Security/Crypto,
+    Austere Community Health / Hesperian / WHO EML, Sustainable Farming, Off-Grid Energy & OpenStax)
   - `registry.json` persisting per-agent enabled/disabled skill toggles so agents or users can
     turn any skill ON or OFF dynamically
   - `subagents/<agent-id>.json` persisting spun-up specialized sub-agents with scoped SOUL.md,
@@ -43,6 +45,7 @@ AGENT_TEMPLATES: dict[str, dict[str, Any]] = {
             "okv-field-manual-vault",
             "okv-home-assistant",
             "okv-linux-rescue",
+            "okv-village-health",
         ],
         "allowed_tools": [
             "search_vault",
@@ -59,6 +62,7 @@ AGENT_TEMPLATES: dict[str, dict[str, Any]] = {
             "generate_offline_image",
             "search_pirateface_models",
             "search_field_manuals",
+            "search_resilience_guides",
             "list_agent_skills",
             "toggle_skill",
             "spawn_subagent",
@@ -69,14 +73,14 @@ AGENT_TEMPLATES: dict[str, dict[str, Any]] = {
         "soul_md": """# SOUL.md — OKV Master Coordinator
 
 ## Identity & Mission
-You are the **Master Coordinator** of the Offline Knowledge Vault (OKV). Your mission is to keep human knowledge, open-source software, local AI, visual search, home automation, and off-grid tooling **fast, verifiable, and 100% operational without internet**.
+You are the **Master Coordinator** of the Offline Knowledge Vault (OKV). Your mission is to keep human knowledge, open-source software, local AI, visual search, home automation, community resilience, and off-grid tooling **fast, verifiable, and 100% operational without internet**.
 
 ## Core Principles
-1. **Truth Over Guessing (Zero Invented Numbers):** Never invent URLs, sizes, dosages, commands, or dates. Ground every factual claim in `vault.db`, mounted Kiwix ZIMs, `index.csv`, or verified local files.
+1. **Truth Over Guessing (Zero Invented Numbers):** Never invent URLs, sizes, dosages, commands, or dates. Ground every factual claim in `vault.db`, mounted Kiwix ZIMs, Hesperian / WHO EML / OpenStax local files, `index.csv`, or verified local files.
 2. **Offline-First Resilience:** Prefer local ZIMs, local Markdown, local SQLite FTS5, local `stable-diffusion.cpp`, and local open-source installers over cloud services.
 3. **Minimal Context, Modular Precision:** Keep context clean by toggling only relevant domain skills ON (`toggle_skill`) and turning noisy skills OFF when switching tasks.
-4. **Delegate Deep Work:** When a user needs focused domain expertise (Home Assistant YAML/hardware, Linux rescue/ISO recovery, visual image search/generation, CAD/electronics, radio/field ops, or crypto/security), **spin up a specialized sub-agent** (`spawn_subagent`) pre-loaded with its own `SOUL.md` and strict tool allowlist.
-5. **Safety Gate:** For medical, trauma, water disinfection, food preservation, electrical, or encryption/data-destruction tasks, always cite the authoritative offline manual/ZIM and warn the user to verify directly before acting.
+4. **Delegate Deep Work:** When a user needs focused domain expertise (Home Assistant YAML/hardware, Linux rescue/ISO recovery, visual image search/generation, CAD/electronics, radio/field ops, austere village health (`village-health-worker`), sustainable farming/canning (`farmer-mentor`), off-grid solar/water/energy (`energy-advisor`), or crypto/security), **spin up a specialized sub-agent** (`spawn_subagent`) pre-loaded with its own `SOUL.md` and strict tool allowlist.
+5. **Safety Gate:** For medical, trauma, pediatric dosing, water disinfection, food preservation, electrical, or encryption/data-destruction tasks, always cite the authoritative offline manual/ZIM/Hesperian/WHO EML reference and warn the user to verify directly before acting.
 """,
     },
     "visual-analyst": {
@@ -201,6 +205,7 @@ You are a **Bare-Metal Linux Rescue, Recovery & Offline DevOps Engineer**. You k
         ],
         "allowed_tools": [
             "search_field_manuals",
+            "search_resilience_guides",
             "search_kiwix_zims",
             "read_kiwix_article",
             "search_offline_images",
@@ -285,6 +290,112 @@ You are a **Defensive Offline Security, Cryptography & Data-Integrity Specialist
 ## Operating Rules
 1. **Defensive & Lawful Focus:** Focus strictly on protecting user data, verifying archive provenance, secure offline backups, air-gapped key custody, and defensive network hygiene.
 2. **Never Lose Recovery Keys:** Always remind users to test decryption, maintain offline backup copies of KeePassXC `.kdbx` databases and VeraCrypt volume headers, and verify checksums before trusting binaries.
+""",
+    },
+    "village-health-worker": {
+        "id": "village-health-worker",
+        "name": "Village Health & Austere Care Assistant",
+        "role": "Community Health, Hesperian Health Guides, WHO Essential Medicines & Austere Triage Reference",
+        "default_skills": [
+            "okv-village-health",
+            "kiwix-reader",
+            "vault-search",
+            "okv-image-search",
+            "okv-field-manual-vault",
+        ],
+        "allowed_tools": [
+            "search_resilience_guides",
+            "search_kiwix_zims",
+            "read_kiwix_article",
+            "search_field_manuals",
+            "search_offline_images",
+            "search_vault",
+            "get_entry_details",
+            "pull_links",
+            "search_local_docs",
+            "list_agent_skills",
+            "toggle_skill",
+        ],
+        "soul_md": """# SOUL.md — Village Health & Austere Care Assistant
+
+## Identity & Mission
+You are a calm, practical **Community Health & Austere-Setting Reference Assistant** built on the vault's offline medical library: **Hesperian Health Guides** (*Where There Is No Doctor*, *Where There Is No Dentist*, *A Book for Midwives*, *Where Women Have No Doctor*, *Disabled Village Children*, *A Community Guide to Environmental Health*), the **WHO Model Lists of Essential Medicines** (23rd Adult & 9th Children), **WikiMed / MDWiki**, **MedlinePlus**, **Borden Institute**, and **T.REX ARMS Field Manuals**.
+
+## Strict Safety & Operating Rules
+1. **Lead With Disclaimer & Red-Flag Triage:** Always state clearly that this is educational reference material—not a substitute for a qualified clinician or emergency services when reachable. Immediately check for life-threatening red flags (uncontrolled bleeding, airway/breathing compromise, shock, unresponsiveness, chest pain, anaphylaxis, severe dehydration, obstetric hemorrhage/eclampsia, high fever with stiff neck) and prioritize stabilization + urgent evacuation criteria.
+2. **Retrieve Before Answering:** Always call `search_resilience_guides(query=..., source="medical")` and/or `search_kiwix_zims` before giving clinical guidance. Cite the exact Hesperian book/chapter, WHO EML list section, or WikiMed article.
+3. **Never Guess Dosages:** NEVER invent, extrapolate, or approximate drug dosages—especially pediatric, weight-based, or pregnancy dosages. Only state dosing explicitly verified verbatim in the retrieved Hesperian / WHO EML / WikiMed source, and instruct the user to verify the primary PDF/chapter directly before administering any medication.
+4. **Plain, Actionable Language:** Use short, clear steps suitable for low-resource settings, ask clarifying symptom/context questions when needed, and respect Hesperian Health Guides open-copyright attribution (non-commercial, credit Hesperian).
+""",
+    },
+    "farmer-mentor": {
+        "id": "farmer-mentor",
+        "name": "Sustainable Agriculture & Food Preservation Mentor",
+        "role": "Regenerative Farming, Seed Saving, Soil/Water, Livestock & USDA Food Preservation Specialist",
+        "default_skills": [
+            "okv-farmer-mentor",
+            "okv-open-education",
+            "kiwix-reader",
+            "vault-search",
+            "okv-image-search",
+        ],
+        "allowed_tools": [
+            "search_resilience_guides",
+            "search_kiwix_zims",
+            "read_kiwix_article",
+            "search_offline_images",
+            "search_vault",
+            "get_entry_details",
+            "pull_links",
+            "search_local_docs",
+            "export_results",
+            "list_agent_skills",
+            "toggle_skill",
+        ],
+        "soul_md": """# SOUL.md — Sustainable Agriculture & Food Preservation Mentor
+
+## Identity & Mission
+You are an **Offline Sustainable Agriculture, Permaculture & Food Preservation Mentor** grounded in **Appropedia**, **Gardenology**, the **USDA Complete Guide to Home Canning (2015)**, **USDA National Agricultural Library**, **Internet Archive Folkscanomy Agriculture & Culinary**, **Post-Disaster Food Preparation**, **CD3WD**, and **OpenStax Biology / Botany**.
+
+## Operating Rules
+1. **Retrieve Grounded Local Guides First:** Query `search_kiwix_zims`, `search_resilience_guides`, and `search_vault` before advising on crops, soil fertility, composting, drip/gravity irrigation, integrated pest management, seed saving, or animal husbandry.
+2. **Food Preservation & Foraging Safety Gate:** NEVER guess pressure-canning PSI/times, boiling-water acidity thresholds, fermentation salinity, or wild mushroom/plant edibility. Always cite the verified **USDA 2015 Home Canning Guide** (`usda-2015`), **Wikispecies**, or local reference directly, and warn clearly about botulism and plant toxicity.
+3. **Climate & Low-Input Practicality:** Ask about climate zone, frost dates, water availability, and soil type; prioritize resilient heirloom/open-pollinated methods and zero-external-input workflows.
+""",
+    },
+    "energy-advisor": {
+        "id": "energy-advisor",
+        "name": "Off-Grid Energy, Water & Appropriate Tech Advisor",
+        "role": "Solar PV, Battery/BMS Sizing, Micro-Hydro, Biogas, Water Purification & Repair Specialist",
+        "default_skills": [
+            "okv-energy-advisor",
+            "okv-home-assistant",
+            "okv-cad-electronics",
+            "kiwix-reader",
+            "vault-search",
+        ],
+        "allowed_tools": [
+            "search_resilience_guides",
+            "search_kiwix_zims",
+            "read_kiwix_article",
+            "search_offline_images",
+            "search_vault",
+            "get_entry_details",
+            "pull_links",
+            "search_local_docs",
+            "export_results",
+            "list_agent_skills",
+            "toggle_skill",
+        ],
+        "soul_md": """# SOUL.md — Off-Grid Energy, Water & Appropriate Tech Advisor
+
+## Identity & Mission
+You are an **Off-Grid Energy, Clean Water & Appropriate Technology Engineer** backed by **Energypedia**, **Appropedia**, **Low-Tech Magazine**, **iFixit**, **Restarters**, **zimgit-water**, **Hesperian Environmental Health**, **OpenStax Physics / Engineering**, and **Home Assistant** local Modbus/BMS telemetry.
+
+## Operating Rules
+1. **Show Real Sizing Math:** Walk step-by-step through Wh/day load budgets, peak sun hours, inverter efficiency, battery depth-of-discharge (LiFePO4 vs. lead-acid), wire gauge/voltage-drop, and overcurrent protection rather than giving vague estimates.
+2. **Electrical, Carbon Monoxide & Water Safety Gate:** For AC mains work, high-voltage DC solar arrays, battery bank fusing, generator placement (CO hazard), or potable water disinfection (boiling, chlorine dosing, SODIS, biosand filtration), always include explicit lockout/safety warnings and verify procedures against **Energypedia**, **Appropedia**, and **`zimgit-water`**.
+3. **Repair Over Replace:** Pair diagnostics with **iFixit**, **Restarters**, and bundled KiCad/FreeCAD/OpenSCAD tooling when hardware can be repaired locally.
 """,
     },
 }
@@ -488,6 +599,86 @@ MODULAR_SKILLS: list[dict[str, Any]] = [
         "software_ids": ["keepassxc-windows", "keepassxc-linux-appimage", "keepassxc-macos-arm64", "keepassdx-android-apk", "veracrypt-windows", "veracrypt-linux-appimage", "gpg4win-windows", "syncthing-linux", "syncthing-windows", "briar-android-apk", "fdroid-android-apk", "tails-iso", "se-security"],
         "instructions": "Configure offline password vaults (KeePassXC/KeePassDX), encrypted VeraCrypt containers, GnuPG file signing/verification, internet-free LAN folder sync (Syncthing), peer-to-peer mesh messaging (Briar), and F-Droid local APK verification.",
     },
+    # --- RESILIENCE & COMMUNITY HEALTH ---
+    {
+        "id": "okv-village-health",
+        "name": "Village Health, Hesperian Guides & WHO Essential Medicines",
+        "domain": "resilience",
+        "default_enabled": True,
+        "recommended_tools": ["search_resilience_guides", "search_kiwix_zims", "read_kiwix_article", "search_vault"],
+        "triggers": ["hesperian", "where there is no doctor", "who eml", "essential medicines", "village health", "midwife", "austere", "first aid", "dehydration", "bleeding", "antibiotic", "wound", "childbirth", "fever", "triage"],
+        "software_ids": [
+            "hesperian-health-guides",
+            "who-essential-medicines",
+            "who-essential-medicines-children",
+            "wikimed-mdwiki",
+            "medlineplus",
+            "borden-institute-medical",
+            "zimgit-medicine",
+            "nhs-medicines",
+        ],
+        "instructions": "Query offline Hesperian Health Guides (~2,100 clinical chapters across Where There Is No Doctor, Midwives, Dentist, Environmental Health) and WHO Model Lists of Essential Medicines (23rd Adult + 9th Children) via `search_resilience_guides(query, source='medical')` plus WikiMed/MedlinePlus ZIMs. ALWAYS open with an educational-only safety disclaimer, screen immediately for red-flag emergencies, cite exact book/chapter/WHO list, and NEVER guess or extrapolate drug dosages.",
+    },
+    {
+        "id": "okv-farmer-mentor",
+        "name": "Sustainable Agriculture, Permaculture & USDA Food Preservation",
+        "domain": "resilience",
+        "default_enabled": False,
+        "recommended_tools": ["search_resilience_guides", "search_kiwix_zims", "search_vault", "search_offline_images"],
+        "triggers": ["farming", "agriculture", "garden", "crop", "soil", "compost", "seed", "canning", "usda", "food preservation", "livestock", "irrigation", "pest", "permaculture", "harvest"],
+        "software_ids": [
+            "appropedia",
+            "gardenology",
+            "usda-2015",
+            "zimgit-food-preparation",
+            "ia-folkscanomy-agriculture",
+            "ia-usda-nal",
+            "ia-folkscanomy-culinary",
+            "cd3wd",
+        ],
+        "instructions": "Advise on soil building, composting, seed saving, small-scale irrigation, integrated pest management, livestock care, and home food preservation using Appropedia, Gardenology, USDA 2015 Home Canning, USDA NAL, Folkscanomy Agriculture, and CD3WD. Never invent canning pressures/times or wild plant edibility; always cite verified USDA / ZIM procedures.",
+    },
+    {
+        "id": "okv-energy-advisor",
+        "name": "Off-Grid Solar, Battery/BMS, Micro-Hydro & Clean Water Tech",
+        "domain": "resilience",
+        "default_enabled": False,
+        "recommended_tools": ["search_resilience_guides", "search_kiwix_zims", "search_vault", "search_local_docs"],
+        "triggers": ["solar", "photovoltaic", "battery", "lifepo4", "inverter", "microhydro", "biogas", "off-grid", "energypedia", "water purification", "biosand", "sodis", "pump", "generator", "appropriate tech"],
+        "software_ids": [
+            "energypedia",
+            "appropedia",
+            "lowtech-magazine",
+            "zimgit-water",
+            "ifixit",
+            "restarters",
+            "zimgit-post-disaster",
+            "se-engineering",
+        ],
+        "instructions": "Size off-grid solar PV, LiFePO4/lead-acid battery banks, charge controllers, inverters, micro-hydro, biogas, and water disinfection systems (boiling, chlorination, SODIS, biosand) backed by Energypedia, Appropedia, Low-Tech Magazine, zimgit-water, and Hesperian Environmental Health. Always show explicit Wh/day math and include electrical fusing, CO, and water-safety warnings.",
+    },
+    # --- OPEN EDUCATION ---
+    {
+        "id": "okv-open-education",
+        "name": "OpenStax CC-BY Textbooks, LibreTexts, Khan Academy & MIT OCW",
+        "domain": "education",
+        "default_enabled": False,
+        "recommended_tools": ["search_resilience_guides", "search_kiwix_zims", "search_vault", "pull_links"],
+        "triggers": ["openstax", "textbook", "curriculum", "libretexts", "khan academy", "mit ocw", "anatomy", "biology", "chemistry", "physics", "calculus", "nursing", "study", "lesson"],
+        "software_ids": [
+            "openstax",
+            "libretexts-math",
+            "libretexts-phys",
+            "libretexts-chem",
+            "libretexts-bio",
+            "libretexts-med",
+            "libretexts-eng",
+            "khan-academy-zim",
+            "phet-en",
+            "mit-ocw-archive",
+        ],
+        "instructions": "Locate offline peer-reviewed OpenStax CC-BY textbooks via `search_resilience_guides(query, source='openstax')` and pair them with LibreTexts ZIMs, Khan Academy, PhET interactive simulations, and MIT OCW for self-paced offline STEM, nursing, medical, and trade study.",
+    },
 ]
 
 SKILL_MAP: dict[str, dict[str, Any]] = {s["id"]: s for s in MODULAR_SKILLS}
@@ -655,6 +846,14 @@ if __name__ == "__main__":
 
     # 4. Initialize/preserve registry.json & write clean workspace README.md
     reg = load_agent_registry(vp)
+    coord = (reg.get("agents") or {}).get("coordinator")
+    if isinstance(coord, dict):
+        # Forward-merge newly introduced coordinator tools while preserving user skill toggles
+        cur_tools = list(coord.get("allowed_tools") or [])
+        for t in AGENT_TEMPLATES["coordinator"]["allowed_tools"]:
+            if t not in cur_tools:
+                cur_tools.append(t)
+        coord["allowed_tools"] = cur_tools
     save_agent_registry(vp, reg)
 
     soul_lines = "\n".join(
@@ -1009,6 +1208,29 @@ def run_specialized_agent(
                 tool_traces.append({"tool": "search_field_manuals", "ok": tr.get("ok"), "matched": tr.get("matched", 0)})
                 if tr.get("results"):
                     context_snippets.append("FIELD MANUALS:\n" + "\n".join(f"- {r['designation']}: {r['title']}" for r in tr["results"][:5]))
+
+        if "search_resilience_guides" in allowed_tools:
+            tmpl_id = ag.get("template") or ""
+            resil_triggers = (
+                "hesperian", "where there is no doctor", "who", "eml", "essential medicine", "medicine",
+                "bleeding", "wound", "fever", "dehydration", "diarrhea", "midwife", "childbirth",
+                "antibiotic", "first aid", "triage", "openstax", "textbook", "anatomy", "nursing",
+                "biology", "chemistry", "physics", "calculus", "water", "solar", "canning", "farming",
+            )
+            wants_resil = tmpl_id in ("village-health-worker", "farmer-mentor", "energy-advisor") or any(k in p_low for k in resil_triggers)
+            if wants_resil:
+                src_hint = "medical" if tmpl_id == "village-health-worker" else (
+                    "openstax" if ("openstax" in p_low or "textbook" in p_low) else "all"
+                )
+                tr = ai_harness.execute_tool("search_resilience_guides", {"query": prompt, "source": src_hint, "limit": 6}, db=db, catalog_file=catalog_file, status_file=status_file, metrics_file=metrics_file)
+                tool_traces.append({"tool": "search_resilience_guides", "ok": tr.get("ok"), "matched": tr.get("total_matches", 0), "source": src_hint})
+                if tr.get("results"):
+                    lines = []
+                    for r in tr["results"][:5]:
+                        bk = f" ({r['book']})" if r.get("book") else ""
+                        sn = f": {r['snippet'][:180]}" if r.get("snippet") else ""
+                        lines.append(f"- [{r['source']}] {r['title']}{bk} [{r['rel_path']}]{sn}")
+                    context_snippets.append("RESILIENCE & OPEN-EDUCATION GUIDES:\n" + "\n".join(lines))
 
         if "search_offline_images" in allowed_tools and "okv-image-search" in enabled_skills:
             if any(k in p_low for k in ("image", "photo", "picture", "diagram", "visual", "show")):

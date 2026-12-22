@@ -45,6 +45,7 @@ from .hermes import search_field_manuals
 from .image_search import generate_offline_image, search_offline_images, select_best_image_model
 from .metrics import load_metrics
 from .pirateface import get_pirateface_models
+from .resilience_sync import search_resilience_guides
 from .skills import (
     build_skill_pack,
     list_model_profiles,
@@ -291,13 +292,29 @@ def openai_tool_schemas(*, allow_sql: bool = True) -> list[dict[str, Any]]:
         {
             "type": "function",
             "function": {
+                "name": "search_resilience_guides",
+                "description": "Search offline Hesperian Health Guides (~2,100 clinical chapters), WHO Model Lists of Essential Medicines (23rd Adult & 9th Children), and OpenStax CC-BY textbooks installed on the vault drive.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string", "description": "Clinical, resilience, or textbook search query (e.g. 'dehydration', 'bleeding', 'essential medicines', 'anatomy')"},
+                        "source": {"type": "string", "enum": ["all", "hesperian", "medical", "who", "openstax", "education"], "default": "all", "description": "Optional source filter"},
+                        "limit": {"type": "integer", "default": 8},
+                    },
+                    "required": ["query"],
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
                 "name": "list_agent_skills",
                 "description": "List all organized modular OKV skills across domains with live ON/OFF status for the coordinator or a specialized sub-agent.",
                 "parameters": {
                     "type": "object",
                     "properties": {
                         "agent_id": {"type": "string", "default": "coordinator"},
-                        "domain": {"type": "string", "description": "Optional domain filter (core, visual, models, home-automation, sysadmin, field-ops, creative-office, engineering, security)"},
+                        "domain": {"type": "string", "description": "Optional domain filter (core, visual, models, home-automation, sysadmin, field-ops, creative-office, engineering, security, resilience, education)"},
                         "enabled_only": {"type": "boolean", "default": False},
                     },
                 },
@@ -311,7 +328,7 @@ def openai_tool_schemas(*, allow_sql: bool = True) -> list[dict[str, Any]]:
                 "parameters": {
                     "type": "object",
                     "properties": {
-                        "skill_id": {"type": "string", "description": "Skill ID (e.g. okv-home-assistant, okv-linux-rescue, okv-image-search, okv-security-privacy)"},
+                        "skill_id": {"type": "string", "description": "Skill ID (e.g. okv-village-health, okv-farmer-mentor, okv-energy-advisor, okv-open-education, okv-home-assistant, okv-linux-rescue)"},
                         "enabled": {"type": "boolean", "description": "True to turn skill ON, False to turn skill OFF"},
                         "agent_id": {"type": "string", "default": "coordinator"},
                     },
@@ -329,7 +346,11 @@ def openai_tool_schemas(*, allow_sql: bool = True) -> list[dict[str, Any]]:
                     "properties": {
                         "template": {
                             "type": "string",
-                            "enum": ["visual-analyst", "home-automation", "sysadmin-linux", "field-ops", "creative-media", "security-crypto", "coordinator"],
+                            "enum": [
+                                "visual-analyst", "home-automation", "sysadmin-linux", "field-ops",
+                                "creative-media", "security-crypto", "village-health-worker",
+                                "farmer-mentor", "energy-advisor", "coordinator",
+                            ],
                             "description": "Specialized SOUL.md template",
                         },
                         "name": {"type": "string", "description": "Optional human-readable sub-agent name"},
@@ -1021,6 +1042,14 @@ class AIHarness:
                     family=args.get("family") or None,
                     limit=max(1, min(25, int(args.get("limit") or 10))),
                 )
+            elif name == "search_resilience_guides":
+                res_g = search_resilience_guides(
+                    str(args.get("query") or ""),
+                    self.vault_dir,
+                    source=str(args.get("source") or "all"),
+                    limit=max(1, min(25, int(args.get("limit") or 8))),
+                )
+                out = {"ok": True, **res_g}
             elif name == "list_agent_skills":
                 out = list_modular_skills(
                     self.vault_dir,
@@ -1447,6 +1476,13 @@ class AIHarness:
                 for kr in res["results"]:
                     reply_lines.append(f"- **{kr['title']}** (`{kr['path']}`): {kr['snippet'][:180]}")
                 reply_lines.append("")
+            elif tname == "search_resilience_guides" and res.get("ok") and res.get("results"):
+                reply_lines.append(f"**Resilience & Open-Education Guide Hits ({res.get('total_matches', len(res['results']))}):**")
+                for rg in res["results"][:6]:
+                    bk = f" ({rg['book']})" if rg.get("book") else ""
+                    sn = f": {rg['snippet'][:180]}" if rg.get("snippet") else ""
+                    reply_lines.append(f"- **[{rg['source']}] {rg['title']}**{bk} (`{rg['rel_path']}`){sn}")
+                reply_lines.append("")
             elif tname == "search_local_docs" and res.get("ok") and res.get("documents"):
                 reply_lines.append(f"**Local Vault Document Hits ({res['count']}):**")
                 for ld in res["documents"]:
@@ -1525,6 +1561,8 @@ class AIHarness:
             return f"{res.get('title', '')[:60]} ({len(res.get('excerpt', ''))} chars)"
         if t == "search_local_docs":
             return f"{res.get('count', 0)} local document(s)"
+        if t == "search_resilience_guides":
+            return f"{res.get('total_matches', 0)} guide hit(s) ({res.get('source', 'all')})"
         if t == "get_cadence_metrics":
             if res.get("entry"):
                 return f"{res['entry']['id']}: {res['entry'].get('avg_label')}"
@@ -1550,6 +1588,11 @@ class AIHarness:
                 chunk = "Kiwix articles: " + " | ".join(f"{x['title']}: {x['snippet'][:110]}" for x in r["results"])
             elif t == "search_local_docs" and r.get("documents"):
                 chunk = "Local docs: " + " | ".join(f"{d['rel_path']}: {(d.get('snippet') or d.get('excerpt',''))[:100]}" for d in r["documents"])
+            elif t == "search_resilience_guides" and r.get("results"):
+                chunk = "Resilience guides: " + " | ".join(
+                    f"[{x['source']}] {x['title']} ({x['rel_path']}): {(x.get('snippet') or '')[:110]}"
+                    for x in r["results"][:5]
+                )
             elif t == "pull_links" and r.get("links"):
                 chunk = "Links: " + " ; ".join(f"[{l['link_type']}] {l['url']}" for l in r["links"][:6])
             elif t == "get_cadence_metrics":

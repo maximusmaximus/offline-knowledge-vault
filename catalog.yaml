@@ -2185,23 +2185,31 @@ entries:
   - 8000
   verified_on: '2026-12-07'
 - id: openstax
-  name: OpenStax textbooks (free peer-reviewed college textbooks, PDF per book)
+  name: OpenStax peer-reviewed CC-BY textbooks (auto-syncable STEM, medical & humanities PDFs)
   category: education
   publisher: OpenStax / Rice University
   format: pdf
   url: https://openstax.org/subjects
   check:
     type: none
-  snapshot_seen: n/a
-  size_gb: null
-  cadence: Per-book errata releases; no bulk dump
-  refresh: Yearly; download the PDFs you need
-  checksum: none
+  sync_resilience:
+    provider: openstax_pdfs
+    folder: openstax
+    max_gb: 12.0
+    min_free_gb: 1.0
+    default_max_items: 150
+  snapshot_seen: live-cms
+  size_gb: 8.5
+  cadence: Rolling per-book errata releases (Wagtail CMS API)
+  refresh: okv resilience-sync --id openstax --vault <drive>
+  checksum: SHA-256 recorded per PDF on sync
   license: CC BY 4.0 (most titles)
   tiers:
+  - 1000
+  - 4000
   - 8000
-  notes: No bulk download endpoint found - manual per book.
-  verified_on: '2026-12-07'
+  notes: Auto-syncable via OpenStax public Wagtail CMS API (84+ live peer-reviewed textbooks spanning Anatomy & Physiology, Nursing, Biology, Chemistry, Physics, Calculus, Statistics & Economics). Searchable offline via search_resilience_guides.
+  verified_on: '2026-12-22'
 - id: wikimed-mdwiki
   name: WikiMed / MDWiki medical encyclopedia (offline medical reference)
   category: medical
@@ -6572,6 +6580,85 @@ entries:
     type: kiwix
     dir: stack_exchange
     prefix: robotics.stackexchange.com_en_all
+- id: who-essential-medicines
+  name: WHO Model List of Essential Medicines (23rd List, Adult PDF)
+  category: medical
+  publisher: World Health Organization (WHO)
+  format: pdf
+  url: https://iris.who.int/server/api/core/bitstreams/289a875c-cc89-4914-90ad-eb3c578ebaf6/content
+  check:
+    type: http
+    url: https://iris.who.int/server/api/core/bitstreams/289a875c-cc89-4914-90ad-eb3c578ebaf6/content
+  snapshot_seen: '23rd-list-2023'
+  size_bytes: 926649
+  size_gb: 0.001
+  cadence: Biennial (every 2 years)
+  refresh: Biennial via WHO IRIS direct bitstream PDF
+  checksum: SHA-256 recorded on download
+  license: CC BY-NC-SA 3.0 IGO (WHO)
+  tiers:
+  - 2
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Authoritative global essential formulary (WHO-MHP-HPS-EML-2023.02-eng.pdf) listing priority adult medicines, formulations, and AWaRe antibiotic classifications. Direct auto-download; paired with village-health-worker agent & okv-village-health skill.
+  verified_on: '2026-12-22'
+- id: who-essential-medicines-children
+  name: WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF)
+  category: medical
+  publisher: World Health Organization (WHO)
+  format: pdf
+  url: https://iris.who.int/server/api/core/bitstreams/47e5d35a-5791-4cb3-a446-1e56bbeca634/content
+  check:
+    type: http
+    url: https://iris.who.int/server/api/core/bitstreams/47e5d35a-5791-4cb3-a446-1e56bbeca634/content
+  snapshot_seen: '9th-list-2023'
+  size_bytes: 635382
+  size_gb: 0.001
+  cadence: Biennial (every 2 years)
+  refresh: Biennial via WHO IRIS direct bitstream PDF
+  checksum: SHA-256 recorded on download
+  license: CC BY-NC-SA 3.0 IGO (WHO)
+  tiers:
+  - 2
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Authoritative WHO pediatric formulary (WHO-MHP-HPS-EML-2023.03-eng.pdf) covering age-appropriate children's formulations & essential medicines. Direct auto-download; paired with village-health-worker agent & okv-village-health skill.
+  verified_on: '2026-12-22'
+- id: hesperian-health-guides
+  name: Hesperian Health Guides (HealthWiki — Where There Is No Doctor, Midwives, Dentist & Environmental Health)
+  category: medical
+  publisher: Hesperian Health Guides
+  format: md + pdf
+  url: https://en.hesperian.org/hhg/HealthWiki
+  check:
+    type: none
+  sync_resilience:
+    provider: hesperian_wiki
+    folder: hesperian-health-guides
+    include_pdfs: true
+    max_gb: 1.5
+    min_free_gb: 0.5
+    default_max_items: 2500
+  snapshot_seen: live-healthwiki
+  size_gb: 0.35
+  cadence: Rolling clinical updates (MediaWiki API)
+  refresh: okv resilience-sync --id hesperian-health-guides --vault <drive>
+  checksum: MediaWiki revision ID + SHA-256 on chapter PDFs
+  license: Hesperian Open Copyright (non-commercial, attribution required)
+  tiers:
+  - 64
+  - 256
+  - 1000
+  - 4000
+  - 8000
+  notes: Auto-syncs ~2,100 English Hesperian HealthWiki chapters (New Where There Is No Doctor, Where There Is No Dentist, A Book for Midwives, Where Women Have No Doctor, Disabled Village Children, Community Guide to Environmental Health) as clean offline Markdown + chapter PDFs + LICENSE-HESPERIAN.txt. Indexed for village-health-worker agent via search_resilience_guides.
+  verified_on: '2026-12-22'
 - id: pubmed-central-oa
   name: PubMed Central (PMC) Open Access Biomedical Full-Text Bulk (S3 / FTP)
   category: medical

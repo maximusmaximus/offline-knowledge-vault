@@ -20,6 +20,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from okv.agent_registry import AGENT_TEMPLATES
 from okv.downloader import stage_portable_bundle
 from okv.onboarding import (
     inspect_dependencies,
@@ -224,8 +225,8 @@ class TestCrossPlatformOnboarding(unittest.TestCase):
             m32_map = {m["filename"]: m for m in r32["models"]}
             self.assertTrue(m32_map["gemma-4-26B-A4B-it-UD-Q4_K_M.gguf"]["fits_host"])
 
-            # All 7 SOUL.md personas returned with drive-asset highlights
-            self.assertEqual(len(r16["agents"]), 7)
+            # All SOUL.md personas returned with drive-asset highlights
+            self.assertEqual(len(r16["agents"]), len(AGENT_TEMPLATES))
             ag_map = {a["id"]: a for a in r16["agents"]}
             self.assertIn("6,472", ag_map["field-ops"]["highlights"][0])
             self.assertIn("Thingi10K", ag_map["creative-media"]["highlights"][0])
@@ -426,7 +427,7 @@ class TestCrossPlatformOnboarding(unittest.TestCase):
             # GET /api/onboarding/inspect
             insp = json.loads(urllib.request.urlopen(f"{base}/api/onboarding/inspect", timeout=10).read())
             self.assertTrue(insp["ok"])
-            self.assertEqual(len(insp["recommendation"]["agents"]), 7)
+            self.assertEqual(len(insp["recommendation"]["agents"]), len(AGENT_TEMPLATES))
             self.assertGreaterEqual(len(insp["inspection"]["dependencies"]), 10)
 
             # POST /api/onboarding/install (1 success + 1 intentional error -> full diagnostics!)
@@ -470,7 +471,7 @@ class TestCrossPlatformOnboarding(unittest.TestCase):
         cp_doc = subprocess.run(cli + ["doctor", "--vault", str(vp), "--json"], cwd=str(ROOT), capture_output=True, text=True, timeout=20)
         self.assertEqual(cp_doc.returncode, 0, cp_doc.stderr)
         doc_json = json.loads(cp_doc.stdout)
-        self.assertEqual(len(doc_json["recommendation"]["agents"]), 7)
+        self.assertEqual(len(doc_json["recommendation"]["agents"]), len(AGENT_TEMPLATES))
 
         cp_ok = subprocess.run(cli + ["onboard", "--vault", str(vp), "--install", "agent_workspace,hermes_config", "--json"], cwd=str(ROOT), capture_output=True, text=True, timeout=20)
         self.assertEqual(cp_ok.returncode, 0, cp_ok.stderr)

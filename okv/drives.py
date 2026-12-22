@@ -1420,6 +1420,30 @@ def plan_drive_sync(
     except Exception:
         pass
 
+    supported_resilience: list[dict[str, Any]] = []
+    skipped_resilience: list[dict[str, Any]] = []
+    try:
+        for e in entries:
+            cfgr = e.get("sync_resilience")
+            if not isinstance(cfgr, dict) or not cfgr.get("provider"):
+                continue
+            min_free_gb = float(cfgr.get("min_free_gb") or 0.5)
+            usable_gb = int(budget["usable_free_bytes"]) / (1024**3)
+            recr = {
+                "id": e["id"],
+                "name": e["name"],
+                "provider": cfgr["provider"],
+                "default_max_gb": float(cfgr.get("max_gb") or e.get("size_gb") or 5.0),
+                "min_free_gb": min_free_gb,
+                "reason": "drive has sufficient usable headroom" if usable_gb >= min_free_gb else f"needs {min_free_gb:.1f} GiB usable free space",
+            }
+            if usable_gb >= min_free_gb:
+                supported_resilience.append(recr)
+            else:
+                skipped_resilience.append(recr)
+    except Exception:
+        pass
+
     return {
         "vault_path": str(vp),
         "kit": kit,
@@ -1434,6 +1458,8 @@ def plan_drive_sync(
         "new_items": new_items,
         "supported_3d_collections": supported_3d,
         "skipped_3d_collections": skipped_3d,
+        "supported_resilience_collections": supported_resilience,
+        "skipped_resilience_collections": skipped_resilience,
         "actions": actions,
         "action_ids": [a["id"] for a in actions],
         "replaces_map": replaces_map,

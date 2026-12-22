@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**23 items, 1.919 GB** (1,919,425,414 bytes, decimal GB = 1.788 GiB). A 2 GB drive (2.0 GB decimal) keeps **80.6 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.921 GB** (1,920,987,445 bytes, decimal GB = 1.789 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.0 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -20,6 +20,8 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 69.8 MB | medical |
 | `military-medicine` | FAS military medicine manuals | 65.5 MB | medical |
 | `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
+| `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
+| `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikipedia-en-top-mini` | Wikipedia English - top ~50k articles, intro + infobox only (mini) | 296.9 MB | reference |
 | `wikivoyage-en-nopic` | Wikivoyage English (travel guide), no images | 278.9 MB | reference |
 | `kiwix-android-apk` | Kiwix for Android APK - universal (reads every ZIM on a phone/tablet) | 98.7 MB | software |
@@ -42,7 +44,7 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 
 Intro-only full Wikipedia plus every high-value medical, survival, repair & how-to collection, regional maps, Windows & Linux reader/map/AI runtimes, and Qwen 3.5 2B GGUF offline AI.
 
-**76 items, 50.0 GB** (catalog sizes; leave 10% headroom for updates).
+**79 items, 50.4 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -63,10 +65,13 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 | `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.10 GB | medical |
 | `medlineplus` | MedlinePlus (US NLM consumer health) | 1.80 GB | medical |
 | `wikipedia-en-medicine-maxi` | Wikipedia English - Medicine subset (WikiProject Medicine), with images | 1.70 GB | medical |
+| `hesperian-health-guides` | Hesperian Health Guides (HealthWiki — Where There Is No Doctor, Midwives, Dentist & Environmental Health) | 0.35 GB | medical |
 | `cdc-travel` | CDC Travelers' Health (wwwnc.cdc.gov) | 0.17 GB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 0.07 GB | medical |
 | `military-medicine` | FAS military medicine manuals | 0.06 GB | medical |
 | `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
+| `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
+| `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikipedia-en-mini` | Wikipedia English - intro + infobox only (mini) | 13.00 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `world-factbook` | CIA World Factbook - final edition (discontinued 4 Feb 2026) | 0.38 GB | reference |
@@ -127,7 +132,7 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 
 Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open textbooks, practical Stack Exchange sites, field manuals, regional maps, cross-platform runtimes, and Qwen 3.5 4B + Gemma 4 E2B GGUF local AI models.
 
-**106 items, 222.9 GB** (catalog sizes; leave 10% headroom for updates).
+**109 items, 223.3 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -164,11 +169,14 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `wikipedia-en-medicine-maxi` | Wikipedia English - Medicine subset (WikiProject Medicine), with images | 1.70 GB | medical |
 | `libretexts-med` | LibreTexts Medicine | 1.10 GB | medical |
 | `quickguides-medicine` | Quick Guides for Medicine (videos) | 0.49 GB | medical |
+| `hesperian-health-guides` | Hesperian Health Guides (HealthWiki — Where There Is No Doctor, Midwives, Dentist & Environmental Health) | 0.35 GB | medical |
 | `cdc-travel` | CDC Travelers' Health (wwwnc.cdc.gov) | 0.17 GB | medical |
 | `librepathology` | Libre Pathology | 0.07 GB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 0.07 GB | medical |
 | `military-medicine` | FAS military medicine manuals | 0.06 GB | medical |
 | `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
+| `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
+| `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
@@ -242,7 +250,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 
 Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-planet vector basemap, continent-scale OSM data, and the full offline AI model suite.
 
-**175 items, 841.8 GB** (catalog sizes; leave 10% headroom for updates).
+**179 items, 850.6 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -262,6 +270,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `wikisource-en` | Wikisource English (public-domain source texts), no images | 3.60 GB | books |
 | `gutenberg-catalog` | Project Gutenberg catalog (CSV + RDF metadata) | 0.01 GB | books |
 | `kolibri-khan` | Kolibri (Learning Equality) + Khan Academy English channel | 61.00 GB | education |
+| `openstax` | OpenStax peer-reviewed CC-BY textbooks (auto-syncable STEM, medical & humanities PDFs) | 8.50 GB | education |
 | `wikibooks-en-maxi` | Wikibooks English, with images | 4.40 GB | education |
 | `libretexts-human` | LibreTexts Humanities — Open University Textbooks (History, Philosophy, Literature & Writing, ZIM) | 4.10 GB | education |
 | `open-textbook-library` | Open Textbook Library — Peer-Reviewed Open College Textbooks (Univ. of Minnesota OEN, ZIM) | 3.10 GB | education |
@@ -295,11 +304,14 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `wikipedia-en-medicine-maxi` | Wikipedia English - Medicine subset (WikiProject Medicine), with images | 1.70 GB | medical |
 | `libretexts-med` | LibreTexts Medicine | 1.10 GB | medical |
 | `quickguides-medicine` | Quick Guides for Medicine (videos) | 0.49 GB | medical |
+| `hesperian-health-guides` | Hesperian Health Guides (HealthWiki — Where There Is No Doctor, Midwives, Dentist & Environmental Health) | 0.35 GB | medical |
 | `cdc-travel` | CDC Travelers' Health (wwwnc.cdc.gov) | 0.17 GB | medical |
 | `librepathology` | Libre Pathology | 0.07 GB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 0.07 GB | medical |
 | `military-medicine` | FAS military medicine manuals | 0.06 GB | medical |
 | `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
+| `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
+| `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
@@ -426,7 +438,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**276 items, 2687.2 GB** (catalog sizes; leave 10% headroom for updates).
+**280 items, 2696.0 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -469,6 +481,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `ted-mul` | TED talks - all (multi-language subtitles, video ZIM) | 85.00 GB | education |
 | `kolibri-khan` | Kolibri (Learning Equality) + Khan Academy English channel | 61.00 GB | education |
 | `crashcourse` | Crash Course (all series, video ZIM) | 23.00 GB | education |
+| `openstax` | OpenStax peer-reviewed CC-BY textbooks (auto-syncable STEM, medical & humanities PDFs) | 8.50 GB | education |
 | `wikibooks-en-maxi` | Wikibooks English, with images | 4.40 GB | education |
 | `libretexts-human` | LibreTexts Humanities — Open University Textbooks (History, Philosophy, Literature & Writing, ZIM) | 4.10 GB | education |
 | `open-textbook-library` | Open Textbook Library — Peer-Reviewed Open College Textbooks (Univ. of Minnesota OEN, ZIM) | 3.10 GB | education |
@@ -507,11 +520,14 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `wikipedia-en-medicine-maxi` | Wikipedia English - Medicine subset (WikiProject Medicine), with images | 1.70 GB | medical |
 | `libretexts-med` | LibreTexts Medicine | 1.10 GB | medical |
 | `quickguides-medicine` | Quick Guides for Medicine (videos) | 0.49 GB | medical |
+| `hesperian-health-guides` | Hesperian Health Guides (HealthWiki — Where There Is No Doctor, Midwives, Dentist & Environmental Health) | 0.35 GB | medical |
 | `cdc-travel` | CDC Travelers' Health (wwwnc.cdc.gov) | 0.17 GB | medical |
 | `librepathology` | Libre Pathology | 0.07 GB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 0.07 GB | medical |
 | `military-medicine` | FAS military medicine manuals | 0.06 GB | medical |
 | `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
+| `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
+| `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
 | `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.20 GB | reference |
 | `enwiki-dump-articles` | English Wikipedia raw XML dump (pages-articles-multistream, current revisions) | 27.13 GB | reference |
@@ -711,7 +727,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**343 items, 7002.6 GB** (catalog sizes; leave 10% headroom for updates).
+**346 items, 7011.5 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -765,6 +781,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `ted-mul` | TED talks - all (multi-language subtitles, video ZIM) | 85.00 GB | education |
 | `kolibri-khan` | Kolibri (Learning Equality) + Khan Academy English channel | 61.00 GB | education |
 | `crashcourse` | Crash Course (all series, video ZIM) | 23.00 GB | education |
+| `openstax` | OpenStax peer-reviewed CC-BY textbooks (auto-syncable STEM, medical & humanities PDFs) | 8.50 GB | education |
 | `voa-learning-videos` | VOA Learning English — Video Education Series (ZIM) | 6.60 GB | education |
 | `wikibooks-en-maxi` | Wikibooks English, with images | 4.40 GB | education |
 | `libretexts-human` | LibreTexts Humanities — Open University Textbooks (History, Philosophy, Literature & Writing, ZIM) | 4.10 GB | education |
@@ -785,7 +802,6 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `libretexts-stats` | LibreTexts Statistics — Open University Textbooks (Probability & Biostatistics, ZIM) | 216.0 MB | education |
 | `phet-en` | PhET interactive science & math simulations (English) | 0.11 GB | education |
 | `vikidia-en` | Vikidia English (encyclopedia for 8-13 year olds) | 0.07 GB | education |
-| `openstax` | OpenStax textbooks (free peer-reviewed college textbooks, PDF per book) | app-managed / varies | education |
 | `wiktionary-en` | Wiktionary English (dictionary + thesaurus, all languages defined in English) | 14.00 GB | language |
 | `argos-translate` | Argos Translate offline translation models (~100 language pairs) | 1.00 GB | language |
 | `wiktionary-en-simple` | Simple English Wiktionary | 0.03 GB | language |
@@ -821,11 +837,14 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `libretexts-med` | LibreTexts Medicine | 1.10 GB | medical |
 | `genomics-education-videos` | NHS Genomics Education Programme — Video Library (ZIM) | 0.62 GB | medical |
 | `quickguides-medicine` | Quick Guides for Medicine (videos) | 0.49 GB | medical |
+| `hesperian-health-guides` | Hesperian Health Guides (HealthWiki — Where There Is No Doctor, Midwives, Dentist & Environmental Health) | 0.35 GB | medical |
 | `cdc-travel` | CDC Travelers' Health (wwwnc.cdc.gov) | 0.17 GB | medical |
 | `librepathology` | Libre Pathology | 0.07 GB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 0.07 GB | medical |
 | `military-medicine` | FAS military medicine manuals | 0.06 GB | medical |
 | `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
+| `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
+| `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikimedia-commons-visual-pack` | Wikimedia Commons Featured, Quality & Scientific Pictures Pack (Offline Image Search) | 180.00 GB | reference |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
 | `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.20 GB | reference |

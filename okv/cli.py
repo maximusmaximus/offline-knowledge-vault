@@ -1498,6 +1498,57 @@ def cmd_3d_sync(a: argparse.Namespace) -> None:
         print(json.dumps({"reports": reports}, indent=2, ensure_ascii=False))
 
 
+def cmd_resilience_sync(a: argparse.Namespace) -> None:
+    from .resilience_sync import list_resilience_collections, sync_resilience_collection
+
+    p = _paths(a)
+    vp = Path(a.vault).expanduser() if a.vault else None
+    cols = list_resilience_collections(catalog_file=p["catalog"], vault_dir=vp)
+    if a.list or (not a.id and not a.all):
+        if a.json:
+            print(json.dumps({"collections": cols}, indent=2, ensure_ascii=False))
+            return
+        print(f"Auto-Syncable Resilience & Open-Education Collections ({len(cols)}):")
+        for c in cols:
+            if vp:
+                sup = "SUPPORTED" if c["drive_supports"] else "SKIP (low space)"
+                loc = f" | {sup} | on disk: {c['local_items']} ({c['local_human']}) | cap={c['default_max_gb']:.1f} GiB"
+            else:
+                loc = f" | default cap={c['default_max_gb']:.1f} GiB (min free {c['min_free_gb']:.1f} GiB)"
+            print(f"  {c['id']:<28} [{c['provider']:<14}]{loc}")
+        print("\nSync one:  okv resilience-sync --id hesperian-health-guides --vault <VAULT_DIR> [--dry-run]")
+        print("Sync all:  okv resilience-sync --all --vault <VAULT_DIR>")
+        return
+
+    if not vp:
+        sys.exit("--vault is required when syncing resilience/open-education collections.")
+    targets = [c["id"] for c in cols] if a.all else [x.strip() for chunk in (a.id or []) for x in chunk.split(",") if x.strip()]
+    reports = []
+    for tid in targets:
+        rep = sync_resilience_collection(
+            tid,
+            vp,
+            catalog_file=p["catalog"],
+            max_gb=a.max_gb,
+            max_items=a.max_items,
+            include_pdfs=False if a.no_pdfs else None,
+            dry_run=bool(a.dry_run),
+            verify=not a.no_verify,
+            on_log=None if a.json else (lambda m: print(" ", m)),
+        )
+        reports.append(rep)
+        if not a.json:
+            if rep.get("skipped_capacity"):
+                print(f"[{tid}] SKIPPED: {rep.get('reason')}")
+            else:
+                print(
+                    f"[{rep.get('provider', tid)}] downloaded={rep.get('downloaded', 0)} skipped={rep.get('skipped', 0)} "
+                    f"failed={rep.get('failed', 0)} total={rep.get('total_human', '0 B')} -> {rep.get('dest_dir', '')}"
+                )
+    if a.json:
+        print(json.dumps({"reports": reports}, indent=2, ensure_ascii=False))
+
+
 def cmd_autostart(a: argparse.Namespace) -> None:
     exe = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" -m okv.cli'
     info = generate_autostart_files(exe)
@@ -1791,6 +1842,18 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--dry-run", action="store_true", help="preview 3D assets & drive fit without downloading")
     s.add_argument("--no-verify", action="store_true", help="skip MD5/ETag/SHA-256 verification")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_3d_sync)
+
+    s = sub.add_parser("resilience-sync", help="auto-sync Hesperian HealthWiki chapters/PDFs & OpenStax CC-BY textbooks offline")
+    s.add_argument("--list", action="store_true", help="list auto-syncable resilience & open-education collections")
+    s.add_argument("--id", "--collection", dest="id", action="append", help="catalog id or provider name (comma-separated)")
+    s.add_argument("--all", action="store_true", help="sync all cataloged resilience & open-education collections")
+    s.add_argument("--vault", help="destination vault directory")
+    s.add_argument("--max-gb", type=float, help="override per-collection cap in GiB")
+    s.add_argument("--max-items", type=int, help="override max chapters/books to sync per collection")
+    s.add_argument("--no-pdfs", action="store_true", help="skip optional Hesperian chapter PDFs (Markdown chapters only)")
+    s.add_argument("--dry-run", action="store_true", help="preview chapters/books without downloading")
+    s.add_argument("--no-verify", action="store_true", help="skip SHA-256 verification on PDFs")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_resilience_sync)
 
     return p
 
