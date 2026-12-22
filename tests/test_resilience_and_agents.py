@@ -211,7 +211,13 @@ class TestResilienceSyncAndCatalog(unittest.TestCase):
                 hesp_dir = vp / "medical" / "hesperian-health-guides"
                 self.assertTrue((hesp_dir / "LICENSE-HESPERIAN.txt").is_file())
                 self.assertTrue((hesp_dir / "index.json").is_file())
+                self.assertTrue((hesp_dir / "resilience_fts.sqlite").is_file())
                 self.assertTrue((hesp_dir / "chapters" / "A Book for Midwives" / "Bleeding After Birth.md").is_file())
+
+                # FTS5-accelerated search must find both books cleanly
+                r_fts = search_resilience_guides("postpartum hemorrhage bleeding", vp, source="hesperian")
+                self.assertGreaterEqual(r_fts["total_matches"], 1)
+                self.assertIn("Midwives", r_fts["results"][0]["book"])
 
                 # Second run must resume cleanly without redownloading
                 r2 = sync_resilience_collection("hesperian-health-guides", vp, catalog_file=ROOT / "catalog.yaml", max_items=10)

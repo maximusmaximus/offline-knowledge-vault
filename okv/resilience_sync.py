@@ -21,6 +21,7 @@ import json
 import os
 import re
 import shutil
+import sqlite3
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -36,6 +37,7 @@ OPENSTAX_API_URL = "https://openstax.org/apps/cms/api/v2/pages/?type=books.Book&
 
 RESILIENCE_STATE_FILE = ".okv-resilience-state.json"
 RESILIENCE_INDEX_FILE = "index.json"
+RESILIENCE_FTS_FILE = "resilience_fts.sqlite"
 
 HESPERIAN_LICENSE_TEXT = """Hesperian Health Guides — Open Copyright Notice
 ================================================
@@ -432,6 +434,7 @@ def _sync_hesperian_wiki(
     if not dry_run:
         _save_state(col_dir, state)
         _save_index(col_dir, "hesperian_wiki", spec["id"], state)
+        _build_hesperian_fts(col_dir, state)
     return {"downloaded": downloaded, "skipped": skipped, "failed": failed, "total_bytes": used_bytes, "items": items_out}
 
 
@@ -601,6 +604,110 @@ def sync_resilience_collection(
 
 # ── Offline RAG Search Across Hesperian Chapters, OpenStax & WHO EML ─────────
 
+def _build_hesperian_fts(hesp_dir: Path, state: dict[str, Any] | None = None) -> Path | None:
+    """Build or refresh a compact SQLite FTS5 search index (`resilience_fts.sqlite`) for instant <10 ms offline RAG."""
+    st = state if state is not None else _load_state(hesp_dir)
+    chapters = [(k, r) for k, r in st.items() if r.get("kind") == "chapter_md" and r.get("file")]
+    if not chapters:
+        return None
+    fts_path = hesp_dir / RESILIENCE_FTS_FILE
+    tmp_path = hesp_dir / (RESILIENCE_FTS_FILE + ".tmp")
+    sf = hesp_dir / RESILIENCE_STATE_FILE
+    state_sig = f"{sf.stat().st_mtime_ns}:{len(chapters)}" if sf.exists() else f"0:{len(chapters)}"
+    try:
+        tmp_path.unlink(missing_ok=True)
+        con = sqlite3.connect(str(tmp_path))
+        try:
+            con.execute("PRAGMA journal_mode=OFF")
+            con.execute("PRAGMA synchronous=OFF")
+            con.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
+            con.execute(
+                "CREATE VIRTUAL TABLE chapters_fts USING fts5("
+                "item_key UNINDEXED, book, title, rel_path UNINDEXED, pdf_urls UNINDEXED, body, "
+                "tokenize='porter unicode61')"
+            )
+            rows: list[tuple[str, str, str, str, str, str]] = []
+            for k, rec in chapters:
+                rel = str(rec["file"])
+                fp = hesp_dir / rel
+                if not fp.is_file():
+                    continue
+                try:
+                    raw = fp.read_text(encoding="utf-8", errors="replace")
+                except OSError:
+                    continue
+                body = raw.split("---", 1)[1].strip() if "---" in raw else raw
+                rows.append((
+                    k,
+                    str(rec.get("book") or ""),
+                    str(rec.get("title") or fp.stem),
+                    rel,
+                    json.dumps(rec.get("pdf_urls") or []),
+                    body,
+                ))
+            con.executemany(
+                "INSERT INTO chapters_fts(item_key, book, title, rel_path, pdf_urls, body) VALUES (?,?,?,?,?,?)",
+                rows,
+            )
+            con.execute("INSERT OR REPLACE INTO meta(k, v) VALUES ('state_sig', ?)", (state_sig,))
+            con.execute("INSERT OR REPLACE INTO meta(k, v) VALUES ('chapter_count', ?)", (str(len(rows)),))
+            con.commit()
+        finally:
+            con.close()
+        os.replace(tmp_path, fts_path)
+        return fts_path
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        return None
+
+
+def _search_hesperian_fts(hesp_dir: Path, tokens: list[str], limit: int) -> list[tuple[float, dict[str, Any]]] | None:
+    """Query pre-built SQLite FTS5 index for instant BM25-ranked Hesperian chapters (returns None to fall back)."""
+    fts_path = hesp_dir / RESILIENCE_FTS_FILE
+    if not fts_path.is_file():
+        return None
+    safe_toks = [re.sub(r"[^a-z0-9_]", "", t.lower()) for t in tokens]
+    safe_toks = [t for t in safe_toks if len(t) >= 2][:8]
+    if not safe_toks:
+        return None
+    fts_q = " OR ".join(f'"{t}"' for t in dict.fromkeys(safe_toks))
+    try:
+        con = sqlite3.connect(f"file:{fts_path}?mode=ro", uri=True, timeout=2.0)
+        try:
+            cur = con.execute(
+                "SELECT book, title, rel_path, pdf_urls, "
+                "snippet(chapters_fts, 5, '', '', ' ... ', 36), "
+                "bm25(chapters_fts, 0.0, 2.0, 5.0, 0.0, 0.0, 1.0) AS rank "
+                "FROM chapters_fts WHERE chapters_fts MATCH ? "
+                "ORDER BY rank ASC LIMIT ?",
+                (fts_q, max(limit * 2, 12)),
+            )
+            out: list[tuple[float, dict[str, Any]]] = []
+            for book, title, rel, pdfs_json, snip, rank in cur.fetchall():
+                try:
+                    pdfs = json.loads(pdfs_json) if pdfs_json else []
+                except Exception:
+                    pdfs = []
+                # Convert negative BM25 score (more negative = better) to positive descending score
+                score = round(max(1.0, 30.0 - float(rank or 0.0)), 2)
+                out.append((score, {
+                    "source": "hesperian",
+                    "book": book or "",
+                    "title": title or "",
+                    "path": str(hesp_dir / rel),
+                    "rel_path": f"medical/hesperian-health-guides/{rel}",
+                    "pdf_urls": pdfs,
+                    "snippet": re.sub(r"\s+", " ", str(snip or "")).strip(),
+                    "score": score,
+                    "disclaimer": "Educational austere-medicine reference (Hesperian Health Guides); seek professional care when available.",
+                }))
+            return out
+        finally:
+            con.close()
+    except Exception:
+        return None
+
+
 def search_resilience_guides(
     query: str,
     vault_dir: Path | None,
@@ -608,7 +715,7 @@ def search_resilience_guides(
     source: str = "all",
     limit: int = 8,
 ) -> dict[str, Any]:
-    """Offline full-text search across Hesperian Health Guides (.md), OpenStax textbooks, and WHO EML PDFs."""
+    """Offline full-text search across Hesperian Health Guides (.md / FTS5), OpenStax textbooks, and WHO EML PDFs."""
     q = (query or "").strip()
     if not q:
         return {"query": "", "results": [], "sources_present": {}}
@@ -621,59 +728,67 @@ def search_resilience_guides(
         return {"query": q, "results": [], "sources_present": {}, "note": "Vault directory not mounted"}
 
     src_filter = (source or "all").lower().strip()
-    hits: list[tuple[int, dict[str, Any]]] = []
+    lim = max(1, min(30, int(limit)))
+    hits: list[tuple[float, dict[str, Any]]] = []
     sources_present: dict[str, int] = {}
 
-    # 1. Hesperian Health Guides (offline Markdown chapters)
+    # 1. Hesperian Health Guides (instant SQLite FTS5 when indexed, transparent scan fallback otherwise)
     hesp_dir = vp / "medical" / "hesperian-health-guides"
     if hesp_dir.is_dir():
         st = _load_state(hesp_dir)
-        sources_present["hesperian_chapters"] = sum(1 for r in st.values() if r.get("kind") == "chapter_md")
+        ch_count = sum(1 for r in st.values() if r.get("kind") == "chapter_md")
+        sources_present["hesperian_chapters"] = ch_count
         sources_present["hesperian_pdfs"] = sum(1 for r in st.values() if r.get("kind") == "chapter_pdf")
         if src_filter in ("all", "hesperian", "medical"):
-            for k, rec in st.items():
-                if rec.get("kind") != "chapter_md":
-                    continue
-                rel = str(rec.get("file") or "")
-                fp = hesp_dir / rel
-                if not fp.is_file():
-                    continue
-                title = str(rec.get("title") or fp.stem)
-                book = str(rec.get("book") or "")
-                title_low = (title + " " + book).lower()
-                score = sum(5 for t in tokens if t in title_low)
-                snippet = ""
-                try:
-                    body = fp.read_text(encoding="utf-8", errors="replace")
-                    body_low = body.lower()
-                    body_hits = sum(body_low.count(t) for t in tokens)
-                    if body_hits == 0 and score == 0:
+            fts_path = hesp_dir / RESILIENCE_FTS_FILE
+            if ch_count >= 25 and not fts_path.is_file():
+                _build_hesperian_fts(hesp_dir, st)
+            fts_hits = _search_hesperian_fts(hesp_dir, tokens, lim)
+            if fts_hits is not None:
+                hits.extend(fts_hits)
+            else:
+                for k, rec in st.items():
+                    if rec.get("kind") != "chapter_md":
                         continue
-                    score += min(25, body_hits)
-                    # Extract grounded clinical snippet around first matching token
-                    pos = -1
-                    for t in tokens:
-                        idx = body_low.find(t, body_low.find("---") + 3 if "---" in body_low else 0)
-                        if idx != -1:
-                            pos = idx
-                            break
-                    if pos != -1:
-                        snippet = re.sub(r"\s+", " ", body[max(0, pos - 90): min(len(body), pos + 260)]).strip()
-                except OSError:
-                    if score == 0:
+                    rel = str(rec.get("file") or "")
+                    fp = hesp_dir / rel
+                    if not fp.is_file():
                         continue
-                if score > 0:
-                    hits.append((score, {
-                        "source": "hesperian",
-                        "book": book,
-                        "title": title,
-                        "path": str(fp),
-                        "rel_path": f"medical/hesperian-health-guides/{rel}",
-                        "pdf_urls": rec.get("pdf_urls") or [],
-                        "snippet": snippet,
-                        "score": score,
-                        "disclaimer": "Educational austere-medicine reference (Hesperian Health Guides); seek professional care when available.",
-                    }))
+                    title = str(rec.get("title") or fp.stem)
+                    book = str(rec.get("book") or "")
+                    title_low = (title + " " + book).lower()
+                    score = float(sum(5 for t in tokens if t in title_low))
+                    snippet = ""
+                    try:
+                        body = fp.read_text(encoding="utf-8", errors="replace")
+                        body_low = body.lower()
+                        body_hits = sum(body_low.count(t) for t in tokens)
+                        if body_hits == 0 and score == 0:
+                            continue
+                        score += min(25, body_hits)
+                        pos = -1
+                        for t in tokens:
+                            idx = body_low.find(t, body_low.find("---") + 3 if "---" in body_low else 0)
+                            if idx != -1:
+                                pos = idx
+                                break
+                        if pos != -1:
+                            snippet = re.sub(r"\s+", " ", body[max(0, pos - 90): min(len(body), pos + 260)]).strip()
+                    except OSError:
+                        if score == 0:
+                            continue
+                    if score > 0:
+                        hits.append((score, {
+                            "source": "hesperian",
+                            "book": book,
+                            "title": title,
+                            "path": str(fp),
+                            "rel_path": f"medical/hesperian-health-guides/{rel}",
+                            "pdf_urls": rec.get("pdf_urls") or [],
+                            "snippet": snippet,
+                            "score": score,
+                            "disclaimer": "Educational austere-medicine reference (Hesperian Health Guides); seek professional care when available.",
+                        }))
 
     # 2. OpenStax CC-BY Textbooks
     ost_dir = vp / "education" / "openstax"
