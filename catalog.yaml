@@ -6650,14 +6650,21 @@ entries:
   snapshot_seen: monthly
   verified_on: '2026-12-13'
   cadence: Monthly S3 sync
-  refresh: aws s3 sync --no-sign-request s3://smithsonian-open-access/ ...
+  refresh: okv 3d-sync --id smithsonian-open-access-media --vault <drive>
   checksum: S3 ETag
   license: CC0 1.0 Public Domain
   tiers:
   - 8000
-  notes: Millions of CC0 public-domain natural history, botany, engineering, and museum reference images + metadata from the Smithsonian Institution.
+  notes: CC0 public-domain Smithsonian Institution 3D digitized museum artifacts & specimens (2,360+ GLB models + JSON metadata via public S3).
   check:
     type: none
+  sync_3d:
+    provider: smithsonian_3d
+    folder: smithsonian-3d
+    quality: high
+    max_gb: 60.0
+    min_free_gb: 10.0
+    default_max_items: 2500
 - id: mit-ocw-archive
   name: MIT OpenCourseWare — Complete Courseware Mirror (PDFs, Problem Sets & Lectures)
   category: education
@@ -8891,10 +8898,11 @@ entries:
   category: software
   publisher: BelfrySCAD
   format: ZIP
-  url: https://github.com/BelfrySCAD/BOSL2/releases
+  url: https://github.com/BelfrySCAD/BOSL2/archive/refs/tags/v2.0.794.zip
   check:
     type: github_release
     repo: BelfrySCAD/BOSL2
+    source_zip: true
   snapshot_seen: v2.0.794
   size_gb: 0.03
   cadence: Biweekly releases
@@ -9023,10 +9031,17 @@ entries:
   url: https://api.polyhaven.com/assets?t=models
   check:
     type: none
+  sync_3d:
+    provider: polyhaven
+    folder: polyhaven
+    resolution: 2k
+    max_gb: 20.0
+    min_free_gb: 3.0
+    default_max_items: 600
   snapshot_seen: latest
   size_gb: 20.0
   cadence: Weekly new assets
-  refresh: API bulk sync
+  refresh: okv 3d-sync --id 3d-polyhaven-cc0-models --vault <drive>
   checksum: Upstream SHA-256 / Git LFS
   license: CC0 (Public Domain)
   tiers:
@@ -9042,10 +9057,16 @@ entries:
   url: https://huggingface.co/datasets/allenai/objaverse
   check:
     type: none
+  sync_3d:
+    provider: objaverse_lvis
+    folder: objaverse
+    max_gb: 100.0
+    min_free_gb: 10.0
+    default_max_items: 15000
   snapshot_seen: latest
   size_gb: 100.0
   cadence: Periodic dataset updates
-  refresh: huggingface_hub snapshot_download
+  refresh: okv 3d-sync --id 3d-objaverse-subset --vault <drive>
   checksum: Upstream SHA-256 / Git LFS
   license: Creative Commons
   tiers:

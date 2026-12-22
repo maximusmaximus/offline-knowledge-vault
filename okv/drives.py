@@ -1388,6 +1388,38 @@ def plan_drive_sync(
     reclaimed_model_bytes = sum(int(a.get("reclaimed_bytes") or a.get("old_size_bytes") or 0) for a in model_upgrades if a.get("replaces_id"))
     swap_modes = {a["id"]: a.get("swap_mode", "atomic") for a in actions}
 
+    supported_3d: list[dict[str, Any]] = []
+    skipped_3d: list[dict[str, Any]] = []
+    try:
+        from .models_3d import check_3d_drive_support
+        for e in entries:
+            cfg3d = e.get("sync_3d")
+            if not isinstance(cfg3d, dict) or not cfg3d.get("provider"):
+                continue
+            sup = check_3d_drive_support(
+                vp,
+                requested_max_gb=float(cfg3d.get("max_gb") or e.get("size_gb") or 20.0),
+                min_free_gb=float(cfg3d.get("min_free_gb") or 3.0),
+                headroom_pct=budget["headroom_pct"],
+                max_allocation_gb=budget.get("max_allocation_gb"),
+                override_free_bytes=override_free_bytes,
+                override_total_bytes=override_total_bytes,
+                override_filesystem=override_filesystem,
+            )
+            rec3d = {
+                "id": e["id"],
+                "name": e["name"],
+                "provider": cfg3d["provider"],
+                "effective_max_gb": sup["effective_max_gb"],
+                "reason": sup["reason"],
+            }
+            if sup["supported"]:
+                supported_3d.append(rec3d)
+            else:
+                skipped_3d.append(rec3d)
+    except Exception:
+        pass
+
     return {
         "vault_path": str(vp),
         "kit": kit,
@@ -1400,6 +1432,8 @@ def plan_drive_sync(
         "runtime_additions": runtime_additions,
         "model_upgrades": model_upgrades,
         "new_items": new_items,
+        "supported_3d_collections": supported_3d,
+        "skipped_3d_collections": skipped_3d,
         "actions": actions,
         "action_ids": [a["id"] for a in actions],
         "replaces_map": replaces_map,

@@ -271,8 +271,13 @@ def save_state(dest: Path, st: dict) -> None:
 
 
 def is_entry_downloadable(e: dict) -> bool:
-    t = (e.get("check") or {}).get("type", "none")
-    return t in DOWNLOADABLE_CHECK_TYPES and e.get("id") != "protomaps-region-extract"
+    chk = e.get("check") or {}
+    t = chk.get("type", "none")
+    if e.get("id") == "protomaps-region-extract":
+        return False
+    if t in DOWNLOADABLE_CHECK_TYPES:
+        return True
+    return t == "github_release" and bool(chk.get("source_zip"))
 
 
 def short_cadence(c: str | None) -> str:
@@ -561,6 +566,19 @@ def _probe_content_length(url: str) -> int | None:
     return None
 
 
+def _apply_github_source_zip(res: dict, repo: str, c: dict) -> dict:
+    """When `source_zip: true` is set on a github_release check, resolve directly to the tagged source .zip."""
+    if not c.get("source_zip"):
+        return res
+    tag = str(res.get("latest") or "").strip()
+    if not tag:
+        return res
+    repo_name = repo.rstrip("/").split("/")[-1]
+    res["url"] = f"https://github.com/{repo}/archive/refs/tags/{urllib.parse.quote(tag)}.zip"
+    res["file_name"] = f"{repo_name}-{tag}.zip"
+    return res
+
+
 def r_github_release(c: dict) -> dict:
     global _gh_api_rate_limited
     repo = c["repo"]
@@ -575,14 +593,14 @@ def r_github_release(c: dict) -> dict:
                     for r in reversed(stable)
                     if r.get("published_at")
                 ]
-                return dict(
+                return _apply_github_source_zip(dict(
                     latest=d["tag_name"],
                     date=(d.get("published_at") or "")[:10],
                     size=None,
                     url=d["html_url"],
                     history=[h["version"] for h in hist_dates],
                     history_dates=hist_dates,
-                )
+                ), repo, c)
         except urllib.error.HTTPError as ex:
             if ex.code == 403:
                 _gh_api_rate_limited = True
@@ -591,7 +609,10 @@ def r_github_release(c: dict) -> dict:
     if not _gh_api_rate_limited:
         try:
             d = json.loads(_get_text(f"https://api.github.com/repos/{repo}/releases/latest"))
-            return dict(latest=d["tag_name"], date=d["published_at"][:10], size=None, url=d["html_url"])
+            return _apply_github_source_zip(
+                dict(latest=d["tag_name"], date=d["published_at"][:10], size=None, url=d["html_url"]),
+                repo, c,
+            )
         except urllib.error.HTTPError as ex:
             if ex.code == 403:
                 _gh_api_rate_limited = True
@@ -602,14 +623,14 @@ def r_github_release(c: dict) -> dict:
         raise RuntimeError(f"no releases found in {repo}")
     tag, dstr = tags[0]
     hist_dates = [{"version": t, "date": dt_s} for t, dt_s in reversed(tags[:10]) if dt_s]
-    return dict(
+    return _apply_github_source_zip(dict(
         latest=tag,
         date=dstr,
         size=None,
         url=f"https://github.com/{eff_repo}/releases/tag/{urllib.parse.quote(tag)}",
         history=[h["version"] for h in hist_dates],
         history_dates=hist_dates,
-    )
+    ), eff_repo, c)
 
 
 def r_github_release_asset(c: dict) -> dict:

@@ -993,6 +993,12 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
                     self._send_json({"collections": list_archive_collections(state.catalog_file, vp)})
                     return
+                if path == "/api/3d/collections":
+                    from .models_3d import list_3d_collections
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    self._send_json({"collections": list_3d_collections(state.catalog_file, vp)})
+                    return
                 if path == "/api/browsers":
                     self._send_json({"browsers": detect_browsers()})
                     return
@@ -1585,6 +1591,41 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         catalog_file=state.catalog_file,
                         max_gb=float(body["max_gb"]) if body.get("max_gb") not in (None, "") else None,
                         max_items=int(body.get("max_items") or 60),
+                        dry_run=bool(body.get("dry_run", True)),
+                        verify=bool(body.get("verify", True)),
+                    )
+                    self._send_json(res)
+                    return
+                if path == "/api/3d/sync":
+                    from .models_3d import list_3d_collections, sync_3d_collection
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    if not vp:
+                        self._send_json({"error": "No vault_path specified"}, 400)
+                        return
+                    col_id = str(body.get("id") or body.get("collection") or "").strip()
+                    if col_id.lower() == "all" or body.get("all"):
+                        cols = list_3d_collections(state.catalog_file, vp)
+                        reports = [
+                            sync_3d_collection(
+                                c["id"], vp,
+                                catalog_file=state.catalog_file,
+                                max_gb=float(body["max_gb"]) if body.get("max_gb") not in (None, "") else None,
+                                max_items=int(body["max_items"]) if body.get("max_items") not in (None, "") else None,
+                                dry_run=bool(body.get("dry_run", True)),
+                                verify=bool(body.get("verify", True)),
+                            )
+                            for c in cols
+                        ]
+                        self._send_json({"ok": True, "reports": reports})
+                        return
+                    if not col_id:
+                        self._send_json({"error": "Missing id, collection, or all=true"}, 400)
+                        return
+                    res = sync_3d_collection(
+                        col_id, vp,
+                        catalog_file=state.catalog_file,
+                        max_gb=float(body["max_gb"]) if body.get("max_gb") not in (None, "") else None,
+                        max_items=int(body["max_items"]) if body.get("max_items") not in (None, "") else None,
                         dry_run=bool(body.get("dry_run", True)),
                         verify=bool(body.get("verify", True)),
                     )
