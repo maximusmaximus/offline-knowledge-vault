@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-21T15:32:18+00:00",
+ "updated_at": "2026-12-22T14:09:09+00:00",
  "entries": {
   "3d-bosl2-openscad": [
    {
@@ -1362,7 +1362,7 @@
   "ffmpeg-linux": [
    {
     "version": "latest",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "exact_date": true,
     "size": 64813172,
     "source": "history_exact"
@@ -1371,7 +1371,7 @@
   "ffmpeg-windows": [
    {
     "version": "latest",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "exact_date": true,
     "size": 206206768,
     "source": "history_exact"
@@ -1556,6 +1556,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-21T21:22:51Z",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-asia": [
@@ -1618,6 +1625,13 @@
    {
     "version": "2026-12-19T21:20:56Z",
     "date": "2026-12-19",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-21T21:22:51Z",
+    "date": "2026-12-21",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1686,6 +1700,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-21T21:22:51Z",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-california": [
@@ -1748,6 +1769,13 @@
    {
     "version": "2026-12-19T21:20:56Z",
     "date": "2026-12-19",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-21T21:22:51Z",
+    "date": "2026-12-21",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1816,6 +1844,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-21T21:22:51Z",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-europe": [
@@ -1878,6 +1913,13 @@
    {
     "version": "2026-12-19T21:20:56Z",
     "date": "2026-12-19",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-21T21:22:51Z",
+    "date": "2026-12-21",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1946,6 +1988,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-21T21:22:51Z",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-south-america": [
@@ -2011,6 +2060,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-21T21:22:51Z",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-us": [
@@ -2073,6 +2129,13 @@
    {
     "version": "2026-12-19T21:20:56Z",
     "date": "2026-12-19",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-21T21:22:51Z",
+    "date": "2026-12-21",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -2154,6 +2217,13 @@
     "date": "2026-12-21",
     "exact_date": true,
     "size": 422618878,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-22",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 422621566,
     "source": "live"
    }
   ],
@@ -3871,6 +3941,13 @@
     "exact_date": true,
     "size": 21661067,
     "source": "history_label"
+   },
+   {
+    "version": "4.0.0",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 35620502,
+    "source": "history_label"
    }
   ],
   "kiwix-tools-macos": [
@@ -3922,6 +3999,13 @@
     "exact_date": true,
     "size": 10817537,
     "source": "history_label"
+   },
+   {
+    "version": "4.0.0",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 10650561,
+    "source": "history_label"
    }
   ],
   "kiwix-tools-windows": [
@@ -3937,6 +4021,13 @@
     "date": "2025-12-02",
     "exact_date": true,
     "size": 18301924,
+    "source": "history_label"
+   },
+   {
+    "version": "4.0.0",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 18350233,
     "source": "history_label"
    }
   ],
@@ -4318,111 +4409,6 @@
   ],
   "llama-cpp-linux": [
    {
-    "version": "b13403",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24613137,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13404",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24616669,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13405",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24614191,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13406",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24618186,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13407",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24618389,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13408",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24617966,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13409",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24617982,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13410",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24616693,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13411",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24619876,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13412",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24616983,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13413",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24616845,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13414",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24616746,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13415",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24669903,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13417",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24677393,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13418",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 24681205,
-    "source": "catalog_prev"
-   },
-   {
     "version": "b13432",
     "date": "2026-12-17",
     "exact_date": true,
@@ -4736,114 +4722,114 @@
     "exact_date": true,
     "size": 24815445,
     "source": "history_exact"
+   },
+   {
+    "version": "b13584",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 24801876,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13586",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24789578,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13588",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24794835,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13589",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24794859,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13590",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24794697,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13591",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24794835,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13593",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24794731,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13594",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24794786,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13595",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24795922,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13597",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24794785,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13598",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24796026,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13599",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24794874,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13602",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24795757,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13603",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24796108,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13604",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 24796188,
+    "source": "history_exact"
    }
   ],
   "llama-cpp-macos-arm64": [
-   {
-    "version": "b13403",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717212,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13404",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717527,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13405",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717512,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13406",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717647,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13407",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717677,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13408",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717729,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13409",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717636,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13410",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717637,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13411",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717746,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13412",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717673,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13413",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717685,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13414",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17717571,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13415",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17755973,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13417",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17756156,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13418",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 17756043,
-    "source": "catalog_prev"
-   },
    {
     "version": "b13432",
     "date": "2026-12-17",
@@ -5158,6 +5144,111 @@
     "exact_date": true,
     "size": 17875944,
     "source": "history_exact"
+   },
+   {
+    "version": "b13584",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 17884868,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13586",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17888312,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13588",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17895394,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13589",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17894982,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13590",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17894984,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13591",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17895354,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13593",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17895098,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13594",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17895411,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13595",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17894998,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13597",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17895380,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13598",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17895294,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13599",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17895314,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13602",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17895180,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13603",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17895720,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13604",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 17895688,
+    "source": "history_exact"
    }
   ],
   "llama-cpp-macos-x64": [
@@ -5373,111 +5464,6 @@
    }
   ],
   "llama-cpp-windows": [
-   {
-    "version": "b13403",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27545310,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13404",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27546586,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13405",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27546126,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13406",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27546380,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13407",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27546175,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13408",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27546087,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13409",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27546324,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13410",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27545628,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13411",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27546260,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13412",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27546561,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13413",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27547084,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13414",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27547443,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13415",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27594485,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13417",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27602102,
-    "source": "history_exact"
-   },
-   {
-    "version": "b13418",
-    "date": "2026-12-17",
-    "exact_date": true,
-    "size": 27602208,
-    "source": "catalog_prev"
-   },
    {
     "version": "b13432",
     "date": "2026-12-17",
@@ -5791,6 +5777,111 @@
     "date": "2026-12-21",
     "exact_date": true,
     "size": 27741246,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13584",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 27743570,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13586",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27743640,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13588",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749818,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13589",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749498,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13590",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749657,
+    "source": "history_exact"
+   },
+   {
+    "version": "b13591",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749730,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13593",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749849,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13594",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749686,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13595",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749718,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13597",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749835,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13598",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749401,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13599",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749560,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13602",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27750118,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13603",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749887,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13604",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 27749871,
     "source": "history_exact"
    }
   ],
@@ -6609,6 +6700,13 @@
     "exact_date": false,
     "size": null,
     "source": "history_label"
+   },
+   {
+    "version": "MX-25.4_Xfce_x64.iso",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "history_label"
    }
   ],
   "natural-earth-quickstart": [
@@ -6707,6 +6805,13 @@
     "date": "2026-12-21",
     "exact_date": true,
     "size": 797944735,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-22",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 798061447,
     "source": "live"
    }
   ],
@@ -9442,6 +9547,20 @@
     "exact_date": true,
     "size": 140498565936,
     "source": "live"
+   },
+   {
+    "version": "20261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 140521408980,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "20261222 (v4.15.2)",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 140521408980,
+    "source": "live"
    }
   ],
   "protomaps-region-extract": [
@@ -9674,6 +9793,20 @@
     "date": "2026-12-21",
     "exact_date": true,
     "size": 140498565936,
+    "source": "live"
+   },
+   {
+    "version": "20261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 140521408980,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "20261222 (v4.15.2)",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 140521408980,
     "source": "live"
    }
   ],
@@ -10367,6 +10500,34 @@
     "exact_date": true,
     "size": 48700400,
     "source": "history_exact"
+   },
+   {
+    "version": "master-1279-6e8dc5d",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 48700706,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1280-e368242",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 48704588,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1281-b76a6c3",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 48713322,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1282-96eeca1",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 48714199,
+    "source": "history_exact"
    }
   ],
   "sd-cpp-macos-arm64": [
@@ -10711,6 +10872,34 @@
     "date": "2026-12-20",
     "exact_date": true,
     "size": 48775825,
+    "source": "history_exact"
+   },
+   {
+    "version": "master-1279-6e8dc5d",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 48777694,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1280-e368242",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 48781148,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1281-b76a6c3",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 48796575,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1282-96eeca1",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 48797770,
     "source": "history_exact"
    }
   ],
@@ -11057,6 +11246,34 @@
     "exact_date": true,
     "size": 20719875,
     "source": "history_exact"
+   },
+   {
+    "version": "master-1279-6e8dc5d",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 20720358,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1280-e368242",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 20723050,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1281-b76a6c3",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 20730796,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1282-96eeca1",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 20724473,
+    "source": "history_exact"
    }
   ],
   "sd-cpp-windows-cuda12": [
@@ -11402,6 +11619,34 @@
     "exact_date": true,
     "size": 445938425,
     "source": "history_exact"
+   },
+   {
+    "version": "master-1279-6e8dc5d",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 445937685,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1280-e368242",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 450304851,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1281-b76a6c3",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 450311482,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1282-96eeca1",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 450309156,
+    "source": "history_exact"
    }
   ],
   "sd-cpp-windows-vulkan": [
@@ -11746,6 +11991,34 @@
     "date": "2026-12-20",
     "exact_date": true,
     "size": 32800677,
+    "source": "history_exact"
+   },
+   {
+    "version": "master-1279-6e8dc5d",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 32803908,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1280-e368242",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 32804950,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1281-b76a6c3",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 32809323,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "master-1282-96eeca1",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 32809092,
     "source": "history_exact"
    }
   ],
