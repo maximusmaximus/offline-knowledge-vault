@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T22:27:44+00:00",
+ "checked_at": "2026-12-22T23:00:04+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -1408,10 +1408,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-21T21:22:51Z",
+   "date": "2026-12-21",
+   "size": null,
+   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf",
+   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1422,10 +1425,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-21T21:22:51Z",
+   "date": "2026-12-21",
+   "size": null,
+   "url": "https://download.geofabrik.de/north-america/us/us-261221.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/us/us-261221.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1436,10 +1442,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-21T21:22:51Z",
+   "date": "2026-12-21",
+   "size": null,
+   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf",
+   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1450,10 +1459,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-21T21:22:51Z",
+   "date": "2026-12-21",
+   "size": null,
+   "url": "https://download.geofabrik.de/asia/asia-261221.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/asia/asia-261221.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1464,10 +1476,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-21T21:22:51Z",
+   "date": "2026-12-21",
+   "size": null,
+   "url": "https://download.geofabrik.de/africa/africa-261221.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/africa/africa-261221.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1478,10 +1493,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-21T21:22:51Z",
+   "date": "2026-12-21",
+   "size": null,
+   "url": "https://download.geofabrik.de/south-america/south-america-261221.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/south-america/south-america-261221.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1492,10 +1510,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-21T21:22:51Z",
+   "date": "2026-12-21",
+   "size": null,
+   "url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261221.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261221.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1506,10 +1527,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-21T21:22:51Z",
+   "date": "2026-12-21",
+   "size": null,
+   "url": "https://download.geofabrik.de/central-america/central-america-261221.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/central-america/central-america-261221.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1520,10 +1544,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-21T21:22:51Z",
+   "date": "2026-12-21",
+   "size": null,
+   "url": "https://download.geofabrik.de/north-america/us/california/california-261221.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/us/california/california-261221.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -2861,12 +2888,12 @@
   },
   {
    "id": "openstax",
-   "name": "OpenStax textbooks (free peer-reviewed college textbooks, PDF per book)",
+   "name": "OpenStax peer-reviewed CC-BY textbooks (auto-syncable STEM, medical & humanities PDFs)",
    "category": "education",
-   "cadence": "Per-book errata releases; no bulk dump",
-   "refresh": "Yearly; download the PDFs you need",
-   "catalog_snapshot": "n/a",
-   "verified_on": "2026-12-07",
+   "cadence": "Rolling per-book errata releases (Wagtail CMS API)",
+   "refresh": "okv resilience-sync --id openstax --vault <drive>",
+   "catalog_snapshot": "live-cms",
+   "verified_on": "2026-12-22",
    "status": "manual",
    "latest": null,
    "age_days": null,
@@ -6057,7 +6084,7 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13604",
+   "catalog_snapshot": "b13638",
    "verified_on": "2026-12-22",
    "latest": "b13638",
    "date": "2026-12-22",
@@ -6161,7 +6188,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "llama-cpp-linux",
@@ -6169,7 +6196,7 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13604",
+   "catalog_snapshot": "b13638",
    "verified_on": "2026-12-22",
    "latest": "b13638",
    "date": "2026-12-22",
@@ -6273,7 +6300,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "kiwix-tools-macos",
@@ -6308,7 +6335,7 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13604",
+   "catalog_snapshot": "b13638",
    "verified_on": "2026-12-22",
    "latest": "b13638",
    "date": "2026-12-22",
@@ -6412,7 +6439,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "llama-cpp-macos-x64",
@@ -7351,7 +7378,7 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen4-35B-A3B-GGUF",
    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
-   "seeders": 109,
+   "seeders": 111,
    "magnet": "magnet:?xt=urn:btih:1b5b00e56814fdcbf01ef0823cf410dac6725d8b&xt=urn:btmh:1220425dda3b65079749f28eb077e0337473914591365975c9d102c1b515a13f4b75&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3260a77d6f04ad2a5b227b1915b6a1d148140fad%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3260a77d6f04ad2a5b227b1915b6a1d148140fad/",
    "status": "ok",
@@ -7761,7 +7788,7 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1282-96eeca1",
+   "catalog_snapshot": "master-1288-addada6",
    "verified_on": "2026-12-22",
    "latest": "master-1288-addada6",
    "date": "2026-12-22",
@@ -7865,7 +7892,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "sd-cpp-windows-cpu",
@@ -7873,7 +7900,7 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1282-96eeca1",
+   "catalog_snapshot": "master-1288-addada6",
    "verified_on": "2026-12-22",
    "latest": "master-1288-addada6",
    "date": "2026-12-22",
@@ -7977,7 +8004,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "sd-cpp-windows-cuda12",
@@ -7985,7 +8012,7 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1282-96eeca1",
+   "catalog_snapshot": "master-1288-addada6",
    "verified_on": "2026-12-22",
    "latest": "master-1288-addada6",
    "date": "2026-12-22",
@@ -8089,7 +8116,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "sd-cpp-linux-vulkan",
@@ -8097,7 +8124,7 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1282-96eeca1",
+   "catalog_snapshot": "master-1288-addada6",
    "verified_on": "2026-12-22",
    "latest": "master-1288-addada6",
    "date": "2026-12-22",
@@ -8201,7 +8228,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "sd-cpp-macos-arm64",
@@ -8209,7 +8236,7 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1282-96eeca1",
+   "catalog_snapshot": "master-1288-addada6",
    "verified_on": "2026-12-22",
    "latest": "master-1288-addada6",
    "date": "2026-12-22",
@@ -8313,7 +8340,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "flux2-vae-safetensors",
@@ -9367,6 +9394,53 @@
    ],
    "status": "ok",
    "age_days": 63,
+   "flag": ""
+  },
+  {
+   "id": "who-essential-medicines",
+   "name": "WHO Model List of Essential Medicines (23rd List, Adult PDF)",
+   "category": "medical",
+   "cadence": "Biennial (every 2 years)",
+   "refresh": "Biennial via WHO IRIS direct bitstream PDF",
+   "catalog_snapshot": "23rd-list-2023",
+   "verified_on": "2026-12-22",
+   "latest": "2025-09-18",
+   "date": "2025-09-18",
+   "size": 926649,
+   "url": "https://iris.who.int/server/api/core/bitstreams/289a875c-cc89-4914-90ad-eb3c578ebaf6/content",
+   "file_name": "WHO-MHP-HPS-EML-2023.02-eng.pdf",
+   "status": "ok",
+   "age_days": 460,
+   "flag": ""
+  },
+  {
+   "id": "who-essential-medicines-children",
+   "name": "WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF)",
+   "category": "medical",
+   "cadence": "Biennial (every 2 years)",
+   "refresh": "Biennial via WHO IRIS direct bitstream PDF",
+   "catalog_snapshot": "9th-list-2023",
+   "verified_on": "2026-12-22",
+   "latest": "2025-09-19",
+   "date": "2025-09-19",
+   "size": 635382,
+   "url": "https://iris.who.int/server/api/core/bitstreams/47e5d35a-5791-4cb3-a446-1e56bbeca634/content",
+   "file_name": "WHO-MHP-HPS-EML-2023.03-eng.pdf",
+   "status": "ok",
+   "age_days": 459,
+   "flag": ""
+  },
+  {
+   "id": "hesperian-health-guides",
+   "name": "Hesperian Health Guides (HealthWiki \u2014 Where There Is No Doctor, Midwives, Dentist & Environmental Health)",
+   "category": "medical",
+   "cadence": "Rolling clinical updates (MediaWiki API)",
+   "refresh": "okv resilience-sync --id hesperian-health-guides --vault <drive>",
+   "catalog_snapshot": "live-healthwiki",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {

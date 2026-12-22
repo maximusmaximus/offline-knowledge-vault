@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-22T22:27:44+00:00",
+ "updated_at": "2026-12-22T23:00:04+00:00",
  "entries": {
   "3d-bosl2-openscad": [
    {
@@ -2799,6 +2799,15 @@
     "exact_date": true,
     "size": null,
     "source": "history_exact"
+   }
+  ],
+  "hesperian-health-guides": [
+   {
+    "version": "live-healthwiki",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
    }
   ],
   "home-assistant-android-minimal": [
@@ -7938,6 +7947,13 @@
    }
   ],
   "openstax": [
+   {
+    "version": "live-cms",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   },
    {
     "version": "n/a",
     "date": null,
@@ -13791,6 +13807,38 @@
     "exact_date": true,
     "size": 186118144,
     "source": "history_exact"
+   }
+  ],
+  "who-essential-medicines": [
+   {
+    "version": "23rd-list-2023",
+    "date": null,
+    "exact_date": false,
+    "size": 926649,
+    "source": "catalog_seen"
+   },
+   {
+    "version": "2025-09-18",
+    "date": "2025-09-18",
+    "exact_date": true,
+    "size": 926649,
+    "source": "live"
+   }
+  ],
+  "who-essential-medicines-children": [
+   {
+    "version": "9th-list-2023",
+    "date": null,
+    "exact_date": false,
+    "size": 635382,
+    "source": "catalog_seen"
+   },
+   {
+    "version": "2025-09-19",
+    "date": "2025-09-19",
+    "exact_date": true,
+    "size": 635382,
+    "source": "live"
    }
   ],
   "wikibooks-en-maxi": [

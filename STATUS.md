@@ -1,9 +1,9 @@
 # Freshness & Update Cadence Status
 
-_Generated 2026-12-22 22:27 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
+_Generated 2026-12-22 23:00 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
 
-- Entries checked live: **352** resolved, **11** errors, **36** manual (app-managed or no machine-readable listing).
-- Entries newer than `catalog.yaml` at check time: **40** (auto-synced to `catalog.yaml` by CI when verified).
+- Entries checked live: **363** resolved, **2** errors, **37** manual (app-managed or no machine-readable listing).
+- Entries newer than `catalog.yaml` at check time: **32** (auto-synced to `catalog.yaml` by CI when verified).
 - Observed update velocity (**272** repos with multi-snapshot history): mean **106.1 days**, median **72.4 days** between new releases.
 
 Columns: **Age** = days since newest published snapshot. **Avg update** = observed mean days between snapshots (marked `obs`, `n` intervals) or stated publisher cadence (`est`) when only 1 snapshot has been observed so far.
@@ -17,7 +17,7 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | Maps & geodata | 39 | 31 | 10.0 d | 102.3 d |
 | Books & literature | 15 | 7 | 144.6 d | 210.7 d |
 | Education | 27 | 19 | 232.6 d | 310.1 d |
-| Medical | 15 | 12 | 177.6 d | 278.8 d |
+| Medical | 18 | 12 | 177.6 d | 301.4 d |
 | Practical, survival & repair | 32 | 20 | 155.1 d | 259.9 d |
 | Q&A, programming & sysadmin | 47 | 43 | 156.4 d | 82.8 d |
 | Software you need offline | 135 | 78 | 64.9 d | 156.3 d |
@@ -35,9 +35,6 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `debian-dvd-iso` | see STATUS.md | debian-13.8.0-amd64-DVD-1.iso |  | ? |
 | `stellarium` | v26.3 (2026-09-28) | v26.3 | 2026-09-28 | ? |
 | `kiwix-apps` | kiwix-desktop 2.5.1, kiwix-android 4.0.1 | 4.0.1 | 2026-11-18 | ? |
-| `llama-cpp-windows` | b13604 | b13638 | 2026-12-22 | 27.8 MB |
-| `llama-cpp-linux` | b13604 | b13638 | 2026-12-22 | 24.8 MB |
-| `llama-cpp-macos-arm64` | b13604 | b13638 | 2026-12-22 | 17.9 MB |
 | `llm-pf-qwen4-35b-a3b-gguf` | 2026-12 | 2026-12-09 (3260a77d6f04) | 2026-12-09 | 23.7 GB |
 | `llm-pf-inkling2-mini-gguf` | 2026-12 | 2026-11-23 (8078d149286e) | 2026-11-23 | 16.6 GB |
 | `llm-pf-qwen38-27b-gguf` | 2026-12 | 2026-11-12 (4af51b3542f7) | 2026-11-12 | 16.6 GB |
@@ -56,11 +53,6 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `img-qwen-image-21-turbo-gguf` | 2026-12 | 2026-11-11 (bd53e520a644) | 2026-11-11 | 4.2 GB |
 | `img-siglip2-vision-onnx` | 2026-12 | 2026-12-07 (dedd1e350003) | 2026-12-07 | 94.6 MB |
 | `img-siglip2-text-onnx` | 2026-12 | 2026-12-07 (dedd1e350003) | 2026-12-07 | 283.4 MB |
-| `sd-cpp-windows-vulkan` | master-1282-96eeca1 | master-1288-addada6 | 2026-12-22 | 32.8 MB |
-| `sd-cpp-windows-cpu` | master-1282-96eeca1 | master-1288-addada6 | 2026-12-22 | 20.7 MB |
-| `sd-cpp-windows-cuda12` | master-1282-96eeca1 | master-1288-addada6 | 2026-12-22 | 450.3 MB |
-| `sd-cpp-linux-vulkan` | master-1282-96eeca1 | master-1288-addada6 | 2026-12-22 | 48.7 MB |
-| `sd-cpp-macos-arm64` | master-1282-96eeca1 | master-1288-addada6 | 2026-12-22 | 48.8 MB |
 | `flux2-vae-safetensors` | 2026-12 | 2026-10-28 (9630c1b4b6e6) | 2026-10-28 | 336.2 MB |
 | `z-image-vae-safetensors` | 2026-12 | 2026-09-23 (6fc90a3b1b65) | 2026-09-23 | 335.3 MB |
 | `qwen-image-vae-safetensors` | 2026-12 | 2026-09-23 (1f12b17be14c) | 2026-09-23 | 253.8 MB |
@@ -122,15 +114,15 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 |---|---|---|---|---|---|---|---|
 | `openstreetmap-wiki` | 2026-10 | 2026-10-18 | 65 | 90 d (~3.0 mo) (obs, 1) | 533.7 MB | Quarterly | ok |
 | `osm-planet-pbf` | 261214 | 2026-12-14 | 8 | 25 d (obs, 20) | ? | Weekly | NEWER than catalog |
-| `geofabrik-north-america` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-us` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-europe` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-asia` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-africa` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-south-america` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-australia-oceania` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-central-america` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
-| `geofabrik-california` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
+| `geofabrik-north-america` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
+| `geofabrik-us` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
+| `geofabrik-europe` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
+| `geofabrik-asia` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
+| `geofabrik-africa` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
+| `geofabrik-south-america` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
+| `geofabrik-australia-oceania` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
+| `geofabrik-central-america` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
+| `geofabrik-california` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
 | `protomaps-planet` | 20261222 (v4.15.2) | 2026-12-22 | 0 | 10 d (obs, 23) | 140.5 GB | Daily | ok |
 | `protomaps-region-extract` | 20261222 (v4.15.2) | 2026-12-22 | 0 | 10 d (obs, 23) | 140.5 GB | Daily | ok |
 | `mapterhorn-terrain` | 2026-09-11 | 2026-09-11 | 102 | Irregular | 355.6 GB | Irregular | ok |
@@ -201,7 +193,7 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `libretexts-geo` | 2026-01 | 2026-01-16 | 340 | 365 d (~12.0 mo) (obs, 1) | 1.2 GB | Quarterly | behind cadence: 340 d |
 | `libretexts-k12` | 2026-01 | 2026-01-16 | 340 | 365 d (~12.0 mo) (obs, 1) | 370.1 MB | Quarterly | behind cadence: 340 d |
 | `milne-open-textbooks` | 2026-11 | 2026-11-16 | 36 | 93 d (~3.1 mo) (obs, 1) | 1.6 GB | Quarterly | ok |
-| `openstax` | n/a (catalog) | - | - | ~120 d (~3.9 mo) (est) | - | Periodic | manual |
+| `openstax` | live-cms (catalog) | - | - | ~120 d (~3.9 mo) (est) | - | Periodic | manual |
 | `voa-learning-videos` | 2025-01 | 2025-01-29 | 692 | 39 d (obs, 1) | 7.1 GB | Periodic | ok |
 | `oer4schools-videos` | 2026-10 | 2026-10-12 | 71 | 370 d (~12.2 mo) (obs, 1) | 1.3 GB | Periodic | ok |
 | `blender-open-movies` | 2026-09 | 2026-09-26 | 87 | 90 d (~3.0 mo) (obs, 1) | 441.5 MB | Periodic | ok |
@@ -230,6 +222,9 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `borden-institute-medical` | 2026-12c | 2026-12-03 | 19 | ~120 d (~3.9 mo) (est) | 6.1 GB | Periodic | ok |
 | `skin-of-color-society` | 2026-11 | 2026-11-25 | 27 | 181 d (~6.0 mo) (obs, 1) | 1.4 GB | Periodic | ok |
 | `genomics-education-videos` | 2026-09 | 2026-09-29 | 84 | 93 d (~3.1 mo) (obs, 1) | 670.0 MB | Periodic | ok |
+| `who-essential-medicines` | 2025-09-18 | 2025-09-18 | 460 | Irregular | 926.6 KB | Biennial (every 2 years) | ok |
+| `who-essential-medicines-children` | 2025-09-19 | 2025-09-19 | 459 | Irregular | 635.4 KB | Biennial (every 2 years) | ok |
+| `hesperian-health-guides` | live-healthwiki (catalog) | - | - | Irregular | - | Rolling clinical updates | manual |
 | `pubmed-central-oa` | continuous (catalog) | - | - | ~1 d (est) | - | Daily | manual |
 
 ## Practical, survival & repair
@@ -334,19 +329,19 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `organic-maps-apk` | 2026.12.02-5-android | 2026-12-02 | 20 | 24 d (obs, 13) | 66.1 MB | Monthly | ok |
 | `kiwix-tools-windows` | 4.0.0 | 2026-12-22 | 0 | 385 d (~12.7 mo) (obs, 1) | 18.4 MB | Periodic | ok |
 | `pmtiles-cli-windows` | v1.31.2 | 2026-07-22 | 153 | 34 d (obs, 14) | 17.8 MB | Periodic | ok |
-| `llama-cpp-windows` | b13638 | 2026-12-22 | 0 | 1 d (obs, 3) | 27.8 MB | Continuous | NEWER than catalog |
-| `llama-cpp-linux` | b13638 | 2026-12-22 | 0 | 1 d (obs, 3) | 24.8 MB | Continuous | NEWER than catalog |
+| `llama-cpp-windows` | b13638 | 2026-12-22 | 0 | 1 d (obs, 3) | 27.8 MB | Continuous | ok |
+| `llama-cpp-linux` | b13638 | 2026-12-22 | 0 | 1 d (obs, 3) | 24.8 MB | Continuous | ok |
 | `kiwix-tools-macos` | 4.0.0 | 2026-12-22 | 0 | 295 d (~9.7 mo) (obs, 1) | 10.7 MB | Periodic | ok |
-| `llama-cpp-macos-arm64` | b13638 | 2026-12-22 | 0 | 1 d (obs, 3) | 17.9 MB | Continuous | NEWER than catalog |
+| `llama-cpp-macos-arm64` | b13638 | 2026-12-22 | 0 | 1 d (obs, 3) | 17.9 MB | Continuous | ok |
 | `llama-cpp-macos-x64` | - | - | - | 1 d (obs, 3) | - | Continuous | error: RuntimeError: no release asset matching ^llama-b\d+-bin-maco |
 | `pmtiles-cli-macos-arm64` | v1.31.2 | 2026-07-22 | 153 | 34 d (obs, 14) | 16.0 MB | Periodic | ok |
 | `pmtiles-cli-macos-x64` | v1.31.2 | 2026-07-22 | 153 | 34 d (obs, 14) | 18.1 MB | Periodic | ok |
 | `hermes-agent-src` | v1.0.8 | 2026-12-20 | 2 | 1.8 d (obs, 5) | ? | Frequent GitHub releases | ok |
-| `sd-cpp-windows-vulkan` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 32.8 MB | Continuous | NEWER than catalog |
-| `sd-cpp-windows-cpu` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 20.7 MB | Continuous | NEWER than catalog |
-| `sd-cpp-windows-cuda12` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 450.3 MB | Continuous | NEWER than catalog |
-| `sd-cpp-linux-vulkan` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 48.7 MB | Continuous | NEWER than catalog |
-| `sd-cpp-macos-arm64` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 48.8 MB | Continuous | NEWER than catalog |
+| `sd-cpp-windows-vulkan` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 32.8 MB | Continuous | ok |
+| `sd-cpp-windows-cpu` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 20.7 MB | Continuous | ok |
+| `sd-cpp-windows-cuda12` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 450.3 MB | Continuous | ok |
+| `sd-cpp-linux-vulkan` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 48.7 MB | Continuous | ok |
+| `sd-cpp-macos-arm64` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 48.8 MB | Continuous | ok |
 | `flux2-vae-safetensors` | 2026-10-28 (9630c1b4b6e6) | 2026-10-28 | 55 | 48 d (obs, 1) | 336.2 MB | Static | NEWER than catalog |
 | `z-image-vae-safetensors` | 2026-09-23 (6fc90a3b1b65) | 2026-09-23 | 90 | 83 d (~2.7 mo) (obs, 1) | 335.3 MB | Static | NEWER than catalog |
 | `qwen-image-vae-safetensors` | 2026-09-23 (1f12b17be14c) | 2026-09-23 | 90 | 83 d (~2.7 mo) (obs, 1) | 253.8 MB | Static | NEWER than catalog |
