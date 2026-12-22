@@ -4464,15 +4464,15 @@ entries:
   category: software
   publisher: ggml-org
   format: zip
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13604/llama-b13604-bin-win-cpu-x64.zip
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-win-cpu-x64.zip
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-win-cpu-x64\.zip$
     include_prerelease: true
-  snapshot_seen: b13604
+  snapshot_seen: b13638
   size_gb: 0.026
-  size_bytes: 27749871
+  size_bytes: 27764963
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4488,32 +4488,32 @@ entries:
   sizes_rechecked_on: '2026-12-22'
   notes: Zero-install portable Windows CPU inference runtime for every GGUF model. Auto-extracted into runtime/windows/llama.cpp.
   previous_snapshots_seen:
-  - b13571
-  - b13572
-  - b13574
-  - b13591
-  - b13593
-  - b13594
-  - b13595
-  - b13597
-  - b13598
-  - b13599
   - b13602
   - b13603
+  - b13604
+  - b13611
+  - b13614
+  - b13623
+  - b13627
+  - b13628
+  - b13630
+  - b13633
+  - b13636
+  - b13637
 - id: llama-cpp-linux
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13604/llama-b13604-bin-ubuntu-x64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-ubuntu-x64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-ubuntu-x64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13604
+  snapshot_seen: b13638
   size_gb: 0.023
-  size_bytes: 24796188
+  size_bytes: 24813799
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4529,18 +4529,18 @@ entries:
   sizes_rechecked_on: '2026-12-22'
   notes: Portable Linux x64 CPU inference runtime for every GGUF model. Auto-extracted into runtime/linux/llama.cpp.
   previous_snapshots_seen:
-  - b13571
-  - b13572
-  - b13574
-  - b13591
-  - b13593
-  - b13594
-  - b13595
-  - b13597
-  - b13598
-  - b13599
   - b13602
   - b13603
+  - b13604
+  - b13611
+  - b13614
+  - b13623
+  - b13627
+  - b13628
+  - b13630
+  - b13633
+  - b13636
+  - b13637
 - id: kiwix-tools-macos
   name: kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2)
   category: software
@@ -4583,15 +4583,15 @@ entries:
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13604/llama-b13604-bin-macos-arm64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-macos-arm64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-macos-arm64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13604
+  snapshot_seen: b13638
   size_gb: 0.017
-  size_bytes: 17895688
+  size_bytes: 17904633
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4606,18 +4606,18 @@ entries:
   sizes_rechecked_on: '2026-12-22'
   notes: Portable macOS arm64 inference runtime with Metal GPU acceleration for Apple Silicon (M1–M4). Auto-extracted into runtime/macos/llama.cpp-arm64.
   previous_snapshots_seen:
-  - b13571
-  - b13572
-  - b13574
-  - b13591
-  - b13593
-  - b13594
-  - b13595
-  - b13597
-  - b13598
-  - b13599
   - b13602
   - b13603
+  - b13604
+  - b13611
+  - b13614
+  - b13623
+  - b13627
+  - b13628
+  - b13630
+  - b13633
+  - b13636
+  - b13637
 - id: llama-cpp-macos-x64
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64
   category: software
@@ -5812,11 +5812,11 @@ entries:
 - id: sd-cpp-windows-vulkan
   name: stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU)
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-win-vulkan-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-win-vulkan-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 32809092
+  size_bytes: 32826391
   size_gb: 0.031
-  snapshot_seen: master-1282-96eeca1
+  snapshot_seen: master-1288-addada6
   verified_on: '2026-12-22'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
@@ -5831,27 +5831,27 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-vulkan-x64\.zip$
   previous_snapshots_seen:
-  - master-1270-ff73b3f
-  - master-1271-7ada0b7
-  - master-1272-cfe66d9
-  - master-1273-498aef0
-  - master-1274-31912cc
-  - master-1275-3bde50d
   - master-1276-24a221f
   - master-1277-43b13fd
   - master-1278-f5917dd
   - master-1279-6e8dc5d
   - master-1280-e368242
   - master-1281-b76a6c3
+  - master-1282-96eeca1
+  - master-1283-9c4cbc6
+  - master-1284-a299e1b
+  - master-1285-bb0f1a6
+  - master-1286-5078b7a
+  - master-1287-6e5e6da
   sizes_rechecked_on: '2026-12-22'
 - id: sd-cpp-windows-cpu
   name: stable-diffusion.cpp — Windows x64 CPU Fallback
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-win-cpu-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-win-cpu-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 20724473
+  size_bytes: 20739417
   size_gb: 0.019
-  snapshot_seen: master-1282-96eeca1
+  snapshot_seen: master-1288-addada6
   verified_on: '2026-12-22'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
@@ -5866,27 +5866,27 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-cpu-x64\.zip$
   previous_snapshots_seen:
-  - master-1270-ff73b3f
-  - master-1271-7ada0b7
-  - master-1272-cfe66d9
-  - master-1273-498aef0
-  - master-1274-31912cc
-  - master-1275-3bde50d
   - master-1276-24a221f
   - master-1277-43b13fd
   - master-1278-f5917dd
   - master-1279-6e8dc5d
   - master-1280-e368242
   - master-1281-b76a6c3
+  - master-1282-96eeca1
+  - master-1283-9c4cbc6
+  - master-1284-a299e1b
+  - master-1285-bb0f1a6
+  - master-1286-5078b7a
+  - master-1287-6e5e6da
   sizes_rechecked_on: '2026-12-22'
 - id: sd-cpp-windows-cuda12
   name: stable-diffusion.cpp — Windows x64 NVIDIA CUDA 12
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-win-cuda12-x64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-win-cuda12-x64.zip
   format: ZIP (Windows binary)
-  size_bytes: 450309156
+  size_bytes: 450317594
   size_gb: 0.419
-  snapshot_seen: master-1282-96eeca1
+  snapshot_seen: master-1288-addada6
   verified_on: '2026-12-22'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
@@ -5900,27 +5900,27 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-win-cuda12-x64\.zip$
   previous_snapshots_seen:
-  - master-1270-ff73b3f
-  - master-1271-7ada0b7
-  - master-1272-cfe66d9
-  - master-1273-498aef0
-  - master-1274-31912cc
-  - master-1275-3bde50d
   - master-1276-24a221f
   - master-1277-43b13fd
   - master-1278-f5917dd
   - master-1279-6e8dc5d
   - master-1280-e368242
   - master-1281-b76a6c3
+  - master-1282-96eeca1
+  - master-1283-9c4cbc6
+  - master-1284-a299e1b
+  - master-1285-bb0f1a6
+  - master-1286-5078b7a
+  - master-1287-6e5e6da
   sizes_rechecked_on: '2026-12-22'
 - id: sd-cpp-linux-vulkan
   name: stable-diffusion.cpp — Linux x86_64 Vulkan
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
   format: ZIP (Linux binary)
-  size_bytes: 48714199
+  size_bytes: 48734206
   size_gb: 0.045
-  snapshot_seen: master-1282-96eeca1
+  snapshot_seen: master-1288-addada6
   verified_on: '2026-12-22'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
@@ -5935,27 +5935,27 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-Linux-Ubuntu-.*-x86_64-vulkan\.zip$
   previous_snapshots_seen:
-  - master-1270-ff73b3f
-  - master-1271-7ada0b7
-  - master-1272-cfe66d9
-  - master-1273-498aef0
-  - master-1274-31912cc
-  - master-1275-3bde50d
   - master-1276-24a221f
   - master-1277-43b13fd
   - master-1278-f5917dd
   - master-1279-6e8dc5d
   - master-1280-e368242
   - master-1281-b76a6c3
+  - master-1282-96eeca1
+  - master-1283-9c4cbc6
+  - master-1284-a299e1b
+  - master-1285-bb0f1a6
+  - master-1286-5078b7a
+  - master-1287-6e5e6da
   sizes_rechecked_on: '2026-12-22'
 - id: sd-cpp-macos-arm64
   name: stable-diffusion.cpp — macOS Apple Silicon (Metal arm64)
   category: software
-  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-Darwin-macOS-26.7.3-arm64.zip
+  url: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-Darwin-macOS-26.7.3-arm64.zip
   format: ZIP (macOS binary)
-  size_bytes: 48797770
+  size_bytes: 48825507
   size_gb: 0.045
-  snapshot_seen: master-1282-96eeca1
+  snapshot_seen: master-1288-addada6
   verified_on: '2026-12-22'
   cadence: Continuous GitHub releases
   refresh: Auto-updated from GitHub Releases
@@ -5970,18 +5970,18 @@ entries:
     repo: leejet/stable-diffusion.cpp
     asset_regex: bin-Darwin-macOS-.*-arm64\.zip$
   previous_snapshots_seen:
-  - master-1270-ff73b3f
-  - master-1271-7ada0b7
-  - master-1272-cfe66d9
-  - master-1273-498aef0
-  - master-1274-31912cc
-  - master-1275-3bde50d
   - master-1276-24a221f
   - master-1277-43b13fd
   - master-1278-f5917dd
   - master-1279-6e8dc5d
   - master-1280-e368242
   - master-1281-b76a6c3
+  - master-1282-96eeca1
+  - master-1283-9c4cbc6
+  - master-1284-a299e1b
+  - master-1285-bb0f1a6
+  - master-1286-5078b7a
+  - master-1287-6e5e6da
   sizes_rechecked_on: '2026-12-22'
 - id: flux2-vae-safetensors
   name: FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated)

@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T14:09:10+00:00",
+ "checked_at": "2026-12-22T22:27:44+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -1406,16 +1406,13 @@
    "category": "maps",
    "cadence": "Daily ('normally updated every day'); each region has /updates/ replication diffs",
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
-   "catalog_snapshot": "2026-12-19T21:20:56Z",
-   "verified_on": "2026-12-20",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
-   "size": null,
-   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf",
-   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
-   "flag": "updated since catalog"
+   "catalog_snapshot": "2026-12-21T21:22:51Z",
+   "verified_on": "2026-12-22",
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
   },
   {
    "id": "geofabrik-us",
@@ -1423,16 +1420,13 @@
    "category": "maps",
    "cadence": "Daily ('normally updated every day'); each region has /updates/ replication diffs",
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
-   "catalog_snapshot": "2026-12-19T21:20:56Z",
-   "verified_on": "2026-12-20",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
-   "size": null,
-   "url": "https://download.geofabrik.de/north-america/us/us-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/north-america/us/us-261221.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
-   "flag": "updated since catalog"
+   "catalog_snapshot": "2026-12-21T21:22:51Z",
+   "verified_on": "2026-12-22",
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
   },
   {
    "id": "geofabrik-europe",
@@ -1440,16 +1434,13 @@
    "category": "maps",
    "cadence": "Daily ('normally updated every day'); each region has /updates/ replication diffs",
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
-   "catalog_snapshot": "2026-12-19T21:20:56Z",
-   "verified_on": "2026-12-20",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
-   "size": null,
-   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf",
-   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
-   "flag": "updated since catalog"
+   "catalog_snapshot": "2026-12-21T21:22:51Z",
+   "verified_on": "2026-12-22",
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
   },
   {
    "id": "geofabrik-asia",
@@ -1457,16 +1448,13 @@
    "category": "maps",
    "cadence": "Daily ('normally updated every day'); each region has /updates/ replication diffs",
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
-   "catalog_snapshot": "2026-12-19T21:20:56Z",
-   "verified_on": "2026-12-20",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
-   "size": null,
-   "url": "https://download.geofabrik.de/asia/asia-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/asia/asia-261221.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
-   "flag": "updated since catalog"
+   "catalog_snapshot": "2026-12-21T21:22:51Z",
+   "verified_on": "2026-12-22",
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
   },
   {
    "id": "geofabrik-africa",
@@ -1474,16 +1462,13 @@
    "category": "maps",
    "cadence": "Daily ('normally updated every day'); each region has /updates/ replication diffs",
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
-   "catalog_snapshot": "2026-12-19T21:20:56Z",
-   "verified_on": "2026-12-20",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
-   "size": null,
-   "url": "https://download.geofabrik.de/africa/africa-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/africa/africa-261221.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
-   "flag": "updated since catalog"
+   "catalog_snapshot": "2026-12-21T21:22:51Z",
+   "verified_on": "2026-12-22",
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
   },
   {
    "id": "geofabrik-south-america",
@@ -1491,16 +1476,13 @@
    "category": "maps",
    "cadence": "Daily ('normally updated every day'); each region has /updates/ replication diffs",
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
-   "catalog_snapshot": "2026-12-19T21:20:56Z",
-   "verified_on": "2026-12-20",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
-   "size": null,
-   "url": "https://download.geofabrik.de/south-america/south-america-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/south-america/south-america-261221.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
-   "flag": "updated since catalog"
+   "catalog_snapshot": "2026-12-21T21:22:51Z",
+   "verified_on": "2026-12-22",
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
   },
   {
    "id": "geofabrik-australia-oceania",
@@ -1508,16 +1490,13 @@
    "category": "maps",
    "cadence": "Daily ('normally updated every day'); each region has /updates/ replication diffs",
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
-   "catalog_snapshot": "2026-12-19T21:20:56Z",
-   "verified_on": "2026-12-20",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
-   "size": null,
-   "url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261221.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
-   "flag": "updated since catalog"
+   "catalog_snapshot": "2026-12-21T21:22:51Z",
+   "verified_on": "2026-12-22",
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
   },
   {
    "id": "geofabrik-central-america",
@@ -1525,16 +1504,13 @@
    "category": "maps",
    "cadence": "Daily ('normally updated every day'); each region has /updates/ replication diffs",
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
-   "catalog_snapshot": "2026-12-19T21:20:56Z",
-   "verified_on": "2026-12-20",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
-   "size": null,
-   "url": "https://download.geofabrik.de/central-america/central-america-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/central-america/central-america-261221.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
-   "flag": "updated since catalog"
+   "catalog_snapshot": "2026-12-21T21:22:51Z",
+   "verified_on": "2026-12-22",
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
   },
   {
    "id": "geofabrik-california",
@@ -1542,16 +1518,13 @@
    "category": "maps",
    "cadence": "Daily ('normally updated every day'); each region has /updates/ replication diffs",
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
-   "catalog_snapshot": "2026-12-19T21:20:56Z",
-   "verified_on": "2026-12-20",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
-   "size": null,
-   "url": "https://download.geofabrik.de/north-america/us/california/california-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/north-america/us/california/california-261221.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
-   "flag": "updated since catalog"
+   "catalog_snapshot": "2026-12-21T21:22:51Z",
+   "verified_on": "2026-12-22",
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
   },
   {
    "id": "protomaps-planet",
@@ -1559,8 +1532,8 @@
    "category": "maps",
    "cadence": "Daily builds; bucket retains every build from the past week plus the latest build of each patch version",
    "refresh": "Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).",
-   "catalog_snapshot": "20261221 (v4.15.2)",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "20261222 (v4.15.2)",
+   "verified_on": "2026-12-22",
    "latest": "20261222 (v4.15.2)",
    "date": "2026-12-22",
    "size": 140521408980,
@@ -1656,7 +1629,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "updated since catalog"
+   "flag": ""
   },
   {
    "id": "protomaps-region-extract",
@@ -1664,8 +1637,8 @@
    "category": "maps",
    "cadence": "Daily (source builds)",
    "refresh": "Every 3-6 months",
-   "catalog_snapshot": "20261221 (v4.15.2)",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "20261222 (v4.15.2)",
+   "verified_on": "2026-12-22",
    "latest": "20261222 (v4.15.2)",
    "date": "2026-12-22",
    "size": 140521408980,
@@ -1761,7 +1734,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "updated since catalog"
+   "flag": ""
   },
   {
    "id": "mapterhorn-terrain",
@@ -1833,8 +1806,8 @@
    "category": "maps",
    "cadence": "Daily (files regenerated daily; daily modification files provided)",
    "refresh": "Every 6-12 months",
-   "catalog_snapshot": "2026-12-21",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "2026-12-22",
+   "verified_on": "2026-12-22",
    "latest": "2026-12-22",
    "date": "2026-12-22",
    "size": 422621566,
@@ -2036,8 +2009,8 @@
    "category": "maps",
    "cadence": "Continuously corrected; bundle regenerated daily (One Day / One Week / Ten Days update zips also offered)",
    "refresh": "Before any voyage; not for navigation once outdated",
-   "catalog_snapshot": "2026-12-21",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "2026-12-22",
+   "verified_on": "2026-12-22",
    "latest": "2026-12-22",
    "date": "2026-12-22",
    "size": 798061447,
@@ -5395,8 +5368,8 @@
    "category": "software",
    "cadence": "A few releases per year",
    "refresh": "Before going offline; keep builds for every OS you own",
-   "catalog_snapshot": "3.8.2",
-   "verified_on": "2026-12-08",
+   "catalog_snapshot": "4.0.0",
+   "verified_on": "2026-12-22",
    "latest": "4.0.0",
    "date": "2026-12-22",
    "size": 35620502,
@@ -5426,7 +5399,7 @@
    "checksum_url": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_linux-x86_64-4.0.0.tar.gz.md5",
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "kiwix-apps",
@@ -5950,8 +5923,8 @@
    "category": "software",
    "cadence": "A few releases per year",
    "refresh": "Always include latest release so Windows machines can full-text search every ZIM offline.",
-   "catalog_snapshot": "3.8.1",
-   "verified_on": "2026-12-08",
+   "catalog_snapshot": "4.0.0",
+   "verified_on": "2026-12-22",
    "latest": "4.0.0",
    "date": "2026-12-22",
    "size": 18350233,
@@ -5964,7 +5937,7 @@
    "checksum_url": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_win-x86_64-4.0.0.zip.md5",
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "pmtiles-cli-windows",
@@ -6084,92 +6057,32 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13574",
-   "verified_on": "2026-12-21",
-   "latest": "b13604",
+   "catalog_snapshot": "b13604",
+   "verified_on": "2026-12-22",
+   "latest": "b13638",
    "date": "2026-12-22",
-   "size": 27749871,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13604/llama-b13604-bin-win-cpu-x64.zip",
-   "asset_name": "llama-b13604-bin-win-cpu-x64.zip",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13604",
+   "size": 27764963,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-win-cpu-x64.zip",
+   "asset_name": "llama-b13638-bin-win-cpu-x64.zip",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13638",
    "history": [
-    "b13584",
-    "b13586",
-    "b13588",
-    "b13589",
-    "b13590",
-    "b13591",
-    "b13593",
-    "b13594",
-    "b13595",
-    "b13597",
-    "b13598",
-    "b13599",
     "b13602",
     "b13603",
-    "b13604"
+    "b13604",
+    "b13605",
+    "b13608",
+    "b13611",
+    "b13614",
+    "b13623",
+    "b13627",
+    "b13628",
+    "b13630",
+    "b13633",
+    "b13636",
+    "b13637",
+    "b13638"
    ],
    "history_dates": [
-    {
-     "version": "b13584",
-     "date": "2026-12-21",
-     "size": 27743570
-    },
-    {
-     "version": "b13586",
-     "date": "2026-12-22",
-     "size": 27743640
-    },
-    {
-     "version": "b13588",
-     "date": "2026-12-22",
-     "size": 27749818
-    },
-    {
-     "version": "b13589",
-     "date": "2026-12-22",
-     "size": 27749498
-    },
-    {
-     "version": "b13590",
-     "date": "2026-12-22",
-     "size": 27749657
-    },
-    {
-     "version": "b13591",
-     "date": "2026-12-22",
-     "size": 27749730
-    },
-    {
-     "version": "b13593",
-     "date": "2026-12-22",
-     "size": 27749849
-    },
-    {
-     "version": "b13594",
-     "date": "2026-12-22",
-     "size": 27749686
-    },
-    {
-     "version": "b13595",
-     "date": "2026-12-22",
-     "size": 27749718
-    },
-    {
-     "version": "b13597",
-     "date": "2026-12-22",
-     "size": 27749835
-    },
-    {
-     "version": "b13598",
-     "date": "2026-12-22",
-     "size": 27749401
-    },
-    {
-     "version": "b13599",
-     "date": "2026-12-22",
-     "size": 27749560
-    },
     {
      "version": "b13602",
      "date": "2026-12-22",
@@ -6184,6 +6097,66 @@
      "version": "b13604",
      "date": "2026-12-22",
      "size": 27749871
+    },
+    {
+     "version": "b13605",
+     "date": "2026-12-22",
+     "size": 27749840
+    },
+    {
+     "version": "b13608",
+     "date": "2026-12-22",
+     "size": 27750890
+    },
+    {
+     "version": "b13611",
+     "date": "2026-12-22",
+     "size": 27750891
+    },
+    {
+     "version": "b13614",
+     "date": "2026-12-22",
+     "size": 27751232
+    },
+    {
+     "version": "b13623",
+     "date": "2026-12-22",
+     "size": 27751073
+    },
+    {
+     "version": "b13627",
+     "date": "2026-12-22",
+     "size": 27754986
+    },
+    {
+     "version": "b13628",
+     "date": "2026-12-22",
+     "size": 27755889
+    },
+    {
+     "version": "b13630",
+     "date": "2026-12-22",
+     "size": 27765230
+    },
+    {
+     "version": "b13633",
+     "date": "2026-12-22",
+     "size": 27765146
+    },
+    {
+     "version": "b13636",
+     "date": "2026-12-22",
+     "size": 27765259
+    },
+    {
+     "version": "b13637",
+     "date": "2026-12-22",
+     "size": 27765314
+    },
+    {
+     "version": "b13638",
+     "date": "2026-12-22",
+     "size": 27764963
     }
    ],
    "status": "ok",
@@ -6196,92 +6169,32 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13574",
-   "verified_on": "2026-12-21",
-   "latest": "b13604",
+   "catalog_snapshot": "b13604",
+   "verified_on": "2026-12-22",
+   "latest": "b13638",
    "date": "2026-12-22",
-   "size": 24796188,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13604/llama-b13604-bin-ubuntu-x64.tar.gz",
-   "asset_name": "llama-b13604-bin-ubuntu-x64.tar.gz",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13604",
+   "size": 24813799,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-ubuntu-x64.tar.gz",
+   "asset_name": "llama-b13638-bin-ubuntu-x64.tar.gz",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13638",
    "history": [
-    "b13584",
-    "b13586",
-    "b13588",
-    "b13589",
-    "b13590",
-    "b13591",
-    "b13593",
-    "b13594",
-    "b13595",
-    "b13597",
-    "b13598",
-    "b13599",
     "b13602",
     "b13603",
-    "b13604"
+    "b13604",
+    "b13605",
+    "b13608",
+    "b13611",
+    "b13614",
+    "b13623",
+    "b13627",
+    "b13628",
+    "b13630",
+    "b13633",
+    "b13636",
+    "b13637",
+    "b13638"
    ],
    "history_dates": [
-    {
-     "version": "b13584",
-     "date": "2026-12-21",
-     "size": 24801876
-    },
-    {
-     "version": "b13586",
-     "date": "2026-12-22",
-     "size": 24789578
-    },
-    {
-     "version": "b13588",
-     "date": "2026-12-22",
-     "size": 24794835
-    },
-    {
-     "version": "b13589",
-     "date": "2026-12-22",
-     "size": 24794859
-    },
-    {
-     "version": "b13590",
-     "date": "2026-12-22",
-     "size": 24794697
-    },
-    {
-     "version": "b13591",
-     "date": "2026-12-22",
-     "size": 24794835
-    },
-    {
-     "version": "b13593",
-     "date": "2026-12-22",
-     "size": 24794731
-    },
-    {
-     "version": "b13594",
-     "date": "2026-12-22",
-     "size": 24794786
-    },
-    {
-     "version": "b13595",
-     "date": "2026-12-22",
-     "size": 24795922
-    },
-    {
-     "version": "b13597",
-     "date": "2026-12-22",
-     "size": 24794785
-    },
-    {
-     "version": "b13598",
-     "date": "2026-12-22",
-     "size": 24796026
-    },
-    {
-     "version": "b13599",
-     "date": "2026-12-22",
-     "size": 24794874
-    },
     {
      "version": "b13602",
      "date": "2026-12-22",
@@ -6296,6 +6209,66 @@
      "version": "b13604",
      "date": "2026-12-22",
      "size": 24796188
+    },
+    {
+     "version": "b13605",
+     "date": "2026-12-22",
+     "size": 24795972
+    },
+    {
+     "version": "b13608",
+     "date": "2026-12-22",
+     "size": 24795525
+    },
+    {
+     "version": "b13611",
+     "date": "2026-12-22",
+     "size": 24797427
+    },
+    {
+     "version": "b13614",
+     "date": "2026-12-22",
+     "size": 24797033
+    },
+    {
+     "version": "b13623",
+     "date": "2026-12-22",
+     "size": 24797487
+    },
+    {
+     "version": "b13627",
+     "date": "2026-12-22",
+     "size": 24799653
+    },
+    {
+     "version": "b13628",
+     "date": "2026-12-22",
+     "size": 24799081
+    },
+    {
+     "version": "b13630",
+     "date": "2026-12-22",
+     "size": 24813261
+    },
+    {
+     "version": "b13633",
+     "date": "2026-12-22",
+     "size": 24813377
+    },
+    {
+     "version": "b13636",
+     "date": "2026-12-22",
+     "size": 24813288
+    },
+    {
+     "version": "b13637",
+     "date": "2026-12-22",
+     "size": 24813215
+    },
+    {
+     "version": "b13638",
+     "date": "2026-12-22",
+     "size": 24813799
     }
    ],
    "status": "ok",
@@ -6308,8 +6281,8 @@
    "category": "software",
    "cadence": "A few releases per year",
    "refresh": "Keep latest build so macOS machines can full-text search every ZIM offline (runs natively on Intel and via Rosetta 2 on Apple Silicon).",
-   "catalog_snapshot": "3.8.2",
-   "verified_on": "2026-12-09",
+   "catalog_snapshot": "4.0.0",
+   "verified_on": "2026-12-22",
    "latest": "4.0.0",
    "date": "2026-12-22",
    "size": 10650561,
@@ -6327,7 +6300,7 @@
    "checksum_url": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_macos-x86_64-4.0.0.tar.gz.md5",
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "llama-cpp-macos-arm64",
@@ -6335,92 +6308,32 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13574",
-   "verified_on": "2026-12-21",
-   "latest": "b13604",
+   "catalog_snapshot": "b13604",
+   "verified_on": "2026-12-22",
+   "latest": "b13638",
    "date": "2026-12-22",
-   "size": 17895688,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13604/llama-b13604-bin-macos-arm64.tar.gz",
-   "asset_name": "llama-b13604-bin-macos-arm64.tar.gz",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13604",
+   "size": 17904633,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-macos-arm64.tar.gz",
+   "asset_name": "llama-b13638-bin-macos-arm64.tar.gz",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13638",
    "history": [
-    "b13584",
-    "b13586",
-    "b13588",
-    "b13589",
-    "b13590",
-    "b13591",
-    "b13593",
-    "b13594",
-    "b13595",
-    "b13597",
-    "b13598",
-    "b13599",
     "b13602",
     "b13603",
-    "b13604"
+    "b13604",
+    "b13605",
+    "b13608",
+    "b13611",
+    "b13614",
+    "b13623",
+    "b13627",
+    "b13628",
+    "b13630",
+    "b13633",
+    "b13636",
+    "b13637",
+    "b13638"
    ],
    "history_dates": [
-    {
-     "version": "b13584",
-     "date": "2026-12-21",
-     "size": 17884868
-    },
-    {
-     "version": "b13586",
-     "date": "2026-12-22",
-     "size": 17888312
-    },
-    {
-     "version": "b13588",
-     "date": "2026-12-22",
-     "size": 17895394
-    },
-    {
-     "version": "b13589",
-     "date": "2026-12-22",
-     "size": 17894982
-    },
-    {
-     "version": "b13590",
-     "date": "2026-12-22",
-     "size": 17894984
-    },
-    {
-     "version": "b13591",
-     "date": "2026-12-22",
-     "size": 17895354
-    },
-    {
-     "version": "b13593",
-     "date": "2026-12-22",
-     "size": 17895098
-    },
-    {
-     "version": "b13594",
-     "date": "2026-12-22",
-     "size": 17895411
-    },
-    {
-     "version": "b13595",
-     "date": "2026-12-22",
-     "size": 17894998
-    },
-    {
-     "version": "b13597",
-     "date": "2026-12-22",
-     "size": 17895380
-    },
-    {
-     "version": "b13598",
-     "date": "2026-12-22",
-     "size": 17895294
-    },
-    {
-     "version": "b13599",
-     "date": "2026-12-22",
-     "size": 17895314
-    },
     {
      "version": "b13602",
      "date": "2026-12-22",
@@ -6435,6 +6348,66 @@
      "version": "b13604",
      "date": "2026-12-22",
      "size": 17895688
+    },
+    {
+     "version": "b13605",
+     "date": "2026-12-22",
+     "size": 17895365
+    },
+    {
+     "version": "b13608",
+     "date": "2026-12-22",
+     "size": 17896317
+    },
+    {
+     "version": "b13611",
+     "date": "2026-12-22",
+     "size": 17897643
+    },
+    {
+     "version": "b13614",
+     "date": "2026-12-22",
+     "size": 17897541
+    },
+    {
+     "version": "b13623",
+     "date": "2026-12-22",
+     "size": 17897200
+    },
+    {
+     "version": "b13627",
+     "date": "2026-12-22",
+     "size": 17899724
+    },
+    {
+     "version": "b13628",
+     "date": "2026-12-22",
+     "size": 17899803
+    },
+    {
+     "version": "b13630",
+     "date": "2026-12-22",
+     "size": 17904723
+    },
+    {
+     "version": "b13633",
+     "date": "2026-12-22",
+     "size": 17904672
+    },
+    {
+     "version": "b13636",
+     "date": "2026-12-22",
+     "size": 17904741
+    },
+    {
+     "version": "b13637",
+     "date": "2026-12-22",
+     "size": 17904698
+    },
+    {
+     "version": "b13638",
+     "date": "2026-12-22",
+     "size": 17904633
     }
    ],
    "status": "ok",
@@ -7378,7 +7351,7 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen4-35B-A3B-GGUF",
    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
-   "seeders": 130,
+   "seeders": 109,
    "magnet": "magnet:?xt=urn:btih:1b5b00e56814fdcbf01ef0823cf410dac6725d8b&xt=urn:btmh:1220425dda3b65079749f28eb077e0337473914591365975c9d102c1b515a13f4b75&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3260a77d6f04ad2a5b227b1915b6a1d148140fad%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3260a77d6f04ad2a5b227b1915b6a1d148140fad/",
    "status": "ok",
@@ -7447,7 +7420,7 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Muse-Glimmer-30B-GGUF",
    "sha256": "27c27bc0cc2591344a9ef977d57aa79a9d36ddebee59660bd2abbf738f940f5b",
-   "seeders": 9,
+   "seeders": 12,
    "magnet": "magnet:?xt=urn:btih:e967daaddbf24d579a209009ac9b7d7fedd99aa9&xt=urn:btmh:122099cb0da4c141f28cf827d749bb2201184bc4def175bbc48713cc29d0d528708a&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FMuse-Glimmer-30B-GGUF%2Ffaa5b025c584459c13febfa5c59883516710ae39%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Muse-Glimmer-30B-GGUF/faa5b025c584459c13febfa5c59883516710ae39/",
    "status": "ok",
@@ -7544,6 +7517,9 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
    "sha256": "240b1703458982eb4f2d64096093481401e650a5f0ecb78c6678d33df50d870f",
+   "seeders": 11,
+   "magnet": "magnet:?xt=urn:btih:30cdb8c0f582fdf3501bfb20abc67b7ed0393698&xt=urn:btmh:1220b00994c4a023b3493f544ecb95b45abf7b6cc39fea497c991f0a9af52391c6b2&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fbullerwins%2FHuihui-gemma-4-26B-A4B-it-abliterated-GGUF%2F60f5df7ccfde03291d895e3b689072073cfe9e6a%2F",
+   "webseed": "https://pirateface.co/api/ws/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/60f5df7ccfde03291d895e3b689072073cfe9e6a/",
    "status": "ok",
    "age_days": 255,
    "flag": "NEWER than catalog"
@@ -7785,21 +7761,15 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1278-f5917dd",
-   "verified_on": "2026-12-21",
-   "latest": "master-1282-96eeca1",
+   "catalog_snapshot": "master-1282-96eeca1",
+   "verified_on": "2026-12-22",
+   "latest": "master-1288-addada6",
    "date": "2026-12-22",
-   "size": 32809092,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-win-vulkan-x64.zip",
-   "asset_name": "sd-master-96eeca1-bin-win-vulkan-x64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1282-96eeca1",
+   "size": 32826391,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-win-vulkan-x64.zip",
+   "asset_name": "sd-master-addada6-bin-win-vulkan-x64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1288-addada6",
    "history": [
-    "master-1266-da36a8e",
-    "master-1269-91cca69",
-    "master-1270-ff73b3f",
-    "master-1271-7ada0b7",
-    "master-1272-cfe66d9",
-    "master-1273-498aef0",
     "master-1274-31912cc",
     "master-1275-3bde50d",
     "master-1276-24a221f",
@@ -7808,39 +7778,15 @@
     "master-1279-6e8dc5d",
     "master-1280-e368242",
     "master-1281-b76a6c3",
-    "master-1282-96eeca1"
+    "master-1282-96eeca1",
+    "master-1283-9c4cbc6",
+    "master-1284-a299e1b",
+    "master-1285-bb0f1a6",
+    "master-1286-5078b7a",
+    "master-1287-6e5e6da",
+    "master-1288-addada6"
    ],
    "history_dates": [
-    {
-     "version": "master-1266-da36a8e",
-     "date": "2026-12-19",
-     "size": 32775974
-    },
-    {
-     "version": "master-1269-91cca69",
-     "date": "2026-12-20",
-     "size": 32772358
-    },
-    {
-     "version": "master-1270-ff73b3f",
-     "date": "2026-12-20",
-     "size": 32776594
-    },
-    {
-     "version": "master-1271-7ada0b7",
-     "date": "2026-12-20",
-     "size": 32785692
-    },
-    {
-     "version": "master-1272-cfe66d9",
-     "date": "2026-12-20",
-     "size": 32783611
-    },
-    {
-     "version": "master-1273-498aef0",
-     "date": "2026-12-20",
-     "size": 32787183
-    },
     {
      "version": "master-1274-31912cc",
      "date": "2026-12-20",
@@ -7885,6 +7831,36 @@
      "version": "master-1282-96eeca1",
      "date": "2026-12-22",
      "size": 32809092
+    },
+    {
+     "version": "master-1283-9c4cbc6",
+     "date": "2026-12-22",
+     "size": 32809194
+    },
+    {
+     "version": "master-1284-a299e1b",
+     "date": "2026-12-22",
+     "size": 32811686
+    },
+    {
+     "version": "master-1285-bb0f1a6",
+     "date": "2026-12-22",
+     "size": 32823307
+    },
+    {
+     "version": "master-1286-5078b7a",
+     "date": "2026-12-22",
+     "size": 32822709
+    },
+    {
+     "version": "master-1287-6e5e6da",
+     "date": "2026-12-22",
+     "size": 32826307
+    },
+    {
+     "version": "master-1288-addada6",
+     "date": "2026-12-22",
+     "size": 32826391
     }
    ],
    "status": "ok",
@@ -7897,21 +7873,15 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1278-f5917dd",
-   "verified_on": "2026-12-21",
-   "latest": "master-1282-96eeca1",
+   "catalog_snapshot": "master-1282-96eeca1",
+   "verified_on": "2026-12-22",
+   "latest": "master-1288-addada6",
    "date": "2026-12-22",
-   "size": 20724473,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-win-cpu-x64.zip",
-   "asset_name": "sd-master-96eeca1-bin-win-cpu-x64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1282-96eeca1",
+   "size": 20739417,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-win-cpu-x64.zip",
+   "asset_name": "sd-master-addada6-bin-win-cpu-x64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1288-addada6",
    "history": [
-    "master-1266-da36a8e",
-    "master-1269-91cca69",
-    "master-1270-ff73b3f",
-    "master-1271-7ada0b7",
-    "master-1272-cfe66d9",
-    "master-1273-498aef0",
     "master-1274-31912cc",
     "master-1275-3bde50d",
     "master-1276-24a221f",
@@ -7920,39 +7890,15 @@
     "master-1279-6e8dc5d",
     "master-1280-e368242",
     "master-1281-b76a6c3",
-    "master-1282-96eeca1"
+    "master-1282-96eeca1",
+    "master-1283-9c4cbc6",
+    "master-1284-a299e1b",
+    "master-1285-bb0f1a6",
+    "master-1286-5078b7a",
+    "master-1287-6e5e6da",
+    "master-1288-addada6"
    ],
    "history_dates": [
-    {
-     "version": "master-1266-da36a8e",
-     "date": "2026-12-19",
-     "size": 20699803
-    },
-    {
-     "version": "master-1269-91cca69",
-     "date": "2026-12-20",
-     "size": 20698504
-    },
-    {
-     "version": "master-1270-ff73b3f",
-     "date": "2026-12-20",
-     "size": 20697199
-    },
-    {
-     "version": "master-1271-7ada0b7",
-     "date": "2026-12-20",
-     "size": 20705065
-    },
-    {
-     "version": "master-1272-cfe66d9",
-     "date": "2026-12-20",
-     "size": 20705062
-    },
-    {
-     "version": "master-1273-498aef0",
-     "date": "2026-12-20",
-     "size": 20707851
-    },
     {
      "version": "master-1274-31912cc",
      "date": "2026-12-20",
@@ -7997,6 +7943,36 @@
      "version": "master-1282-96eeca1",
      "date": "2026-12-22",
      "size": 20724473
+    },
+    {
+     "version": "master-1283-9c4cbc6",
+     "date": "2026-12-22",
+     "size": 20730997
+    },
+    {
+     "version": "master-1284-a299e1b",
+     "date": "2026-12-22",
+     "size": 20728829
+    },
+    {
+     "version": "master-1285-bb0f1a6",
+     "date": "2026-12-22",
+     "size": 20740861
+    },
+    {
+     "version": "master-1286-5078b7a",
+     "date": "2026-12-22",
+     "size": 20741232
+    },
+    {
+     "version": "master-1287-6e5e6da",
+     "date": "2026-12-22",
+     "size": 20739433
+    },
+    {
+     "version": "master-1288-addada6",
+     "date": "2026-12-22",
+     "size": 20739417
     }
    ],
    "status": "ok",
@@ -8009,21 +7985,15 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1278-f5917dd",
-   "verified_on": "2026-12-21",
-   "latest": "master-1282-96eeca1",
+   "catalog_snapshot": "master-1282-96eeca1",
+   "verified_on": "2026-12-22",
+   "latest": "master-1288-addada6",
    "date": "2026-12-22",
-   "size": 450309156,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-win-cuda12-x64.zip",
-   "asset_name": "sd-master-96eeca1-bin-win-cuda12-x64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1282-96eeca1",
+   "size": 450317594,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-win-cuda12-x64.zip",
+   "asset_name": "sd-master-addada6-bin-win-cuda12-x64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1288-addada6",
    "history": [
-    "master-1266-da36a8e",
-    "master-1269-91cca69",
-    "master-1270-ff73b3f",
-    "master-1271-7ada0b7",
-    "master-1272-cfe66d9",
-    "master-1273-498aef0",
     "master-1274-31912cc",
     "master-1275-3bde50d",
     "master-1276-24a221f",
@@ -8032,39 +8002,15 @@
     "master-1279-6e8dc5d",
     "master-1280-e368242",
     "master-1281-b76a6c3",
-    "master-1282-96eeca1"
+    "master-1282-96eeca1",
+    "master-1283-9c4cbc6",
+    "master-1284-a299e1b",
+    "master-1285-bb0f1a6",
+    "master-1286-5078b7a",
+    "master-1287-6e5e6da",
+    "master-1288-addada6"
    ],
    "history_dates": [
-    {
-     "version": "master-1266-da36a8e",
-     "date": "2026-12-19",
-     "size": 444001533
-    },
-    {
-     "version": "master-1269-91cca69",
-     "date": "2026-12-20",
-     "size": 445914298
-    },
-    {
-     "version": "master-1270-ff73b3f",
-     "date": "2026-12-20",
-     "size": 445915463
-    },
-    {
-     "version": "master-1271-7ada0b7",
-     "date": "2026-12-20",
-     "size": 445927639
-    },
-    {
-     "version": "master-1272-cfe66d9",
-     "date": "2026-12-20",
-     "size": 445927624
-    },
-    {
-     "version": "master-1273-498aef0",
-     "date": "2026-12-20",
-     "size": 445925961
-    },
     {
      "version": "master-1274-31912cc",
      "date": "2026-12-20",
@@ -8109,6 +8055,36 @@
      "version": "master-1282-96eeca1",
      "date": "2026-12-22",
      "size": 450309156
+    },
+    {
+     "version": "master-1283-9c4cbc6",
+     "date": "2026-12-22",
+     "size": 450309217
+    },
+    {
+     "version": "master-1284-a299e1b",
+     "date": "2026-12-22",
+     "size": 450312434
+    },
+    {
+     "version": "master-1285-bb0f1a6",
+     "date": "2026-12-22",
+     "size": 450319899
+    },
+    {
+     "version": "master-1286-5078b7a",
+     "date": "2026-12-22",
+     "size": 450315977
+    },
+    {
+     "version": "master-1287-6e5e6da",
+     "date": "2026-12-22",
+     "size": 450311914
+    },
+    {
+     "version": "master-1288-addada6",
+     "date": "2026-12-22",
+     "size": 450317594
     }
    ],
    "status": "ok",
@@ -8121,21 +8097,15 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1278-f5917dd",
-   "verified_on": "2026-12-21",
-   "latest": "master-1282-96eeca1",
+   "catalog_snapshot": "master-1282-96eeca1",
+   "verified_on": "2026-12-22",
+   "latest": "master-1288-addada6",
    "date": "2026-12-22",
-   "size": 48714199,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
-   "asset_name": "sd-master-96eeca1-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1282-96eeca1",
+   "size": 48734206,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+   "asset_name": "sd-master-addada6-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1288-addada6",
    "history": [
-    "master-1266-da36a8e",
-    "master-1269-91cca69",
-    "master-1270-ff73b3f",
-    "master-1271-7ada0b7",
-    "master-1272-cfe66d9",
-    "master-1273-498aef0",
     "master-1274-31912cc",
     "master-1275-3bde50d",
     "master-1276-24a221f",
@@ -8144,39 +8114,15 @@
     "master-1279-6e8dc5d",
     "master-1280-e368242",
     "master-1281-b76a6c3",
-    "master-1282-96eeca1"
+    "master-1282-96eeca1",
+    "master-1283-9c4cbc6",
+    "master-1284-a299e1b",
+    "master-1285-bb0f1a6",
+    "master-1286-5078b7a",
+    "master-1287-6e5e6da",
+    "master-1288-addada6"
    ],
    "history_dates": [
-    {
-     "version": "master-1266-da36a8e",
-     "date": "2026-12-19",
-     "size": 46130437
-    },
-    {
-     "version": "master-1269-91cca69",
-     "date": "2026-12-20",
-     "size": 46132386
-    },
-    {
-     "version": "master-1270-ff73b3f",
-     "date": "2026-12-20",
-     "size": 48655111
-    },
-    {
-     "version": "master-1271-7ada0b7",
-     "date": "2026-12-20",
-     "size": 48658630
-    },
-    {
-     "version": "master-1272-cfe66d9",
-     "date": "2026-12-20",
-     "size": 48672301
-    },
-    {
-     "version": "master-1273-498aef0",
-     "date": "2026-12-20",
-     "size": 48685067
-    },
     {
      "version": "master-1274-31912cc",
      "date": "2026-12-20",
@@ -8221,6 +8167,36 @@
      "version": "master-1282-96eeca1",
      "date": "2026-12-22",
      "size": 48714199
+    },
+    {
+     "version": "master-1283-9c4cbc6",
+     "date": "2026-12-22",
+     "size": 48713420
+    },
+    {
+     "version": "master-1284-a299e1b",
+     "date": "2026-12-22",
+     "size": 48721366
+    },
+    {
+     "version": "master-1285-bb0f1a6",
+     "date": "2026-12-22",
+     "size": 48727011
+    },
+    {
+     "version": "master-1286-5078b7a",
+     "date": "2026-12-22",
+     "size": 48727523
+    },
+    {
+     "version": "master-1287-6e5e6da",
+     "date": "2026-12-22",
+     "size": 48734205
+    },
+    {
+     "version": "master-1288-addada6",
+     "date": "2026-12-22",
+     "size": 48734206
     }
    ],
    "status": "ok",
@@ -8233,21 +8209,15 @@
    "category": "software",
    "cadence": "Continuous GitHub releases",
    "refresh": "Auto-updated from GitHub Releases",
-   "catalog_snapshot": "master-1278-f5917dd",
-   "verified_on": "2026-12-21",
-   "latest": "master-1282-96eeca1",
+   "catalog_snapshot": "master-1282-96eeca1",
+   "verified_on": "2026-12-22",
+   "latest": "master-1288-addada6",
    "date": "2026-12-22",
-   "size": 48797770,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-Darwin-macOS-26.7.3-arm64.zip",
-   "asset_name": "sd-master-96eeca1-bin-Darwin-macOS-26.7.3-arm64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1282-96eeca1",
+   "size": 48825507,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-Darwin-macOS-26.7.3-arm64.zip",
+   "asset_name": "sd-master-addada6-bin-Darwin-macOS-26.7.3-arm64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1288-addada6",
    "history": [
-    "master-1266-da36a8e",
-    "master-1269-91cca69",
-    "master-1270-ff73b3f",
-    "master-1271-7ada0b7",
-    "master-1272-cfe66d9",
-    "master-1273-498aef0",
     "master-1274-31912cc",
     "master-1275-3bde50d",
     "master-1276-24a221f",
@@ -8256,39 +8226,15 @@
     "master-1279-6e8dc5d",
     "master-1280-e368242",
     "master-1281-b76a6c3",
-    "master-1282-96eeca1"
+    "master-1282-96eeca1",
+    "master-1283-9c4cbc6",
+    "master-1284-a299e1b",
+    "master-1285-bb0f1a6",
+    "master-1286-5078b7a",
+    "master-1287-6e5e6da",
+    "master-1288-addada6"
    ],
    "history_dates": [
-    {
-     "version": "master-1266-da36a8e",
-     "date": "2026-12-19",
-     "size": 48737627
-    },
-    {
-     "version": "master-1269-91cca69",
-     "date": "2026-12-20",
-     "size": 48741298
-    },
-    {
-     "version": "master-1270-ff73b3f",
-     "date": "2026-12-20",
-     "size": 48739652
-    },
-    {
-     "version": "master-1271-7ada0b7",
-     "date": "2026-12-20",
-     "size": 48751980
-    },
-    {
-     "version": "master-1272-cfe66d9",
-     "date": "2026-12-20",
-     "size": 48752129
-    },
-    {
-     "version": "master-1273-498aef0",
-     "date": "2026-12-20",
-     "size": 48753378
-    },
     {
      "version": "master-1274-31912cc",
      "date": "2026-12-20",
@@ -8333,6 +8279,36 @@
      "version": "master-1282-96eeca1",
      "date": "2026-12-22",
      "size": 48797770
+    },
+    {
+     "version": "master-1283-9c4cbc6",
+     "date": "2026-12-22",
+     "size": 48795246
+    },
+    {
+     "version": "master-1284-a299e1b",
+     "date": "2026-12-22",
+     "size": 48812375
+    },
+    {
+     "version": "master-1285-bb0f1a6",
+     "date": "2026-12-22",
+     "size": 48823684
+    },
+    {
+     "version": "master-1286-5078b7a",
+     "date": "2026-12-22",
+     "size": 48823346
+    },
+    {
+     "version": "master-1287-6e5e6da",
+     "date": "2026-12-22",
+     "size": 48825365
+    },
+    {
+     "version": "master-1288-addada6",
+     "date": "2026-12-22",
+     "size": 48825507
     }
    ],
    "status": "ok",
@@ -9450,7 +9426,7 @@
    "name": "Smithsonian Open Access \u2014 CC0 Museum Specimens, Artifacts & 2D/3D Media (AWS S3)",
    "category": "science",
    "cadence": "Monthly S3 sync",
-   "refresh": "aws s3 sync --no-sign-request s3://smithsonian-open-access/ ...",
+   "refresh": "okv 3d-sync --id smithsonian-open-access-media --vault <drive>",
    "catalog_snapshot": "monthly",
    "verified_on": "2026-12-13",
    "status": "manual",
@@ -9987,8 +9963,8 @@
    "category": "software",
    "cadence": "Periodic releases",
    "refresh": "Auto-tracked",
-   "catalog_snapshot": "MX-25.3_Xfce_x64.iso",
-   "verified_on": "2026-12-13",
+   "catalog_snapshot": "MX-25.4_Xfce_x64.iso",
+   "verified_on": "2026-12-22",
    "latest": "MX-25.4_Xfce_x64.iso",
    "date": null,
    "size": null,
@@ -9998,7 +9974,7 @@
    ],
    "status": "ok",
    "age_days": null,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "antix-linux-iso",
@@ -11257,8 +11233,8 @@
    "catalog_snapshot": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
    "verified_on": "2026-12-13",
    "latest": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
-   "date": null,
-   "size": null,
+   "date": "2026-12-12",
+   "size": 974011872,
    "url": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
    "history": [
     "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-8.0.9-x86_64.exe",
@@ -11283,7 +11259,7 @@
     "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe"
    ],
    "status": "ok",
-   "age_days": null,
+   "age_days": 10,
    "flag": ""
   },
   {
@@ -11294,13 +11270,13 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "2026-11-21",
    "verified_on": "2026-12-13",
-   "latest": "2026-11-23",
-   "date": "2026-11-23",
+   "latest": "2026-11-21",
+   "date": "2026-11-21",
    "size": 630345728,
    "url": "https://download.qgis.org/downloads/QGIS-OSGeo4W-4.4.0-1.msi",
    "file_name": "QGIS-OSGeo4W-4.4.0-1.msi",
    "status": "ok",
-   "age_days": 29,
+   "age_days": 31,
    "flag": ""
   },
   {
@@ -12944,19 +12920,10 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "Wireshark-5.0.1-x64.exe",
    "verified_on": "2026-12-18",
-   "latest": "Wireshark-5.0.1-x64.exe",
-   "date": "2026-12-16",
-   "size": 98599440,
-   "url": "https://2.na.dl.wireshark.org/win64/Wireshark-5.0.1-x64.exe",
-   "history": [
-    "Wireshark-4.4.20-x64.exe",
-    "Wireshark-4.6.10-x64.exe",
-    "Wireshark-4.6.11-x64.exe",
-    "Wireshark-5.0.0-x64.exe",
-    "Wireshark-5.0.1-x64.exe"
-   ],
-   "status": "ok",
-   "age_days": 6,
+   "status": "error",
+   "error": "RuntimeError: no match in listing https://2.na.dl.wireshark.org/win64/",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -13374,7 +13341,7 @@
    "latest": "v2.0.794",
    "date": "2026-12-20",
    "size": null,
-   "url": "https://github.com/BelfrySCAD/BOSL2/releases/tag/v2.0.794",
+   "url": "https://github.com/BelfrySCAD/BOSL2/archive/refs/tags/v2.0.794.zip",
    "history": [
     "v2.0.766",
     "v2.0.769",
@@ -13429,6 +13396,7 @@
      "date": "2026-12-20"
     }
    ],
+   "file_name": "BOSL2-v2.0.794.zip",
    "status": "ok",
    "age_days": 2,
    "flag": ""
@@ -13523,7 +13491,7 @@
    "name": "Poly Haven 3D Models \u2014 522+ Studio-Grade CC0 Public-Domain Assets (API Sync)",
    "category": "software",
    "cadence": "Weekly new assets",
-   "refresh": "API bulk sync",
+   "refresh": "okv 3d-sync --id 3d-polyhaven-cc0-models --vault <drive>",
    "catalog_snapshot": "latest",
    "verified_on": "2026-12-13",
    "status": "manual",
@@ -13536,7 +13504,7 @@
    "name": "Objaverse Curated 3D Objects Subset (Hugging Face Creative Commons GLB)",
    "category": "software",
    "cadence": "Periodic dataset updates",
-   "refresh": "huggingface_hub snapshot_download",
+   "refresh": "okv 3d-sync --id 3d-objaverse-subset --vault <drive>",
    "catalog_snapshot": "latest",
    "verified_on": "2026-12-13",
    "status": "manual",

@@ -1,9 +1,9 @@
 # Freshness & Update Cadence Status
 
-_Generated 2026-12-22 14:09 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
+_Generated 2026-12-22 22:27 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
 
-- Entries checked live: **362** resolved, **1** errors, **36** manual (app-managed or no machine-readable listing).
-- Entries newer than `catalog.yaml` at check time: **55** (auto-synced to `catalog.yaml` by CI when verified).
+- Entries checked live: **352** resolved, **11** errors, **36** manual (app-managed or no machine-readable listing).
+- Entries newer than `catalog.yaml` at check time: **40** (auto-synced to `catalog.yaml` by CI when verified).
 - Observed update velocity (**272** repos with multi-snapshot history): mean **106.1 days**, median **72.4 days** between new releases.
 
 Columns: **Age** = days since newest published snapshot. **Avg update** = observed mean days between snapshots (marked `obs`, `n` intervals) or stated publisher cadence (`est`) when only 1 snapshot has been observed so far.
@@ -29,29 +29,15 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | id | catalog had | now published | date | size |
 |---|---|---|---|---|
 | `osm-planet-pbf` | planet-261130 (data as of Mon 2026-11-30, file modified 2026-12-03) | 261214 | 2026-12-14 | ? |
-| `geofabrik-north-america` | 2026-12-19T21:20:56Z | 2026-12-21T21:22:51Z | 2026-12-21 | ? |
-| `geofabrik-us` | 2026-12-19T21:20:56Z | 2026-12-21T21:22:51Z | 2026-12-21 | ? |
-| `geofabrik-europe` | 2026-12-19T21:20:56Z | 2026-12-21T21:22:51Z | 2026-12-21 | ? |
-| `geofabrik-asia` | 2026-12-19T21:20:56Z | 2026-12-21T21:22:51Z | 2026-12-21 | ? |
-| `geofabrik-africa` | 2026-12-19T21:20:56Z | 2026-12-21T21:22:51Z | 2026-12-21 | ? |
-| `geofabrik-south-america` | 2026-12-19T21:20:56Z | 2026-12-21T21:22:51Z | 2026-12-21 | ? |
-| `geofabrik-australia-oceania` | 2026-12-19T21:20:56Z | 2026-12-21T21:22:51Z | 2026-12-21 | ? |
-| `geofabrik-central-america` | 2026-12-19T21:20:56Z | 2026-12-21T21:22:51Z | 2026-12-21 | ? |
-| `geofabrik-california` | 2026-12-19T21:20:56Z | 2026-12-21T21:22:51Z | 2026-12-21 | ? |
-| `protomaps-planet` | 20261221 (v4.15.2) | 20261222 (v4.15.2) | 2026-12-22 | 140.5 GB |
-| `protomaps-region-extract` | 20261221 (v4.15.2) | 20261222 (v4.15.2) | 2026-12-22 | 140.5 GB |
 | `osm-routing-osrm-valhalla-graphhopper` | OSRM v26.11.0, Valhalla 3.9.3, GraphHopper 11.1 | v26.11.0 | 2026-11-01 | ? |
 | `organic-maps` | app 2026.12.02 (OSM data as of 2026-11-10 per App Store notes for prior release) | 2026.12.02-5-android | 2026-12-02 | ? |
 | `kolibri-khan` | Kolibri v0.19.5 (2026-07-13) | v0.19.5 | 2026-07-13 | ? |
 | `debian-dvd-iso` | see STATUS.md | debian-13.8.0-amd64-DVD-1.iso |  | ? |
 | `stellarium` | v26.3 (2026-09-28) | v26.3 | 2026-09-28 | ? |
-| `kiwix-tools` | 3.8.2 | 4.0.0 | 2026-12-22 | 35.6 MB |
 | `kiwix-apps` | kiwix-desktop 2.5.1, kiwix-android 4.0.1 | 4.0.1 | 2026-11-18 | ? |
-| `kiwix-tools-windows` | 3.8.1 | 4.0.0 | 2026-12-22 | 18.4 MB |
-| `llama-cpp-windows` | b13574 | b13604 | 2026-12-22 | 27.7 MB |
-| `llama-cpp-linux` | b13574 | b13604 | 2026-12-22 | 24.8 MB |
-| `kiwix-tools-macos` | 3.8.2 | 4.0.0 | 2026-12-22 | 10.7 MB |
-| `llama-cpp-macos-arm64` | b13574 | b13604 | 2026-12-22 | 17.9 MB |
+| `llama-cpp-windows` | b13604 | b13638 | 2026-12-22 | 27.8 MB |
+| `llama-cpp-linux` | b13604 | b13638 | 2026-12-22 | 24.8 MB |
+| `llama-cpp-macos-arm64` | b13604 | b13638 | 2026-12-22 | 17.9 MB |
 | `llm-pf-qwen4-35b-a3b-gguf` | 2026-12 | 2026-12-09 (3260a77d6f04) | 2026-12-09 | 23.7 GB |
 | `llm-pf-inkling2-mini-gguf` | 2026-12 | 2026-11-23 (8078d149286e) | 2026-11-23 | 16.6 GB |
 | `llm-pf-qwen38-27b-gguf` | 2026-12 | 2026-11-12 (4af51b3542f7) | 2026-11-12 | 16.6 GB |
@@ -70,18 +56,17 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `img-qwen-image-21-turbo-gguf` | 2026-12 | 2026-11-11 (bd53e520a644) | 2026-11-11 | 4.2 GB |
 | `img-siglip2-vision-onnx` | 2026-12 | 2026-12-07 (dedd1e350003) | 2026-12-07 | 94.6 MB |
 | `img-siglip2-text-onnx` | 2026-12 | 2026-12-07 (dedd1e350003) | 2026-12-07 | 283.4 MB |
-| `sd-cpp-windows-vulkan` | master-1278-f5917dd | master-1282-96eeca1 | 2026-12-22 | 32.8 MB |
-| `sd-cpp-windows-cpu` | master-1278-f5917dd | master-1282-96eeca1 | 2026-12-22 | 20.7 MB |
-| `sd-cpp-windows-cuda12` | master-1278-f5917dd | master-1282-96eeca1 | 2026-12-22 | 450.3 MB |
-| `sd-cpp-linux-vulkan` | master-1278-f5917dd | master-1282-96eeca1 | 2026-12-22 | 48.7 MB |
-| `sd-cpp-macos-arm64` | master-1278-f5917dd | master-1282-96eeca1 | 2026-12-22 | 48.8 MB |
+| `sd-cpp-windows-vulkan` | master-1282-96eeca1 | master-1288-addada6 | 2026-12-22 | 32.8 MB |
+| `sd-cpp-windows-cpu` | master-1282-96eeca1 | master-1288-addada6 | 2026-12-22 | 20.7 MB |
+| `sd-cpp-windows-cuda12` | master-1282-96eeca1 | master-1288-addada6 | 2026-12-22 | 450.3 MB |
+| `sd-cpp-linux-vulkan` | master-1282-96eeca1 | master-1288-addada6 | 2026-12-22 | 48.7 MB |
+| `sd-cpp-macos-arm64` | master-1282-96eeca1 | master-1288-addada6 | 2026-12-22 | 48.8 MB |
 | `flux2-vae-safetensors` | 2026-12 | 2026-10-28 (9630c1b4b6e6) | 2026-10-28 | 336.2 MB |
 | `z-image-vae-safetensors` | 2026-12 | 2026-09-23 (6fc90a3b1b65) | 2026-09-23 | 335.3 MB |
 | `qwen-image-vae-safetensors` | 2026-12 | 2026-09-23 (1f12b17be14c) | 2026-09-23 | 253.8 MB |
 | `qwen3-vl-4b-mmproj` | 2026-12 | 2025-11-01 (1cd86afb9a95) | 2025-11-01 | 454.0 MB |
 | `minicpm-o-45-vision-mmproj` | 2026-12 | 2026-11-09 (47eeee5b8771) | 2026-11-09 | 1.1 GB |
 | `tails-iso` | https://download.tails.net/tails/stable/tails-amd64-7.19/tails-amd64-7.19.iso | https://download.tails.net/tails/stable/tails-amd64-7.19.1/tails-amd64-7.19.1.iso | 2026-12-17 | 1.9 GB |
-| `mxlinux-xfce-iso` | MX-25.3_Xfce_x64.iso | MX-25.4_Xfce_x64.iso |  | ? |
 | `okv-android-apk` | v2.0.0 | v2.0.0 | 2026-12-14 | 45.7 KB |
 
 ## Encyclopedias & reference
@@ -137,17 +122,17 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 |---|---|---|---|---|---|---|---|
 | `openstreetmap-wiki` | 2026-10 | 2026-10-18 | 65 | 90 d (~3.0 mo) (obs, 1) | 533.7 MB | Quarterly | ok |
 | `osm-planet-pbf` | 261214 | 2026-12-14 | 8 | 25 d (obs, 20) | ? | Weekly | NEWER than catalog |
-| `geofabrik-north-america` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | updated since catalog |
-| `geofabrik-us` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | updated since catalog |
-| `geofabrik-europe` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | updated since catalog |
-| `geofabrik-asia` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | updated since catalog |
-| `geofabrik-africa` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | updated since catalog |
-| `geofabrik-south-america` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | updated since catalog |
-| `geofabrik-australia-oceania` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | updated since catalog |
-| `geofabrik-central-america` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | updated since catalog |
-| `geofabrik-california` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | updated since catalog |
-| `protomaps-planet` | 20261222 (v4.15.2) | 2026-12-22 | 0 | 10 d (obs, 23) | 140.5 GB | Daily | updated since catalog |
-| `protomaps-region-extract` | 20261222 (v4.15.2) | 2026-12-22 | 0 | 10 d (obs, 23) | 140.5 GB | Daily | updated since catalog |
+| `geofabrik-north-america` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
+| `geofabrik-us` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
+| `geofabrik-europe` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
+| `geofabrik-asia` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
+| `geofabrik-africa` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
+| `geofabrik-south-america` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
+| `geofabrik-australia-oceania` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
+| `geofabrik-central-america` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
+| `geofabrik-california` | - | - | - | 1.8 d (obs, 8) | - | Daily | error: URLError: <urlopen error [Errno 111] Connection refused> |
+| `protomaps-planet` | 20261222 (v4.15.2) | 2026-12-22 | 0 | 10 d (obs, 23) | 140.5 GB | Daily | ok |
+| `protomaps-region-extract` | 20261222 (v4.15.2) | 2026-12-22 | 0 | 10 d (obs, 23) | 140.5 GB | Daily | ok |
 | `mapterhorn-terrain` | 2026-09-11 | 2026-09-11 | 102 | Irregular | 355.6 GB | Irregular | ok |
 | `natural-earth-vector` | 2022-05-14 | 2022-05-14 | 1683 | Irregular | 587.0 MB | Irregular | ok |
 | `natural-earth-quickstart` | 2022-05-13 | 2022-05-13 | 1684 | Irregular | 219.7 MB | Irregular | ok |
@@ -342,26 +327,26 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 |---|---|---|---|---|---|---|---|
 | `debian-mirror` | size page 2026-12-07 (catalog) | - | - | ~1 d (est) | - | Daily | manual |
 | `debian-dvd-iso` | debian-13.8.0-amd64-DVD-1.iso |  |  | ~120 d (~3.9 mo) (est) | ? | Periodic | NEWER than catalog |
-| `kiwix-tools` | 4.0.0 | 2026-12-22 | 0 | 295 d (~9.7 mo) (obs, 1) | 35.6 MB | Periodic | NEWER than catalog |
+| `kiwix-tools` | 4.0.0 | 2026-12-22 | 0 | 295 d (~9.7 mo) (obs, 1) | 35.6 MB | Periodic | ok |
 | `kiwix-apps` | 4.0.1 | 2026-11-18 | 34 | 104 d (~3.4 mo) (obs, 9) | ? | Periodic | NEWER than catalog |
 | `pmtiles-cli` | v1.31.2 | 2026-07-22 | 153 | 34 d (obs, 14) | 17.4 MB | Periodic | ok |
 | `kiwix-android-apk` | 4.0.1 | 2026-11-18 | 34 | ~120 d (~3.9 mo) (est) | 98.7 MB | Periodic | ok |
 | `organic-maps-apk` | 2026.12.02-5-android | 2026-12-02 | 20 | 24 d (obs, 13) | 66.1 MB | Monthly | ok |
-| `kiwix-tools-windows` | 4.0.0 | 2026-12-22 | 0 | 385 d (~12.7 mo) (obs, 1) | 18.4 MB | Periodic | NEWER than catalog |
+| `kiwix-tools-windows` | 4.0.0 | 2026-12-22 | 0 | 385 d (~12.7 mo) (obs, 1) | 18.4 MB | Periodic | ok |
 | `pmtiles-cli-windows` | v1.31.2 | 2026-07-22 | 153 | 34 d (obs, 14) | 17.8 MB | Periodic | ok |
-| `llama-cpp-windows` | b13604 | 2026-12-22 | 0 | 1 d (obs, 5) | 27.7 MB | Continuous | NEWER than catalog |
-| `llama-cpp-linux` | b13604 | 2026-12-22 | 0 | 1 d (obs, 5) | 24.8 MB | Continuous | NEWER than catalog |
-| `kiwix-tools-macos` | 4.0.0 | 2026-12-22 | 0 | 295 d (~9.7 mo) (obs, 1) | 10.7 MB | Periodic | NEWER than catalog |
-| `llama-cpp-macos-arm64` | b13604 | 2026-12-22 | 0 | 1 d (obs, 5) | 17.9 MB | Continuous | NEWER than catalog |
+| `llama-cpp-windows` | b13638 | 2026-12-22 | 0 | 1 d (obs, 3) | 27.8 MB | Continuous | NEWER than catalog |
+| `llama-cpp-linux` | b13638 | 2026-12-22 | 0 | 1 d (obs, 3) | 24.8 MB | Continuous | NEWER than catalog |
+| `kiwix-tools-macos` | 4.0.0 | 2026-12-22 | 0 | 295 d (~9.7 mo) (obs, 1) | 10.7 MB | Periodic | ok |
+| `llama-cpp-macos-arm64` | b13638 | 2026-12-22 | 0 | 1 d (obs, 3) | 17.9 MB | Continuous | NEWER than catalog |
 | `llama-cpp-macos-x64` | - | - | - | 1 d (obs, 3) | - | Continuous | error: RuntimeError: no release asset matching ^llama-b\d+-bin-maco |
 | `pmtiles-cli-macos-arm64` | v1.31.2 | 2026-07-22 | 153 | 34 d (obs, 14) | 16.0 MB | Periodic | ok |
 | `pmtiles-cli-macos-x64` | v1.31.2 | 2026-07-22 | 153 | 34 d (obs, 14) | 18.1 MB | Periodic | ok |
 | `hermes-agent-src` | v1.0.8 | 2026-12-20 | 2 | 1.8 d (obs, 5) | ? | Frequent GitHub releases | ok |
-| `sd-cpp-windows-vulkan` | master-1282-96eeca1 | 2026-12-22 | 0 | 1 d (obs, 11) | 32.8 MB | Continuous | NEWER than catalog |
-| `sd-cpp-windows-cpu` | master-1282-96eeca1 | 2026-12-22 | 0 | 1 d (obs, 11) | 20.7 MB | Continuous | NEWER than catalog |
-| `sd-cpp-windows-cuda12` | master-1282-96eeca1 | 2026-12-22 | 0 | 1 d (obs, 11) | 450.3 MB | Continuous | NEWER than catalog |
-| `sd-cpp-linux-vulkan` | master-1282-96eeca1 | 2026-12-22 | 0 | 1 d (obs, 11) | 48.7 MB | Continuous | NEWER than catalog |
-| `sd-cpp-macos-arm64` | master-1282-96eeca1 | 2026-12-22 | 0 | 1 d (obs, 11) | 48.8 MB | Continuous | NEWER than catalog |
+| `sd-cpp-windows-vulkan` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 32.8 MB | Continuous | NEWER than catalog |
+| `sd-cpp-windows-cpu` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 20.7 MB | Continuous | NEWER than catalog |
+| `sd-cpp-windows-cuda12` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 450.3 MB | Continuous | NEWER than catalog |
+| `sd-cpp-linux-vulkan` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 48.7 MB | Continuous | NEWER than catalog |
+| `sd-cpp-macos-arm64` | master-1288-addada6 | 2026-12-22 | 0 | 1 d (obs, 11) | 48.8 MB | Continuous | NEWER than catalog |
 | `flux2-vae-safetensors` | 2026-10-28 (9630c1b4b6e6) | 2026-10-28 | 55 | 48 d (obs, 1) | 336.2 MB | Static | NEWER than catalog |
 | `z-image-vae-safetensors` | 2026-09-23 (6fc90a3b1b65) | 2026-09-23 | 90 | 83 d (~2.7 mo) (obs, 1) | 335.3 MB | Static | NEWER than catalog |
 | `qwen-image-vae-safetensors` | 2026-09-23 (1f12b17be14c) | 2026-09-23 | 90 | 83 d (~2.7 mo) (obs, 1) | 253.8 MB | Static | NEWER than catalog |
@@ -390,7 +375,7 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `archlinux-iso` | archlinux-2026.12.01-x86_64.iso | 2026-12-01 | 21 | ~30 d (est) | 1.3 GB | Monthly | ok |
 | `tails-iso` | https://download.tails.net/tails/stabl | 2026-12-17 | 5 | 9.0 d (obs, 1) | 1.9 GB | Monthly | NEWER than catalog |
 | `systemrescue-iso` | https://fastly-cdn.system-rescue.org/r | 2026-12-19 | 3 | 42 d (obs, 1) | 1.5 GB | Periodic | ok |
-| `mxlinux-xfce-iso` | MX-25.4_Xfce_x64.iso |  |  | ~120 d (~3.9 mo) (est) | ? | Periodic | NEWER than catalog |
+| `mxlinux-xfce-iso` | MX-25.4_Xfce_x64.iso |  |  | ~120 d (~3.9 mo) (est) | ? | Periodic | ok |
 | `antix-linux-iso` | antiX-26_x64-full.iso |  |  | ~120 d (~3.9 mo) (est) | ? | Periodic | ok |
 | `libreoffice-windows` | 2026-11-11 | 2026-11-11 | 41 | ~30 d (est) | 376.3 MB | Monthly | ok |
 | `libreoffice-macos-arm64` | 2026-11-28 | 2026-11-28 | 24 | ~30 d (est) | 300.7 MB | Monthly | ok |
@@ -419,8 +404,8 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `freecad-windows` | 26.3 | 2026-12-03 | 19 | ~120 d (~3.9 mo) (est) | 451.8 MB | Periodic | ok |
 | `freecad-linux-appimage` | 26.3 | 2026-12-03 | 19 | ~120 d (~3.9 mo) (est) | 767.3 MB | Periodic | ok |
 | `freecad-macos-arm64` | 26.3 | 2026-12-03 | 19 | ~120 d (~3.9 mo) (est) | 606.0 MB | Periodic | ok |
-| `kicad-windows` | https://downloads.kicad.org/kicad/wind |  |  | ~30 d (est) | ? | Monthly | ok |
-| `qgis-windows` | 2026-11-23 | 2026-11-23 | 29 | 2.0 d (obs, 1) | 630.3 MB | Monthly | ok |
+| `kicad-windows` | https://downloads.kicad.org/kicad/wind | 2026-12-12 | 10 | ~30 d (est) | 974.0 MB | Monthly | ok |
+| `qgis-windows` | 2026-11-21 | 2026-11-21 | 31 | 2.0 d (obs, 1) | 630.3 MB | Monthly | ok |
 | `openscad-windows` | openscad-2021.01 | 2021-02-07 | 2144 | ~120 d (~3.9 mo) (est) | 21.9 MB | Periodic | ok |
 | `openscad-linux-appimage` | openscad-2021.01 | 2021-02-07 | 2144 | ~120 d (~3.9 mo) (est) | 40.8 MB | Periodic | ok |
 | `sdrplusplus-windows` | nightly | 2022-11-22 | 1491 | 96 d (~3.1 mo) (obs, 5) | 8.5 MB | Continuous | ok |
@@ -455,7 +440,7 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `par2cmdline-linux` | v2.0.0 | 2026-11-21 | 31 | 95 d (~3.1 mo) (obs, 6) | 1.1 MB | Periodic | ok |
 | `rufus-windows` | v4.16 | 2026-11-17 | 35 | 86 d (~2.8 mo) (obs, 14) | 2.0 MB | Periodic | ok |
 | `testdisk-windows` | 2024-02-02 | 2024-02-02 | 1054 | ~120 d (~3.9 mo) (est) | 27.4 MB | Periodic | ok |
-| `wireshark-windows` | Wireshark-5.0.1-x64.exe | 2026-12-16 | 6 | 14 d (obs, 1) | 98.6 MB | Monthly | ok |
+| `wireshark-windows` | - | - | - | 14 d (obs, 1) | - | Monthly | error: RuntimeError: no match in listing https://2.na.dl.wireshark. |
 | `termux-android-apk` | v0.118.3 | 2025-05-22 | 579 | 410 d (~13.5 mo) (obs, 3) | 117.8 MB | Periodic | ok |
 | `orcaslicer-windows` | v2.5.4 | 2026-12-14 | 8 | 28 d (obs, 6) | 202.1 MB | Periodic | ok |
 | `orcaslicer-linux-appimage` | v2.5.4 | 2026-12-14 | 8 | 33 d (obs, 8) | 201.2 MB | Periodic | ok |

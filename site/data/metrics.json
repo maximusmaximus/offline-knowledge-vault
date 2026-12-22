@@ -1,14 +1,14 @@
 {
  "summary": {
-  "generated_at": "2026-12-22T14:09:10+00:00",
+  "generated_at": "2026-12-22T22:27:44+00:00",
   "total_entries": 399,
-  "live_ok": 362,
-  "live_error": 1,
+  "live_ok": 352,
+  "live_error": 11,
   "live_manual": 36,
   "observed_count": 272,
   "observed_avg_days": 106.1,
   "observed_median_days": 72.4,
-  "avg_age_days": 158.4,
+  "avg_age_days": 158.5,
   "cadence_distribution": {
    "Quarterly": 131,
    "FROZEN": 1,
@@ -32,17 +32,17 @@
    {
     "id": "llama-cpp-windows",
     "avg_update_days": 1.0,
-    "intervals": 5
+    "intervals": 3
    },
    {
     "id": "llama-cpp-linux",
     "avg_update_days": 1.0,
-    "intervals": 5
+    "intervals": 3
    },
    {
     "id": "llama-cpp-macos-arm64",
     "avg_update_days": 1.0,
-    "intervals": 5
+    "intervals": 3
    },
    {
     "id": "llama-cpp-macos-x64",
@@ -131,18 +131,18 @@
     "next_expected_date": "2023-02-26"
    },
    {
+    "id": "qgis-windows",
+    "cycle_pct": 1550.0,
+    "age_days": 31,
+    "avg_update_days": 2.0,
+    "next_expected_date": "2026-11-23"
+   },
+   {
     "id": "debian-mirror",
     "cycle_pct": 1500.0,
     "age_days": 15,
     "avg_update_days": 1.0,
     "next_expected_date": "2026-12-08"
-   },
-   {
-    "id": "qgis-windows",
-    "cycle_pct": 1450.0,
-    "age_days": 29,
-    "avg_update_days": 2.0,
-    "next_expected_date": "2026-11-25"
    },
    {
     "id": "beready-uk",
@@ -5244,18 +5244,14 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 6,
-   "observed_intervals": 5,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
-    1,
-    1,
     1,
     1,
     1
    ],
    "snapshot_dates": [
-    "2026-12-17",
-    "2026-12-18",
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
@@ -5265,7 +5261,7 @@
    "age_days": 0,
    "next_expected_date": "2026-12-23",
    "cycle_pct": 0.0,
-   "avg_label": "1 d (obs, 5)"
+   "avg_label": "1 d (obs, 3)"
   },
   "llama-cpp-linux": {
    "id": "llama-cpp-linux",
@@ -5277,18 +5273,14 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 6,
-   "observed_intervals": 5,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
-    1,
-    1,
     1,
     1,
     1
    ],
    "snapshot_dates": [
-    "2026-12-17",
-    "2026-12-18",
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
@@ -5298,7 +5290,7 @@
    "age_days": 0,
    "next_expected_date": "2026-12-23",
    "cycle_pct": 0.0,
-   "avg_label": "1 d (obs, 5)"
+   "avg_label": "1 d (obs, 3)"
   },
   "kiwix-tools-macos": {
    "id": "kiwix-tools-macos",
@@ -5335,18 +5327,14 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 6,
-   "observed_intervals": 5,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
-    1,
-    1,
     1,
     1,
     1
    ],
    "snapshot_dates": [
-    "2026-12-17",
-    "2026-12-18",
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
@@ -5356,7 +5344,7 @@
    "age_days": 0,
    "next_expected_date": "2026-12-23",
    "cycle_pct": 0.0,
-   "avg_label": "1 d (obs, 5)"
+   "avg_label": "1 d (obs, 3)"
   },
   "llama-cpp-macos-x64": {
    "id": "llama-cpp-macos-x64",
@@ -9260,10 +9248,10 @@
     "2026-11-21",
     "2026-11-23"
    ],
-   "latest_date": "2026-11-23",
-   "age_days": 29,
-   "next_expected_date": "2026-11-25",
-   "cycle_pct": 1450.0,
+   "latest_date": "2026-11-21",
+   "age_days": 31,
+   "next_expected_date": "2026-11-23",
+   "cycle_pct": 1550.0,
    "avg_label": "2.0 d (obs, 1)"
   },
   "openscad-windows": {
