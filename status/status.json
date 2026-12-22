@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T23:00:04+00:00",
+ "checked_at": "2026-12-22T23:55:37+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -1408,13 +1408,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
    "size": null,
-   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf",
-   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/north-america/north-america-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/north-america-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -1442,13 +1442,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
    "size": null,
-   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf",
-   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/europe/europe-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/europe/europe-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -1459,13 +1459,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
    "size": null,
-   "url": "https://download.geofabrik.de/asia/asia-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/asia/asia-261221.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/asia/asia-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/asia/asia-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -1476,13 +1476,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
    "size": null,
-   "url": "https://download.geofabrik.de/africa/africa-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/africa/africa-261221.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/africa/africa-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/africa/africa-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -1493,13 +1493,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
    "size": null,
-   "url": "https://download.geofabrik.de/south-america/south-america-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/south-america/south-america-261221.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/south-america/south-america-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/south-america/south-america-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -1510,13 +1510,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
    "size": null,
-   "url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261221.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -1527,13 +1527,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
    "size": null,
-   "url": "https://download.geofabrik.de/central-america/central-america-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/central-america/central-america-261221.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/central-america/central-america-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/central-america/central-america-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -7378,7 +7378,7 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen4-35B-A3B-GGUF",
    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
-   "seeders": 111,
+   "seeders": 110,
    "magnet": "magnet:?xt=urn:btih:1b5b00e56814fdcbf01ef0823cf410dac6725d8b&xt=urn:btmh:1220425dda3b65079749f28eb077e0337473914591365975c9d102c1b515a13f4b75&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3260a77d6f04ad2a5b227b1915b6a1d148140fad%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3260a77d6f04ad2a5b227b1915b6a1d148140fad/",
    "status": "ok",
@@ -14204,6 +14204,466 @@
    "refresh": "okv archive-sync --id ia-usda-nal --vault <drive>",
    "catalog_snapshot": "continuous",
    "verified_on": "2026-12-14",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "whisper-cpp-windows",
+   "name": "whisper.cpp Offline Speech-to-Text Engine (Windows x64 ZIP)",
+   "category": "software",
+   "cadence": "Continuous releases",
+   "refresh": "Quarterly",
+   "catalog_snapshot": "b5907",
+   "verified_on": "2026-12-22",
+   "latest": "b5907",
+   "date": "2026-11-20",
+   "size": 9168428,
+   "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+   "asset_name": "whisper-bin-x64.zip",
+   "release_url": "https://github.com/ggml-org/whisper.cpp/releases/tag/b5907",
+   "history": [
+    "v1.8.5",
+    "v1.8.6",
+    "v1.8.7",
+    "v1.9.0",
+    "v1.9.1",
+    "v1.9.2",
+    "b4938",
+    "b5127",
+    "b5130",
+    "b5454",
+    "b5907"
+   ],
+   "history_dates": [
+    {
+     "version": "v1.8.5",
+     "date": "2026-05-29",
+     "size": 4092743
+    },
+    {
+     "version": "v1.8.6",
+     "date": "2026-06-02",
+     "size": 4093849
+    },
+    {
+     "version": "v1.8.7",
+     "date": "2026-06-16",
+     "size": 4386743
+    },
+    {
+     "version": "v1.9.0",
+     "date": "2026-06-17",
+     "size": 5410599
+    },
+    {
+     "version": "v1.9.1",
+     "date": "2026-06-19",
+     "size": 7982101
+    },
+    {
+     "version": "v1.9.2",
+     "date": "2026-08-04",
+     "size": 8194445
+    },
+    {
+     "version": "b4938",
+     "date": "2026-08-20",
+     "size": 8361840
+    },
+    {
+     "version": "b5127",
+     "date": "2026-09-10",
+     "size": 8573262
+    },
+    {
+     "version": "b5130",
+     "date": "2026-09-11",
+     "size": 8573270
+    },
+    {
+     "version": "b5454",
+     "date": "2026-10-06",
+     "size": 8928640
+    },
+    {
+     "version": "b5907",
+     "date": "2026-11-20",
+     "size": 9168428
+    }
+   ],
+   "status": "ok",
+   "age_days": 32,
+   "flag": ""
+  },
+  {
+   "id": "whisper-cpp-linux",
+   "name": "whisper.cpp Offline Speech-to-Text Engine (Linux x64 tar.gz)",
+   "category": "software",
+   "cadence": "Continuous releases",
+   "refresh": "Quarterly",
+   "catalog_snapshot": "b5907",
+   "verified_on": "2026-12-22",
+   "latest": "b5907",
+   "date": "2026-11-20",
+   "size": 10413708,
+   "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-ubuntu-x64.tar.gz",
+   "asset_name": "whisper-bin-ubuntu-x64.tar.gz",
+   "release_url": "https://github.com/ggml-org/whisper.cpp/releases/tag/b5907",
+   "history": [
+    "v1.8.7",
+    "v1.9.0",
+    "v1.9.1",
+    "v1.9.2",
+    "b4938",
+    "b5127",
+    "b5130",
+    "b5454",
+    "b5907"
+   ],
+   "history_dates": [
+    {
+     "version": "v1.8.7",
+     "date": "2026-06-16",
+     "size": 7660924
+    },
+    {
+     "version": "v1.9.0",
+     "date": "2026-06-17",
+     "size": 13194601
+    },
+    {
+     "version": "v1.9.1",
+     "date": "2026-06-19",
+     "size": 9379235
+    },
+    {
+     "version": "v1.9.2",
+     "date": "2026-08-04",
+     "size": 9497583
+    },
+    {
+     "version": "b4938",
+     "date": "2026-08-20",
+     "size": 9503425
+    },
+    {
+     "version": "b5127",
+     "date": "2026-09-10",
+     "size": 9792145
+    },
+    {
+     "version": "b5130",
+     "date": "2026-09-11",
+     "size": 9793438
+    },
+    {
+     "version": "b5454",
+     "date": "2026-10-06",
+     "size": 10364195
+    },
+    {
+     "version": "b5907",
+     "date": "2026-11-20",
+     "size": 10413708
+    }
+   ],
+   "status": "ok",
+   "age_days": 32,
+   "flag": ""
+  },
+  {
+   "id": "piper-tts-windows",
+   "name": "Piper Neural Text-to-Speech Engine (Windows x64 ZIP)",
+   "category": "software",
+   "cadence": "Stable releases",
+   "refresh": "Yearly",
+   "catalog_snapshot": "2023.11.14-2",
+   "verified_on": "2026-12-22",
+   "latest": "2023.11.14-2",
+   "date": "2023-11-14",
+   "size": 22477236,
+   "url": "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_windows_amd64.zip",
+   "asset_name": "piper_windows_amd64.zip",
+   "release_url": "https://github.com/rhasspy/piper/releases/tag/2023.11.14-2",
+   "history": [
+    "2023.11.14-2"
+   ],
+   "history_dates": [
+    {
+     "version": "2023.11.14-2",
+     "date": "2023-11-14",
+     "size": 22477236
+    }
+   ],
+   "status": "ok",
+   "age_days": 1134,
+   "flag": ""
+  },
+  {
+   "id": "piper-tts-linux",
+   "name": "Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz)",
+   "category": "software",
+   "cadence": "Stable releases",
+   "refresh": "Yearly",
+   "catalog_snapshot": "2023.11.14-2",
+   "verified_on": "2026-12-22",
+   "latest": "2023.11.14-2",
+   "date": "2023-11-14",
+   "size": 26460462,
+   "url": "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz",
+   "asset_name": "piper_linux_x86_64.tar.gz",
+   "release_url": "https://github.com/rhasspy/piper/releases/tag/2023.11.14-2",
+   "history": [
+    "2023.11.14-2"
+   ],
+   "history_dates": [
+    {
+     "version": "2023.11.14-2",
+     "date": "2023-11-14",
+     "size": 26460462
+    }
+   ],
+   "status": "ok",
+   "age_days": 1134,
+   "flag": ""
+  },
+  {
+   "id": "piper-tts-macos-arm64",
+   "name": "Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz)",
+   "category": "software",
+   "cadence": "Stable releases",
+   "refresh": "Yearly",
+   "catalog_snapshot": "2023.11.14-2",
+   "verified_on": "2026-12-22",
+   "latest": "2023.11.14-2",
+   "date": "2023-11-14",
+   "size": 19146957,
+   "url": "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_macos_aarch64.tar.gz",
+   "asset_name": "piper_macos_aarch64.tar.gz",
+   "release_url": "https://github.com/rhasspy/piper/releases/tag/2023.11.14-2",
+   "history": [
+    "2023.11.14-2"
+   ],
+   "history_dates": [
+    {
+     "version": "2023.11.14-2",
+     "date": "2023-11-14",
+     "size": 19146957
+    }
+   ],
+   "status": "ok",
+   "age_days": 1134,
+   "flag": ""
+  },
+  {
+   "id": "stt-whisper-base-en-gguf",
+   "name": "Whisper Base English Speech-to-Text Model (GGML 148 MB)",
+   "category": "ai",
+   "cadence": "Stable open weights",
+   "refresh": "Once",
+   "catalog_snapshot": "main",
+   "verified_on": "2026-12-22",
+   "latest": "2024-10-29 (5359861c739e)",
+   "date": "2024-10-29",
+   "size": 147964211,
+   "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin?download=true",
+   "file_name": "ggml-base.en.bin",
+   "model_url": "https://huggingface.co/ggerganov/whisper.cpp",
+   "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
+   "status": "ok",
+   "age_days": 784,
+   "flag": "NEWER than catalog"
+  },
+  {
+   "id": "stt-whisper-large-v3-turbo-gguf",
+   "name": "Whisper Large-v3-Turbo Q5_0 Multilingual STT Model (GGML 574 MB)",
+   "category": "ai",
+   "cadence": "Stable open weights",
+   "refresh": "Once",
+   "catalog_snapshot": "main",
+   "verified_on": "2026-12-22",
+   "latest": "2024-10-29 (5359861c739e)",
+   "date": "2024-10-29",
+   "size": 574041195,
+   "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin?download=true",
+   "file_name": "ggml-large-v3-turbo-q5_0.bin",
+   "model_url": "https://huggingface.co/ggerganov/whisper.cpp",
+   "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+   "status": "ok",
+   "age_days": 784,
+   "flag": "NEWER than catalog"
+  },
+  {
+   "id": "tts-piper-en-amy-medium",
+   "name": "Piper Offline Voice \u2014 en_US Amy Medium (ONNX 63 MB)",
+   "category": "ai",
+   "cadence": "Stable voice release",
+   "refresh": "Once",
+   "catalog_snapshot": "main",
+   "verified_on": "2026-12-22",
+   "latest": "2026-12-21 (97f218361147)",
+   "date": "2026-12-21",
+   "size": 63221984,
+   "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx?download=true",
+   "file_name": "en_US-amy-medium.onnx",
+   "model_url": "https://huggingface.co/rhasspy/piper-voices",
+   "sha256": "cf9ccdec59f05adee47173f6fb4d89e8b0c5f30c178748d2572fe4efd1d2724c",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "NEWER than catalog"
+  },
+  {
+   "id": "tts-piper-en-ryan-high",
+   "name": "Piper Offline Voice \u2014 en_US Ryan High (ONNX 121 MB)",
+   "category": "ai",
+   "cadence": "Stable voice release",
+   "refresh": "Once",
+   "catalog_snapshot": "main",
+   "verified_on": "2026-12-22",
+   "latest": "2026-12-21 (97f218361147)",
+   "date": "2026-12-21",
+   "size": 120786792,
+   "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx?download=true",
+   "file_name": "en_US-ryan-high.onnx",
+   "model_url": "https://huggingface.co/rhasspy/piper-voices",
+   "sha256": "b3990d7606e183ec8dbfba70a4607074f162de1a0c412e0180d1ff60bb154eca",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "NEWER than catalog"
+  },
+  {
+   "id": "tts-piper-en-lessac-high",
+   "name": "Piper Offline Voice \u2014 en_US Lessac High (ONNX 114 MB)",
+   "category": "ai",
+   "cadence": "Stable voice release",
+   "refresh": "Once",
+   "catalog_snapshot": "main",
+   "verified_on": "2026-12-22",
+   "latest": "2026-12-21 (97f218361147)",
+   "date": "2026-12-21",
+   "size": 113895201,
+   "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/high/en_US-lessac-high.onnx?download=true",
+   "file_name": "en_US-lessac-high.onnx",
+   "model_url": "https://huggingface.co/rhasspy/piper-voices",
+   "sha256": "4cabf7c3a638017137f34a1516522032d4fe3f38228a843cc9b764ddcbcd9e09",
+   "status": "ok",
+   "age_days": 1,
+   "flag": "NEWER than catalog"
+  },
+  {
+   "id": "audio-classical-pd",
+   "name": "Public-Domain Classical & Orchestral Music Archive (Musopen + IA PD Classical)",
+   "category": "books",
+   "cadence": "Rolling community uploads",
+   "refresh": "okv media-sync --id audio-classical-pd --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "audio-great78-historical",
+   "name": "Great 78 Project \u2014 Historical Jazz, Blues, Folk & Early Recordings (Internet Archive)",
+   "category": "books",
+   "cadence": "Continuous digitization (187k+ tracks)",
+   "refresh": "okv media-sync --id audio-great78-historical --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "audio-fsi-languages",
+   "name": "Foreign Service Institute (FSI) Spoken Language Audio Courses (49 PD Courses)",
+   "category": "language",
+   "cadence": "Static US Government Public Domain",
+   "refresh": "okv media-sync --id audio-fsi-languages --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "audio-nasa-history-otr",
+   "name": "NASA Apollo Mission Audio, Historical Speeches & Old Time Radio Archive",
+   "category": "reference",
+   "cadence": "Rolling archival collections",
+   "refresh": "okv media-sync --id audio-nasa-history-otr --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "audio-birdsong-nature",
+   "name": "Birdsong, Wildlife & Natural Soundscape Field Audio Archive",
+   "category": "science",
+   "cadence": "Rolling wildlife recordings",
+   "refresh": "okv media-sync --id audio-birdsong-nature --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "images-art-museums-cc0",
+   "name": "World Art Museums CC0 Collection (Cleveland Museum of Art + Art Institute of Chicago)",
+   "category": "reference",
+   "cadence": "Continuous museum open-access additions",
+   "refresh": "okv media-sync --id images-art-museums-cc0 --vault <drive>",
+   "catalog_snapshot": "live-api",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "images-nasa-library",
+   "name": "NASA Public-Domain Spaceflight, Hubble, JWST, Mars & Earth Imagery Library",
+   "category": "science",
+   "cadence": "Continuous mission imagery releases",
+   "refresh": "okv media-sync --id images-nasa-library --vault <drive>",
+   "catalog_snapshot": "live-api",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "images-smithsonian-2d",
+   "name": "Smithsonian Open Access 2D Natural History, Aerospace & Cultural Imagery (AWS S3)",
+   "category": "science",
+   "cadence": "Rolling museum digitization",
+   "refresh": "okv media-sync --id images-smithsonian-2d --vault <drive>",
+   "catalog_snapshot": "live-s3",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "images-polyhaven-hdri-textures",
+   "name": "Poly Haven CC0 HDRIs (1,005) & PBR Surface Textures (877) Studio Pack",
+   "category": "software",
+   "cadence": "Continuous CC0 studio releases",
+   "refresh": "okv media-sync --id images-polyhaven-hdri-textures --vault <drive>",
+   "catalog_snapshot": "live-api",
+   "verified_on": "2026-12-22",
    "status": "manual",
    "latest": null,
    "age_days": null,

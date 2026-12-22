@@ -1,10 +1,10 @@
 # Freshness & Update Cadence Status
 
-_Generated 2026-12-22 23:00 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
+_Generated 2026-12-22 23:55 UTC by `okv check` (automated CI/CD). Metadata only — nothing is downloaded._
 
-- Entries checked live: **363** resolved, **2** errors, **37** manual (app-managed or no machine-readable listing).
-- Entries newer than `catalog.yaml` at check time: **32** (auto-synced to `catalog.yaml` by CI when verified).
-- Observed update velocity (**272** repos with multi-snapshot history): mean **106.1 days**, median **72.4 days** between new releases.
+- Entries checked live: **373** resolved, **2** errors, **46** manual (app-managed or no machine-readable listing).
+- Entries newer than `catalog.yaml` at check time: **37** (auto-synced to `catalog.yaml` by CI when verified).
+- Observed update velocity (**274** repos with multi-snapshot history): mean **105.4 days**, median **71.4 days** between new releases.
 
 Columns: **Age** = days since newest published snapshot. **Avg update** = observed mean days between snapshots (marked `obs`, `n` intervals) or stated publisher cadence (`est`) when only 1 snapshot has been observed so far.
 
@@ -12,17 +12,17 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 
 | Category | Entries | With observed history | Avg observed interval | Avg current age |
 |---|---|---|---|---|
-| Encyclopedias & reference | 34 | 32 | 97.9 d | 75.5 d |
-| Dictionaries & language | 3 | 2 | 79.0 d | 55.0 d |
-| Maps & geodata | 39 | 31 | 10.0 d | 102.3 d |
-| Books & literature | 15 | 7 | 144.6 d | 210.7 d |
+| Encyclopedias & reference | 36 | 32 | 97.9 d | 75.5 d |
+| Dictionaries & language | 4 | 2 | 79.0 d | 55.0 d |
+| Maps & geodata | 39 | 31 | 10.0 d | 102.1 d |
+| Books & literature | 17 | 7 | 144.6 d | 210.7 d |
 | Education | 27 | 19 | 232.6 d | 310.1 d |
 | Medical | 18 | 12 | 177.6 d | 301.4 d |
 | Practical, survival & repair | 32 | 20 | 155.1 d | 259.9 d |
 | Q&A, programming & sysadmin | 47 | 43 | 156.4 d | 82.8 d |
-| Software you need offline | 135 | 78 | 64.9 d | 156.3 d |
-| Offline AI & harnesses | 37 | 18 | 108.0 d | 160.1 d |
-| Science | 15 | 10 | 85.7 d | 119.2 d |
+| Software you need offline | 141 | 80 | 63.8 d | 177.3 d |
+| Offline AI & harnesses | 42 | 18 | 108.0 d | 178.4 d |
+| Science | 18 | 10 | 85.7 d | 119.2 d |
 
 ## New snapshots detected since previous catalog sync
 
@@ -60,6 +60,11 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `minicpm-o-45-vision-mmproj` | 2026-12 | 2026-11-09 (47eeee5b8771) | 2026-11-09 | 1.1 GB |
 | `tails-iso` | https://download.tails.net/tails/stable/tails-amd64-7.19/tails-amd64-7.19.iso | https://download.tails.net/tails/stable/tails-amd64-7.19.1/tails-amd64-7.19.1.iso | 2026-12-17 | 1.9 GB |
 | `okv-android-apk` | v2.0.0 | v2.0.0 | 2026-12-14 | 45.7 KB |
+| `stt-whisper-base-en-gguf` | main | 2024-10-29 (5359861c739e) | 2024-10-29 | 148.0 MB |
+| `stt-whisper-large-v3-turbo-gguf` | main | 2024-10-29 (5359861c739e) | 2024-10-29 | 574.0 MB |
+| `tts-piper-en-amy-medium` | main | 2026-12-21 (97f218361147) | 2026-12-21 | 63.2 MB |
+| `tts-piper-en-ryan-high` | main | 2026-12-21 (97f218361147) | 2026-12-21 | 120.8 MB |
+| `tts-piper-en-lessac-high` | main | 2026-12-21 (97f218361147) | 2026-12-21 | 113.9 MB |
 
 ## Encyclopedias & reference
 
@@ -99,6 +104,8 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `wikipedia-en-top-mini` | 2026-09 | 2026-09-18 | 95 | 94 d (~3.1 mo) (obs, 1) | 296.7 MB | Quarterly | ok |
 | `wikivoyage-en-nopic` | 2026-12 | 2026-12-12 | 10 | 90 d (~3.0 mo) (obs, 2) | 278.9 MB | Quarterly | ok |
 | `wikimedia-commons-visual-pack` | continuous (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
+| `audio-nasa-history-otr` | live-ia (catalog) | - | - | Irregular | - | Rolling archival collect | manual |
+| `images-art-museums-cc0` | live-api (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
 
 ## Dictionaries & language
 
@@ -107,6 +114,7 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `wiktionary-en` | 2026-11 | 2026-11-09 | 43 | 80 d (~2.6 mo) (obs, 1) | 15.0 GB | Quarterly | ok |
 | `wiktionary-en-simple` | 2026-10 | 2026-10-16 | 67 | 78 d (~2.6 mo) (obs, 1) | 31.5 MB | Quarterly | ok |
 | `argos-translate` | index has 100 packages (catalog) | - | - | Irregular | - | Irregular | manual |
+| `audio-fsi-languages` | live-ia (catalog) | - | - | Irregular | - | Static | manual |
 
 ## Maps & geodata
 
@@ -114,14 +122,14 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 |---|---|---|---|---|---|---|---|
 | `openstreetmap-wiki` | 2026-10 | 2026-10-18 | 65 | 90 d (~3.0 mo) (obs, 1) | 533.7 MB | Quarterly | ok |
 | `osm-planet-pbf` | 261214 | 2026-12-14 | 8 | 25 d (obs, 20) | ? | Weekly | NEWER than catalog |
-| `geofabrik-north-america` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
+| `geofabrik-north-america` | 2026-12-22T21:21:12Z | 2026-12-22 | 0 | 1.7 d (obs, 9) | ? | Daily | ok |
 | `geofabrik-us` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
-| `geofabrik-europe` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
-| `geofabrik-asia` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
-| `geofabrik-africa` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
-| `geofabrik-south-america` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
-| `geofabrik-australia-oceania` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
-| `geofabrik-central-america` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
+| `geofabrik-europe` | 2026-12-22T21:21:12Z | 2026-12-22 | 0 | 1.7 d (obs, 9) | ? | Daily | ok |
+| `geofabrik-asia` | 2026-12-22T21:21:12Z | 2026-12-22 | 0 | 1.7 d (obs, 9) | ? | Daily | ok |
+| `geofabrik-africa` | 2026-12-22T21:21:12Z | 2026-12-22 | 0 | 1.7 d (obs, 9) | ? | Daily | ok |
+| `geofabrik-south-america` | 2026-12-22T21:21:12Z | 2026-12-22 | 0 | 1.7 d (obs, 9) | ? | Daily | ok |
+| `geofabrik-australia-oceania` | 2026-12-22T21:21:12Z | 2026-12-22 | 0 | 1.7 d (obs, 9) | ? | Daily | ok |
+| `geofabrik-central-america` | 2026-12-22T21:21:12Z | 2026-12-22 | 0 | 1.7 d (obs, 9) | ? | Daily | ok |
 | `geofabrik-california` | 2026-12-21T21:22:51Z | 2026-12-21 | 1 | 1.8 d (obs, 8) | ? | Daily | ok |
 | `protomaps-planet` | 20261222 (v4.15.2) | 2026-12-22 | 0 | 10 d (obs, 23) | 140.5 GB | Daily | ok |
 | `protomaps-region-extract` | 20261222 (v4.15.2) | 2026-12-22 | 0 | 10 d (obs, 23) | 140.5 GB | Daily | ok |
@@ -171,6 +179,8 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `onemorelibrary-mul` | 2026-11c | 2026-11-23 | 29 | ~30 d (est) | 6.9 GB | Monthly | ok |
 | `african-storybook` | 2025-01 | 2025-01-11 | 710 | 90 d (~3.0 mo) (obs, 1) | 8.7 GB | Periodic | ok |
 | `prunelle-interactive-books` | 2025-02 | 2025-02-14 | 676 | ~120 d (~3.9 mo) (est) | 376.4 MB | Periodic | ok |
+| `audio-classical-pd` | live-ia (catalog) | - | - | Irregular | - | Rolling community upload | manual |
+| `audio-great78-historical` | live-ia (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
 
 ## Education
 
@@ -455,6 +465,12 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `okv-android-apk` | v2.0.0 | 2026-12-14 | 8 | Irregular | 45.7 KB | Every OKV release | updated since catalog |
 | `pocketpal-ai-apk` | v1.25.1 | 2026-12-02 | 20 | 5.2 d (obs, 13) | 304.9 MB | Monthly | ok |
 | `maid-ai-apk` | v3.0.0 | 2026-03-10 | 287 | 68 d (~2.2 mo) (obs, 9) | 93.3 MB | Periodic | ok |
+| `whisper-cpp-windows` | b5907 | 2026-11-20 | 32 | 18 d (obs, 10) | 9.2 MB | Continuous | ok |
+| `whisper-cpp-linux` | b5907 | 2026-11-20 | 32 | 20 d (obs, 8) | 10.4 MB | Continuous | ok |
+| `piper-tts-windows` | 2023.11.14-2 | 2023-11-14 | 1134 | Irregular | 22.5 MB | Stable releases | ok |
+| `piper-tts-linux` | 2023.11.14-2 | 2023-11-14 | 1134 | Irregular | 26.5 MB | Stable releases | ok |
+| `piper-tts-macos-arm64` | 2023.11.14-2 | 2023-11-14 | 1134 | Irregular | 19.1 MB | Stable releases | ok |
+| `images-polyhaven-hdri-textures` | live-api (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
 
 ## Offline AI & harnesses
 
@@ -497,6 +513,11 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `img-qwen-image-21-turbo-gguf` | 2026-11-11 (bd53e520a644) | 2026-11-11 | 41 | 34 d (obs, 1) | 4.2 GB | Static | NEWER than catalog |
 | `img-siglip2-vision-onnx` | 2026-12-07 (dedd1e350003) | 2026-12-07 | 15 | 8.0 d (obs, 1) | 94.6 MB | Static | NEWER than catalog |
 | `img-siglip2-text-onnx` | 2026-12-07 (dedd1e350003) | 2026-12-07 | 15 | 8.0 d (obs, 1) | 283.4 MB | Static | NEWER than catalog |
+| `stt-whisper-base-en-gguf` | 2024-10-29 (5359861c739e) | 2024-10-29 | 784 | Irregular | 148.0 MB | Stable open weights | NEWER than catalog |
+| `stt-whisper-large-v3-turbo-gguf` | 2024-10-29 (5359861c739e) | 2024-10-29 | 784 | Irregular | 574.0 MB | Stable open weights | NEWER than catalog |
+| `tts-piper-en-amy-medium` | 2026-12-21 (97f218361147) | 2026-12-21 | 1 | Irregular | 63.2 MB | Stable voice release | NEWER than catalog |
+| `tts-piper-en-ryan-high` | 2026-12-21 (97f218361147) | 2026-12-21 | 1 | Irregular | 120.8 MB | Stable voice release | NEWER than catalog |
+| `tts-piper-en-lessac-high` | 2026-12-21 (97f218361147) | 2026-12-21 | 1 | Irregular | 113.9 MB | Stable voice release | NEWER than catalog |
 
 ## Science
 
@@ -517,3 +538,6 @@ Columns: **Age** = days since newest published snapshot. **Avg update** = observ
 | `columbia-stacks-math` | 2025-06 | 2025-06-16 | 554 | 181 d (~6.0 mo) (obs, 1) | 154.1 MB | Periodic | ok |
 | `planetmath` | 2026-11 | 2026-11-22 | 30 | 66 d (~2.2 mo) (obs, 1) | 22.0 MB | Periodic | ok |
 | `ia-folkscanomy-science` | continuous (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
+| `audio-birdsong-nature` | live-ia (catalog) | - | - | Irregular | - | Rolling wildlife recordi | manual |
+| `images-nasa-library` | live-api (catalog) | - | - | ~1 d (est) | - | Continuous | manual |
+| `images-smithsonian-2d` | live-s3 (catalog) | - | - | Irregular | - | Rolling museum digitizat | manual |

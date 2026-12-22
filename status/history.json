@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-22T23:00:04+00:00",
+ "updated_at": "2026-12-22T23:55:37+00:00",
  "entries": {
   "3d-bosl2-openscad": [
    {
@@ -798,6 +798,51 @@
     "source": "history_exact"
    }
   ],
+  "audio-birdsong-nature": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "audio-classical-pd": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "audio-fsi-languages": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "audio-great78-historical": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "audio-nasa-history-otr": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
   "based-cooking": [
    {
     "version": "2026-08",
@@ -1563,6 +1608,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-22T21:21:12Z",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-asia": [
@@ -1635,6 +1687,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-22T21:21:12Z",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-australia-oceania": [
@@ -1704,6 +1763,13 @@
    {
     "version": "2026-12-21T21:22:51Z",
     "date": "2026-12-21",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-22T21:21:12Z",
+    "date": "2026-12-22",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1851,6 +1917,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-22T21:21:12Z",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-europe": [
@@ -1920,6 +1993,13 @@
    {
     "version": "2026-12-21T21:22:51Z",
     "date": "2026-12-21",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-22T21:21:12Z",
+    "date": "2026-12-22",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -1995,6 +2075,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-22T21:21:12Z",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-south-america": [
@@ -2064,6 +2151,13 @@
    {
     "version": "2026-12-21T21:22:51Z",
     "date": "2026-12-21",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-22T21:21:12Z",
+    "date": "2026-12-22",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -2954,6 +3048,42 @@
     "exact_date": true,
     "size": 4294967296,
     "source": "history_exact"
+   }
+  ],
+  "images-art-museums-cc0": [
+   {
+    "version": "live-api",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "images-nasa-library": [
+   {
+    "version": "live-api",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "images-polyhaven-hdri-textures": [
+   {
+    "version": "live-api",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "images-smithsonian-2d": [
+   {
+    "version": "live-s3",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
    }
   ],
   "img-flux2-klein-4b-gguf": [
@@ -8781,6 +8911,33 @@
     "source": "live"
    }
   ],
+  "piper-tts-linux": [
+   {
+    "version": "2023.11.14-2",
+    "date": "2023-11-14",
+    "exact_date": true,
+    "size": 26460462,
+    "source": "history_exact"
+   }
+  ],
+  "piper-tts-macos-arm64": [
+   {
+    "version": "2023.11.14-2",
+    "date": "2023-11-14",
+    "exact_date": true,
+    "size": 19146957,
+    "source": "history_exact"
+   }
+  ],
+  "piper-tts-windows": [
+   {
+    "version": "2023.11.14-2",
+    "date": "2023-11-14",
+    "exact_date": true,
+    "size": 22477236,
+    "source": "history_exact"
+   }
+  ],
   "planetmath": [
    {
     "version": "2026-08",
@@ -12952,6 +13109,38 @@
     "source": "live"
    }
   ],
+  "stt-whisper-base-en-gguf": [
+   {
+    "version": "main",
+    "date": null,
+    "exact_date": false,
+    "size": 147964211,
+    "source": "catalog_seen"
+   },
+   {
+    "version": "2024-10-29 (5359861c739e)",
+    "date": "2024-10-29",
+    "exact_date": true,
+    "size": 147964211,
+    "source": "live"
+   }
+  ],
+  "stt-whisper-large-v3-turbo-gguf": [
+   {
+    "version": "main",
+    "date": null,
+    "exact_date": false,
+    "size": 574041195,
+    "source": "catalog_seen"
+   },
+   {
+    "version": "2024-10-29 (5359861c739e)",
+    "date": "2024-10-29",
+    "exact_date": true,
+    "size": 574041195,
+    "source": "live"
+   }
+  ],
   "sumatrapdf-windows": [
    {
     "version": "/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
@@ -13213,6 +13402,54 @@
     "exact_date": true,
     "size": 1395864371,
     "source": "history_label"
+   }
+  ],
+  "tts-piper-en-amy-medium": [
+   {
+    "version": "main",
+    "date": null,
+    "exact_date": false,
+    "size": 63221984,
+    "source": "catalog_seen"
+   },
+   {
+    "version": "2026-12-21 (97f218361147)",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 63221984,
+    "source": "live"
+   }
+  ],
+  "tts-piper-en-lessac-high": [
+   {
+    "version": "main",
+    "date": null,
+    "exact_date": false,
+    "size": 113895201,
+    "source": "catalog_seen"
+   },
+   {
+    "version": "2026-12-21 (97f218361147)",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 113895201,
+    "source": "live"
+   }
+  ],
+  "tts-piper-en-ryan-high": [
+   {
+    "version": "main",
+    "date": null,
+    "exact_date": false,
+    "size": 120786792,
+    "source": "catalog_seen"
+   },
+   {
+    "version": "2026-12-21 (97f218361147)",
+    "date": "2026-12-21",
+    "exact_date": true,
+    "size": 120786792,
+    "source": "live"
    }
   ],
   "ubuntu-2404-desktop-iso": [
@@ -13806,6 +14043,150 @@
     "date": "2026-10-28",
     "exact_date": true,
     "size": 186118144,
+    "source": "history_exact"
+   }
+  ],
+  "whisper-cpp-linux": [
+   {
+    "version": "v1.8.7",
+    "date": "2026-06-16",
+    "exact_date": true,
+    "size": 7660924,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.9.0",
+    "date": "2026-06-17",
+    "exact_date": true,
+    "size": 13194601,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.9.1",
+    "date": "2026-06-19",
+    "exact_date": true,
+    "size": 9379235,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.9.2",
+    "date": "2026-08-04",
+    "exact_date": true,
+    "size": 9497583,
+    "source": "history_exact"
+   },
+   {
+    "version": "b4938",
+    "date": "2026-08-20",
+    "exact_date": true,
+    "size": 9503425,
+    "source": "history_exact"
+   },
+   {
+    "version": "b5127",
+    "date": "2026-09-10",
+    "exact_date": true,
+    "size": 9792145,
+    "source": "history_exact"
+   },
+   {
+    "version": "b5130",
+    "date": "2026-09-11",
+    "exact_date": true,
+    "size": 9793438,
+    "source": "history_exact"
+   },
+   {
+    "version": "b5454",
+    "date": "2026-10-06",
+    "exact_date": true,
+    "size": 10364195,
+    "source": "history_exact"
+   },
+   {
+    "version": "b5907",
+    "date": "2026-11-20",
+    "exact_date": true,
+    "size": 10413708,
+    "source": "history_exact"
+   }
+  ],
+  "whisper-cpp-windows": [
+   {
+    "version": "v1.8.5",
+    "date": "2026-05-29",
+    "exact_date": true,
+    "size": 4092743,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.8.6",
+    "date": "2026-06-02",
+    "exact_date": true,
+    "size": 4093849,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.8.7",
+    "date": "2026-06-16",
+    "exact_date": true,
+    "size": 4386743,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.9.0",
+    "date": "2026-06-17",
+    "exact_date": true,
+    "size": 5410599,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.9.1",
+    "date": "2026-06-19",
+    "exact_date": true,
+    "size": 7982101,
+    "source": "history_exact"
+   },
+   {
+    "version": "v1.9.2",
+    "date": "2026-08-04",
+    "exact_date": true,
+    "size": 8194445,
+    "source": "history_exact"
+   },
+   {
+    "version": "b4938",
+    "date": "2026-08-20",
+    "exact_date": true,
+    "size": 8361840,
+    "source": "history_exact"
+   },
+   {
+    "version": "b5127",
+    "date": "2026-09-10",
+    "exact_date": true,
+    "size": 8573262,
+    "source": "history_exact"
+   },
+   {
+    "version": "b5130",
+    "date": "2026-09-11",
+    "exact_date": true,
+    "size": 8573270,
+    "source": "history_exact"
+   },
+   {
+    "version": "b5454",
+    "date": "2026-10-06",
+    "exact_date": true,
+    "size": 8928640,
+    "source": "history_exact"
+   },
+   {
+    "version": "b5907",
+    "date": "2026-11-20",
+    "exact_date": true,
+    "size": 9168428,
     "source": "history_exact"
    }
   ],
