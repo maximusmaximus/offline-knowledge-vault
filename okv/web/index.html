@@ -38,6 +38,7 @@
       <button class="nav-tab" data-tab="vectors" role="tab">Images &amp; Vector DB <span class="badge ok" id="tabBadgeVectors">No-AI</span></button>
       <button class="nav-tab" data-tab="categories" role="tab">Categories</button>
       <button class="nav-tab" data-tab="cadence" role="tab">Update Cadence &amp; Freshness</button>
+      <button class="nav-tab" data-tab="torrents" role="tab">Top Torrents <span class="badge" id="tabBadgeTorrents" style="display:none;">0</span></button>
       <button class="nav-tab" data-tab="gaps" role="tab">Workflow Gaps <span class="badge warn" id="tabBadgeGaps" style="display:none;">0</span></button>
       <button class="nav-tab" data-tab="wizard" role="tab">Drive Setup Wizard <span class="badge warn" id="tabBadgeWizard" style="display:none;">First Run</span></button>
       <button class="nav-tab" data-tab="onboarding" role="tab">Machine Setup <span class="badge warn" id="tabBadgeOnboard" style="display:none;"></span></button>
@@ -277,6 +278,80 @@ python scripts/okv.py serve --wizard</pre>
           <a class="btn btn-sm btn-ghost" href="https://github.com/maximusmaximus/offline-knowledge-vault/edit/main/gaps.yaml" target="_blank" rel="noopener" style="margin-left:auto;">Edit <code>gaps.yaml</code> on GitHub ↗</a>
         </div>
         <div class="ov-grid-2" id="ovGapsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3A: DRIVE-ADAPTIVE TOP OPEN TORRENTS ==================== -->
+    <section id="view-torrents" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <div class="ov-eyebrow" style="margin-bottom:6px;">8 Open Categories · Auto-Refreshed Daily · Adapts Automatically Per Drive Size</div>
+          <h2 style="margin:0 0 4px;">Drive-Adaptive Top Open Torrents</h2>
+          <p style="margin:0;color:var(--text-dim);">Maintains the highest-scoring open-licensed torrents across 8 categories and automatically keeps only what fits your drive’s safe percentage budget.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="info-i-btn static" type="button" data-tech-info="top_torrents" aria-label="Technical details for Adaptive Top Torrents" title="Scoring, water-filling &amp; anti-thrash hysteresis rules">i</button>
+          <button id="btnTorRefresh" class="btn btn-sm" style="display:none;">↻ Refresh Live Feeds</button>
+          <button id="btnTorSyncDry" class="btn btn-sm btn-primary" style="display:none;">Preview Vault Sync Plan</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+          <label for="torDriveSelect" style="font-size:12px;font-weight:700;">Drive Size:</label>
+          <select id="torDriveSelect" class="select" style="font-size:12.5px;">
+            <option value="16">16 GB USB (0% payloads · metadata only)</option>
+            <option value="64">64 GB Pocket (10% · max 2 GB/item)</option>
+            <option value="256">256 GB Household (15% · max 12 GB/item)</option>
+            <option value="1000">1 TB Library (20% · max 60 GB/item)</option>
+            <option value="4000">4 TB Archive (25% · max 250 GB/item)</option>
+            <option value="8000" selected>8 TB Expedition (30% · max 500 GB/item)</option>
+            <option value="16000">16 TB+ Master (35% · max 1 TB/item)</option>
+            <option value="vault" id="torDriveVaultOpt" style="display:none;">Active Connected Vault</option>
+          </select>
+          <label for="torPctOverride" style="font-size:12px;font-weight:700;">Budget Override %:</label>
+          <input id="torPctOverride" type="range" min="0" max="50" step="5" value="30" style="width:120px;">
+          <span id="torPctLabel" class="chip">Auto (30%)</span>
+          <button id="btnTorAutoPct" class="btn btn-sm btn-ghost">Reset Auto</button>
+          <select id="torCatFilter" class="select" style="font-size:12px;margin-left:auto;">
+            <option value="">All 8 Categories</option>
+            <option value="reference">Reference &amp; Encyclopedias (15%)</option>
+            <option value="medical_survival">Medical &amp; Survival (15%)</option>
+            <option value="science">Open Science &amp; Datasets (15%)</option>
+            <option value="books_education">Books &amp; Education (15%)</option>
+            <option value="ai_models">Open-Weight AI Models (15%)</option>
+            <option value="maps_gis">Maps &amp; GIS (10%)</option>
+            <option value="os_foss">Rescue OS &amp; FOSS Apps (10%)</option>
+            <option value="media_3d">Audio, Film &amp; 3D/Visual (5%)</option>
+          </select>
+          <input id="torSearchInput" class="input" type="search" placeholder="Filter torrents…" style="width:180px;font-size:12px;">
+        </div>
+        <div id="torKpiBar" class="kpi-grid" style="margin-bottom:10px;"></div>
+        <div id="torCatBars" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:11.6px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:15px;">Scored Top Open Torrents <span class="badge" id="torShownCount">0</span></h3>
+          <small id="torSummaryLine" style="color:var(--text-muted);">Loading adaptive torrent plan…</small>
+        </div>
+        <div class="table-wrap" style="max-height:560px;overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Decision</th>
+                <th>Torrent &amp; Source</th>
+                <th>Category</th>
+                <th>Score</th>
+                <th>Size</th>
+                <th>Seeders</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="torTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 

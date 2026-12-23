@@ -419,6 +419,20 @@ Use this skill to retrieve age-appropriate reading primers, arithmetic workbooks
 - Tool: `search_bulk_knowledge(query="...", collection="ia-k12-homeschool-literacy", limit=12)` and `search_resilience_guides(query="...", source="openstax")`
 - Portable CLI: `python ai/hermes/okv_hermes_tools.py bulk-search --query "<query>" --collection ia-k12-homeschool-literacy`
 """,
+        "okv-top-torrents/SKILL.md": """---
+name: okv-top-torrents
+description: Search top open-licensed torrents across 8 categories and compute drive-size adaptive torrent budgets (0% metadata-only on <=16 GB up to 35% on 16 TB+).
+version: 2.0.0
+tags: [torrents, magnet, academic-torrents, kiwix, osm, aria2, drive-budget]
+---
+# OKV Drive-Adaptive Top Open Torrents Skill
+
+Use this skill to discover top-seeded open torrents (Kiwix ZIMs, Academic Torrents, official Linux ISOs, PirateFace GGUFs, OSM Planet, Internet Archive) and size them to fit any drive safely.
+
+## Tools & CLI Commands
+- Tools: `search_top_torrents(query="...", category="", max_gb=None)` and `plan_torrent_budget(capacity_gb=None, override_pct=None)`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py torrents-search --query "<query>"` and `python ai/hermes/okv_hermes_tools.py torrents-plan --drive-gb 8000`
+""",
     }
 
 
@@ -451,6 +465,7 @@ from okv.media_sync import search_audio_library  # noqa: E402
 from okv.gaps import evaluate_gaps  # noqa: E402
 from okv.pirateface import get_pirateface_models  # noqa: E402
 from okv.resilience_sync import search_resilience_guides  # noqa: E402
+from okv.torrents import plan_adaptive_torrents, search_top_torrents  # noqa: E402
 from okv.vector_db import index_vault_vectors, vector_db_status, vector_search_multimodal  # noqa: E402
 from okv.voice import discover_voice_stack  # noqa: E402
 
@@ -519,6 +534,15 @@ def main() -> int:
     p11.add_argument("--status", default="")
     p11.add_argument("--category", default="")
 
+    p12 = sub.add_parser("torrents-search")
+    p12.add_argument("--query", default="")
+    p12.add_argument("--category", default="")
+    p12.add_argument("--limit", type=int, default=15)
+
+    p13 = sub.add_parser("torrents-plan")
+    p13.add_argument("--drive-gb", type=float, default=None)
+    p13.add_argument("--pct", type=float, default=None)
+
     sub.add_parser("voice-stack")
 
     sub.add_parser("stack")
@@ -558,6 +582,10 @@ def main() -> int:
         res = vector_db_status(vp)
     elif args.cmd == "gaps":
         res = evaluate_gaps(root=APP_DIR if APP_DIR.exists() else None, vault_dir=vp, status_filter=args.status or None, category_filter=args.category or None)
+    elif args.cmd == "torrents-search":
+        res = search_top_torrents(args.query, root=APP_DIR if APP_DIR.exists() else None, category=args.category or None, limit=args.limit)
+    elif args.cmd == "torrents-plan":
+        res = plan_adaptive_torrents(vault_dir=vp, capacity_gb=args.drive_gb, override_pct=args.pct, root=APP_DIR if APP_DIR.exists() else None)
     elif args.cmd == "voice-stack":
         res = discover_voice_stack(vp)
     else:

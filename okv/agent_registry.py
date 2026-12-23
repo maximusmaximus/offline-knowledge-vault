@@ -69,6 +69,8 @@ AGENT_TEMPLATES: dict[str, dict[str, Any]] = {
             "search_audio_library",
             "search_bulk_knowledge",
             "get_vault_gaps",
+            "search_top_torrents",
+            "plan_torrent_budget",
             "get_voice_stack",
             "transcribe_offline_audio",
             "speak_offline_text",
@@ -960,6 +962,16 @@ MODULAR_SKILLS: list[dict[str, Any]] = [
             "african-storybook",
         ],
         "instructions": "Search offline K-12 reading primers (McGuffey Readers, phonics), Ray's Arithmetic, Montessori guides, nature-study books, Vikidia, and OpenStax textbooks via `search_bulk_knowledge` and `vector_search_multimodal`.",
+    },
+    {
+        "id": "okv-top-torrents",
+        "name": "Drive-Adaptive Top Open Torrents & Budget Planner",
+        "domain": "core",
+        "default_enabled": True,
+        "recommended_tools": ["search_top_torrents", "plan_torrent_budget", "search_vault"],
+        "triggers": ["torrent", "torrents", "magnet", "academic torrents", "aria2", "swarm", "seeder", "drive budget", "prune torrents"],
+        "software_ids": ["aria2-windows", "wikipedia-en-maxi", "osm-planet-pbf", "trex-field-manual-vault-full-torrent"],
+        "instructions": "Query the scored 8-category open-licensed Top Torrents registry via `search_top_torrents(query, category, max_gb)` and compute drive-size adaptive payload budgets (0% metadata-only on <=16 GB up to 35% on 16 TB+ with 15-pt anti-thrash hysteresis) via `plan_torrent_budget(capacity_gb, override_pct)`.",
     },
 ]
 

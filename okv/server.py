@@ -939,6 +939,29 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         category_filter=qs.get("category") or None,
                     ))
                     return
+                if path == "/api/torrents":
+                    from .torrents import search_top_torrents
+                    q = qs.get("q") or ""
+                    cat = qs.get("category") or None
+                    mgb = float(qs["max_gb"]) if qs.get("max_gb") not in (None, "") else None
+                    lim = int(qs.get("limit") or 60)
+                    self._send_json(search_top_torrents(q, root=state.root, category=cat, max_gb=mgb, limit=lim))
+                    return
+                if path == "/api/torrents/plan":
+                    from .torrents import plan_adaptive_torrents
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    cap_gb = float(qs["capacity_gb"]) if qs.get("capacity_gb") not in (None, "") else None
+                    free_gb = float(qs["free_gb"]) if qs.get("free_gb") not in (None, "") else None
+                    pct = float(qs["pct"]) if qs.get("pct") not in (None, "") else None
+                    self._send_json(plan_adaptive_torrents(
+                        vault_dir=vp,
+                        capacity_gb=cap_gb,
+                        free_gb=free_gb,
+                        override_pct=pct,
+                        root=state.root,
+                    ))
+                    return
                 if path == "/api/vectors/search":
                     from .vector_db import vector_search_multimodal
                     vp_q = qs.get("vault") or None
@@ -1906,6 +1929,44 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         root=state.root,
                     )
                     self._send_json(res, status=200 if res.get("ok") else 400)
+                    return
+                if path == "/api/torrents/refresh":
+                    from .torrents import refresh_top_torrents
+                    res = refresh_top_torrents(
+                        root=state.root,
+                        include_live_feeds=bool(body.get("include_live", True)),
+                        write_status=True,
+                    )
+                    self._send_json(res)
+                    return
+                if path == "/api/torrents/pin":
+                    from .torrents import set_torrent_pin
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    if not vp or not vp.exists():
+                        self._send_json({"error": "No active vault directory mounted"}, 400)
+                        return
+                    res = set_torrent_pin(vp, str(body.get("id") or body.get("torrent_id") or ""), pinned=bool(body.get("pinned", True)))
+                    self._send_json(res, status=200 if res.get("ok") else 400)
+                    return
+                if path == "/api/torrents/sync":
+                    from .torrents import sync_adaptive_torrents
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    if not vp or not vp.exists():
+                        self._send_json({"error": "No active vault directory mounted"}, 400)
+                        return
+                    pct = float(body["pct"]) if body.get("pct") not in (None, "") else None
+                    max_it = int(body["max_items"]) if body.get("max_items") not in (None, "") else None
+                    res = sync_adaptive_torrents(
+                        vp,
+                        override_pct=pct,
+                        category_weights=body.get("category_weights") if isinstance(body.get("category_weights"), dict) else None,
+                        dry_run=bool(body.get("dry_run", True)),
+                        max_items=max_it,
+                        seed_time_minutes=int(body.get("seed_time_minutes") or 0),
+                        rate_limit=body.get("rate_limit") or None,
+                        root=state.root,
+                    )
+                    self._send_json(res)
                     return
                 if path == "/api/voice/speak":
                     from .voice import speak_offline_text

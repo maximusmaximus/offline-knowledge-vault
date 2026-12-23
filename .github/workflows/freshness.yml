@@ -56,6 +56,7 @@ jobs:
             FLAGS="$FLAGS --dry-run"
           fi
           python3 scripts/okv.py pirateface --refresh --top 5 || true
+          python3 scripts/okv.py torrents refresh || true
           python3 scripts/okv.py sync-catalog $FLAGS
 
       - name: Post-sync validation gate & unit tests
@@ -99,7 +100,7 @@ jobs:
         run: |
           git config user.name "okv-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog.yaml CATALOG.md KITS.md STATUS.md status/status.json status/history.json status/metrics.json status/pirateface.json site/
+          git add catalog.yaml CATALOG.md KITS.md STATUS.md status/status.json status/history.json status/metrics.json status/pirateface.json status/torrents.json site/
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes to commit."

@@ -224,6 +224,7 @@
     populateFilters();
     renderOverview();
     refreshGapsData();
+    refreshTorrentsData();
     renderSearchKpis();
     renderCategories();
     renderCadenceView();
@@ -443,9 +444,22 @@
     if (tab === "visual") refreshVisualHub();
     if (tab === "vectors") refreshVectorHub();
     if (tab === "gaps") refreshGapsData();
+    if (tab === "torrents") refreshTorrentsData();
   }
 
   const TECH_INFO_CATALOG = {
+    top_torrents: {
+      title: "Drive-Adaptive Top Open Torrents Strategy",
+      summary: "Automatically maintains scored open-licensed torrents across 8 categories (Kiwix, Academic Torrents, official Linux trackers, PirateFace GGUFs, OSM, Internet Archive) and caps payload usage by drive tier.",
+      bullets: [
+        "<strong>Drive-Size Curve:</strong> 2–16 GB = <code>0%</code> (metadata magnet index only, &lt;5 MB) · 64 GB = <code>10%</code> (≤2 GB/item) · 256 GB = <code>15%</code> (≤12 GB) · 1 TB = <code>20%</code> (≤60 GB) · 4 TB = <code>25%</code> (≤250 GB) · 8 TB = <code>30%</code> (≤500 GB) · 16 TB+ = <code>35%</code>.",
+        "<strong>Composite Score (0–100):</strong> 35% Swarm Health (seeders + webseeds) + 30% Freshness + 20% Utility Density (<code>authority / log2(GB + 2)</code>) + 15% Integrity/Open Licensing.",
+        "<strong>Anti-Thrash Hysteresis Guard:</strong> Pinned favorites are never evicted; healthy incumbents are only pruned if budget is exceeded AND a challenger beats them by ≥15 points (or same-family upgrade arrives).",
+        "<strong>Safe Sync:</strong> Uses bundled <code>aria2c --seed-time=0 --check-integrity=true</code> with HTTP webseed fallback and strict 5% drive safety headroom.",
+      ],
+      codeLabel: "CLI commands for Top Torrents",
+      code: "python scripts/okv.py torrents refresh\npython scripts/okv.py torrents plan --drive-gb 8000\npython scripts/okv.py torrents pin tor-osm-planet-pbf --vault D:\\OfflineKnowledgeVault\npython scripts/okv.py torrents sync --vault D:\\OfflineKnowledgeVault --dry-run",
+    },
     workflow_gaps: {
       title: "Living Workflow Gaps Tracker (gaps.yaml → GitHub Pages)",
       summary: "Every missing dataset, tool, or workflow step lives in gaps.yaml at the repository root and auto-publishes to GitHub Pages (site/data/gaps.json) on every push to main.",
@@ -932,6 +946,255 @@
             if (r.ok) { toast(`Updated ${b.dataset.gapId} -> ${b.dataset.gapSt}`, "ok"); refreshGapsData(); }
           } catch (ex) { toast(ex.message, "err"); }
         };
+      });
+    }
+  }
+
+  // ==================== DRIVE-ADAPTIVE TOP OPEN TORRENTS ====================
+
+  const TOR_TIERS_CLIENT = [
+    { maxGb: 24, label: "2 GB – 16 GB (Metadata Only)", pct: 0, maxSingleGb: 0, maxCount: 0 },
+    { maxGb: 120, label: "64 GB Pocket Drive", pct: 10, maxSingleGb: 2, maxCount: 5 },
+    { maxGb: 480, label: "256 GB Household Drive", pct: 15, maxSingleGb: 12, maxCount: 12 },
+    { maxGb: 1800, label: "1 TB Library Drive", pct: 20, maxSingleGb: 60, maxCount: 30 },
+    { maxGb: 5500, label: "4 TB Archive Drive", pct: 25, maxSingleGb: 250, maxCount: 80 },
+    { maxGb: 11000, label: "8 TB Expedition Vault", pct: 30, maxSingleGb: 500, maxCount: 150 },
+    { maxGb: Infinity, label: "16 TB+ Master Archive", pct: 35, maxSingleGb: 1000, maxCount: 250 },
+  ];
+
+  function _clientPlanTorrents(torrentsData, capGb, overridePct) {
+    const items = (torrentsData && torrentsData.torrents) || [];
+    const cats = (torrentsData && torrentsData.categories) || {};
+    const tier = TOR_TIERS_CLIENT.find((t) => capGb <= t.maxGb) || TOR_TIERS_CLIENT[TOR_TIERS_CLIENT.length - 1];
+    const pct = overridePct != null ? overridePct : tier.pct;
+    const capB = capGb * 1e9;
+    const headroom = capB * 0.05;
+    const budgetB = Math.max(0, (capB - headroom) * (pct / 100));
+    const maxSingleB = (overridePct != null && pct > 0 && tier.maxSingleGb === 0 ? Math.max(1, (budgetB / 1e9) * 0.45) : tier.maxSingleGb) * 1e9;
+    const maxCount = overridePct != null && pct > 0 && tier.maxCount === 0 ? 5 : tier.maxCount;
+    const selected = new Set();
+    const fams = new Set();
+    let usedB = 0;
+    const usedByCat = {};
+    const tryAdd = (it) => {
+      if (selected.has(it.id) || (it.family && fams.has(it.family))) return false;
+      const sz = it.size_bytes || (it.size_gb || 1) * 1e9;
+      if (sz > maxSingleB || selected.size >= maxCount || usedB + sz > budgetB) return false;
+      selected.add(it.id);
+      if (it.family) fams.add(it.family);
+      usedB += sz;
+      usedByCat[it.category] = (usedByCat[it.category] || 0) + sz;
+      return true;
+    };
+    if (budgetB > 0 && maxCount > 0) {
+      Object.keys(cats).forEach((cid) => {
+        const cCap = budgetB * (cats[cid].weight || 0.1);
+        items.filter((x) => x.category === cid).forEach((it) => {
+          const sz = it.size_bytes || (it.size_gb || 1) * 1e9;
+          if ((usedByCat[cid] || 0) + sz <= cCap) tryAdd(it);
+        });
+      });
+      items.forEach((it) => tryAdd(it));
+    }
+    const byCat = {};
+    Object.keys(cats).forEach((cid) => {
+      const cSel = items.filter((x) => x.category === cid && selected.has(x.id));
+      byCat[cid] = {
+        title: cats[cid].title || cid,
+        weight_pct: Math.round((cats[cid].weight || 0) * 1000) / 10,
+        budget_human: humanBytes(budgetB * (cats[cid].weight || 0)),
+        planned_count: cSel.length,
+        planned_human: humanBytes(cSel.reduce((a, x) => a + (x.size_bytes || 0), 0)),
+      };
+    });
+    return {
+      policy: {
+        tier_label: tier.label,
+        torrent_pct: pct,
+        effective_budget_human: humanBytes(budgetB),
+        max_single_human: humanBytes(maxSingleB),
+        max_count: maxCount,
+        headroom_floor_human: humanBytes(headroom),
+        mode: budgetB > 0 && maxCount > 0 ? "adaptive" : "metadata_only",
+      },
+      summary: {
+        total_catalog_torrents: items.length,
+        selected_payload_count: selected.size,
+        metadata_only_count: items.length - selected.size,
+        planned_payload_human: humanBytes(usedB),
+        drive_share_pct: capB > 0 ? Math.round((usedB / capB) * 1000) / 10 : 0,
+      },
+      by_category: byCat,
+      selected_ids: selected,
+    };
+  }
+
+  function bindTorrentEventsOnce() {
+    if (S._torBound) return;
+    S._torBound = true;
+    if ($("torDriveSelect")) {
+      $("torDriveSelect").onchange = () => {
+        S.torOverridePct = null;
+        refreshTorrentsPlan();
+      };
+    }
+    if ($("torPctOverride")) {
+      $("torPctOverride").oninput = () => {
+        S.torOverridePct = Number($("torPctOverride").value);
+        if ($("torPctLabel")) $("torPctLabel").textContent = `Custom (${S.torOverridePct}%)`;
+        refreshTorrentsPlan();
+      };
+    }
+    if ($("btnTorAutoPct")) {
+      $("btnTorAutoPct").onclick = () => {
+        S.torOverridePct = null;
+        refreshTorrentsPlan();
+      };
+    }
+    if ($("torCatFilter")) $("torCatFilter").onchange = renderTorrentsTable;
+    if ($("torSearchInput")) $("torSearchInput").oninput = renderTorrentsTable;
+    if ($("btnTorRefresh")) {
+      $("btnTorRefresh").onclick = async () => {
+        toast("Refreshing live open torrent feeds (Kiwix, PirateFace, Academic Torrents)…");
+        try {
+          const r = await apiPost("/api/torrents/refresh", { include_live: true });
+          S.torrentsData = r;
+          toast(`Refreshed ${r.total_torrents} top open torrents (+${r.academic_torrents_live_added || 0} live Academic Torrents)!`, "ok");
+          refreshTorrentsPlan();
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnTorSyncDry")) {
+      $("btnTorSyncDry").onclick = async () => {
+        try {
+          const r = await apiPost("/api/torrents/sync", { dry_run: true, pct: S.torOverridePct });
+          const sm = (r.plan && r.plan.summary) || {};
+          toast(`Plan preview: ${sm.download_count || 0} download, ${sm.upgrade_count || 0} upgrade, ${sm.prune_count || 0} prune (${sm.download_human || "0 B"}) · manifest staged!`, "ok");
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+  }
+
+  async function refreshTorrentsData() {
+    bindTorrentEventsOnce();
+    if (S.appMode) {
+      if ($("btnTorRefresh")) $("btnTorRefresh").style.display = "inline-flex";
+      if ($("btnTorSyncDry")) $("btnTorSyncDry").style.display = "inline-flex";
+      if ($("torDriveVaultOpt")) $("torDriveVaultOpt").style.display = "";
+      try {
+        S.torrentsData = await apiGet("/api/torrents?limit=100");
+      } catch (_) {
+        S.torrentsData = (S.boot && S.boot.torrents) || { torrents: [], categories: {} };
+      }
+    } else {
+      S.torrentsData = (S.boot && S.boot.torrents) || null;
+      if (!S.torrentsData && window.location.protocol.startsWith("http")) {
+        try {
+          const r = await fetch("data/torrents.json");
+          if (r.ok) S.torrentsData = await r.json();
+        } catch (_) {}
+      }
+      if (!S.torrentsData) S.torrentsData = { torrents: [], categories: {} };
+    }
+    if ($("tabBadgeTorrents")) {
+      const n = ((S.torrentsData && S.torrentsData.torrents) || []).length;
+      $("tabBadgeTorrents").textContent = String(n);
+      $("tabBadgeTorrents").style.display = n > 0 ? "inline" : "none";
+    }
+    await refreshTorrentsPlan();
+  }
+
+  async function refreshTorrentsPlan() {
+    const selVal = ($("torDriveSelect") && $("torDriveSelect").value) || "8000";
+    if (S.appMode) {
+      try {
+        const qs = new URLSearchParams();
+        if (selVal !== "vault") qs.set("capacity_gb", selVal);
+        if (S.torOverridePct != null) qs.set("pct", String(S.torOverridePct));
+        const p = await apiGet(`/api/torrents/plan?${qs.toString()}`);
+        const selIds = new Set([...(p.keep || []), ...(p.download || []), ...(p.upgrade || [])].map((x) => x.id));
+        p.selected_ids = selIds;
+        S.torPlan = p;
+      } catch (_) {
+        S.torPlan = _clientPlanTorrents(S.torrentsData, Number(selVal) || 8000, S.torOverridePct);
+      }
+    } else {
+      S.torPlan = _clientPlanTorrents(S.torrentsData, Number(selVal) || 8000, S.torOverridePct);
+    }
+    const pol = (S.torPlan && S.torPlan.policy) || {};
+    if ($("torPctOverride") && S.torOverridePct == null) {
+      $("torPctOverride").value = String(Math.round(pol.torrent_pct || 0));
+      if ($("torPctLabel")) $("torPctLabel").textContent = `Auto (${pol.torrent_pct || 0}%)`;
+    }
+    renderTorrentsTable();
+  }
+
+  function renderTorrentsTable() {
+    const plan = S.torPlan;
+    const data = S.torrentsData || { torrents: [] };
+    if (!plan) return;
+    const pol = plan.policy || {};
+    const sm = plan.summary || {};
+    const selIds = plan.selected_ids || new Set();
+
+    if ($("torKpiBar")) {
+      $("torKpiBar").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Drive Tier Policy</div><div class="kpi-val" style="font-size:14.5px;">${esc(pol.tier_label || "")}</div><div class="kpi-sub">Budget share: <strong>${pol.torrent_pct || 0}%</strong> · 5% safety floor (${esc(pol.headroom_floor_human || "")})</div></div>
+        <div class="kpi-card"><div class="kpi-label">Torrent Payload Budget</div><div class="kpi-val">${esc(pol.effective_budget_human || "0 B")}</div><div class="kpi-sub">Planned: <strong>${esc(sm.planned_payload_human || "0 B")}</strong> (${sm.drive_share_pct || 0}% of drive)</div></div>
+        <div class="kpi-card"><div class="kpi-label">Kept vs Metadata-Only</div><div class="kpi-val">${sm.selected_payload_count || 0} / ${sm.total_catalog_torrents || 0}</div><div class="kpi-sub">${sm.metadata_only_count || 0} stored as lightweight magnet/.torrent index</div></div>
+        <div class="kpi-card"><div class="kpi-label">Max Single Cap &amp; Limit</div><div class="kpi-val" style="font-size:15px;">${esc(pol.max_single_human || "0 B")}</div><div class="kpi-sub">Up to ${pol.max_count || 0} payloads · 15-pt anti-thrash hysteresis</div></div>`;
+    }
+    if ($("torCatBars")) {
+      $("torCatBars").innerHTML = Object.entries(plan.by_category || {}).map(([, cb]) => `
+        <div style="padding:7px 9px;border:1px solid var(--border);border-radius:7px;background:var(--bg-elev);">
+          <div style="display:flex;justify-content:space-between;gap:6px;">
+            <strong>${esc(cb.title)}</strong>
+            <span class="chip">${cb.weight_pct}%</span>
+          </div>
+          <div style="color:var(--text-dim);margin-top:3px;">${cb.planned_count} kept · <strong>${esc(cb.planned_human)}</strong> / ${esc(cb.budget_human)}</div>
+        </div>`).join("");
+    }
+
+    const fCat = $("torCatFilter") ? $("torCatFilter").value : "";
+    const fQ = ($("torSearchInput") && $("torSearchInput").value || "").trim().toLowerCase();
+    const rows = (data.torrents || []).filter((t) => {
+      if (fCat && t.category !== fCat) return false;
+      if (fQ && !`${t.id} ${t.name} ${t.publisher || ""} ${t.notes || ""} ${(t.tags || []).join(" ")}`.toLowerCase().includes(fQ)) return false;
+      return true;
+    });
+    if ($("torShownCount")) $("torShownCount").textContent = String(rows.length);
+    if ($("torSummaryLine")) {
+      $("torSummaryLine").textContent = `Showing ${rows.length} open torrents · ${sm.selected_payload_count || 0} fit this drive's ${pol.torrent_pct || 0}% adaptive budget`;
+    }
+    if ($("torTableBody")) {
+      $("torTableBody").innerHTML = rows.map((t) => {
+        const kept = selIds.has(t.id);
+        const badge = kept
+          ? `<span class="badge ok">KEEP PAYLOAD</span>`
+          : `<span class="badge">METADATA ONLY</span>`;
+        const link = t.magnet_uri || t.torrent_url || t.webseed_url || "";
+        const linkHtml = link
+          ? (link.startsWith("magnet:")
+              ? `<button class="btn btn-sm tor-copy-link" data-link="${esc(link)}">Copy Magnet</button>`
+              : `<a class="btn btn-sm" href="${esc(link)}" target="_blank" rel="noopener">Open ↗</a>`)
+          : "—";
+        return `
+          <tr>
+            <td><strong>#${t.global_rank || "?"}</strong></td>
+            <td>${badge}</td>
+            <td>
+              <div style="font-weight:600;">${esc(t.name)}</div>
+              <div style="font-size:11px;color:var(--text-dim);">${esc(t.publisher || "")} · ${esc(t.license || "")}</div>
+            </td>
+            <td><span class="chip">${esc(t.category_title || t.category)}</span></td>
+            <td><strong>${Number(t.score || 0).toFixed(1)}</strong></td>
+            <td>${esc(t.size_human || "")}</td>
+            <td>${(t.seeders || 0).toLocaleString()}</td>
+            <td>${linkHtml}</td>
+          </tr>`;
+      }).join("");
+      $("torTableBody").querySelectorAll(".tor-copy-link").forEach((b) => {
+        b.onclick = () => copyText(b.dataset.link || "", "Copied magnet link to clipboard!");
       });
     }
   }

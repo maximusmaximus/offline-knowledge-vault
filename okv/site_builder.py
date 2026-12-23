@@ -26,6 +26,7 @@ from .database import _norm_format, _norm_license, compute_relations, extract_en
 from .gaps import evaluate_gaps
 from .metrics import compute_metrics, load_history, load_metrics, update_history
 from .skills import list_model_profiles
+from .torrents import load_top_torrents
 
 
 def build_static_site(
@@ -167,6 +168,7 @@ def build_static_site(
         catalog_file=catalog_file,
         vault_dir=local_vault_dir,
     )
+    torrents_data = load_top_torrents(catalog_file.parent)
 
     bundle = {
         "version": __version__,
@@ -183,6 +185,7 @@ def build_static_site(
         "metrics_summary": metrics.get("summary", {}),
         "metrics_categories": metrics.get("categories", {}),
         "gaps": gaps_data,
+        "torrents": torrents_data,
         "items": items,
     }
 
@@ -190,6 +193,7 @@ def build_static_site(
     (data_dir / "catalog.json").write_text(json.dumps(bundle, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     (data_dir / "metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False), encoding="utf-8")
     (data_dir / "gaps.json").write_text(json.dumps(gaps_data, indent=1, ensure_ascii=False), encoding="utf-8")
+    (data_dir / "torrents.json").write_text(json.dumps(torrents_data, indent=1, ensure_ascii=False), encoding="utf-8")
 
     # Write JS global bundle so file:// works seamlessly without CORS errors in every major browser
     js_payload = "window.OKV_STATIC_DATA = " + json.dumps(bundle, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ";\n"

@@ -7,6 +7,8 @@ on:
       - "okv/web/**"
       - "okv/site_builder.py"
       - "catalog.yaml"
+      - "gaps.yaml"
+      - "torrents.yaml"
       - "status/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

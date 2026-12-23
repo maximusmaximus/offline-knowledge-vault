@@ -1246,6 +1246,31 @@ def _collect_all_text_records(
         except Exception:
             pass
 
+    # 8. Drive-Adaptive Top Open Torrents Registry (`status/torrents.json` / `torrents.yaml`)
+    try:
+        from .torrents import load_top_torrents
+        treg = load_top_torrents(cf.parent if cf.exists() else find_root())
+        for t in treg.get("torrents") or []:
+            tid = str(t.get("id") or "")
+            if not tid:
+                continue
+            tags = t.get("tags") or []
+            tag_str = " ".join(str(x) for x in tags) if isinstance(tags, list) else str(tags)
+            _add({
+                "doc_id": _make_id("tor", tid),
+                "source_kind": "torrent",
+                "collection": str(t.get("category_title") or t.get("category") or "Top Torrents"),
+                "title": str(t.get("name") or tid),
+                "snippet": f"[Top Torrent · score {t.get('score', 0)} · {t.get('seeders', 0)} seeders · {t.get('size_human', '')}] {t.get('notes', '')}"[:420],
+                "rel_path": "torrents/torrents-manifest.json",
+                "url": str(t.get("magnet_uri") or t.get("torrent_url") or t.get("webseed_url") or ""),
+                "tags": f"torrent magnet {tid} {t.get('category') or ''} {tag_str}".strip(),
+                "license": str(t.get("license") or "Open"),
+                "size_human": str(t.get("size_human") or ""),
+            })
+    except Exception:
+        pass
+
     return docs
 
 

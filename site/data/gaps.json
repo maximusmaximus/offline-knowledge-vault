@@ -1,18 +1,18 @@
 {
  "ok": true,
- "gaps_file": "/home/runner/work/offline-knowledge-vault/offline-knowledge-vault/gaps.yaml",
+ "gaps_file": "C:\\Users\\worki\\.gemini\\antigravity\\scratch\\offline-knowledge-vault\\gaps.yaml",
  "updated_at": "2026-12-22",
  "counts": {
   "open": 5,
   "in_progress": 2,
-  "filled": 4,
-  "total": 11,
-  "completion_pct": 36.4
+  "filled": 5,
+  "total": 12,
+  "completion_pct": 41.7
  },
  "by_category": {
   "ai-vector": 3,
   "tools": 1,
-  "workflow": 2,
+  "workflow": 3,
   "knowledge": 4,
   "media": 1
  },
@@ -145,6 +145,25 @@
     "pypi-github-dev-vault"
    ],
    "catalog_present_count": 4,
+   "on_drive_count": 0,
+   "updated_at": "2026-12-22"
+  },
+  {
+   "id": "gap-adaptive-top-torrents",
+   "title": "Drive-Adaptive Top Open Torrents Registry, Budget Planner & Anti-Thrash Sync",
+   "category": "workflow",
+   "status": "filled",
+   "priority": "high",
+   "summary": "Added an automated 8-category open-licensed Top Torrents registry (`torrents.yaml` + `okv/torrents.py`) refreshed daily by GitHub Actions (Kiwix, Academic Torrents, Linux ISO trackers, PirateFace, OSM, Internet Archive) with a drive-size adaptive allocation curve (0% on <=16 GB metadata-only up to 35% on 16 TB+), water-filling knapsack planner, 15-point anti-thrash hysteresis guard, and interactive GitHub Pages simulator.",
+   "workflow_impact": "Resolved — every drive automatically keeps only the highest-scoring open torrents that fit its size tier while preserving core libraries and 5% headroom.",
+   "how_to_fill": "Filled via `torrents.yaml`, `okv/torrents.py`, `okv torrents`, `/api/torrents/*`, `#torrents` Web UI tab, MCP/Hermes tools, and daily Freshness workflow.",
+   "catalog_ids": [
+    "aria2-windows",
+    "wikipedia-en-maxi",
+    "osm-planet",
+    "trex-field-manual-vault-full-torrent"
+   ],
+   "catalog_present_count": 3,
    "on_drive_count": 0,
    "updated_at": "2026-12-22"
   },

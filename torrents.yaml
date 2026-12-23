@@ -1,0 +1,618 @@
+# Drive-Adaptive Top Open Torrents Registry for Offline Knowledge Vault (OKV)
+# Strictly open-licensed, public-domain, Creative Commons, FOSS, open-science & open-weight sources.
+# Refreshed daily by `okv torrents refresh` (+ GitHub Actions Freshness workflow) into `status/torrents.json`.
+
+schema_version: 1
+updated_at: '2026-12-22'
+
+categories:
+  reference:
+    title: Reference & Encyclopedias
+    weight: 0.15
+  medical_survival:
+    title: Medical & Survival
+    weight: 0.15
+  science:
+    title: Open Science & Datasets
+    weight: 0.15
+  books_education:
+    title: Books & Education
+    weight: 0.15
+  ai_models:
+    title: Open-Weight AI Models
+    weight: 0.15
+  maps_gis:
+    title: Maps & GIS
+    weight: 0.10
+  os_foss:
+    title: Rescue OS & FOSS Apps
+    weight: 0.10
+  media_3d:
+    title: Audio, Film & 3D/Visual
+    weight: 0.05
+
+torrents:
+  # ==================== 1. REFERENCE & ENCYCLOPEDIAS (15%) ====================
+  - id: tor-wikipedia-en-top-maxi
+    name: Wikipedia English Top 50,000 Articles (With Images · Kiwix ZIM Torrent)
+    category: reference
+    family: wikipedia-en-top
+    publisher: Kiwix / Wikimedia Foundation
+    license: CC BY-SA 4.0
+    size_gb: 7.2
+    cadence_days: 60
+    authority: 96
+    seeders_hint: 185
+    catalog_id: wikipedia-en-top-maxi
+    torrent_url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_maxi_2026-01.zim.torrent
+    tags: [wikipedia, encyclopedia, compact, zim, images, reference]
+    notes: Highest-value compact illustrated Wikipedia snapshot; ideal for 256 GB – 1 TB drives.
+
+  - id: tor-wikipedia-en-all-maxi
+    name: Wikipedia English Complete (All Articles + Images · Kiwix ZIM Torrent)
+    category: reference
+    family: wikipedia-en-maxi
+    publisher: Kiwix / Wikimedia Foundation
+    license: CC BY-SA 4.0
+    size_gb: 119.0
+    cadence_days: 90
+    authority: 100
+    seeders_hint: 420
+    catalog_id: wikipedia-en-maxi
+    torrent_url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-02.zim.torrent
+    tags: [wikipedia, encyclopedia, full, maxi, zim, reference]
+    notes: Definitive full English Wikipedia with all illustrations via official Kiwix BitTorrent swarm.
+
+  - id: tor-wiktionary-en
+    name: Wiktionary English Complete Dictionary & Thesaurus (Kiwix ZIM Torrent)
+    category: reference
+    family: wiktionary-en
+    publisher: Kiwix / Wikimedia Foundation
+    license: CC BY-SA 4.0
+    size_gb: 14.0
+    cadence_days: 90
+    authority: 90
+    seeders_hint: 140
+    catalog_id: wiktionary-en
+    torrent_url: https://download.kiwix.org/zim/wiktionary/wiktionary_en_all_maxi_2026-01.zim.torrent
+    tags: [dictionary, thesaurus, language, reference, zim]
+    notes: Complete English dictionary, etymology, definitions & translations.
+
+  - id: tor-wikivoyage-en
+    name: Wikivoyage Worldwide Offline Travel & Region Guide (Kiwix ZIM Torrent)
+    category: reference
+    family: wikivoyage-en
+    publisher: Kiwix / Wikimedia Foundation
+    license: CC BY-SA 4.0
+    size_gb: 1.0
+    cadence_days: 60
+    authority: 84
+    seeders_hint: 95
+    catalog_id: wikivoyage-en
+    torrent_url: https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_maxi_2026-01.zim.torrent
+    tags: [travel, geography, world, reference, compact, zim]
+    notes: Compact offline world travel, transport, phrasebook, and regional reference.
+
+  - id: tor-world-factbook
+    name: CIA World Factbook Final Edition Archive (Kiwix ZIM Torrent)
+    category: reference
+    family: world-factbook
+    publisher: Kiwix / Public Domain
+    license: Public Domain
+    size_gb: 0.38
+    cadence_days: 365
+    authority: 82
+    seeders_hint: 75
+    catalog_id: world-factbook
+    torrent_url: https://download.kiwix.org/zim/other/theworldfactbook_en_all_2025-12.zim.torrent
+    tags: [geography, countries, reference, compact, zim]
+    notes: Ultra-compact country profiles, infrastructure, maps, and demographic statistics.
+
+  # ==================== 2. MEDICAL & SURVIVAL (15%) ====================
+  - id: tor-wikimed-en-maxi
+    name: WikiMed Offline Medical Encyclopedia (With Images · Kiwix ZIM Torrent)
+    category: medical_survival
+    family: wikimed-en
+    publisher: Wiki Project Med / Kiwix
+    license: CC BY-SA 4.0
+    size_gb: 1.7
+    cadence_days: 60
+    authority: 98
+    seeders_hint: 260
+    catalog_id: wikipedia-en-medicine-maxi
+    torrent_url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-01.zim.torrent
+    tags: [medical, health, trauma, first-aid, encyclopedia, compact, zim]
+    notes: Essential peer-reviewed offline medical encyclopedia; fits even 64 GB drives.
+
+  - id: tor-mdwiki-en
+    name: MDWiki Clinical Medicine & Austere Care Encyclopedia (Kiwix ZIM Torrent)
+    category: medical_survival
+    family: mdwiki-en
+    publisher: Wiki Project Med / Kiwix
+    license: CC BY-SA 4.0
+    size_gb: 1.9
+    cadence_days: 60
+    authority: 95
+    seeders_hint: 130
+    catalog_id: wikimed-mdwiki
+    torrent_url: https://download.kiwix.org/zim/other/mdwiki_en_all_maxi_2026-01.zim.torrent
+    tags: [medical, clinical, austere, doctor, compact, zim]
+    notes: Clinician-oriented medical articles complementing Hesperian & WikiMed.
+
+  - id: tor-zimgit-water-knots
+    name: Compact Water Purification & Survival Reference (Kiwix ZIM Torrent)
+    category: medical_survival
+    family: zimgit-water
+    publisher: Kiwix / Zimgit
+    license: CC BY-SA / Public Domain
+    size_gb: 0.05
+    cadence_days: 180
+    authority: 92
+    seeders_hint: 85
+    catalog_id: zimgit-water
+    torrent_url: https://download.kiwix.org/zim/zimit/zimgit-water_en_2024-08.zim.torrent
+    tags: [water, purification, survival, sanitation, micro, zim]
+    notes: Ultra-compact water purification, filtration, and disinfection field guide.
+
+  - id: tor-appropedia-en
+    name: Appropedia Appropriate Tech, Solar, Water & Permaculture (Kiwix ZIM Torrent)
+    category: medical_survival
+    family: appropedia-en
+    publisher: Appropedia / Kiwix
+    license: CC BY-SA 4.0
+    size_gb: 3.1
+    cadence_days: 90
+    authority: 93
+    seeders_hint: 110
+    catalog_id: appropedia
+    torrent_url: https://download.kiwix.org/zim/other/appropedia_en_all_maxi_2026-01.zim.torrent
+    tags: [survival, solar, water, homestead, appropriate-tech, zim]
+    notes: Community-tested blueprints for off-grid water, stoves, solar, gardening & shelter.
+
+  - id: tor-ifixit-en
+    name: iFixit Open Repair Guides (Electronics, Appliances, Vehicles · ZIM Torrent)
+    category: medical_survival
+    family: ifixit-en
+    publisher: iFixit / Kiwix
+    license: CC BY-NC-SA 3.0
+    size_gb: 3.6
+    cadence_days: 90
+    authority: 94
+    seeders_hint: 190
+    catalog_id: ifixit
+    torrent_url: https://download.kiwix.org/zim/ifixit/ifixit_en_all_2026-01.zim.torrent
+    tags: [repair, electronics, automotive, tools, illustrated, zim]
+    notes: Tens of thousands of step-by-step illustrated repair guides with teardown photos.
+
+  - id: tor-trex-field-manual-vault-full
+    name: T.REX ARMS Field Manual Vault Complete Archive (6,472 U.S. Military Manuals)
+    category: medical_survival
+    family: trex-field-manual-vault
+    publisher: T.REX ARMS / U.S. Gov Public Release
+    license: Public Domain (U.S. Gov)
+    size_gb: 118.0
+    cadence_days: 180
+    authority: 97
+    seeders_hint: 310
+    catalog_id: trex-field-manual-vault-full-torrent
+    torrent_url: https://www.trex-arms.com/field-manual-vault/download
+    tags: [field-manuals, survival, military, trauma, engineering, comms, full-archive]
+    notes: Full PDF + EPUB + Markdown + ZIM + citation-graph archive of 6,472 public-release U.S. manuals.
+
+  # ==================== 3. OPEN SCIENCE & DATASETS (15%) ====================
+  - id: tor-wikispecies-en
+    name: Wikispecies Taxonomy of Life (Plants, Fungi, Birds, Animals · ZIM Torrent)
+    category: science
+    family: wikispecies
+    publisher: Kiwix / Wikimedia Foundation
+    license: CC BY-SA 4.0
+    size_gb: 1.6
+    cadence_days: 90
+    authority: 91
+    seeders_hint: 120
+    catalog_id: wikispecies
+    torrent_url: https://download.kiwix.org/zim/wikispecies/wikispecies_en_all_nopic_2026-01.zim.torrent
+    tags: [biology, botany, fungi, birds, trees, taxonomy, science, compact, zim]
+    notes: Comprehensive biological taxonomy for flora, fauna, mushrooms, trees, and insects.
+
+  - id: tor-wikipedia-en-science-stem
+    name: Wikipedia Physics, Chemistry & Mathematics Illustrated Bundle (ZIM Torrent)
+    category: science
+    family: wikipedia-stem
+    publisher: Kiwix / Wikimedia Foundation
+    license: CC BY-SA 4.0
+    size_gb: 2.1
+    cadence_days: 90
+    authority: 89
+    seeders_hint: 95
+    catalog_id: wikipedia-en-physics-maxi
+    torrent_url: https://download.kiwix.org/zim/wikipedia/wikipedia_en_physics_maxi_2026-01.zim.torrent
+    tags: [physics, chemistry, math, stem, science, zim]
+    notes: Compact illustrated STEM encyclopedia subset for offline science reference.
+
+  - id: tor-academic-arxiv-metadata
+    name: Academic Torrents — Open Scientific Paper & ArXiv Metadata Corpus
+    category: science
+    family: academic-arxiv-meta
+    publisher: Academic Torrents
+    license: CC0 / Open Access
+    size_gb: 4.5
+    cadence_days: 90
+    authority: 92
+    seeders_hint: 165
+    torrent_url: https://academictorrents.com/download/c66c31c4c579e43554b1f92c2586c1e9651839c7.torrent
+    tags: [science, arxiv, papers, academic-torrents, metadata, open-science]
+    notes: Searchable bibliographic & abstract corpus across physics, math, CS, and biology.
+
+  - id: tor-academic-pubmed-oa-subset
+    name: Academic Torrents — Open-Access Biomedical & Genomics Reference Dataset
+    category: science
+    family: academic-biomed
+    publisher: Academic Torrents / NIH Open Access
+    license: CC-BY / Public Domain
+    size_gb: 42.0
+    cadence_days: 180
+    authority: 93
+    seeders_hint: 135
+    torrent_url: https://academictorrents.com/browse.php?search=pubmed
+    tags: [science, pubmed, biomedical, genomics, academic-torrents]
+    notes: Open-access biomedical full-text research archive for offline scientific lookup.
+
+  - id: tor-academic-climate-earth-obs
+    name: Academic Torrents — Global Climate, Weather & Earth Observation Archive
+    category: science
+    family: academic-climate
+    publisher: Academic Torrents / NOAA / NASA Open Data
+    license: Public Domain / Open Data
+    size_gb: 85.0
+    cadence_days: 180
+    authority: 88
+    seeders_hint: 85
+    torrent_url: https://academictorrents.com/browse.php?search=climate
+    tags: [science, climate, weather, earth, hydrology, academic-torrents]
+    notes: Long-term historical global climate, precipitation, and Earth observation series.
+
+  # ==================== 4. BOOKS & EDUCATION (15%) ====================
+  - id: tor-gutenberg-en-zim
+    name: Project Gutenberg Complete English Library (70,000+ Public-Domain Books · ZIM Torrent)
+    category: books_education
+    family: gutenberg-en
+    publisher: Project Gutenberg / Kiwix
+    license: Public Domain
+    size_gb: 74.0
+    cadence_days: 120
+    authority: 99
+    seeders_hint: 340
+    catalog_id: gutenberg-en
+    torrent_url: https://download.kiwix.org/zim/gutenberg/gutenberg_en_all_2025-12.zim.torrent
+    tags: [books, literature, classics, history, education, gutenberg, zim]
+    notes: Over 70,000 classic books, textbooks, philosophy, history & practical public-domain works.
+
+  - id: tor-wikibooks-en-maxi
+    name: Wikibooks Open Textbooks & How-To Manuals (With Images · ZIM Torrent)
+    category: books_education
+    family: wikibooks-en
+    publisher: Kiwix / Wikimedia Foundation
+    license: CC BY-SA 4.0
+    size_gb: 4.4
+    cadence_days: 90
+    authority: 90
+    seeders_hint: 125
+    catalog_id: wikibooks-en-maxi
+    torrent_url: https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_maxi_2026-01.zim.torrent
+    tags: [textbooks, manuals, education, howto, wikibooks, zim]
+    notes: Community-authored open textbooks covering cooking, math, engineering, languages & crafts.
+
+  - id: tor-wikisource-en
+    name: Wikisource Historical Primary Source Texts (Kiwix ZIM Torrent)
+    category: books_education
+    family: wikisource-en
+    publisher: Kiwix / Wikimedia Foundation
+    license: Public Domain / CC BY-SA
+    size_gb: 3.6
+    cadence_days: 90
+    authority: 87
+    seeders_hint: 90
+    catalog_id: wikisource-en
+    torrent_url: https://download.kiwix.org/zim/wikisource/wikisource_en_all_nopic_2026-01.zim.torrent
+    tags: [books, history, law, primary-sources, constitutions, zim]
+    notes: Historical documents, constitutions, legal charters, and classic primary texts.
+
+  - id: tor-vikidia-en-k12
+    name: Vikidia Children's Illustrated Encyclopedia (Ages 8–13 · ZIM Torrent)
+    category: books_education
+    family: vikidia-en
+    publisher: Vikidia / Kiwix
+    license: CC BY-SA 4.0
+    size_gb: 0.08
+    cadence_days: 90
+    authority: 86
+    seeders_hint: 70
+    catalog_id: vikidia-en
+    torrent_url: https://download.kiwix.org/zim/vikidia/vikidia_en_all_maxi_2026-01.zim.torrent
+    tags: [k12, children, education, homeschool, micro, zim]
+    notes: Compact illustrated encyclopedia written for 8–13 year old learners; fits any drive.
+
+  - id: tor-khan-academy-en
+    name: Khan Academy Offline K-12 & STEM Video Courses (Kiwix ZIM Torrent)
+    category: books_education
+    family: khan-academy-en
+    publisher: Khan Academy / Kiwix
+    license: CC BY-NC-SA 3.0
+    size_gb: 62.0
+    cadence_days: 180
+    authority: 95
+    seeders_hint: 210
+    catalog_id: khan-academy-zim
+    torrent_url: https://download.kiwix.org/zim/other/khan-academy-videos_en_all_2025-11.zim.torrent
+    tags: [k12, education, math, science, video-courses, homeschool, zim]
+    notes: Complete offline K-12 through university math, physics, biology, and humanities video courses.
+
+  - id: tor-stackexchange-core
+    name: Stack Overflow & Core Technical Stack Exchange Q&A Archive (Torrent)
+    category: books_education
+    family: stackexchange-core
+    publisher: Stack Exchange / Internet Archive
+    license: CC BY-SA 4.0
+    size_gb: 112.0
+    cadence_days: 120
+    authority: 94
+    seeders_hint: 275
+    catalog_id: stackexchange-data-dump
+    torrent_url: https://archive.org/download/stackexchange/stackexchange_archive.torrent
+    tags: [programming, electronics, engineering, diy, woodworking, qa, stackexchange]
+    notes: Complete Q&A archives across software, electronics, DIY, gardening, woodworking, and physics.
+
+  # ==================== 5. OPEN-WEIGHT AI MODELS (15%) ====================
+  # Supplemented dynamically at refresh time with live top-seeded Stock & Uncensored GGUFs from PirateFace!
+  - id: tor-ai-gemma3-270m-compact
+    name: Gemma 3 270M IT (Q4_K_M · Ultra-Compact Offline AI Model)
+    category: ai_models
+    family: ai-compact-tiny
+    publisher: Google / Open-Weight GGUF
+    license: Gemma Terms
+    size_gb: 0.25
+    cadence_days: 90
+    authority: 85
+    seeders_hint: 140
+    catalog_id: llm-gemma3-270m-gguf
+    webseed_url: https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q4_K_M.gguf
+    tags: [ai, llm, gguf, compact, low-ram, offline-ai]
+    notes: Tiny 250 MB local instruction model that runs on 2 GB RAM laptops and 64 GB USB drives.
+
+  - id: tor-ai-qwen35-4b-laptop
+    name: Qwen 3.5 4B Instruct (Q4_K_M · Fast Laptop Tool-Calling GGUF)
+    category: ai_models
+    family: ai-laptop-4b
+    publisher: Qwen / Open-Weight GGUF
+    license: Apache-2.0
+    size_gb: 2.7
+    cadence_days: 90
+    authority: 93
+    seeders_hint: 280
+    catalog_id: llm-qwen35-4b-gguf
+    webseed_url: https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf
+    tags: [ai, llm, gguf, qwen, laptop, apache-2, tool-calling]
+    notes: High-utility Apache-2.0 4B model with strong RAG & tool-calling on 8 GB RAM hosts.
+
+  - id: tor-ai-gemma4-e4b-multimodal
+    name: Gemma 4 E4B IT (Q4_K_M · Multimodal Laptop GGUF)
+    category: ai_models
+    family: ai-laptop-8b
+    publisher: Google / Open-Weight GGUF
+    license: Apache-2.0
+    size_gb: 5.0
+    cadence_days: 90
+    authority: 96
+    seeders_hint: 360
+    catalog_id: llm-gemma4-e4b-gguf
+    webseed_url: https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf
+    tags: [ai, llm, gguf, gemma, multimodal, laptop, apache-2]
+    notes: Top recommended 16 GB RAM multimodal offline assistant for OKV drives.
+
+  # ==================== 6. MAPS & GIS (10%) ====================
+  - id: tor-osm-wiki-zim
+    name: OpenStreetMap Wiki Mapping & GIS Reference (Kiwix ZIM Torrent)
+    category: maps_gis
+    family: osm-wiki
+    publisher: OpenStreetMap / Kiwix
+    license: CC BY-SA 2.0
+    size_gb: 0.5
+    cadence_days: 90
+    authority: 83
+    seeders_hint: 75
+    catalog_id: openstreetmap-wiki
+    torrent_url: https://download.kiwix.org/zim/other/openstreetmap_en_all_2025-12.zim.torrent
+    tags: [maps, gis, osm, navigation, compact, zim]
+    notes: Offline documentation for OpenStreetMap tagging, rendering, routing, and GIS tools.
+
+  - id: tor-osm-north-america
+    name: OpenStreetMap North America Complete Extract (OSM PBF / Webseed)
+    category: maps_gis
+    family: osm-north-america
+    publisher: Geofabrik / OpenStreetMap
+    license: ODbL 1.0
+    size_gb: 15.5
+    cadence_days: 30
+    authority: 93
+    seeders_hint: 150
+    webseed_url: https://download.geofabrik.de/north-america-latest.osm.pbf
+    tags: [maps, osm, north-america, roads, navigation, gis]
+    notes: Complete street, trail, waterway, and POI vector database for North America.
+
+  - id: tor-osm-planet-pbf
+    name: OpenStreetMap Complete Planet World Map (`planet-latest.osm.pbf.torrent`)
+    category: maps_gis
+    family: osm-planet
+    publisher: OpenStreetMap Foundation
+    license: ODbL 1.0
+    size_gb: 82.0
+    cadence_days: 30
+    authority: 100
+    seeders_hint: 480
+    catalog_id: osm-planet-pbf
+    torrent_url: https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf.torrent
+    tags: [maps, world, planet, osm, navigation, gis, torrent]
+    notes: Every mapped road, building, trail, river, and place on Earth in a single official BitTorrent swarm.
+
+  # ==================== 7. RESCUE OS & FOSS APPS (10%) ====================
+  - id: tor-alpine-linux-extended
+    name: Alpine Linux Extended Rescue ISO (x86_64 · Official Lightweight Linux)
+    category: os_foss
+    family: alpine-linux
+    publisher: Alpine Linux Project
+    license: MIT / GPL
+    size_gb: 0.85
+    cadence_days: 90
+    authority: 91
+    seeders_hint: 160
+    catalog_id: alpine-extended-iso
+    webseed_url: https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/
+    tags: [linux, rescue, os, lightweight, iso, compact]
+    notes: Ultra-compact, security-hardened live/installable Linux rescue ISO (~850 MB).
+
+  - id: tor-systemrescue-iso
+    name: SystemRescue Live Recovery & Partition Repair ISO (Official)
+    category: os_foss
+    family: systemrescue
+    publisher: SystemRescue Project
+    license: GPL-2.0+
+    size_gb: 1.2
+    cadence_days: 90
+    authority: 94
+    seeders_hint: 210
+    catalog_id: systemrescue-iso
+    tags: [linux, rescue, recovery, partition, gparted, iso, compact]
+    notes: Essential bootable emergency disk recovery, filesystem repair, and cloning ISO.
+
+  - id: tor-tails-os-img
+    name: Tails Privacy & Amnesic Live USB OS (Official BitTorrent)
+    category: os_foss
+    family: tails-os
+    publisher: Tails Project / Tor Project
+    license: GPL-3.0+
+    size_gb: 1.6
+    cadence_days: 45
+    authority: 93
+    seeders_hint: 410
+    catalog_id: tails-iso
+    tags: [linux, privacy, security, encryption, live-usb, torrent]
+    notes: Portable privacy-hardened live OS with KeePassXC, VeraCrypt, Tor & offline office suite.
+
+  - id: tor-debian-netinst-dvd
+    name: Debian Stable Complete DVD-1 Official ISO (Official BitTorrent)
+    category: os_foss
+    family: debian-stable
+    publisher: Debian Project
+    license: DFSG / GPL
+    size_gb: 4.1
+    cadence_days: 90
+    authority: 97
+    seeders_hint: 620
+    catalog_id: debian-dvd-iso
+    torrent_url: https://cdimage.debian.org/debian-cd/current/amd64/bt-dvd/
+    tags: [linux, debian, os, server, desktop, iso, torrent]
+    notes: Rock-solid universal Debian Linux offline installer DVD via official Debian tracker.
+
+  - id: tor-ubuntu-lts-desktop
+    name: Ubuntu LTS Desktop Official Live ISO (Official BitTorrent)
+    category: os_foss
+    family: ubuntu-lts-desktop
+    publisher: Canonical / Ubuntu
+    license: GPL / FOSS
+    size_gb: 5.9
+    cadence_days: 180
+    authority: 98
+    seeders_hint: 1250
+    catalog_id: ubuntu-2604-desktop-iso
+    torrent_url: https://releases.ubuntu.com/24.04/ubuntu-24.04.2-desktop-amd64.iso.torrent
+    tags: [linux, ubuntu, desktop, os, iso, torrent]
+    notes: Most widely supported plug-and-play Linux desktop recovery & installation ISO.
+
+  - id: tor-linux-mint-cinnamon
+    name: Linux Mint Cinnamon Official Desktop ISO (Official BitTorrent)
+    category: os_foss
+    family: linux-mint
+    publisher: Linux Mint
+    license: GPL / FOSS
+    size_gb: 2.9
+    cadence_days: 180
+    authority: 92
+    seeders_hint: 540
+    catalog_id: linuxmint-xfce-iso
+    torrent_url: https://linuxmint.com/torrents/linuxmint-22.1-cinnamon-64bit.iso.torrent
+    tags: [linux, mint, desktop, os, beginner-friendly, iso, torrent]
+    notes: Familiar Windows-like offline desktop OS with bundled LibreOffice & hardware drivers.
+
+  - id: tor-arch-linux-iso
+    name: Arch Linux Monthly Live ISO (Official BitTorrent)
+    category: os_foss
+    family: arch-linux
+    publisher: Arch Linux
+    license: GPL / FOSS
+    size_gb: 1.3
+    cadence_days: 30
+    authority: 90
+    seeders_hint: 490
+    torrent_url: https://archlinux.org/releng/releases/latest/torrent/
+    tags: [linux, arch, rescue, power-user, iso, torrent]
+    notes: Fresh monthly rolling Linux live rescue & diagnostic ISO with latest kernel drivers.
+
+  # ==================== 8. AUDIO, FILM & 3D/VISUAL (5%) ====================
+  - id: tor-nasa-apod-zim
+    name: NASA Astronomy Picture of the Day Complete Visual Archive (Kiwix ZIM Torrent)
+    category: media_3d
+    family: nasa-apod
+    publisher: NASA / Kiwix
+    license: Public Domain (NASA)
+    size_gb: 1.5
+    cadence_days: 90
+    authority: 90
+    seeders_hint: 115
+    catalog_id: apod
+    torrent_url: https://download.kiwix.org/zim/other/apod.nasa.gov_en_all_2025-12.zim.torrent
+    tags: [nasa, space, astronomy, images, visual, compact, zim]
+    notes: 30 years of high-res NASA astronomy photographs with scientist explanations.
+
+  - id: tor-prelinger-pd-films
+    name: Prelinger Archives Public-Domain Educational & Industrial Films (IA Torrent)
+    category: media_3d
+    family: prelinger-films
+    publisher: Prelinger Archives / Internet Archive
+    license: Public Domain
+    size_gb: 38.0
+    cadence_days: 365
+    authority: 85
+    seeders_hint: 95
+    torrent_url: https://archive.org/details/prelinger
+    tags: [film, video, history, educational, industrial, public-domain, archive-org]
+    notes: Classic public-domain educational, trades, safety, and American history archival films.
+
+  - id: tor-librivox-top-classics
+    name: LibriVox Top 100 Public-Domain Classic Audiobooks Bundle (IA Torrent)
+    category: media_3d
+    family: librivox-classics
+    publisher: LibriVox / Internet Archive
+    license: Public Domain (CC0)
+    size_gb: 45.0
+    cadence_days: 180
+    authority: 93
+    seeders_hint: 175
+    catalog_id: librivox-curated-audio
+    torrent_url: https://archive.org/details/librivoxaudio
+    tags: [audio, audiobooks, librivox, classics, literature, public-domain]
+    notes: Volunteer-narrated public-domain literature, philosophy, history, and science audiobooks.
+
+  - id: tor-3d-thingi10k-printable
+    name: Thingi10K Curated 3D-Printable Mechanical Parts & Renderings Archive
+    category: media_3d
+    family: thingi10k-3d
+    publisher: NYU / Academic Open 3D
+    license: Creative Commons / Open 3D
+    size_gb: 18.5
+    cadence_days: 365
+    authority: 89
+    seeders_hint: 80
+    catalog_id: 3d-thingi10k-stl
+    tags: [3d, stl, printing, cad, parts, engineering, mechanical]
+    notes: 10,000 real-world 3D-printable STL meshes + preview renderings for offline fabrication.

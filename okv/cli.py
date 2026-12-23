@@ -1822,6 +1822,104 @@ def cmd_gaps(a: argparse.Namespace) -> None:
     print(f"Gap {res['action']}: [{g['status']}] {g['id']} — {g['title']} (saved to {res['gaps_file']})")
 
 
+def cmd_torrents(a: argparse.Namespace) -> None:
+    from .torrents import (
+        plan_adaptive_torrents,
+        refresh_top_torrents,
+        search_top_torrents,
+        set_torrent_pin,
+        sync_adaptive_torrents,
+    )
+
+    p = _paths(a)
+    vp = Path(a.vault).expanduser() if a.vault else None
+
+    if a.action == "refresh":
+        res = refresh_top_torrents(root=p["root"], include_live_feeds=not a.no_live, write_status=True)
+        if a.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return
+        print(
+            f"Refreshed Top Open Torrents ({res['total_torrents']} items · {res['total_catalog_human']} catalog · "
+            f"+{res['academic_torrents_live_added']} live Academic Torrents -> status/torrents.json)"
+        )
+        return
+
+    if a.action == "list":
+        res = search_top_torrents(a.query or "", root=p["root"], category=a.category or None, max_gb=a.max_gb, limit=a.limit)
+        if a.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return
+        print(f"Top Open Torrents ({res['total_matches']} matches across 8 categories):")
+        for t in res["torrents"]:
+            print(
+                f"  #{t.get('global_rank', '?'):>2} [{t['score']:>5.1f}] ({t['category']:<16} | {t['size_human']:>8} | "
+                f"{t['seeders']:>4} seeders) {t['id']} — {t['name'][:62]}"
+            )
+        return
+
+    if a.action == "pin":
+        if not vp:
+            sys.exit("--vault is required for `okv torrents pin`.")
+        if not a.target:
+            sys.exit("Specify a torrent ID to pin/unpin (e.g. `okv torrents pin tor-osm-planet-pbf --vault D:\\...`).")
+        res = set_torrent_pin(vp, a.target, pinned=not a.unpin)
+        if a.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return
+        print(f"{'Pinned' if res.get('pinned') else 'Unpinned'} {a.target} on {vp} (total pinned: {len(res.get('pinned_ids') or [])})")
+        return
+
+    if a.action == "plan":
+        res = plan_adaptive_torrents(
+            vault_dir=vp,
+            capacity_gb=a.drive_gb,
+            override_pct=a.torrent_pct,
+            root=p["root"],
+        )
+        if a.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return
+        pol, sm = res["policy"], res["summary"]
+        print(f"Adaptive Top-Torrent Plan ({pol['tier_label']} · {pol['capacity_human']}):")
+        print(
+            f"  Budget: {pol['torrent_pct']}% -> {pol['effective_budget_human']} (max single: {pol['max_single_human']}, "
+            f"max count: {pol['max_count']}, headroom floor: {pol['headroom_floor_human']})"
+        )
+        print(
+            f"  Plan:   {sm['selected_payload_count']} payloads ({sm['planned_payload_human']} = {sm['drive_share_pct']}% of drive) | "
+            f"{sm['metadata_only_count']} metadata-only | download={sm['download_count']} upgrade={sm['upgrade_count']} "
+            f"keep={sm['keep_count']} prune={sm['prune_count']}"
+        )
+        for cid, cb in res["by_category"].items():
+            print(f"    {cb['title']:<28} ({cb['weight_pct']:>4.1f}%): {cb['planned_count']:>2} items · {cb['planned_human']:>9} / {cb['budget_human']}")
+        return
+
+    # action == "sync"
+    if not vp:
+        sys.exit("--vault is required for `okv torrents sync`.")
+    res = sync_adaptive_torrents(
+        vp,
+        override_pct=a.torrent_pct,
+        dry_run=bool(a.dry_run),
+        max_items=a.max_items,
+        seed_time_minutes=a.seed_time,
+        rate_limit=a.rate_limit,
+        root=p["root"],
+        on_log=None if a.json else (lambda m: print(" ", m)),
+    )
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    mb = res.get("metadata_bundle") or {}
+    print(f"Metadata index staged: {mb.get('manifest_path')} ({mb.get('entries', 0)} top torrents)")
+    if res.get("dry_run"):
+        sm = res["plan"]["summary"]
+        print(f"Dry-run complete: would download {sm['download_count']}, upgrade {sm['upgrade_count']}, prune {sm['prune_count']} ({sm['download_human']}).")
+    else:
+        print(f"Sync complete: downloaded={res['downloaded']} upgraded={res['upgraded']} pruned={res['pruned']} failed={res['failed']}")
+
+
 def cmd_autostart(a: argparse.Namespace) -> None:
     exe = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" -m okv.cli'
     info = generate_autostart_files(exe)
@@ -2194,6 +2292,24 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--catalog-ids", dest="catalog_ids", help="comma-separated related catalog IDs")
     s.add_argument("--vault", help="optional vault directory for live drive presence checks")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_gaps)
+
+    s = sub.add_parser("torrents", help="drive-adaptive Top Open Torrents registry, budget planner, pinning & safe aria2c sync/prune")
+    s.add_argument("action", nargs="?", default="list", choices=["list", "refresh", "plan", "pin", "sync"])
+    s.add_argument("target", nargs="?", help="optional torrent ID for `torrents pin`")
+    s.add_argument("--vault", help="target vault directory")
+    s.add_argument("--drive-gb", dest="drive_gb", type=float, help="simulate a drive capacity in GB for `torrents plan` (e.g. 64, 256, 1000, 4000, 8000)")
+    s.add_argument("--torrent-pct", dest="torrent_pct", type=float, help="override drive percentage allocated to top torrents (0-85)")
+    s.add_argument("--category", choices=["reference", "medical_survival", "science", "books_education", "ai_models", "maps_gis", "os_foss", "media_3d"])
+    s.add_argument("--query", "-q", help="keyword filter for `torrents list`")
+    s.add_argument("--max-gb", dest="max_gb", type=float, help="max torrent size filter in GB")
+    s.add_argument("--limit", type=int, default=30)
+    s.add_argument("--max-items", dest="max_items", type=int, help="cap number of payloads synced in one pass")
+    s.add_argument("--seed-time", dest="seed_time", type=int, default=0, help="minutes to seed after download (default: 0)")
+    s.add_argument("--rate-limit", dest="rate_limit", help="optional aria2c speed cap (e.g. 10M)")
+    s.add_argument("--unpin", action="store_true", help="unpin torrent ID when using `torrents pin`")
+    s.add_argument("--no-live", dest="no_live", action="store_true", help="skip live Academic Torrents fetch during `torrents refresh`")
+    s.add_argument("--dry-run", dest="dry_run", action="store_true", help="preview adaptive download/upgrade/prune plan without downloading")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_torrents)
 
     return p
 

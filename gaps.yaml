@@ -111,6 +111,21 @@ gaps:
     updated_at: '2026-12-22'
 
   # ==================== RECENTLY FILLED GAPS ====================
+  - id: gap-adaptive-top-torrents
+    title: Drive-Adaptive Top Open Torrents Registry, Budget Planner & Anti-Thrash Sync
+    category: workflow
+    status: filled
+    priority: high
+    summary: Added an automated 8-category open-licensed Top Torrents registry (`torrents.yaml` + `okv/torrents.py`) refreshed daily by GitHub Actions (Kiwix, Academic Torrents, Linux ISO trackers, PirateFace, OSM, Internet Archive) with a drive-size adaptive allocation curve (0% on <=16 GB metadata-only up to 35% on 16 TB+), water-filling knapsack planner, 15-point anti-thrash hysteresis guard, and interactive GitHub Pages simulator.
+    workflow_impact: Resolved — every drive automatically keeps only the highest-scoring open torrents that fit its size tier while preserving core libraries and 5% headroom.
+    how_to_fill: Filled via `torrents.yaml`, `okv/torrents.py`, `okv torrents`, `/api/torrents/*`, `#torrents` Web UI tab, MCP/Hermes tools, and daily Freshness workflow.
+    catalog_ids:
+      - aria2-windows
+      - wikipedia-en-maxi
+      - osm-planet
+      - trex-field-manual-vault-full-torrent
+    updated_at: '2026-12-22'
+
   - id: gap-zero-llm-vector-db
     title: Zero-LLM Multimodal Vector DB for Images, Paired Text & Audio
     category: ai-vector

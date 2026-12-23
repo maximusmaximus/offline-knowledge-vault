@@ -277,6 +277,36 @@ def openai_tool_schemas(*, allow_sql: bool = True) -> list[dict[str, Any]]:
         {
             "type": "function",
             "function": {
+                "name": "search_top_torrents",
+                "description": "Search the scored, open-licensed Top Torrents registry across 8 major categories (Reference, Medical/Survival, Open Science/Academic Torrents, Books/Education, Open-Weight AI, Maps/GIS, Rescue OS, Audio/Film/3D).",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string", "description": "Keyword search query"},
+                        "category": {"type": "string", "description": "Optional category filter"},
+                        "max_gb": {"type": "number", "description": "Optional maximum torrent size in GB"},
+                        "limit": {"type": "integer", "default": 15},
+                    },
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "plan_torrent_budget",
+                "description": "Compute a drive-adaptive keep/download/upgrade/prune Top Torrents plan tailored to the connected vault's free space or a simulated drive capacity (2 GB to 16 TB+).",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "capacity_gb": {"type": "number", "description": "Optional simulated drive size in GB (e.g. 64, 256, 1000, 4000, 8000)"},
+                        "override_pct": {"type": "number", "description": "Optional drive percentage override (0-85)"},
+                    },
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
                 "name": "select_image_gen_model",
                 "description": "Select the best installed local GGUF image-generation model (FLUX.3 Image Klein, FLUX.2 Klein 4B, Z-Image-Turbo, Qwen-Image-2.1-Turbo) based on prompt intent and host RAM/VRAM.",
                 "parameters": {
@@ -1161,6 +1191,23 @@ class AIHarness:
                     status_filter=args.get("status") or None,
                     category_filter=args.get("category") or None,
                 )
+            elif name == "search_top_torrents":
+                from .torrents import search_top_torrents
+                out = search_top_torrents(
+                    str(args.get("query") or ""),
+                    root=self.root,
+                    category=args.get("category") or None,
+                    max_gb=float(args["max_gb"]) if args.get("max_gb") not in (None, "") else None,
+                    limit=max(1, min(50, int(args.get("limit") or 15))),
+                )
+            elif name == "plan_torrent_budget":
+                from .torrents import plan_adaptive_torrents
+                out = plan_adaptive_torrents(
+                    vault_dir=self.vault_dir,
+                    capacity_gb=float(args["capacity_gb"]) if args.get("capacity_gb") not in (None, "") else None,
+                    override_pct=float(args["override_pct"]) if args.get("override_pct") not in (None, "") else None,
+                    root=self.root,
+                )
             elif name == "select_image_gen_model":
                 sel = select_best_image_model(
                     str(args.get("prompt") or ""),
@@ -1783,6 +1830,12 @@ class AIHarness:
         if t == "get_vault_gaps":
             c = res.get("counts") or {}
             return f"{c.get('open', 0)} open, {c.get('in_progress', 0)} active, {c.get('filled', 0)} filled"
+        if t == "search_top_torrents":
+            return f"{res.get('total_matches', 0)} open torrent(s) matched"
+        if t == "plan_torrent_budget":
+            sm = res.get("summary") or {}
+            pol = res.get("policy") or {}
+            return f"{pol.get('tier_label','?')} ({pol.get('torrent_pct',0)}%): {sm.get('selected_payload_count',0)} kept ({sm.get('planned_payload_human','0 B')})"
         if t == "search_vault":
             return ", ".join(i["id"] for i in res.get("items", [])[:5]) or "0 matches"
         if t == "get_entry_details":
