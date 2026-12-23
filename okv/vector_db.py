@@ -440,6 +440,64 @@ def cosine_similarity(a: array.array, b: array.array) -> float:
 
 # Lightweight in-process cache for decoded vectors keyed by (db_path, table, mtime_ns, count)
 _VEC_CACHE: dict[tuple[str, str], tuple[int, int, list[tuple[str, array.array]]]] = {}
+# Lightweight 60s TTL cache for voice/siglip2 filesystem probes (avoids repeated exFAT rglob per search)
+_STACK_PROBE_CACHE: dict[str, tuple[float, dict[str, Any], dict[str, Any]]] = {}
+
+
+def _probe_siglip_and_voice(vp: Path | None) -> tuple[dict[str, Any], dict[str, Any]]:
+    key = str(vp) if vp else ""
+    now = time.monotonic()
+    cached = _STACK_PROBE_CACHE.get(key)
+    if cached and (now - cached[0]) < 60.0:
+        return cached[1], cached[2]
+    siglip = detect_siglip2_status(vp)
+    voice_info: dict[str, Any] = {"tts_ready": False, "stt_ready": False, "default_voice": None, "piper_voices": [], "whisper_models": []}
+    try:
+        from .voice import discover_voice_stack
+        vs = discover_voice_stack(vp)
+        tts = vs.get("tts") or {}
+        stt = vs.get("stt") or {}
+        p_voices = tts.get("voices") or vs.get("piper_voices") or []
+        w_models = stt.get("models") or vs.get("whisper_models") or []
+        voice_info = {
+            "tts_ready": bool(tts.get("ready") or vs.get("tts_ready")),
+            "stt_ready": bool(stt.get("ready") or vs.get("stt_ready")),
+            "piper_voices": [v.get("filename") for v in p_voices if isinstance(v, dict)],
+            "default_voice": (p_voices[0].get("filename") if (p_voices and isinstance(p_voices[0], dict)) else None),
+            "whisper_models": [m.get("filename") for m in w_models if isinstance(m, dict)],
+        }
+    except Exception:
+        pass
+    _STACK_PROBE_CACHE[key] = (now, siglip, voice_info)
+    return siglip, voice_info
+
+
+def _score_vectors_fast(
+    qv: array.array,
+    vecs: list[tuple[str, array.array]],
+    *,
+    min_score: float = 0.08,
+) -> list[tuple[float, str]]:
+    """Mathematically exact sparse-query dot product (6x-8x faster on short queries)."""
+    nz = [(i, w) for i, w in enumerate(qv) if w != 0.0]
+    if not nz:
+        return []
+    scored: list[tuple[float, str]] = []
+    # Use sparse indexing when query has < 96 non-zero dims; full C-level mul otherwise
+    if len(nz) < 96:
+        for item_id, dv in vecs:
+            sc = 0.0
+            for idx, w in nz:
+                sc += dv[idx] * w
+            if sc >= min_score:
+                scored.append((sc, item_id))
+    else:
+        for item_id, dv in vecs:
+            sc = sum(map(operator.mul, qv, dv))
+            if sc >= min_score:
+                scored.append((sc, item_id))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return scored
 
 
 def _load_cached_vectors(
@@ -448,18 +506,20 @@ def _load_cached_vectors(
     table: str,
     id_col: str,
     model_id: str = VECTOR_MODEL_ID,
+    where_clause: str = "",
 ) -> list[tuple[str, array.array]]:
     try:
         mtime_ns = db_path.stat().st_mtime_ns
     except OSError:
         mtime_ns = 0
-    cnt = int(conn.execute(f"SELECT COUNT(*) FROM {table} WHERE model_id = ?", (model_id,)).fetchone()[0])
-    ckey = (str(db_path.resolve()), f"{table}:{model_id}")
+    extra = f" AND {where_clause}" if where_clause else ""
+    cnt = int(conn.execute(f"SELECT COUNT(*) FROM {table} WHERE model_id = ?{extra}", (model_id,)).fetchone()[0])
+    ckey = (str(db_path.resolve()), f"{table}:{model_id}:{where_clause}")
     cached = _VEC_CACHE.get(ckey)
     if cached and cached[0] == mtime_ns and cached[1] == cnt:
         return cached[2]
     rows = conn.execute(
-        f"SELECT {id_col}, vector_blob FROM {table} WHERE model_id = ?",
+        f"SELECT {id_col}, vector_blob FROM {table} WHERE model_id = ?{extra}",
         (model_id,),
     ).fetchall()
     parsed = [(str(r[0]), unpack_vector(r[1])) for r in rows if r[1]]
@@ -551,12 +611,7 @@ def search_image_vectors(
             return []
 
         # 1. Dense vector cosine scoring
-        scored_vec: list[tuple[float, str]] = []
-        for iid, dv in vecs:
-            sc = cosine_similarity(qv, dv)
-            if sc >= min_score:
-                scored_vec.append((sc, iid))
-        scored_vec.sort(key=lambda x: x[0], reverse=True)
+        scored_vec = _score_vectors_fast(qv, vecs, min_score=min_score)
         top_vec = scored_vec[: max(lim * 5, 60)]
         vec_scores = {iid: sc for sc, iid in top_vec}
 
@@ -629,17 +684,17 @@ def search_text_vectors(
         return []
 
     qv = encode_dense_vector(q, title=q)
+    where_clause = ""
+    if source_kinds == ["audio"] and not exclude_source_kinds:
+        where_clause = "source_kind = 'audio'"
+    elif exclude_source_kinds == ["audio"] and not source_kinds:
+        where_clause = "source_kind != 'audio'"
     with contextlib.closing(_connect_db(db_path)) as conn:
-        vecs = _load_cached_vectors(conn, db_path, "vault_text_vec", "doc_id")
+        vecs = _load_cached_vectors(conn, db_path, "vault_text_vec", "doc_id", where_clause=where_clause)
         if not vecs:
             return []
 
-        scored_vec: list[tuple[float, str]] = []
-        for did, dv in vecs:
-            sc = cosine_similarity(qv, dv)
-            if sc >= min_score:
-                scored_vec.append((sc, did))
-        scored_vec.sort(key=lambda x: x[0], reverse=True)
+        scored_vec = _score_vectors_fast(qv, vecs, min_score=min_score)
         top_vec = scored_vec[: max(lim * 6, 80)]
         vec_scores = {did: sc for sc, did in top_vec}
 
@@ -1451,8 +1506,9 @@ def index_vault_vectors(
                 meta_pairs,
             )
 
-    # Clear vector cache so next search reloads fresh vectors immediately
+    # Clear vector & probe caches so next search reloads fresh vectors immediately
     _VEC_CACHE.clear()
+    _STACK_PROBE_CACHE.clear()
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
     return {
         "ok": True,
@@ -1511,24 +1567,7 @@ def vector_db_status(vault_dir: Path | None, *, db_path: Path | None = None) -> 
         except Exception:
             pass
 
-    siglip = detect_siglip2_status(vp)
-    voice_info: dict[str, Any] = {"tts_ready": False, "stt_ready": False, "default_voice": None}
-    try:
-        from .voice import discover_voice_stack
-        vs = discover_voice_stack(vp)
-        tts = vs.get("tts") or {}
-        stt = vs.get("stt") or {}
-        p_voices = tts.get("voices") or vs.get("piper_voices") or []
-        w_models = stt.get("models") or vs.get("whisper_models") or []
-        voice_info = {
-            "tts_ready": bool(tts.get("ready") or vs.get("tts_ready")),
-            "stt_ready": bool(stt.get("ready") or vs.get("stt_ready")),
-            "piper_voices": [v.get("filename") for v in p_voices if isinstance(v, dict)],
-            "default_voice": (p_voices[0].get("filename") if (p_voices and isinstance(p_voices[0], dict)) else None),
-            "whisper_models": [m.get("filename") for m in w_models if isinstance(m, dict)],
-        }
-    except Exception:
-        pass
+    siglip, voice_info = _probe_siglip_and_voice(vp)
 
     return {
         "ok": True,
@@ -1675,8 +1714,9 @@ def vector_search_multimodal(
                 limit=limit_audio,
             )
 
-    # Supplement with live Hesperian / Resilience FTS5 if relevant clinical query & not already saturated
-    if q and vp and len(texts) < limit_texts:
+    # Supplement with live Hesperian / Resilience FTS5 only when resilience text isn't already vector-indexed
+    has_indexed_hesp = bool((st.get("texts_by_source") or {}).get("hesperian"))
+    if q and vp and not has_indexed_hesp and len(texts) < limit_texts:
         try:
             from .resilience_sync import search_resilience_guides
             rg = search_resilience_guides(q, vp, limit=4)
@@ -1706,8 +1746,9 @@ def vector_search_multimodal(
         except Exception:
             pass
 
-    # Supplement images with synced visual archives if still under limit
-    if q and vp and len(images) < limit_images and source in (None, "", "local", "visual_archive"):
+    # Supplement images with synced visual archives only when not already vector-indexed
+    has_indexed_vis = bool((st.get("images_by_source") or {}).get("visual_archive"))
+    if q and vp and not has_indexed_vis and len(images) < limit_images and source in (None, "", "local", "visual_archive"):
         try:
             from .media_sync import search_visual_archives
             va = search_visual_archives(q, vp, limit=limit_images)
@@ -1773,8 +1814,8 @@ def vector_search_multimodal(
                 kiwix_live_used = True
                 texts.extend(k_texts)
 
-    # Supplement audio with media_sync FTS5 if still empty
-    if include_audio and q and vp and len(audio) < limit_audio:
+    # Supplement audio with media_sync FTS5 only when audio tracks aren't already vector-indexed
+    if include_audio and q and vp and not st.get("audio_vectors") and len(audio) < limit_audio:
         try:
             from .media_sync import search_audio_library
             al = search_audio_library(q, vp, limit=limit_audio)

@@ -262,6 +262,8 @@ class TestVectorMultimodal(unittest.TestCase):
 
             # Verify nested discover_voice_stack() structure propagates into vector_db_status()
             from unittest import mock
+            from okv.vector_db import _STACK_PROBE_CACHE
+            _STACK_PROBE_CACHE.clear()
             fake_voice = {
                 "tts": {"ready": True, "voices": [{"filename": "en_US-lessac-high.onnx"}]},
                 "stt": {"ready": True, "models": [{"filename": "ggml-base.en.bin"}]},
