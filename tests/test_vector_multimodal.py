@@ -260,6 +260,18 @@ class TestVectorMultimodal(unittest.TestCase):
             self.assertIsNotNone(st["vision_onnx"])
             self.assertIsNotNone(st["text_onnx"])
 
+            # Verify nested discover_voice_stack() structure propagates into vector_db_status()
+            from unittest import mock
+            fake_voice = {
+                "tts": {"ready": True, "voices": [{"filename": "en_US-lessac-high.onnx"}]},
+                "stt": {"ready": True, "models": [{"filename": "ggml-base.en.bin"}]},
+            }
+            with mock.patch("okv.voice.discover_voice_stack", return_value=fake_voice):
+                vst = vector_db_status(vp)
+            self.assertTrue(vst["voice"]["tts_ready"])
+            self.assertTrue(vst["voice"]["stt_ready"])
+            self.assertEqual(vst["voice"]["default_voice"], "en_US-lessac-high.onnx")
+
     def test_index_and_zero_llm_multimodal_search(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             vp = Path(td)

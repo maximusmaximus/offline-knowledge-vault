@@ -1516,12 +1516,16 @@ def vector_db_status(vault_dir: Path | None, *, db_path: Path | None = None) -> 
     try:
         from .voice import discover_voice_stack
         vs = discover_voice_stack(vp)
+        tts = vs.get("tts") or {}
+        stt = vs.get("stt") or {}
+        p_voices = tts.get("voices") or vs.get("piper_voices") or []
+        w_models = stt.get("models") or vs.get("whisper_models") or []
         voice_info = {
-            "tts_ready": bool(vs.get("tts_ready")),
-            "stt_ready": bool(vs.get("stt_ready")),
-            "piper_voices": [v.get("filename") for v in (vs.get("piper_voices") or [])],
-            "default_voice": (vs.get("piper_voices") or [{}])[0].get("filename") if vs.get("piper_voices") else None,
-            "whisper_models": [m.get("filename") for m in (vs.get("whisper_models") or [])],
+            "tts_ready": bool(tts.get("ready") or vs.get("tts_ready")),
+            "stt_ready": bool(stt.get("ready") or vs.get("stt_ready")),
+            "piper_voices": [v.get("filename") for v in p_voices if isinstance(v, dict)],
+            "default_voice": (p_voices[0].get("filename") if (p_voices and isinstance(p_voices[0], dict)) else None),
+            "whisper_models": [m.get("filename") for m in w_models if isinstance(m, dict)],
         }
     except Exception:
         pass
