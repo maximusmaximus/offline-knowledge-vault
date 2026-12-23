@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T02:36:08+00:00",
+ "checked_at": "2026-12-23T07:06:39+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -1408,10 +1408,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
+   "size": null,
+   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf",
+   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1422,10 +1425,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
+   "size": null,
+   "url": "https://download.geofabrik.de/north-america/us/us-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/us/us-261222.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1436,10 +1442,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
+   "size": null,
+   "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf",
+   "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1450,10 +1459,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
+   "size": null,
+   "url": "https://download.geofabrik.de/asia/asia-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/asia/asia-261222.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1464,10 +1476,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
+   "size": null,
+   "url": "https://download.geofabrik.de/africa/africa-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/africa/africa-261222.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1478,10 +1493,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
+   "size": null,
+   "url": "https://download.geofabrik.de/south-america/south-america-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/south-america/south-america-261222.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1492,10 +1510,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
+   "size": null,
+   "url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261222.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1506,10 +1527,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
+   "size": null,
+   "url": "https://download.geofabrik.de/central-america/central-america-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/central-america/central-america-261222.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1520,10 +1544,13 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "status": "error",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
-   "latest": null,
-   "age_days": null,
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
+   "size": null,
+   "url": "https://download.geofabrik.de/north-america/us/california/california-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/us/california/california-261222.osm.pbf.md5",
+   "status": "ok",
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1808,13 +1835,13 @@
    "refresh": "Every 6-12 months",
    "catalog_snapshot": "2026-12-22",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22",
-   "date": "2026-12-22",
-   "size": 422621566,
+   "latest": "2026-12-23",
+   "date": "2026-12-23",
+   "size": 422627734,
    "url": "https://download.geonames.org/export/dump/allCountries.zip",
    "file_name": "allCountries.zip",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 0,
    "flag": ""
   },
   {
@@ -1910,8 +1937,8 @@
    "category": "maps",
    "cadence": "Map data refreshed about twice a month, bound to app releases (App Store listing: 'refreshed twice a month')",
    "refresh": "Update the app + 'Update All' maps right before going offline; monthly otherwise",
-   "catalog_snapshot": "app 2026.12.02 (OSM data as of 2026-11-10 per App Store notes for prior release)",
-   "verified_on": "2026-12-07",
+   "catalog_snapshot": "2026.12.23-1-android",
+   "verified_on": "2026-12-23",
    "latest": "2026.12.23-1-android",
    "date": "2026-12-23",
    "size": null,
@@ -1972,7 +1999,7 @@
    ],
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "comaps",
@@ -5775,8 +5802,8 @@
    "category": "software",
    "cadence": "About monthly app releases; map data about twice a month",
    "refresh": "Before going offline; auto-resolves to the latest Android release APK on GitHub.",
-   "catalog_snapshot": "2026.12.02-5-android",
-   "verified_on": "2026-12-07",
+   "catalog_snapshot": "2026.12.23-1-android",
+   "verified_on": "2026-12-23",
    "latest": "2026.12.23-1-android",
    "date": "2026-12-23",
    "size": 66138937,
@@ -5880,7 +5907,7 @@
    "checksum_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.23-1-android/OrganicMaps-26122301-web-release.apk.sha256sum",
    "status": "ok",
    "age_days": 0,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "organic-maps-region-example",
@@ -5888,8 +5915,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy the .mwm into the phone's Organic Maps folder or just download it in the app",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 73497624,
@@ -5915,7 +5942,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "kiwix-tools-windows",
@@ -6059,17 +6086,13 @@
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
    "catalog_snapshot": "b13638",
    "verified_on": "2026-12-22",
-   "latest": "b13638",
-   "date": "2026-12-22",
-   "size": 27764963,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-win-cpu-x64.zip",
-   "asset_name": "llama-b13638-bin-win-cpu-x64.zip",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13638",
+   "latest": "b13642",
+   "date": "2026-12-23",
+   "size": 27765248,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13642/llama-b13642-bin-win-cpu-x64.zip",
+   "asset_name": "llama-b13642-bin-win-cpu-x64.zip",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13642",
    "history": [
-    "b13602",
-    "b13603",
-    "b13604",
-    "b13605",
     "b13608",
     "b13611",
     "b13614",
@@ -6080,29 +6103,13 @@
     "b13633",
     "b13636",
     "b13637",
-    "b13638"
+    "b13638",
+    "b13639",
+    "b13640",
+    "b13641",
+    "b13642"
    ],
    "history_dates": [
-    {
-     "version": "b13602",
-     "date": "2026-12-22",
-     "size": 27750118
-    },
-    {
-     "version": "b13603",
-     "date": "2026-12-22",
-     "size": 27749887
-    },
-    {
-     "version": "b13604",
-     "date": "2026-12-22",
-     "size": 27749871
-    },
-    {
-     "version": "b13605",
-     "date": "2026-12-22",
-     "size": 27749840
-    },
     {
      "version": "b13608",
      "date": "2026-12-22",
@@ -6157,11 +6164,31 @@
      "version": "b13638",
      "date": "2026-12-22",
      "size": 27764963
+    },
+    {
+     "version": "b13639",
+     "date": "2026-12-23",
+     "size": 27765292
+    },
+    {
+     "version": "b13640",
+     "date": "2026-12-23",
+     "size": 27765244
+    },
+    {
+     "version": "b13641",
+     "date": "2026-12-23",
+     "size": 27765311
+    },
+    {
+     "version": "b13642",
+     "date": "2026-12-23",
+     "size": 27765248
     }
    ],
    "status": "ok",
-   "age_days": 1,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "llama-cpp-linux",
@@ -6171,17 +6198,13 @@
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
    "catalog_snapshot": "b13638",
    "verified_on": "2026-12-22",
-   "latest": "b13638",
-   "date": "2026-12-22",
-   "size": 24813799,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-ubuntu-x64.tar.gz",
-   "asset_name": "llama-b13638-bin-ubuntu-x64.tar.gz",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13638",
+   "latest": "b13642",
+   "date": "2026-12-23",
+   "size": 24813951,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13642/llama-b13642-bin-ubuntu-x64.tar.gz",
+   "asset_name": "llama-b13642-bin-ubuntu-x64.tar.gz",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13642",
    "history": [
-    "b13602",
-    "b13603",
-    "b13604",
-    "b13605",
     "b13608",
     "b13611",
     "b13614",
@@ -6192,29 +6215,13 @@
     "b13633",
     "b13636",
     "b13637",
-    "b13638"
+    "b13638",
+    "b13639",
+    "b13640",
+    "b13641",
+    "b13642"
    ],
    "history_dates": [
-    {
-     "version": "b13602",
-     "date": "2026-12-22",
-     "size": 24795757
-    },
-    {
-     "version": "b13603",
-     "date": "2026-12-22",
-     "size": 24796108
-    },
-    {
-     "version": "b13604",
-     "date": "2026-12-22",
-     "size": 24796188
-    },
-    {
-     "version": "b13605",
-     "date": "2026-12-22",
-     "size": 24795972
-    },
     {
      "version": "b13608",
      "date": "2026-12-22",
@@ -6269,11 +6276,31 @@
      "version": "b13638",
      "date": "2026-12-22",
      "size": 24813799
+    },
+    {
+     "version": "b13639",
+     "date": "2026-12-23",
+     "size": 24813957
+    },
+    {
+     "version": "b13640",
+     "date": "2026-12-23",
+     "size": 24813974
+    },
+    {
+     "version": "b13641",
+     "date": "2026-12-23",
+     "size": 24813995
+    },
+    {
+     "version": "b13642",
+     "date": "2026-12-23",
+     "size": 24813951
     }
    ],
    "status": "ok",
-   "age_days": 1,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "kiwix-tools-macos",
@@ -6310,17 +6337,13 @@
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
    "catalog_snapshot": "b13638",
    "verified_on": "2026-12-22",
-   "latest": "b13638",
-   "date": "2026-12-22",
-   "size": 17904633,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-macos-arm64.tar.gz",
-   "asset_name": "llama-b13638-bin-macos-arm64.tar.gz",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13638",
+   "latest": "b13642",
+   "date": "2026-12-23",
+   "size": 17904610,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13642/llama-b13642-bin-macos-arm64.tar.gz",
+   "asset_name": "llama-b13642-bin-macos-arm64.tar.gz",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13642",
    "history": [
-    "b13602",
-    "b13603",
-    "b13604",
-    "b13605",
     "b13608",
     "b13611",
     "b13614",
@@ -6331,29 +6354,13 @@
     "b13633",
     "b13636",
     "b13637",
-    "b13638"
+    "b13638",
+    "b13639",
+    "b13640",
+    "b13641",
+    "b13642"
    ],
    "history_dates": [
-    {
-     "version": "b13602",
-     "date": "2026-12-22",
-     "size": 17895180
-    },
-    {
-     "version": "b13603",
-     "date": "2026-12-22",
-     "size": 17895720
-    },
-    {
-     "version": "b13604",
-     "date": "2026-12-22",
-     "size": 17895688
-    },
-    {
-     "version": "b13605",
-     "date": "2026-12-22",
-     "size": 17895365
-    },
     {
      "version": "b13608",
      "date": "2026-12-22",
@@ -6408,11 +6415,31 @@
      "version": "b13638",
      "date": "2026-12-22",
      "size": 17904633
+    },
+    {
+     "version": "b13639",
+     "date": "2026-12-23",
+     "size": 17904515
+    },
+    {
+     "version": "b13640",
+     "date": "2026-12-23",
+     "size": 17904652
+    },
+    {
+     "version": "b13641",
+     "date": "2026-12-23",
+     "size": 17904512
+    },
+    {
+     "version": "b13642",
+     "date": "2026-12-23",
+     "size": 17904610
     }
    ],
    "status": "ok",
-   "age_days": 1,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "llama-cpp-macos-x64",
@@ -6886,8 +6913,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 44993839,
@@ -6913,7 +6940,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "omaps-ca-lancaster",
@@ -6921,8 +6948,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 57095388,
@@ -6948,7 +6975,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "omaps-ca-chico",
@@ -6956,8 +6983,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 45125799,
@@ -6983,7 +7010,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "omaps-ca-la-north",
@@ -6991,8 +7018,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 83958127,
@@ -7018,7 +7045,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "omaps-ca-la",
@@ -7026,8 +7053,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 291939788,
@@ -7053,7 +7080,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "omaps-ca-redding",
@@ -7061,8 +7088,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 53065556,
@@ -7088,7 +7115,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "omaps-ca-fresno",
@@ -7096,8 +7123,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 58039957,
@@ -7123,7 +7150,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "omaps-ca-stockton",
@@ -7131,8 +7158,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 65635972,
@@ -7158,7 +7185,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "omaps-ca-san-diego",
@@ -7166,8 +7193,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 108034675,
@@ -7193,7 +7220,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "omaps-ca-bay-palo-alto",
@@ -7201,8 +7228,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 208994905,
@@ -7228,7 +7255,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "omaps-ca-santa-cruz",
@@ -7236,8 +7263,8 @@
    "category": "maps",
    "cadence": "About twice a month (Organic Maps data releases)",
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
-   "catalog_snapshot": "map data 261221",
-   "verified_on": "2026-12-21",
+   "catalog_snapshot": "map data 261222",
+   "verified_on": "2026-12-23",
    "latest": "map data 261222",
    "date": "2026-12-22",
    "size": 35582686,
@@ -7263,7 +7290,7 @@
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": "NEWER than catalog"
+   "flag": ""
   },
   {
    "id": "trex-field-manual-vault-zim",
@@ -7351,6 +7378,9 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen4-35B-A3B-GGUF",
    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
+   "seeders": 113,
+   "magnet": "magnet:?xt=urn:btih:1b5b00e56814fdcbf01ef0823cf410dac6725d8b&xt=urn:btmh:1220425dda3b65079749f28eb077e0337473914591365975c9d102c1b515a13f4b75&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3260a77d6f04ad2a5b227b1915b6a1d148140fad%2F",
+   "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3260a77d6f04ad2a5b227b1915b6a1d148140fad/",
    "status": "ok",
    "age_days": 14,
    "flag": "NEWER than catalog"
@@ -7417,7 +7447,7 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Muse-Glimmer-30B-GGUF",
    "sha256": "27c27bc0cc2591344a9ef977d57aa79a9d36ddebee59660bd2abbf738f940f5b",
-   "seeders": 12,
+   "seeders": 13,
    "magnet": "magnet:?xt=urn:btih:e967daaddbf24d579a209009ac9b7d7fedd99aa9&xt=urn:btmh:122099cb0da4c141f28cf827d749bb2201184bc4def175bbc48713cc29d0d528708a&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FMuse-Glimmer-30B-GGUF%2Ffaa5b025c584459c13febfa5c59883516710ae39%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Muse-Glimmer-30B-GGUF/faa5b025c584459c13febfa5c59883516710ae39/",
    "status": "ok",
@@ -7442,9 +7472,6 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/openbmb/MiniCPM-o-4_5-gguf",
    "sha256": "1237a97ee081b8abebc47aa7dad565701e8f5f904cdc92f6723ac4281bbc0932",
-   "seeders": 8,
-   "magnet": "magnet:?xt=urn:btih:ff4fccc03bcfd9a2da9da522e0f9949a9541878e&xt=urn:btmh:122072640f78a8119539893961b6636baf9bdba1f1b0403a7d045624be90d89b5cd0&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fopenbmb%2FMiniCPM-o-4_5-gguf%2Fdb25077c33951fe163b42986fba0132e279872a2%2F",
-   "webseed": "https://pirateface.co/api/ws/openbmb/MiniCPM-o-4_5-gguf/db25077c33951fe163b42986fba0132e279872a2/",
    "status": "ok",
    "age_days": 44,
    "flag": "NEWER than catalog"
@@ -7467,7 +7494,7 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
    "sha256": "a502159b19bc58ad4b06ad4976676de5b16f1cbbe11c99640adf7816faafab06",
-   "seeders": 22,
+   "seeders": 23,
    "magnet": "magnet:?xt=urn:btih:c224ddbc265b4be59216cf9712625704b3367810&xt=urn:btmh:12200ed38e40f148c1c7fd18084c570f850fc3cc58f2c37e5bf254f0ff9412d69430&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2FAtomicChat%2FInkling-2-Mini-Uncensored-GGUF%2F8aa839e973c8447a9c594d329efd04c74d8db5ef%2F",
    "webseed": "https://pirateface.co/api/ws/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/8aa839e973c8447a9c594d329efd04c74d8db5ef/",
    "status": "ok",
@@ -7514,9 +7541,6 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
    "sha256": "240b1703458982eb4f2d64096093481401e650a5f0ecb78c6678d33df50d870f",
-   "seeders": 10,
-   "magnet": "magnet:?xt=urn:btih:30cdb8c0f582fdf3501bfb20abc67b7ed0393698&xt=urn:btmh:1220b00994c4a023b3493f544ecb95b45abf7b6cc39fea497c991f0a9af52391c6b2&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fbullerwins%2FHuihui-gemma-4-26B-A4B-it-abliterated-GGUF%2F60f5df7ccfde03291d895e3b689072073cfe9e6a%2F",
-   "webseed": "https://pirateface.co/api/ws/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/60f5df7ccfde03291d895e3b689072073cfe9e6a/",
    "status": "ok",
    "age_days": 256,
    "flag": "NEWER than catalog"
@@ -11120,7 +11144,6 @@
    "asset_name": "androidApp-fdroid-universal-release.apk",
    "release_url": "https://github.com/meshtastic/Meshtastic-Android/releases/tag/v2.8.5",
    "history": [
-    "v2.7.14",
     "v2.8.0",
     "v2.8.1",
     "v2.8.2",
@@ -11129,11 +11152,6 @@
     "v2.8.5"
    ],
    "history_dates": [
-    {
-     "version": "v2.7.14",
-     "date": "2026-06-03",
-     "size": 34688291
-    },
     {
      "version": "v2.8.0",
      "date": "2026-07-29",
@@ -11296,8 +11314,8 @@
    "catalog_snapshot": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
    "verified_on": "2026-12-13",
    "latest": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
-   "date": "2026-12-12",
-   "size": 974011872,
+   "date": null,
+   "size": null,
    "url": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
    "history": [
     "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-8.0.9-x86_64.exe",
@@ -11322,7 +11340,7 @@
     "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe"
    ],
    "status": "ok",
-   "age_days": 11,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -11333,13 +11351,13 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "2026-11-21",
    "verified_on": "2026-12-13",
-   "latest": "2026-11-21",
-   "date": "2026-11-21",
+   "latest": "2026-11-23",
+   "date": "2026-11-23",
    "size": 630345728,
    "url": "https://download.qgis.org/downloads/QGIS-OSGeo4W-4.4.0-1.msi",
    "file_name": "QGIS-OSGeo4W-4.4.0-1.msi",
    "status": "ok",
-   "age_days": 32,
+   "age_days": 30,
    "flag": ""
   },
   {
