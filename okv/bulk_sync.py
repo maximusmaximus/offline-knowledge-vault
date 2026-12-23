@@ -468,146 +468,152 @@ def _sync_ia_collection_docs(
     on_log: Callable[[str], None],
 ) -> dict[str, Any]:
     cfg = spec["config"]
-    q_str = str(cfg.get("query") or "collection:mit_ocw")
+    queries = list(cfg.get("queries") or [str(cfg.get("query") or "collection:mit_ocw")])
     allowed_exts = tuple(str(e).lower() for e in (cfg.get("extensions") or [".pdf", ".zip"]))
     max_files_per_item = int(cfg.get("max_files_per_item") or 12)
     max_file_bytes = int(float(cfg.get("max_file_mb") or 512.0) * 1024 * 1024)
 
     state = _load_state(col_dir)
     used_bytes = sum(int(r.get("size_bytes") or 0) for r in state.values() if r.get("file") and (col_dir / str(r["file"])).is_file())
-    on_log(f"[{spec['provider']}] {spec['id']} q=({q_str}) cap={human_bytes(budget_bytes)}, used={human_bytes(used_bytes)}")
+    on_log(f"[{spec['provider']}] {spec['id']} ({len(queries)} query track(s)) cap={human_bytes(budget_bytes)}, used={human_bytes(used_bytes)}")
 
     downloaded = skipped = failed = 0
     items_out: list[dict[str, Any]] = []
     seen_idents: set[str] = set()
-    page = 1
+    per_query_lim = max(10, (max_items // max(1, len(queries))) + 5)
 
-    while len(seen_idents) < max_items and used_bytes < budget_bytes:
-        rows = min(100, max_items - len(seen_idents))
-        params = [
-            ("q", q_str),
-            ("fl[]", "identifier"),
-            ("fl[]", "title"),
-            ("fl[]", "creator"),
-            ("fl[]", "subject"),
-            ("fl[]", "description"),
-            ("sort[]", "downloads desc"),
-            ("rows", str(rows)),
-            ("page", str(page)),
-            ("output", "json"),
-        ]
-        try:
-            data = _http_get_json(f"{IA_ADV_SEARCH}?{urllib.parse.urlencode(params)}", timeout=30)
-        except Exception as ex:
-            failed += 1
-            on_log(f"[error] IA search {spec['id']}: {ex}")
+    for q_str in queries:
+        if len(seen_idents) >= max_items or used_bytes >= budget_bytes:
             break
-        docs = (data.get("response") or {}).get("docs") or []
-        if not docs:
-            break
-        page += 1
-        page_new = 0
-
-        for doc in docs:
-            ident = str(doc.get("identifier") or "").strip()
-            if not ident or ident in seen_idents:
-                continue
-            seen_idents.add(ident)
-            page_new += 1
-            if used_bytes >= budget_bytes:
-                break
-            if not _has_headroom(col_dir, min_free_floor):
-                on_log(f"[headroom] stopping {spec['id']} to preserve drive headroom")
-                used_bytes = budget_bytes
-                break
-
-            title = str(doc.get("title") or ident)
-            creator = doc.get("creator") or ""
-            if isinstance(creator, list):
-                creator = ", ".join(str(x) for x in creator[:4])
-            subj = doc.get("subject") or []
-            if isinstance(subj, str):
-                subj = [subj]
-            desc = doc.get("description") or ""
-            if isinstance(desc, list):
-                desc = " ".join(str(x) for x in desc[:2])
-
+        page = 1
+        fetched_q = 0
+        while fetched_q < per_query_lim and len(seen_idents) < max_items and used_bytes < budget_bytes:
+            rows = min(100, per_query_lim - fetched_q, max_items - len(seen_idents))
+            params = [
+                ("q", q_str),
+                ("fl[]", "identifier"),
+                ("fl[]", "title"),
+                ("fl[]", "creator"),
+                ("fl[]", "subject"),
+                ("fl[]", "description"),
+                ("sort[]", "downloads desc"),
+                ("rows", str(rows)),
+                ("page", str(page)),
+                ("output", "json"),
+            ]
             try:
-                meta = _http_get_json(f"{IA_META_BASE}/{urllib.parse.quote(ident)}/files", timeout=30)
-                files = meta.get("result") or []
+                data = _http_get_json(f"{IA_ADV_SEARCH}?{urllib.parse.urlencode(params)}", timeout=30)
             except Exception as ex:
                 failed += 1
-                on_log(f"[error] IA files {ident}: {ex}")
-                continue
+                on_log(f"[error] IA search {spec['id']}: {ex}")
+                break
+            docs = (data.get("response") or {}).get("docs") or []
+            if not docs:
+                break
+            page += 1
+            page_new = 0
 
-            picked = [
-                f for f in files
-                if any(str(f.get("name") or "").lower().endswith(ext) for ext in allowed_exts)
-                and str(f.get("private") or "").lower() != "true"
-                and 512 <= int(f.get("size") or 0) <= max_file_bytes
-            ]
-            picked.sort(key=lambda x: str(x.get("name") or ""))
-            picked = picked[:max_files_per_item]
-            if not picked:
-                continue
-
-            folder_slug = _safe_name(ident, ident, max_len=64) if len(picked) > 1 else ""
-            for f in picked:
+            for doc in docs:
+                ident = str(doc.get("identifier") or "").strip()
+                if not ident or ident in seen_idents:
+                    continue
+                seen_idents.add(ident)
+                fetched_q += 1
+                page_new += 1
                 if used_bytes >= budget_bytes:
                     break
-                fname = str(f.get("name") or "")
-                fsize = int(f.get("size") or 0)
-                if used_bytes + fsize > budget_bytes:
-                    continue
-                fkey = f"{ident}/{fname}"
-                existing = state.get(fkey)
-                if existing and existing.get("file") and (col_dir / str(existing["file"])).is_file():
-                    skipped += 1
-                    continue
+                if not _has_headroom(col_dir, min_free_floor):
+                    on_log(f"[headroom] stopping {spec['id']} to preserve drive headroom")
+                    used_bytes = budget_bytes
+                    break
 
-                base_name = _safe_name(f"{ident}__{Path(fname).name}" if not folder_slug else Path(fname).name, f"{ident}.pdf", max_len=92)
-                rel = f"{folder_slug}/{base_name}" if folder_slug else base_name
-                dl_url = f"{IA_DL_BASE}/{urllib.parse.quote(ident)}/{urllib.parse.quote(fname)}"
-                if dry_run:
-                    items_out.append({"id": fkey, "title": title, "status": "planned", "file": rel, "size_bytes": fsize})
-                    used_bytes += fsize
-                    continue
+                title = str(doc.get("title") or ident)
+                creator = doc.get("creator") or ""
+                if isinstance(creator, list):
+                    creator = ", ".join(str(x) for x in creator[:4])
+                subj = doc.get("subject") or []
+                if isinstance(subj, str):
+                    subj = [subj]
+                desc = doc.get("description") or ""
+                if isinstance(desc, list):
+                    desc = " ".join(str(x) for x in desc[:2])
 
-                out_path = col_dir / rel
                 try:
-                    sz_got = stream_download_resumable(dl_url, out_path, min_speed_bps=0, retries=3)
-                    exp_md5 = str(f.get("md5") or "").strip().lower()
-                    v_status = "skipped"
-                    if verify and exp_md5:
-                        if file_hash(out_path, "md5") != exp_md5:
-                            out_path.unlink(missing_ok=True)
-                            raise ValueError("MD5 mismatch")
-                        v_status = "ok"
-                    state[fkey] = {
-                        "identifier": ident,
-                        "title": title,
-                        "creator": str(creator)[:160],
-                        "subjects": [str(s)[:60] for s in subj[:8]],
-                        "summary": str(desc)[:600],
-                        "license": spec.get("license") or "Open Access / CC-BY",
-                        "url": dl_url,
-                        "file": rel,
-                        "size_bytes": sz_got,
-                        "md5": exp_md5 or None,
-                        "verify": v_status,
-                        "downloaded": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                    }
-                    used_bytes += sz_got
-                    downloaded += 1
-                    items_out.append({"id": fkey, "title": title, "status": "done", "file": rel, "size_bytes": sz_got})
-                    if downloaded % 25 == 0 or downloaded <= 3:
-                        _save_state(col_dir, state)
-                        on_log(f"[{spec['id']}] {downloaded} files synced ({skipped} skipped, {human_bytes(used_bytes)})")
+                    meta = _http_get_json(f"{IA_META_BASE}/{urllib.parse.quote(ident)}/files", timeout=30)
+                    files = meta.get("result") or []
                 except Exception as ex:
                     failed += 1
-                    on_log(f"[error] {fkey}: {ex}")
-        if page_new == 0:
-            break
+                    on_log(f"[error] IA files {ident}: {ex}")
+                    continue
+
+                picked = [
+                    f for f in files
+                    if any(str(f.get("name") or "").lower().endswith(ext) for ext in allowed_exts)
+                    and str(f.get("private") or "").lower() != "true"
+                    and 512 <= int(f.get("size") or 0) <= max_file_bytes
+                ]
+                picked.sort(key=lambda x: str(x.get("name") or ""))
+                picked = picked[:max_files_per_item]
+                if not picked:
+                    continue
+
+                folder_slug = _safe_name(ident, ident, max_len=64) if len(picked) > 1 else ""
+                for f in picked:
+                    if used_bytes >= budget_bytes:
+                        break
+                    fname = str(f.get("name") or "")
+                    fsize = int(f.get("size") or 0)
+                    if used_bytes + fsize > budget_bytes:
+                        continue
+                    fkey = f"{ident}/{fname}"
+                    existing = state.get(fkey)
+                    if existing and existing.get("file") and (col_dir / str(existing["file"])).is_file():
+                        skipped += 1
+                        continue
+
+                    base_name = _safe_name(f"{ident}__{Path(fname).name}" if not folder_slug else Path(fname).name, f"{ident}.pdf", max_len=92)
+                    rel = f"{folder_slug}/{base_name}" if folder_slug else base_name
+                    dl_url = f"{IA_DL_BASE}/{urllib.parse.quote(ident)}/{urllib.parse.quote(fname)}"
+                    if dry_run:
+                        items_out.append({"id": fkey, "title": title, "status": "planned", "file": rel, "size_bytes": fsize})
+                        used_bytes += fsize
+                        continue
+
+                    out_path = col_dir / rel
+                    try:
+                        sz_got = stream_download_resumable(dl_url, out_path, min_speed_bps=0, retries=3)
+                        exp_md5 = str(f.get("md5") or "").strip().lower()
+                        v_status = "skipped"
+                        if verify and exp_md5:
+                            if file_hash(out_path, "md5") != exp_md5:
+                                out_path.unlink(missing_ok=True)
+                                raise ValueError("MD5 mismatch")
+                            v_status = "ok"
+                        state[fkey] = {
+                            "identifier": ident,
+                            "title": title,
+                            "creator": str(creator)[:160],
+                            "subjects": [str(s)[:60] for s in subj[:8]],
+                            "summary": str(desc)[:600],
+                            "license": spec.get("license") or "Open Access / CC-BY",
+                            "url": dl_url,
+                            "file": rel,
+                            "size_bytes": sz_got,
+                            "md5": exp_md5 or None,
+                            "verify": v_status,
+                            "downloaded": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                        }
+                        used_bytes += sz_got
+                        downloaded += 1
+                        items_out.append({"id": fkey, "title": title, "status": "done", "file": rel, "size_bytes": sz_got})
+                        if downloaded % 25 == 0 or downloaded <= 3:
+                            _save_state(col_dir, state)
+                            on_log(f"[{spec['id']}] {downloaded} files synced ({skipped} skipped, {human_bytes(used_bytes)})")
+                    except Exception as ex:
+                        failed += 1
+                        on_log(f"[error] {fkey}: {ex}")
+            if page_new == 0:
+                break
 
     if not dry_run:
         _save_state(col_dir, state)

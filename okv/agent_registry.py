@@ -247,6 +247,7 @@ You are an **Offline Field Operations, Radio Communications, Cartography & Refer
         ],
         "allowed_tools": [
             "search_vault",
+            "search_bulk_knowledge",
             "get_entry_details",
             "pull_links",
             "search_kiwix_zims",
@@ -347,6 +348,7 @@ You are a calm, practical **Community Health & Austere-Setting Reference Assista
         ],
         "allowed_tools": [
             "search_resilience_guides",
+            "search_bulk_knowledge",
             "search_kiwix_zims",
             "read_kiwix_article",
             "search_offline_images",
@@ -645,8 +647,8 @@ MODULAR_SKILLS: list[dict[str, Any]] = [
         "domain": "engineering",
         "default_enabled": False,
         "recommended_tools": ["search_vault", "search_kiwix_zims", "search_offline_images"],
-        "triggers": ["freecad", "kicad", "openscad", "cad", "pcb", "schematic", "circuit", "mechanical"],
-        "software_ids": ["freecad-windows", "freecad-linux-appimage", "freecad-macos-arm64", "kicad-windows", "3d-kicad-packages3d", "openscad-windows", "openscad-linux-appimage", "se-electronics", "se-engineering", "ifixit"],
+        "triggers": ["freecad", "kicad", "openscad", "cad", "pcb", "schematic", "circuit", "mechanical", "car repair", "automotive", "honda", "ford", "toyota", "jeep", "subaru", "chevy", "engine"],
+        "software_ids": ["freecad-windows", "freecad-linux-appimage", "freecad-macos-arm64", "kicad-windows", "3d-kicad-packages3d", "openscad-windows", "openscad-linux-appimage", "se-electronics", "se-engineering", "ifixit", "ia-manuals-automotive", "ia-popular-cars-repair"],
         "instructions": "Design mechanical replacement parts in FreeCAD or parametric OpenSCAD scripts, build & verify PCB schematics in KiCad (with bundled KiCad 3D component STEP models), and cross-reference electronics/engineering ZIMs & iFixit repair teardowns.",
     },
     {
@@ -701,8 +703,8 @@ MODULAR_SKILLS: list[dict[str, Any]] = [
         "name": "Sustainable Agriculture, Permaculture & USDA Food Preservation",
         "domain": "resilience",
         "default_enabled": False,
-        "recommended_tools": ["search_resilience_guides", "search_kiwix_zims", "search_vault", "search_offline_images"],
-        "triggers": ["farming", "agriculture", "garden", "crop", "soil", "compost", "seed", "canning", "usda", "food preservation", "livestock", "irrigation", "pest", "permaculture", "harvest"],
+        "recommended_tools": ["search_resilience_guides", "search_bulk_knowledge", "search_kiwix_zims", "search_vault", "search_offline_images"],
+        "triggers": ["farming", "agriculture", "garden", "crop", "soil", "compost", "seed", "canning", "usda", "food preservation", "livestock", "irrigation", "pest", "permaculture", "harvest", "butchering", "herbs", "foraging", "mushrooms", "birds", "trees", "indigenous", "ethnobotany", "homesteading"],
         "software_ids": [
             "appropedia",
             "gardenology",
@@ -711,9 +713,13 @@ MODULAR_SKILLS: list[dict[str, Any]] = [
             "ia-folkscanomy-agriculture",
             "ia-usda-nal",
             "ia-folkscanomy-culinary",
+            "ia-animal-processing-homestead",
+            "ia-herbs-foraging-mushrooms",
+            "ia-birds-trees-bhl-illustrated",
+            "ia-indigenous-ethnobotany",
             "cd3wd",
         ],
-        "instructions": "Advise on soil building, composting, seed saving, small-scale irrigation, integrated pest management, livestock care, and home food preservation using Appropedia, Gardenology, USDA 2015 Home Canning, USDA NAL, Folkscanomy Agriculture, and CD3WD. Never invent canning pressures/times or wild plant edibility; always cite verified USDA / ZIM procedures.",
+        "instructions": "Advise on soil building, composting, seed saving, small-scale irrigation, integrated pest management, livestock care, animal processing/butchering/tanning, medicinal herbs, wild foraging, illustrated mushroom/bird/tree identification, indigenous ethnobotany & traditional ecological knowledge, and home food preservation using Appropedia, Gardenology, USDA 2015 Home Canning, Biodiversity Heritage Library, and curated offline field guides. Never invent canning pressures/times or mushroom/wild-plant edibility; always cite verified illustrated guides directly.",
     },
     {
         "id": "okv-energy-advisor",

@@ -10258,4 +10258,156 @@ entries:
   tiers: []
   notes: Studio-grade CC0 2K spherical HDRI lighting environments & PBR material textures complementing the 522 Poly Haven 3D models for offline Blender/CAD rendering.
   verified_on: '2026-12-22'
+- id: ia-animal-processing-homestead
+  name: Animal Processing, Butchering, Hide Tanning & Homesteading Illustrated Library (IA)
+  category: survival
+  publisher: Internet Archive Open Contributors
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=title%3Abutchering+OR+homesteading
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: animal-processing-homestead
+    queries:
+    - '(title:(butchering OR slaughtering OR "meat cutting" OR "curing meat" OR "hide tanning" OR "field dressing" OR sausage OR "dressing meat" OR leatherwork) AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(title:(homesteading OR beekeeping OR blacksmithing OR cheesemaking OR "root cellar" OR "back to basics" OR soapmaking OR "self-sufficient") AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 25.0
+    min_free_gb: 2.0
+    default_max_items: 400
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 25.0
+  cadence: Rolling community digitization
+  refresh: okv bulk-sync --id ia-animal-processing-homestead --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain / Open Access
+  tiers: []
+  notes: Illustrated manuals on processing animals (field dressing, butchering beef/pork/poultry/game, smoking, curing, sausage, hide tanning/leatherwork) plus homesteading, beekeeping, cheesemaking & blacksmithing.
+  verified_on: '2026-12-22'
+- id: ia-herbs-foraging-mushrooms
+  name: Illustrated Medicinal Herbs, Native Plants, Wild Edibles & Mushroom Field Guides (IA)
+  category: survival
+  publisher: Internet Archive / Biodiversity Heritage Contributors
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=title%3A%22medicinal+plants%22+OR+mushrooms
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: herbs-foraging-mushrooms
+    queries:
+    - '(title:("medicinal plants" OR herbal OR herbalism OR "materia medica" OR "healing herbs") AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending AND -title:"Pankaj Oudhia"'
+    - '(title:("edible wild plants" OR "wild edible" OR wildflowers OR "native plants" OR foraging) AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending AND -title:"Pankaj Oudhia"'
+    - '(title:(mushrooms OR mycology OR toadstools OR "edible fungi" OR "field guide" AND fungi) AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending AND -title:"Pankaj Oudhia"'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 30.0
+    min_free_gb: 2.0
+    default_max_items: 500
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 30.0
+  cadence: Rolling community digitization
+  refresh: okv bulk-sync --id ia-herbs-foraging-mushrooms --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain / Open Access
+  tiers: []
+  notes: Illustrated herbals (Culpeper, Materia Medica, herbal monographs), native wildflower & wild-edible foraging guides, and illustrated mushroom/mycology identification books (including poisonous look-alikes).
+  verified_on: '2026-12-22'
+- id: ia-birds-trees-bhl-illustrated
+  name: Illustrated Birds, Trees, Forestry & Biodiversity Heritage Library Natural History Plates (IA)
+  category: science
+  publisher: Biodiversity Heritage Library / Internet Archive
+  format: PDF (richly illustrated plates)
+  url: https://archive.org/details/biodiversity
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: birds-trees-bhl-illustrated
+    queries:
+    - 'collection:biodiversity AND (title:(birds OR ornithology OR audubon OR waterfowl OR songbirds) OR subject:(birds OR ornithology)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - 'collection:biodiversity AND (title:(trees OR forestry OR dendrology OR silvics OR shrubs OR conifers) OR subject:(trees OR forestry)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - 'collection:biodiversity AND (title:(mushrooms OR fungi OR mycolog OR flora OR wildflowers OR botanical) OR subject:(fungi OR mushrooms OR wildflowers)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    max_gb: 60.0
+    min_free_gb: 5.0
+    default_max_items: 600
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 60.0
+  cadence: Continuous BHL museum library digitization (286k+ volumes)
+  refresh: okv bulk-sync --id ia-birds-trees-bhl-illustrated --vault <drive>
+  checksum: Internet Archive MD5 per PDF
+  license: Public Domain / Open Access (BHL)
+  tiers: []
+  notes: Color-illustrated natural history classics from Biodiversity Heritage Library — Audubon & ornithology bird guides, North American & world tree/bark/leaf forestry manuals, and botanical/mycology color plate atlases.
+  verified_on: '2026-12-22'
+- id: ia-indigenous-ethnobotany
+  name: Indigenous Practices, Ethnobotany, Traditional Ecological Knowledge & Primitive Skills (IA)
+  category: survival
+  publisher: Bureau of American Ethnology / Internet Archive
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=title%3Aethnobotany+OR+%22bureau+of+american+ethnology%22
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: indigenous-ethnobotany
+    queries:
+    - '(title:(ethnobotany OR "uses of plants by the indians" OR "indian uses of plants" OR "traditional ecological" OR "bureau of american ethnology") AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(title:("primitive skills" OR bushcraft OR basketry OR flintknapping OR "natural dyes" OR "cordage" OR "indigenous agriculture" OR "native american" AND (plants OR medicine OR craft OR shelter)) AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 25.0
+    min_free_gb: 2.0
+    default_max_items: 400
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 25.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-indigenous-ethnobotany --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain / Open Access
+  tiers: []
+  notes: Classic ethnobotanical surveys, Bureau of American Ethnology reports, indigenous plant medicine & traditional agriculture (Three Sisters, soil/fire stewardship), basketry, natural dyes, cordage, flintknapping & bushcraft.
+  verified_on: '2026-12-22'
+- id: ia-popular-cars-repair
+  name: Popular Cars & Light Trucks Factory Service & Repair Manuals (Ford, Honda, Toyota, Jeep, Subaru, Chevy, VW)
+  category: survival
+  publisher: Internet Archive Automotive Contributors
+  format: PDF (factory workshop & repair manuals)
+  url: https://archive.org/details/manuals_automotive
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: popular-cars-repair
+    queries:
+    - '(title:(Honda AND (Civic OR Accord OR CR-V OR Odyssey OR Pilot OR Fit OR "Service Manual" OR "Workshop Manual")) AND mediatype:texts) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(title:(Ford AND (F-150 OR F150 OR Ranger OR Explorer OR Focus OR Mustang OR Bronco OR Tractor OR "Service Manual" OR "Shop Manual")) AND mediatype:texts) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(title:((Toyota AND (Camry OR Corolla OR Tacoma OR RAV4 OR 4Runner OR Prius OR Pickup)) OR (Jeep AND (Wrangler OR Cherokee OR CJ OR "Service Manual"))) AND mediatype:texts) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(title:((Subaru AND (Outback OR Forester OR Impreza OR Legacy OR "Service Manual")) OR (Volkswagen AND (Golf OR Jetta OR Beetle OR Passat OR "Repair Manual")) OR (Chevrolet AND (Silverado OR Tahoe OR S10 OR Suburban OR "Service Manual"))) AND mediatype:texts) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    max_gb: 60.0
+    min_free_gb: 5.0
+    default_max_items: 600
+    max_files_per_item: 3
+  snapshot_seen: live-ia
+  size_gb: 60.0
+  cadence: Rolling community uploads
+  refresh: okv bulk-sync --id ia-popular-cars-repair --vault <drive>
+  checksum: Internet Archive MD5 per PDF
+  license: Open Archival / Public Reference
+  tiers: []
+  notes: Balanced factory service, wiring diagram & workshop manuals specifically filling gaps for the most common everyday vehicles (Honda Civic/Accord/CR-V, Ford F-150/Ranger/Explorer/Tractor, Toyota Camry/Corolla/Tacoma/RAV4/4Runner, Jeep Wrangler/Cherokee, Subaru Outback/Forester, Chevy Silverado/S10, VW Golf/Jetta/Beetle).
+  verified_on: '2026-12-22'
 last_auto_synced_on: '2026-12-22'

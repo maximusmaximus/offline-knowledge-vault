@@ -210,8 +210,14 @@ class TestOptionBCatalogAndSyncEngines(unittest.TestCase):
             p_zip = vp / "software" / "piper_windows_amd64.zip"
             with zipfile.ZipFile(p_zip, "w") as zf:
                 zf.writestr("piper/piper.exe" if sys.platform == "win32" else "piper/piper", b"BIN")
-            extract_runtime_archive("whisper-cpp-windows" if sys.platform == "win32" else "whisper-cpp-linux", w_zip, vp)
-            extract_runtime_archive("piper-tts-windows" if sys.platform == "win32" else "piper-tts-linux", p_zip, vp)
+            if sys.platform == "darwin":
+                extract_runtime_archive("piper-tts-macos-arm64", p_zip, vp)
+                w_mac = vp / "runtime" / "macos" / "whisper.cpp" / "whisper-cli"
+                w_mac.parent.mkdir(parents=True, exist_ok=True)
+                w_mac.write_bytes(b"BIN")
+            else:
+                extract_runtime_archive("whisper-cpp-windows" if sys.platform == "win32" else "whisper-cpp-linux", w_zip, vp)
+                extract_runtime_archive("piper-tts-windows" if sys.platform == "win32" else "piper-tts-linux", p_zip, vp)
 
             (vp / "ai").mkdir(parents=True, exist_ok=True)
             (vp / "ai" / "ggml-base.en.bin").write_bytes(b"MODEL" * 100)

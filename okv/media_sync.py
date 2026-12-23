@@ -25,6 +25,7 @@ import os
 import re
 import shutil
 import sqlite3
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -480,9 +481,17 @@ def _sync_ia_audio(
 _DEFAULT_COMMONS_CATS = [
     "Category:Featured_pictures_on_Wikimedia_Commons",
     "Category:Quality_images",
-    "Category:Medical_illustrations",
     "Category:Botanical_illustrations",
+    "Category:Medicinal_plants",
+    "Category:Herbs",
     "Category:Edible_mushrooms",
+    "Category:Poisonous_fungi",
+    "Category:Fungi_of_North_America",
+    "Category:Illustrations_of_birds",
+    "Category:Birds_of_North_America",
+    "Category:Trees_of_North_America",
+    "Category:Meat_cuts",
+    "Category:Medical_illustrations",
     "Category:Technical_drawings",
 ]
 
@@ -532,6 +541,8 @@ def _sync_wikimedia_commons(
             }
             qs.update(cont)
             try:
+                if not dry_run:
+                    time.sleep(0.25)
                 data = _http_get_json(f"{WIKIMEDIA_API}?{urllib.parse.urlencode(qs)}", timeout=30)
             except Exception as ex:
                 failed += 1
