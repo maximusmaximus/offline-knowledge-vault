@@ -1705,13 +1705,14 @@ def vector_search_multimodal(
             limit=limit_texts,
         )
 
-        # 3. Vector + FTS5 Audio ("Hear") Search
+        # 3. Vector + FTS5 Audio ("Hear") Search (higher threshold avoids unrelated language tracks on non-audio queries)
         if include_audio:
             audio = search_text_vectors(
                 q,
                 target_db,
                 source_kinds=["audio"],
                 limit=limit_audio,
+                min_score=0.18,
             )
 
     # Supplement with live Hesperian / Resilience FTS5 only when resilience text isn't already vector-indexed
