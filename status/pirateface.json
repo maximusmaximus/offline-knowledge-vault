@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-23T00:25:56+00:00",
+  "fetched_at": "2026-12-23T02:35:26+00:00",
   "source": "live",
   "pirateface_url": "https://pirateface.co/models",
   "totals": {
-    "listed": 373145,
-    "trackerSeeds": 40812,
-    "trackerTorrents": 33581,
-    "dhtMore": 1388
+    "listed": 377032,
+    "trackerSeeds": 40889,
+    "trackerTorrents": 33762,
+    "dhtMore": 1352
   },
-  "last_tracker_scrape": "2026-12-23T00:21:05.251Z",
+  "last_tracker_scrape": "2026-12-23T02:31:23.264Z",
   "featured_repo_ids": [
     "meta-models/Muse-Glimmer-1.5-30B",
     "deepseek-ai/DeepSeek-V4.1-Flash-1214",
@@ -22,7 +22,7 @@
     {
       "repo_id": "unsloth/Qwen4-35B-A3B-GGUF",
       "track": "stock",
-      "seeders": 110,
+      "seeders": 108,
       "magnet": "magnet:?xt=urn:btih:1b5b00e56814fdcbf01ef0823cf410dac6725d8b&xt=urn:btmh:1220425dda3b65079749f28eb077e0337473914591365975c9d102c1b515a13f4b75&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3260a77d6f04ad2a5b227b1915b6a1d148140fad%2F",
       "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3260a77d6f04ad2a5b227b1915b6a1d148140fad/",
       "pirateface_url": "https://pirateface.co/model/unsloth/Qwen4-35B-A3B-GGUF",
@@ -120,31 +120,31 @@
       "rank": 4
     },
     {
-      "repo_id": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "repo_id": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
       "track": "stock",
       "seeders": 10,
-      "magnet": "magnet:?xt=urn:btih:9bc4b87b1898b8b2dfe13dba3e9fa9464be32ad5&xt=urn:btmh:12200a17e298ab9ecfae8547cf8dd0af8fe9e43fb05469f4383ad716fdb4015bbdb0&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2FISTA-DASLab%2FDeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF%2Fcb02422c900df489cea5833e8a92171224059b3c%2F",
-      "webseed": "https://pirateface.co/api/ws/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF/cb02422c900df489cea5833e8a92171224059b3c/",
-      "pirateface_url": "https://pirateface.co/model/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "magnet": "magnet:?xt=urn:btih:8e1fa6661563aed885b8724b1d7231795019954b&xt=urn:btmh:1220a599fd10c1e80f2c1c2651bd909d05e5fe3f979462ab4429a700b498afbbfdcc&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fmeta-models%2FMuse-Glimmer-1.5-30B-GGUF%2F916bf4e6737f6e99751310a7d4c569f21da516aa%2F",
+      "webseed": "https://pirateface.co/api/ws/meta-models/Muse-Glimmer-1.5-30B-GGUF/916bf4e6737f6e99751310a7d4c569f21da516aa/",
+      "pirateface_url": "https://pirateface.co/model/meta-models/Muse-Glimmer-1.5-30B-GGUF",
       "ram_tier": "workstation",
-      "file_path": "DeepSeek-V4.1-Flash-Engram-IQ4_NL.gguf",
-      "file_name": "DeepSeek-V4.1-Flash-Engram-IQ4_NL.gguf",
-      "url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF/resolve/main/DeepSeek-V4.1-Flash-Engram-IQ4_NL.gguf?download=true",
-      "model_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "size": 110595290816,
-      "size_human": "110.6 GB",
-      "latest": "2026-12-22 (5c1f0ffd567c)",
-      "date": "2026-12-22",
-      "sha256": "3dac4c54893ad7aa89103c0028500eadc78e74112cef3a2930a97e67dc9fb4f3",
+      "file_path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "file_name": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/resolve/main/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf?download=true",
+      "model_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "size": 15686273440,
+      "size_human": "15.7 GB",
+      "latest": "2026-12-18 (916bf4e6737f)",
+      "date": "2026-12-18",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
       "is_split": false,
-      "total_split_size": 110595290816,
+      "total_split_size": 15686273440,
       "mmproj": {
-        "path": "mmproj-DeepSeek-V4.1-Flash-1017-BF16.gguf",
-        "file_name": "mmproj-DeepSeek-V4.1-Flash-1017-BF16.gguf",
-        "size": 972208096,
-        "size_human": "972.2 MB",
-        "url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF/resolve/main/mmproj-DeepSeek-V4.1-Flash-1017-BF16.gguf?download=true",
-        "sha256": "0fdc4b7693f287e9665940cf42bd39c546ffe4f0def89c569d7d0e45d60d2df1"
+        "path": "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+        "file_name": "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+        "size": 1664293760,
+        "size_human": "1.7 GB",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/resolve/main/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf?download=true",
+        "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827"
       },
       "rank": 5
     }
@@ -153,7 +153,7 @@
     {
       "repo_id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
       "track": "uncensored",
-      "seeders": 23,
+      "seeders": 22,
       "magnet": "magnet:?xt=urn:btih:c224ddbc265b4be59216cf9712625704b3367810&xt=urn:btmh:12200ed38e40f148c1c7fd18084c570f850fc3cc58f2c37e5bf254f0ff9412d69430&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2FAtomicChat%2FInkling-2-Mini-Uncensored-GGUF%2F8aa839e973c8447a9c594d329efd04c74d8db5ef%2F",
       "webseed": "https://pirateface.co/api/ws/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/8aa839e973c8447a9c594d329efd04c74d8db5ef/",
       "pirateface_url": "https://pirateface.co/model/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
@@ -180,9 +180,38 @@
       "rank": 1
     },
     {
+      "repo_id": "llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF",
+      "track": "uncensored",
+      "seeders": 10,
+      "magnet": "magnet:?xt=urn:btih:5177d8ac4eb23fd0b5f2057b0131628eb2cc8c94&xt=urn:btmh:1220a09f4718b34b0e7ffef05641b544da49d9ccfe4c2d43a8e89e59d94b0d4ab6b9&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fllmfan46%2Fgemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF%2Faa470d4de039982e1924be4541bc4b45a3e8486d%2F",
+      "webseed": "https://pirateface.co/api/ws/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/aa470d4de039982e1924be4541bc4b45a3e8486d/",
+      "pirateface_url": "https://pirateface.co/model/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF",
+      "ram_tier": "workstation",
+      "file_path": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+      "file_name": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+      "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q4_K_M.gguf?download=true",
+      "model_url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF",
+      "size": 16796015136,
+      "size_human": "16.8 GB",
+      "latest": "2026-11-19 (382b5e6e0009)",
+      "date": "2026-11-19",
+      "sha256": "acae52237b2abba49223a346ff8154fa15489f103676e6d10107cfa099720e38",
+      "is_split": false,
+      "total_split_size": 16796015136,
+      "mmproj": {
+        "path": "gemma-4-26B-A4B-it-mmproj-BF16.gguf",
+        "file_name": "gemma-4-26B-A4B-it-mmproj-BF16.gguf",
+        "size": 1194828000,
+        "size_human": "1.2 GB",
+        "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-mmproj-BF16.gguf?download=true",
+        "sha256": "b3ee6c97d5a5bb1ae9eb93bf14c1d1b51a0179a45ac1076b195931814c759e1e"
+      },
+      "rank": 2
+    },
+    {
       "repo_id": "mradermacher/Ornith-1.5-9B-uncensored-GGUF",
       "track": "uncensored",
-      "seeders": 12,
+      "seeders": 8,
       "magnet": "magnet:?xt=urn:btih:4fe4b101834ac0e5a63fbd9ee233a6e191ca6d2e&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fmradermacher%2FOrnith-1.5-9B-uncensored-GGUF%2F1041d1eabbce89549c1b6e28b52e972093e832a1%2F",
       "webseed": "https://pirateface.co/api/ws/mradermacher/Ornith-1.5-9B-uncensored-GGUF/1041d1eabbce89549c1b6e28b52e972093e832a1/",
       "pirateface_url": "https://pirateface.co/model/mradermacher/Ornith-1.5-9B-uncensored-GGUF",
@@ -206,33 +235,41 @@
         "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.mmproj-Q8_0.gguf?download=true",
         "sha256": "aa9d85f3e01af1fc776a1d5d18dfd27b1802676ee3abe4e6f8b449d8da374a8b"
       },
-      "rank": 2
+      "rank": 3
     },
     {
-      "repo_id": "bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
+      "repo_id": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "track": "uncensored",
-      "seeders": 11,
-      "magnet": "magnet:?xt=urn:btih:30cdb8c0f582fdf3501bfb20abc67b7ed0393698&xt=urn:btmh:1220b00994c4a023b3493f544ecb95b45abf7b6cc39fea497c991f0a9af52391c6b2&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fbullerwins%2FHuihui-gemma-4-26B-A4B-it-abliterated-GGUF%2F60f5df7ccfde03291d895e3b689072073cfe9e6a%2F",
-      "webseed": "https://pirateface.co/api/ws/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/60f5df7ccfde03291d895e3b689072073cfe9e6a/",
-      "pirateface_url": "https://pirateface.co/model/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
-      "ram_tier": "workstation",
-      "file_path": "Huihui-gemma-4-26B-A4B-it-abliterated-Q4_K_M.gguf",
-      "file_name": "Huihui-gemma-4-26B-A4B-it-abliterated-Q4_K_M.gguf",
-      "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q4_K_M.gguf?download=true",
-      "model_url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
-      "size": 16796011168,
-      "size_human": "16.8 GB",
-      "latest": "2026-04-11 (60f5df7ccfde)",
-      "date": "2026-04-11",
-      "sha256": "240b1703458982eb4f2d64096093481401e650a5f0ecb78c6678d33df50d870f",
+      "seeders": 6,
+      "magnet": "magnet:?xt=urn:btih:eab6f1770ecc1656a6036fcb4202af6118756962&xt=urn:btmh:1220468c7c4b1ff54afdc3c07ac656b5626fdaf7aabb668e60a6f3a51104f84c94a1&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2FAtomicChat%2FQwen-Image-2.1-Turbo-Uncensored-GGUF%2Fe3b01e9bfacc373148bdb93824496e0c72643250%2F",
+      "webseed": "https://pirateface.co/api/ws/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF/e3b01e9bfacc373148bdb93824496e0c72643250/",
+      "pirateface_url": "https://pirateface.co/model/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "ram_tier": "laptop",
+      "file_path": "Qwen-Image-2.1-Turbo-Uncensored-Q8_0.gguf",
+      "file_name": "Qwen-Image-2.1-Turbo-Uncensored-Q8_0.gguf",
+      "url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF/resolve/main/Qwen-Image-2.1-Turbo-Uncensored-Q8_0.gguf?download=true",
+      "model_url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "size": 8709520096,
+      "size_human": "8.7 GB",
+      "latest": "2026-10-28 (881a778e306c)",
+      "date": "2026-10-28",
+      "sha256": "f8f9f6276b726db5291f4a5343089612cb5fd08aa81e8f0791dc66d2c03d07ca",
       "is_split": false,
-      "total_split_size": 16796011168,
-      "rank": 3
+      "total_split_size": 8709520096,
+      "mmproj": {
+        "path": "mmproj-Qwen-Image-2.1-Turbo-Uncensored-F16.gguf",
+        "file_name": "mmproj-Qwen-Image-2.1-Turbo-Uncensored-F16.gguf",
+        "size": 1159029984,
+        "size_human": "1.2 GB",
+        "url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF/resolve/main/mmproj-Qwen-Image-2.1-Turbo-Uncensored-F16.gguf?download=true",
+        "sha256": "d9870a1f168db3d814596216aaf35702154147b443572c7939acca1802621ac6"
+      },
+      "rank": 4
     },
     {
       "repo_id": "orcarouter/Flint-abliterated-GGUF",
       "track": "uncensored",
-      "seeders": 9,
+      "seeders": 6,
       "magnet": "magnet:?xt=urn:btih:1d06c416a85131bcf5016f02817411db09ede06a&xt=urn:btmh:1220805e32e963d1f7fc2a7f90ac248f9ee98ab0147e2c5c9e155d33e665a8c907d6&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Forcarouter%2FFlint-abliterated-GGUF%2F4d618d1cb1d7782d4b08762fb664487bf5e4d3c4%2F",
       "webseed": "https://pirateface.co/api/ws/orcarouter/Flint-abliterated-GGUF/4d618d1cb1d7782d4b08762fb664487bf5e4d3c4/",
       "pirateface_url": "https://pirateface.co/model/orcarouter/Flint-abliterated-GGUF",
@@ -248,7 +285,7 @@
       "sha256": "****************************************************************",
       "is_split": false,
       "total_split_size": 23993808416,
-      "rank": 4
+      "rank": 5
     }
   ],
   "raw_top_count": 20

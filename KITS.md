@@ -8,13 +8,13 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.921 GB** (1,920,987,445 bytes, decimal GB = 1.789 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.0 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.920 GB** (1,920,103,590 bytes, decimal GB = 1.788 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.9 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
 | `llm-gemma3-270m-gguf` | Gemma 3 270M Instruct (GGUF Q4_K_M) — Ultra-Compact 2 GB Kit AI | 253.1 MB | ai |
 | `wiktionary-en-simple` | Simple English Wiktionary | 31.1 MB | language |
-| `organic-maps-region-example` | Organic Maps region map - Sacramento, California (EXAMPLE - swap in your own region) | 74.4 MB | maps |
+| `organic-maps-region-example` | Organic Maps region map - Sacramento, California (EXAMPLE - swap in your own region) | 73.5 MB | maps |
 | `cdc-travel` | CDC Travelers' Health (wwwnc.cdc.gov) | 178.2 MB | medical |
 | `wikipedia-en-medicine-mini` | Wikipedia English - Medicine subset (WikiProject Medicine), intro + infobox only (mini) | 174.4 MB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 69.8 MB | medical |

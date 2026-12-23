@@ -1388,7 +1388,6 @@ entries:
     min_free_gb: 25.0
     default_max_items: 25000
     keep_subdirs: 0
-
 - id: geonames
   name: GeoNames gazetteer (allCountries + cities + alternate names)
   category: maps
@@ -1473,7 +1472,7 @@ entries:
   check:
     type: github_release
     repo: organicmaps/organicmaps
-  snapshot_seen: app 2026.12.02 (OSM data as of 2026-11-10 per App Store notes for prior release)
+  snapshot_seen: 2026.12.23-1-android
   size_gb: 2
   size_note: Per region; planning placeholder
   cadence: 'Map data refreshed about twice a month, bound to app releases (App Store listing: ''refreshed twice a month'')'
@@ -1487,7 +1486,18 @@ entries:
   - 4000
   - 8000
   cadence_source: https://apps.apple.com/us/app/organic-maps-offline-maps-gps/id1567437057
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-23'
+  previous_snapshots_seen:
+  - app 2026.12.02 (OSM data as of 2026-11-10 per App Store notes for prior release)
+  - 2026.05.08-4-android
+  - 2026.05.27-11-android
+  - 2026.06.24-16-android
+  - 2026.07.15-11-android
+  - 2026.07.23-6-android
+  - 2026.08.27-18-android
+  - 2026.09.29-32-android
+  - 2026.11.11-39-android
+  - 2026.12.02-5-android
 - id: comaps
   name: CoMaps app + offline regions (community fork of Organic Maps)
   category: maps
@@ -1740,7 +1750,6 @@ entries:
     max_gb: 30.0
     min_free_gb: 5.0
     default_max_items: 25
-
 - id: arxiv-bulk
   name: arXiv bulk full text (PDF + source, AWS requester-pays S3)
   category: science
@@ -2237,7 +2246,8 @@ entries:
   - 1000
   - 4000
   - 8000
-  notes: Auto-syncable via OpenStax public Wagtail CMS API (84+ live peer-reviewed textbooks spanning Anatomy & Physiology, Nursing, Biology, Chemistry, Physics, Calculus, Statistics & Economics). Searchable offline via search_resilience_guides.
+  notes: Auto-syncable via OpenStax public Wagtail CMS API (84+ live peer-reviewed textbooks spanning Anatomy & Physiology, Nursing, Biology,
+    Chemistry, Physics, Calculus, Statistics & Economics). Searchable offline via search_resilience_guides.
   verified_on: '2026-12-22'
 - id: wikimed-mdwiki
   name: WikiMed / MDWiki medical encyclopedia (offline medical reference)
@@ -3408,7 +3418,6 @@ entries:
     max_gb: 115.0
     min_free_gb: 10.0
     default_max_items: 250
-
 - id: devdocs-python
   name: DevDocs - python
   category: tech
@@ -4401,41 +4410,52 @@ entries:
   category: software
   publisher: Organic Maps
   format: apk
-  url: https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk
+  url: https://github.com/organicmaps/organicmaps/releases/download/2026.12.23-1-android/OrganicMaps-26122301-web-release.apk
   check:
     type: github_release_asset
     repo: organicmaps/organicmaps
     asset_regex: ^OrganicMaps-\d+-web-release\.apk$
     checksum_regex: ^OrganicMaps-\d+-web-release\.apk\.sha256
-  snapshot_seen: 2026.12.02-5-android
+  snapshot_seen: 2026.12.23-1-android
   size_gb: 0.062
-  size_bytes: 66071726
+  size_bytes: 66138937
   cadence: About monthly app releases; map data about twice a month
   refresh: Before going offline; auto-resolves to the latest Android release APK on GitHub.
   checksum: OrganicMaps-...apk.sha256sum asset on the same release
   license: Apache-2.0 (app); data ODbL
   tiers:
   - 2
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-23'
+  previous_snapshots_seen:
+  - 2026.12.02-5-android
+  - 2026.05.08-4-android
+  - 2026.05.27-11-android
+  - 2026.06.24-16-android
+  - 2026.07.15-11-android
+  - 2026.07.23-6-android
+  - 2026.08.27-18-android
+  - 2026.09.29-32-android
+  - 2026.11.11-39-android
+  sizes_rechecked_on: '2026-12-23'
 - id: organic-maps-region-example
   name: Organic Maps region map - Sacramento, California (EXAMPLE - swap in your own region)
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_Sacramento_Sacramento.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_Sacramento_Sacramento.mwm
   check:
     type: omaps
     file: US_California_Sacramento_Sacramento.mwm
-  snapshot_seen: map data 261221
-  size_gb: 0.069
-  size_bytes: 74448690
+  snapshot_seen: map data 261222
+  size_gb: 0.068
+  size_bytes: 73497624
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy the .mwm into the phone's Organic Maps folder or just download it in the app
   checksum: none published
   license: ODbL
   tiers:
   - 2
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: 'Example only. The whole of California is 12 Organic Maps files totalling 1.14 GB, which does not fit the 2 GB kit; one metro area does.
     Small US states as one file: Delaware 30.6 MB, Hawaii 33.5 MB, Rhode Island 42.0 MB, Vermont 44.0 MB. Sizes from the mirror listing 261206.'
   previous_snapshots_seen:
@@ -4448,7 +4468,8 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
-  sizes_rechecked_on: '2026-12-21'
+  - map data 261221
+  sizes_rechecked_on: '2026-12-23'
 - id: kiwix-tools-windows
   name: kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64
   category: software
@@ -5043,21 +5064,21 @@ entries:
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_Bakersfield_Bakersfield.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_Bakersfield_Bakersfield.mwm
   check:
     type: omaps
     file: US_California_Bakersfield_Bakersfield.mwm
-  snapshot_seen: map data 261221
+  snapshot_seen: map data 261222
   size_gb: 0.042
-  size_bytes: 45466768
+  size_bytes: 44993839
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5067,26 +5088,27 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: omaps-ca-lancaster
   name: 'Organic Maps — California: Lancaster'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_Bakersfield_Lancaster.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_Bakersfield_Lancaster.mwm
   check:
     type: omaps
     file: US_California_Bakersfield_Lancaster.mwm
-  snapshot_seen: map data 261221
-  size_gb: 0.054
-  size_bytes: 57710665
+  snapshot_seen: map data 261222
+  size_gb: 0.053
+  size_bytes: 57095388
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5096,26 +5118,27 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: omaps-ca-chico
   name: 'Organic Maps — California: Chico'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_Chico.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_Chico.mwm
   check:
     type: omaps
     file: US_California_Chico.mwm
-  snapshot_seen: map data 261221
-  size_gb: 0.043
-  size_bytes: 45738373
+  snapshot_seen: map data 261222
+  size_gb: 0.042
+  size_bytes: 45125799
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5125,26 +5148,27 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: omaps-ca-la-north
   name: 'Organic Maps — California: Los Angeles North'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_LA%20North.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_LA%20North.mwm
   check:
     type: omaps
     file: US_California_LA North.mwm
-  snapshot_seen: map data 261221
-  size_gb: 0.079
-  size_bytes: 84491191
+  snapshot_seen: map data 261222
+  size_gb: 0.078
+  size_bytes: 83958127
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5154,26 +5178,27 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: omaps-ca-la
   name: 'Organic Maps — California: Los Angeles'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_LA.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_LA.mwm
   check:
     type: omaps
     file: US_California_LA.mwm
-  snapshot_seen: map data 261221
-  size_gb: 0.274
-  size_bytes: 294730749
+  snapshot_seen: map data 261222
+  size_gb: 0.272
+  size_bytes: 291939788
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5183,26 +5208,27 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: omaps-ca-redding
   name: 'Organic Maps — California: Redding'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_Redding.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_Redding.mwm
   check:
     type: omaps
     file: US_California_Redding.mwm
-  snapshot_seen: map data 261221
-  size_gb: 0.05
-  size_bytes: 53406927
+  snapshot_seen: map data 261222
+  size_gb: 0.049
+  size_bytes: 53065556
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5212,26 +5238,27 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: omaps-ca-fresno
   name: 'Organic Maps — California: Fresno'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_Sacramento_Fresno.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_Sacramento_Fresno.mwm
   check:
     type: omaps
     file: US_California_Sacramento_Fresno.mwm
-  snapshot_seen: map data 261221
-  size_gb: 0.055
-  size_bytes: 58881239
+  snapshot_seen: map data 261222
+  size_gb: 0.054
+  size_bytes: 58039957
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5241,26 +5268,27 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: omaps-ca-stockton
   name: 'Organic Maps — California: Stockton'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_Sacramento_Stockton.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_Sacramento_Stockton.mwm
   check:
     type: omaps
     file: US_California_Sacramento_Stockton.mwm
-  snapshot_seen: map data 261221
-  size_gb: 0.062
-  size_bytes: 66715825
+  snapshot_seen: map data 261222
+  size_gb: 0.061
+  size_bytes: 65635972
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5270,26 +5298,27 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: omaps-ca-san-diego
   name: 'Organic Maps — California: San Diego'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_San%20Diego.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_San%20Diego.mwm
   check:
     type: omaps
     file: US_California_San Diego.mwm
-  snapshot_seen: map data 261221
-  size_gb: 0.103
-  size_bytes: 110234271
+  snapshot_seen: map data 261222
+  size_gb: 0.101
+  size_bytes: 108034675
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5299,26 +5328,27 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: omaps-ca-bay-palo-alto
   name: 'Organic Maps — California: SF Bay Area / Palo Alto'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_Santa_Clara_Palo%20Alto.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_Santa_Clara_Palo%20Alto.mwm
   check:
     type: omaps
     file: US_California_Santa_Clara_Palo Alto.mwm
-  snapshot_seen: map data 261221
-  size_gb: 0.198
-  size_bytes: 212400962
+  snapshot_seen: map data 261222
+  size_gb: 0.195
+  size_bytes: 208994905
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5328,26 +5358,27 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: omaps-ca-santa-cruz
   name: 'Organic Maps — California: Santa Cruz'
   category: maps
   publisher: Organic Maps (community mirror omaps.webfreak.org)
   format: mwm
-  url: https://omaps.webfreak.org/maps/261221/US_California_Santa_Clara_Santa%20Cruz.mwm
+  url: https://omaps.webfreak.org/maps/261222/US_California_Santa_Clara_Santa%20Cruz.mwm
   check:
     type: omaps
     file: US_California_Santa_Clara_Santa Cruz.mwm
-  snapshot_seen: map data 261221
+  snapshot_seen: map data 261222
   size_gb: 0.033
-  size_bytes: 35665400
+  size_bytes: 35582686
   cadence: About twice a month (Organic Maps data releases)
   refresh: Before going offline; copy .mwm files into Organic Maps folder for full California navigation.
   checksum: SHA-256 recorded by okv on download
   license: ODbL
   tiers: []
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-23'
   notes: Part of the 12-file whole-California Organic Maps set (~1.14 GB total with organic-maps-region-example).
-  sizes_rechecked_on: '2026-12-21'
+  sizes_rechecked_on: '2026-12-23'
   previous_snapshots_seen:
   - map data 261206
   - map data 261202
@@ -5357,6 +5388,7 @@ entries:
   - map data 261218
   - map data 261219
   - map data 261220
+  - map data 261221
 - id: trex-field-manual-vault-zim
   name: T.REX ARMS Field Manual Vault — 6,472 U.S. Military Manuals (Kiwix ZIM)
   category: survival
@@ -6652,7 +6684,7 @@ entries:
   check:
     type: http
     url: https://iris.who.int/server/api/core/bitstreams/289a875c-cc89-4914-90ad-eb3c578ebaf6/content
-  snapshot_seen: '23rd-list-2023'
+  snapshot_seen: 23rd-list-2023
   size_bytes: 926649
   size_gb: 0.001
   cadence: Biennial (every 2 years)
@@ -6666,7 +6698,8 @@ entries:
   - 1000
   - 4000
   - 8000
-  notes: Authoritative global essential formulary (WHO-MHP-HPS-EML-2023.02-eng.pdf) listing priority adult medicines, formulations, and AWaRe antibiotic classifications. Direct auto-download; paired with village-health-worker agent & okv-village-health skill.
+  notes: Authoritative global essential formulary (WHO-MHP-HPS-EML-2023.02-eng.pdf) listing priority adult medicines, formulations, and AWaRe
+    antibiotic classifications. Direct auto-download; paired with village-health-worker agent & okv-village-health skill.
   verified_on: '2026-12-22'
 - id: who-essential-medicines-children
   name: WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF)
@@ -6677,7 +6710,7 @@ entries:
   check:
     type: http
     url: https://iris.who.int/server/api/core/bitstreams/47e5d35a-5791-4cb3-a446-1e56bbeca634/content
-  snapshot_seen: '9th-list-2023'
+  snapshot_seen: 9th-list-2023
   size_bytes: 635382
   size_gb: 0.001
   cadence: Biennial (every 2 years)
@@ -6691,7 +6724,8 @@ entries:
   - 1000
   - 4000
   - 8000
-  notes: Authoritative WHO pediatric formulary (WHO-MHP-HPS-EML-2023.03-eng.pdf) covering age-appropriate children's formulations & essential medicines. Direct auto-download; paired with village-health-worker agent & okv-village-health skill.
+  notes: Authoritative WHO pediatric formulary (WHO-MHP-HPS-EML-2023.03-eng.pdf) covering age-appropriate children's formulations & essential
+    medicines. Direct auto-download; paired with village-health-worker agent & okv-village-health skill.
   verified_on: '2026-12-22'
 - id: hesperian-health-guides
   name: Hesperian Health Guides (HealthWiki — Where There Is No Doctor, Midwives, Dentist & Environmental Health)
@@ -6720,7 +6754,9 @@ entries:
   - 1000
   - 4000
   - 8000
-  notes: Auto-syncs ~2,100 English Hesperian HealthWiki chapters (New Where There Is No Doctor, Where There Is No Dentist, A Book for Midwives, Where Women Have No Doctor, Disabled Village Children, Community Guide to Environmental Health) as clean offline Markdown + chapter PDFs + LICENSE-HESPERIAN.txt. Indexed for village-health-worker agent via search_resilience_guides.
+  notes: Auto-syncs ~2,100 English Hesperian HealthWiki chapters (New Where There Is No Doctor, Where There Is No Dentist, A Book for Midwives,
+    Where Women Have No Doctor, Disabled Village Children, Community Guide to Environmental Health) as clean offline Markdown + chapter PDFs +
+    LICENSE-HESPERIAN.txt. Indexed for village-health-worker agent via search_resilience_guides.
   verified_on: '2026-12-22'
 - id: pubmed-central-oa
   name: PubMed Central (PMC) Open Access Biomedical Full-Text Bulk (S3 / FTP)
@@ -6752,7 +6788,6 @@ entries:
     min_free_gb: 10.0
     default_max_items: 250000
     keep_subdirs: 1
-
 - id: openalex-snapshot
   name: OpenAlex Global Scholarly Works & Citations Snapshot (AWS S3)
   category: science
@@ -6790,14 +6825,13 @@ entries:
   sync_bulk:
     provider: ia_papers
     folder: arxiv-stem
-    query: 'collection:arxiv AND mediatype:texts'
+    query: collection:arxiv AND mediatype:texts
     extensions:
     - .pdf
     max_gb: 400.0
     min_free_gb: 10.0
     default_max_items: 100000
     max_files_per_item: 2
-
 - id: wikimedia-commons-visual-pack
   name: Wikimedia Commons Featured, Quality & Scientific Pictures Pack (Offline Image Search)
   category: reference
@@ -6824,7 +6858,6 @@ entries:
     min_free_gb: 5.0
     default_max_items: 60000
     thumb_width: 1600
-
 - id: smithsonian-open-access-media
   name: Smithsonian Open Access — CC0 Museum Specimens, Artifacts & 2D/3D Media (AWS S3)
   category: science
@@ -6869,7 +6902,7 @@ entries:
   sync_bulk:
     provider: ia_courseware
     folder: mit-ocw
-    query: 'collection:mit_ocw'
+    query: collection:mit_ocw
     extensions:
     - .zip
     - .pdf
@@ -6878,7 +6911,6 @@ entries:
     min_free_gb: 10.0
     default_max_items: 550
     max_files_per_item: 30
-
 - id: librivox-curated-audio
   name: LibriVox Public-Domain Audiobooks — Curated Classics, History & Science (MP3/OGG)
   category: books
@@ -6900,12 +6932,11 @@ entries:
     media_kind: audio
     provider: ia_audio
     folder: librivox-audio
-    query: 'collection:librivoxaudio AND mediatype:audio'
+    query: collection:librivoxaudio AND mediatype:audio
     max_gb: 250.0
     min_free_gb: 5.0
     default_max_items: 800
     max_files_per_item: 50
-
 - id: usgs-topo-quads
   name: USGS US Topo & Historical Topographic Quadrangle Maps (GeoPDF / GeoTIFF)
   category: maps
@@ -6935,7 +6966,6 @@ entries:
     min_free_gb: 10.0
     default_max_items: 15000
     keep_subdirs: 1
-
 - id: pypi-github-dev-vault
   name: Offline Developer Vault — Top PyPI Wheels, Linux Toolchains & Top Open-Source Git Repos
   category: tech
@@ -6960,7 +6990,6 @@ entries:
     max_gb: 200.0
     min_free_gb: 5.0
     default_max_items: 250
-
 - id: haos-generic-x86-64
   name: Home Assistant OS — Generic x86-64 Bare-Metal Image
   category: software
@@ -10054,8 +10083,8 @@ entries:
     provider: ia_audio
     folder: classical-music
     queries:
-    - 'collection:musopen'
-    - 'collection:audio_music AND subject:classical AND licenseurl:*publicdomain*'
+    - collection:musopen
+    - collection:audio_music AND subject:classical AND licenseurl:*publicdomain*
     max_gb: 60.0
     min_free_gb: 5.0
     default_max_items: 400
@@ -10081,7 +10110,7 @@ entries:
     media_kind: audio
     provider: ia_audio
     folder: great78-music
-    query: 'collection:georgeblood AND mediatype:audio'
+    query: collection:georgeblood AND mediatype:audio
     max_gb: 90.0
     min_free_gb: 5.0
     default_max_items: 1500
@@ -10107,7 +10136,7 @@ entries:
     media_kind: audio
     provider: ia_audio
     folder: fsi-audio
-    query: 'title:("FSI" OR "Foreign Service Institute") AND mediatype:audio'
+    query: title:("FSI" OR "Foreign Service Institute") AND mediatype:audio
     include_pdf: true
     max_gb: 30.0
     min_free_gb: 2.0
@@ -10137,9 +10166,9 @@ entries:
     provider: ia_audio
     folder: historical-audio
     queries:
-    - 'collection:nasaaudiocollection AND mediatype:audio'
-    - 'collection:audio_news AND mediatype:audio'
-    - 'collection:oldtimeradio AND mediatype:audio'
+    - collection:nasaaudiocollection AND mediatype:audio
+    - collection:audio_news AND mediatype:audio
+    - collection:oldtimeradio AND mediatype:audio
     max_gb: 100.0
     min_free_gb: 5.0
     default_max_items: 800
@@ -10165,7 +10194,7 @@ entries:
     media_kind: audio
     provider: ia_audio
     folder: nature-audio
-    query: 'mediatype:audio AND (subject:birdsong OR subject:"bird songs" OR subject:"nature sounds")'
+    query: mediatype:audio AND (subject:birdsong OR subject:"bird songs" OR subject:"nature sounds")
     max_gb: 20.0
     min_free_gb: 2.0
     default_max_items: 400
@@ -10202,7 +10231,8 @@ entries:
   checksum: SHA-256 recorded per JPEG
   license: CC0 1.0 Public Domain
   tiers: []
-  notes: Auto-syncable high-resolution CC0 paintings, sculpture, historical tools & textiles from CMA (41k+) & Art Institute of Chicago (133k+ IIIF), auto-indexed for offline visual search.
+  notes: Auto-syncable high-resolution CC0 paintings, sculpture, historical tools & textiles from CMA (41k+) & Art Institute of Chicago (133k+
+    IIIF), auto-indexed for offline visual search.
   verified_on: '2026-12-22'
 - id: images-nasa-library
   name: NASA Public-Domain Spaceflight, Hubble, JWST, Mars & Earth Imagery Library
@@ -10278,7 +10308,8 @@ entries:
   checksum: Poly Haven MD5 per asset
   license: CC0 1.0 Public Domain
   tiers: []
-  notes: Studio-grade CC0 2K spherical HDRI lighting environments & PBR material textures complementing the 522 Poly Haven 3D models for offline Blender/CAD rendering.
+  notes: Studio-grade CC0 2K spherical HDRI lighting environments & PBR material textures complementing the 522 Poly Haven 3D models for offline
+    Blender/CAD rendering.
   verified_on: '2026-12-22'
 - id: ia-animal-processing-homestead
   name: Animal Processing, Butchering, Hide Tanning & Homesteading Illustrated Library (IA)
@@ -10292,8 +10323,10 @@ entries:
     provider: ia_papers
     folder: animal-processing-homestead
     queries:
-    - '(title:(butchering OR slaughtering OR "meat cutting" OR "curing meat" OR "hide tanning" OR "field dressing" OR sausage OR "dressing meat" OR leatherwork) AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(title:(homesteading OR beekeeping OR blacksmithing OR cheesemaking OR "root cellar" OR "back to basics" OR soapmaking OR "self-sufficient") AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (title:(butchering OR slaughtering OR "meat cutting" OR "curing meat" OR "hide tanning" OR "field dressing" OR sausage OR "dressing meat"
+      OR leatherwork) AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (title:(homesteading OR beekeeping OR blacksmithing OR cheesemaking OR "root cellar" OR "back to basics" OR soapmaking OR "self-sufficient")
+      AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10308,7 +10341,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain / Open Access
   tiers: []
-  notes: Illustrated manuals on processing animals (field dressing, butchering beef/pork/poultry/game, smoking, curing, sausage, hide tanning/leatherwork) plus homesteading, beekeeping, cheesemaking & blacksmithing.
+  notes: Illustrated manuals on processing animals (field dressing, butchering beef/pork/poultry/game, smoking, curing, sausage, hide tanning/leatherwork)
+    plus homesteading, beekeeping, cheesemaking & blacksmithing.
   verified_on: '2026-12-22'
 - id: ia-herbs-foraging-mushrooms
   name: Illustrated Medicinal Herbs, Native Plants, Wild Edibles & Mushroom Field Guides (IA)
@@ -10322,9 +10356,12 @@ entries:
     provider: ia_papers
     folder: herbs-foraging-mushrooms
     queries:
-    - '(title:("medicinal plants" OR herbal OR herbalism OR "materia medica" OR "healing herbs") AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending AND -title:"Pankaj Oudhia"'
-    - '(title:("edible wild plants" OR "wild edible" OR wildflowers OR "native plants" OR foraging) AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending AND -title:"Pankaj Oudhia"'
-    - '(title:(mushrooms OR mycology OR toadstools OR "edible fungi" OR "field guide" AND fungi) AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending AND -title:"Pankaj Oudhia"'
+    - (title:("medicinal plants" OR herbal OR herbalism OR "materia medica" OR "healing herbs") AND language:(eng OR English)) AND mediatype:texts
+      AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending AND -title:"Pankaj Oudhia"
+    - (title:("edible wild plants" OR "wild edible" OR wildflowers OR "native plants" OR foraging) AND language:(eng OR English)) AND mediatype:texts
+      AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending AND -title:"Pankaj Oudhia"
+    - (title:(mushrooms OR mycology OR toadstools OR "edible fungi" OR "field guide" AND fungi) AND language:(eng OR English)) AND mediatype:texts
+      AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending AND -title:"Pankaj Oudhia"
     extensions:
     - .pdf
     - .epub
@@ -10339,7 +10376,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain / Open Access
   tiers: []
-  notes: Illustrated herbals (Culpeper, Materia Medica, herbal monographs), native wildflower & wild-edible foraging guides, and illustrated mushroom/mycology identification books (including poisonous look-alikes).
+  notes: Illustrated herbals (Culpeper, Materia Medica, herbal monographs), native wildflower & wild-edible foraging guides, and illustrated mushroom/mycology
+    identification books (including poisonous look-alikes).
   verified_on: '2026-12-22'
 - id: ia-birds-trees-bhl-illustrated
   name: Illustrated Birds, Trees, Forestry & Biodiversity Heritage Library Natural History Plates (IA)
@@ -10353,9 +10391,12 @@ entries:
     provider: ia_papers
     folder: birds-trees-bhl-illustrated
     queries:
-    - 'collection:biodiversity AND (title:(birds OR ornithology OR audubon OR waterfowl OR songbirds) OR subject:(birds OR ornithology)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - 'collection:biodiversity AND (title:(trees OR forestry OR dendrology OR silvics OR shrubs OR conifers) OR subject:(trees OR forestry)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - 'collection:biodiversity AND (title:(mushrooms OR fungi OR mycolog OR flora OR wildflowers OR botanical) OR subject:(fungi OR mushrooms OR wildflowers)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - collection:biodiversity AND (title:(birds OR ornithology OR audubon OR waterfowl OR songbirds) OR subject:(birds OR ornithology)) AND mediatype:texts
+      AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - collection:biodiversity AND (title:(trees OR forestry OR dendrology OR silvics OR shrubs OR conifers) OR subject:(trees OR forestry)) AND
+      mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - collection:biodiversity AND (title:(mushrooms OR fungi OR mycolog OR flora OR wildflowers OR botanical) OR subject:(fungi OR mushrooms OR
+      wildflowers)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
     extensions:
     - .pdf
     max_gb: 60.0
@@ -10369,7 +10410,8 @@ entries:
   checksum: Internet Archive MD5 per PDF
   license: Public Domain / Open Access (BHL)
   tiers: []
-  notes: Color-illustrated natural history classics from Biodiversity Heritage Library — Audubon & ornithology bird guides, North American & world tree/bark/leaf forestry manuals, and botanical/mycology color plate atlases.
+  notes: Color-illustrated natural history classics from Biodiversity Heritage Library — Audubon & ornithology bird guides, North American & world
+    tree/bark/leaf forestry manuals, and botanical/mycology color plate atlases.
   verified_on: '2026-12-22'
 - id: ia-indigenous-ethnobotany
   name: Indigenous Practices, Ethnobotany, Traditional Ecological Knowledge & Primitive Skills (IA)
@@ -10383,8 +10425,11 @@ entries:
     provider: ia_papers
     folder: indigenous-ethnobotany
     queries:
-    - '(title:(ethnobotany OR "uses of plants by the indians" OR "indian uses of plants" OR "traditional ecological" OR "bureau of american ethnology") AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(title:("primitive skills" OR bushcraft OR basketry OR flintknapping OR "natural dyes" OR "cordage" OR "indigenous agriculture" OR "native american" AND (plants OR medicine OR craft OR shelter)) AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (title:(ethnobotany OR "uses of plants by the indians" OR "indian uses of plants" OR "traditional ecological" OR "bureau of american ethnology")
+      AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (title:("primitive skills" OR bushcraft OR basketry OR flintknapping OR "natural dyes" OR "cordage" OR "indigenous agriculture" OR "native
+      american" AND (plants OR medicine OR craft OR shelter)) AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND
+      -collection:printdisabled AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10399,7 +10444,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain / Open Access
   tiers: []
-  notes: Classic ethnobotanical surveys, Bureau of American Ethnology reports, indigenous plant medicine & traditional agriculture (Three Sisters, soil/fire stewardship), basketry, natural dyes, cordage, flintknapping & bushcraft.
+  notes: Classic ethnobotanical surveys, Bureau of American Ethnology reports, indigenous plant medicine & traditional agriculture (Three Sisters,
+    soil/fire stewardship), basketry, natural dyes, cordage, flintknapping & bushcraft.
   verified_on: '2026-12-22'
 - id: ia-popular-cars-repair
   name: Popular Cars & Light Trucks Factory Service & Repair Manuals (Ford, Honda, Toyota, Jeep, Subaru, Chevy, VW)
@@ -10413,10 +10459,15 @@ entries:
     provider: ia_papers
     folder: popular-cars-repair
     queries:
-    - '(title:(Honda AND (Civic OR Accord OR CR-V OR Odyssey OR Pilot OR Fit OR "Service Manual" OR "Workshop Manual")) AND mediatype:texts) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(title:(Ford AND (F-150 OR F150 OR Ranger OR Explorer OR Focus OR Mustang OR Bronco OR Tractor OR "Service Manual" OR "Shop Manual")) AND mediatype:texts) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(title:((Toyota AND (Camry OR Corolla OR Tacoma OR RAV4 OR 4Runner OR Prius OR Pickup)) OR (Jeep AND (Wrangler OR Cherokee OR CJ OR "Service Manual"))) AND mediatype:texts) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(title:((Subaru AND (Outback OR Forester OR Impreza OR Legacy OR "Service Manual")) OR (Volkswagen AND (Golf OR Jetta OR Beetle OR Passat OR "Repair Manual")) OR (Chevrolet AND (Silverado OR Tahoe OR S10 OR Suburban OR "Service Manual"))) AND mediatype:texts) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (title:(Honda AND (Civic OR Accord OR CR-V OR Odyssey OR Pilot OR Fit OR "Service Manual" OR "Workshop Manual")) AND mediatype:texts) AND
+      -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (title:(Ford AND (F-150 OR F150 OR Ranger OR Explorer OR Focus OR Mustang OR Bronco OR Tractor OR "Service Manual" OR "Shop Manual")) AND
+      mediatype:texts) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (title:((Toyota AND (Camry OR Corolla OR Tacoma OR RAV4 OR 4Runner OR Prius OR Pickup)) OR (Jeep AND (Wrangler OR Cherokee OR CJ OR "Service
+      Manual"))) AND mediatype:texts) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (title:((Subaru AND (Outback OR Forester OR Impreza OR Legacy OR "Service Manual")) OR (Volkswagen AND (Golf OR Jetta OR Beetle OR Passat
+      OR "Repair Manual")) OR (Chevrolet AND (Silverado OR Tahoe OR S10 OR Suburban OR "Service Manual"))) AND mediatype:texts) AND -collection:inlibrary
+      AND -collection:printdisabled AND -collection:lending
     extensions:
     - .pdf
     max_gb: 60.0
@@ -10430,7 +10481,9 @@ entries:
   checksum: Internet Archive MD5 per PDF
   license: Open Archival / Public Reference
   tiers: []
-  notes: Balanced factory service, wiring diagram & workshop manuals specifically filling gaps for the most common everyday vehicles (Honda Civic/Accord/CR-V, Ford F-150/Ranger/Explorer/Tractor, Toyota Camry/Corolla/Tacoma/RAV4/4Runner, Jeep Wrangler/Cherokee, Subaru Outback/Forester, Chevy Silverado/S10, VW Golf/Jetta/Beetle).
+  notes: Balanced factory service, wiring diagram & workshop manuals specifically filling gaps for the most common everyday vehicles (Honda Civic/Accord/CR-V,
+    Ford F-150/Ranger/Explorer/Tractor, Toyota Camry/Corolla/Tacoma/RAV4/4Runner, Jeep Wrangler/Cherokee, Subaru Outback/Forester, Chevy Silverado/S10,
+    VW Golf/Jetta/Beetle).
   verified_on: '2026-12-22'
 - id: librecad-windows
   name: LibreCAD 2D Architectural & Mechanical CAD Drafting — Windows (x64 Installer)
@@ -10454,7 +10507,8 @@ entries:
   - 4000
   - 8000
   verified_on: '2026-12-22'
-  notes: Lightweight 100% offline 2D DXF/DWG drafting tool for house floor plans, timber framing blueprints, plumbing/electrical schematics, and shop fabrication drawings.
+  notes: Lightweight 100% offline 2D DXF/DWG drafting tool for house floor plans, timber framing blueprints, plumbing/electrical schematics, and
+    shop fabrication drawings.
 - id: librecad-linux
   name: LibreCAD 2D CAD Drafting — Linux (x86_64 AppImage)
   category: software
@@ -10523,7 +10577,8 @@ entries:
   - 4000
   - 8000
   verified_on: '2026-12-22'
-  notes: Open-source offline marine chartplotter reading NOAA S-57/S-63 ENC nautical charts, AIS/GPS receivers, tides/currents, and celestial navigation routes.
+  notes: Open-source offline marine chartplotter reading NOAA S-57/S-63 ENC nautical charts, AIS/GPS receivers, tides/currents, and celestial
+    navigation routes.
 - id: opencpn-macos
   name: OpenCPN Offline Marine Navigation & ENC Chartplotter — macOS (Universal PKG)
   category: software
@@ -10559,9 +10614,13 @@ entries:
     provider: ia_papers
     folder: blacksmith-welding-machining
     queries:
-    - '(subject:(blacksmithing OR forging OR "horse-shoeing" OR "farm blacksmithing") OR title:(blacksmith OR forging OR anvil)) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:(welding OR "oxy-acetylene" OR "arc welding" OR metallurgy OR foundry OR "metal casting") OR title:("welding manual" OR "foundry practice" OR "heat treatment of steel")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:("machine shop" OR lathe OR "milling machines" OR toolmaking) OR title:("machine shop practice" OR "how to run a lathe" OR "machinist")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (subject:(blacksmithing OR forging OR "horse-shoeing" OR "farm blacksmithing") OR title:(blacksmith OR forging OR anvil)) AND language:(eng
+      OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (subject:(welding OR "oxy-acetylene" OR "arc welding" OR metallurgy OR foundry OR "metal casting") OR title:("welding manual" OR "foundry
+      practice" OR "heat treatment of steel")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled
+      AND -collection:lending
+    - (subject:("machine shop" OR lathe OR "milling machines" OR toolmaking) OR title:("machine shop practice" OR "how to run a lathe" OR "machinist"))
+      AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10576,7 +10635,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain / Open Access
   tiers: []
-  notes: Practical trade manuals covering blacksmithing, anvil forging, arc & oxy-acetylene welding, foundry metal casting, steel heat-treatment, lathe & milling machine shop operations, and hand toolmaking.
+  notes: Practical trade manuals covering blacksmithing, anvil forging, arc & oxy-acetylene welding, foundry metal casting, steel heat-treatment,
+    lathe & milling machine shop operations, and hand toolmaking.
   verified_on: '2026-12-22'
 - id: ia-carpentry-building-plumbing
   name: Carpentry, Timber Framing, Masonry, Plumbing & House Wiring Manuals (IA)
@@ -10590,9 +10650,13 @@ entries:
     provider: ia_papers
     folder: carpentry-building-plumbing
     queries:
-    - '(subject:(carpentry OR "timber framing" OR "log cabins" OR woodworking OR joinery) OR title:(carpentry OR "timber framing" OR "log cabin" OR "steel square")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:(masonry OR bricklaying OR concrete OR plastering OR roofing OR "building construction") OR title:("masonry" OR "concrete construction" OR "earthbag" OR "adobe")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:(plumbing OR "house wiring" OR "electric wiring" OR heating) OR title:("plumbing" OR "house wiring" OR "electrician" OR "pipe fitting")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (subject:(carpentry OR "timber framing" OR "log cabins" OR woodworking OR joinery) OR title:(carpentry OR "timber framing" OR "log cabin"
+      OR "steel square")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (subject:(masonry OR bricklaying OR concrete OR plastering OR roofing OR "building construction") OR title:("masonry" OR "concrete construction"
+      OR "earthbag" OR "adobe")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND
+      -collection:lending
+    - (subject:(plumbing OR "house wiring" OR "electric wiring" OR heating) OR title:("plumbing" OR "house wiring" OR "electrician" OR "pipe fitting"))
+      AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10607,7 +10671,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain / Open Access
   tiers: []
-  notes: Illustrated construction trade handbooks for carpentry, framing square math, timber & log cabins, masonry/concrete/adobe, domestic plumbing & pipefitting, and residential electrical wiring.
+  notes: Illustrated construction trade handbooks for carpentry, framing square math, timber & log cabins, masonry/concrete/adobe, domestic plumbing
+    & pipefitting, and residential electrical wiring.
   verified_on: '2026-12-22'
 - id: ia-veterinary-livestock-care
   name: Veterinary Medicine, Livestock Health, Poultry, Dairy & Beekeeping Manuals (IA)
@@ -10621,8 +10686,12 @@ entries:
     provider: ia_papers
     folder: veterinary-livestock-care
     queries:
-    - '(subject:("veterinary medicine" OR "veterinary obstetrics" OR "diseases of cattle" OR "diseases of the horse" OR "veterinary") OR title:("diseases of cattle" OR "veterinary" OR "animal diseases")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:(livestock OR goats OR sheep OR swine OR poultry OR dairying OR beekeeping) OR title:("poultry keeping" OR "goat keeping" OR "beekeeping" OR "hive and the honeybee" OR "sheep husbandry")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (subject:("veterinary medicine" OR "veterinary obstetrics" OR "diseases of cattle" OR "diseases of the horse" OR "veterinary") OR title:("diseases
+      of cattle" OR "veterinary" OR "animal diseases")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled
+      AND -collection:lending
+    - (subject:(livestock OR goats OR sheep OR swine OR poultry OR dairying OR beekeeping) OR title:("poultry keeping" OR "goat keeping" OR "beekeeping"
+      OR "hive and the honeybee" OR "sheep husbandry")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled
+      AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10637,7 +10706,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain / Open Access
   tiers: []
-  notes: Classic USDA and public-domain veterinary manuals covering livestock diseases, birthing/obstetrics, wound & hoof care for cattle, goats, sheep, pigs, horses, poultry, and honeybee/apiary management.
+  notes: Classic USDA and public-domain veterinary manuals covering livestock diseases, birthing/obstetrics, wound & hoof care for cattle, goats,
+    sheep, pigs, horses, poultry, and honeybee/apiary management.
   verified_on: '2026-12-22'
 - id: ia-small-engines-tractors-diesel
   name: Small Engines, Farm Tractors, Chainsaws, Generators & Diesel Repair Manuals (IA)
@@ -10651,8 +10721,11 @@ entries:
     provider: ia_papers
     folder: small-engines-tractors-diesel
     queries:
-    - '(title:("small engine" OR "small gas engine" OR "Briggs and Stratton" OR "Kohler" OR "chainsaw" OR "outboard motor" OR "two-stroke" OR "generator") AND mediatype:texts) AND language:(eng OR English) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:(tractors OR "farm machinery" OR "diesel motor" OR "internal combustion engines" OR "agricultural machinery") OR title:("tractor" OR "diesel engine" OR "carburetor" OR "magneto")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (title:("small engine" OR "small gas engine" OR "Briggs and Stratton" OR "Kohler" OR "chainsaw" OR "outboard motor" OR "two-stroke" OR "generator")
+      AND mediatype:texts) AND language:(eng OR English) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (subject:(tractors OR "farm machinery" OR "diesel motor" OR "internal combustion engines" OR "agricultural machinery") OR title:("tractor"
+      OR "diesel engine" OR "carburetor" OR "magneto")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled
+      AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10667,7 +10740,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain / Open Access
   tiers: []
-  notes: Service and overhaul manuals for 2-stroke & 4-stroke small engines (Briggs & Stratton, Kohler, chainsaws, generators, outboards), diesel fuel injection, magnetos, carburetors, hydraulics, and farm tractors.
+  notes: Service and overhaul manuals for 2-stroke & 4-stroke small engines (Briggs & Stratton, Kohler, chainsaws, generators, outboards), diesel
+    fuel injection, magnetos, carburetors, hydraulics, and farm tractors.
   verified_on: '2026-12-22'
 - id: ia-water-wells-pumps-sanitation
   name: Water Wells, Hand & Ram Pumps, Cisterns, Biogas & Rural Sanitation Manuals (IA)
@@ -10681,8 +10755,12 @@ entries:
     provider: ia_papers
     folder: water-wells-pumps-sanitation
     queries:
-    - '(subject:("well drilling" OR "water supply, rural" OR "pumping machinery" OR "hydraulic rams" OR "windmills") OR title:("hand dug wells" OR "well drilling" OR "hydraulic ram" OR "rainwater harvesting" OR "water pump")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:(biogas OR "sanitation, rural" OR "sewage disposal" OR "water purification" OR "composting toilets") OR title:("biogas" OR "biosand" OR "latrine" OR "septic tank" OR "rural sanitation")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (subject:("well drilling" OR "water supply, rural" OR "pumping machinery" OR "hydraulic rams" OR "windmills") OR title:("hand dug wells"
+      OR "well drilling" OR "hydraulic ram" OR "rainwater harvesting" OR "water pump")) AND language:(eng OR English) AND mediatype:texts AND
+      -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (subject:(biogas OR "sanitation, rural" OR "sewage disposal" OR "water purification" OR "composting toilets") OR title:("biogas" OR "biosand"
+      OR "latrine" OR "septic tank" OR "rural sanitation")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled
+      AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10697,7 +10775,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain / Open Access
   tiers: []
-  notes: Appropriate-technology engineering guides for hand-dug & drilled water wells, hydraulic ram pumps, windmill/solar pumps, rainwater cisterns, biosand filters, septic/greywater, composting latrines, and biogas digesters.
+  notes: Appropriate-technology engineering guides for hand-dug & drilled water wells, hydraulic ram pumps, windmill/solar pumps, rainwater cisterns,
+    biosand filters, septic/greywater, composting latrines, and biogas digesters.
   verified_on: '2026-12-22'
 - id: ia-radio-neets-electronics
   name: U.S. Navy NEETS Electronics (24 Modules), Ham Radio, Antennas & Morse/CW Manuals (IA)
@@ -10711,8 +10790,11 @@ entries:
     provider: ia_papers
     folder: radio-neets-electronics
     queries:
-    - '(title:("NEETS" OR "Navy Electricity and Electronics Training Series" OR "Basic Electronics" AND "Navy")) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:("amateur radio" OR "radio -- handbooks" OR "radio antennas" OR "shortwave radio" OR "morse code") OR title:("radio amateur" OR "antenna handbook" OR "morse code" OR "emergency communications")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (title:("NEETS" OR "Navy Electricity and Electronics Training Series" OR "Basic Electronics" AND "Navy")) AND mediatype:texts AND -collection:inlibrary
+      AND -collection:printdisabled AND -collection:lending
+    - (subject:("amateur radio" OR "radio -- handbooks" OR "radio antennas" OR "shortwave radio" OR "morse code") OR title:("radio amateur" OR
+      "antenna handbook" OR "morse code" OR "emergency communications")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary
+      AND -collection:printdisabled AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10727,7 +10809,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain (U.S. Gov) / Open Access
   tiers: []
-  notes: Complete U.S. Navy Electricity & Electronics Training Series (NEETS Modules 1-24) plus public-domain amateur radio handbooks, HF/VHF antenna construction, radio propagation, and Morse/CW emergency comms guides.
+  notes: Complete U.S. Navy Electricity & Electronics Training Series (NEETS Modules 1-24) plus public-domain amateur radio handbooks, HF/VHF
+    antenna construction, radio propagation, and Morse/CW emergency comms guides.
   verified_on: '2026-12-22'
 - id: ia-textiles-soap-practical-chem
   name: Textiles, Sewing, Weaving, Shoemaking, Soapmaking, Charcoal & Practical Chemistry (IA)
@@ -10741,8 +10824,12 @@ entries:
     provider: ia_papers
     folder: textiles-soap-practical-chem
     queries:
-    - '(subject:(soapmaking OR "soap making" OR candles OR "wood distillation" OR charcoal OR lime OR mortar OR "chemical technology") OR title:("soap making" OR "candle making" OR "charcoal burning" OR "wood ash" OR "lye" OR "lime burning")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:(weaving OR spinning OR sewing OR tailoring OR shoemaking OR "boot and shoe" OR "natural dyes" OR "textile fibers") OR title:("handloom weaving" OR "shoemaking" OR "sewing" OR "natural dyeing" OR "spinning wool")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (subject:(soapmaking OR "soap making" OR candles OR "wood distillation" OR charcoal OR lime OR mortar OR "chemical technology") OR title:("soap
+      making" OR "candle making" OR "charcoal burning" OR "wood ash" OR "lye" OR "lime burning")) AND language:(eng OR English) AND mediatype:texts
+      AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (subject:(weaving OR spinning OR sewing OR tailoring OR shoemaking OR "boot and shoe" OR "natural dyes" OR "textile fibers") OR title:("handloom
+      weaving" OR "shoemaking" OR "sewing" OR "natural dyeing" OR "spinning wool")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary
+      AND -collection:printdisabled AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10757,7 +10844,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain / Open Access
   tiers: []
-  notes: Foundational self-reliance craft & chemistry books — wood-ash lye & soapmaking, tallow/beeswax candles, charcoal/biochar kilns, lime & mortar, handloom weaving, spinning, garment sewing/repair, natural dyes, and shoemaking/cobbling.
+  notes: Foundational self-reliance craft & chemistry books — wood-ash lye & soapmaking, tallow/beeswax candles, charcoal/biochar kilns, lime
+    & mortar, handloom weaving, spinning, garment sewing/repair, natural dyes, and shoemaking/cobbling.
   verified_on: '2026-12-22'
 - id: ia-austere-trauma-wilderness-med
   name: Austere Trauma, Emergency War Surgery, SOF Medical, Field Dentistry & Wilderness Medicine (IA)
@@ -10771,8 +10859,12 @@ entries:
     provider: ia_papers
     folder: austere-trauma-wilderness-med
     queries:
-    - '(title:("Emergency War Surgery" OR "Special Operations Forces Medical" OR "Combat Lifesaver" OR "Tactical Combat Casualty" OR "Austere" AND medical) OR subject:("military medicine" OR "war surgery")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:("first aid" OR "wilderness medicine" OR "emergency nursing" OR "dental" OR "midwifery" OR "tropical medicine") OR title:("wilderness first aid" OR "field dentistry" OR "disaster medicine" OR "psychological first aid")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (title:("Emergency War Surgery" OR "Special Operations Forces Medical" OR "Combat Lifesaver" OR "Tactical Combat Casualty" OR "Austere"
+      AND medical) OR subject:("military medicine" OR "war surgery")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary
+      AND -collection:printdisabled AND -collection:lending
+    - (subject:("first aid" OR "wilderness medicine" OR "emergency nursing" OR "dental" OR "midwifery" OR "tropical medicine") OR title:("wilderness
+      first aid" OR "field dentistry" OR "disaster medicine" OR "psychological first aid")) AND language:(eng OR English) AND mediatype:texts
+      AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10787,7 +10879,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain (U.S. Gov) / Open Access
   tiers: []
-  notes: Public-domain austere trauma and field clinical manuals complementing Hesperian & WHO EML — Emergency War Surgery, SOF Medical Handbooks, wilderness trauma, field dentistry, tropical medicine, and disaster psychological first aid.
+  notes: Public-domain austere trauma and field clinical manuals complementing Hesperian & WHO EML — Emergency War Surgery, SOF Medical Handbooks,
+    wilderness trauma, field dentistry, tropical medicine, and disaster psychological first aid.
   verified_on: '2026-12-22'
 - id: ia-navigation-seamanship-knots
   name: Celestial Navigation (Bowditch), Seamanship, Wooden Boatbuilding, Knots & Rigging (IA)
@@ -10801,8 +10894,11 @@ entries:
     provider: ia_papers
     folder: navigation-seamanship-knots
     queries:
-    - '(title:("American Practical Navigator" OR "Bowditch" OR "Nautical Almanac" OR "Celestial Navigation" OR "Sight Reduction") AND mediatype:texts) AND language:(eng OR English) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:(seamanship OR "boatbuilding" OR "knots and splices" OR "sailmaking" OR "navigation") OR title:("knots and splices" OR "boat building" OR "seamanship" OR "marlinespike")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (title:("American Practical Navigator" OR "Bowditch" OR "Nautical Almanac" OR "Celestial Navigation" OR "Sight Reduction") AND mediatype:texts)
+      AND language:(eng OR English) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (subject:(seamanship OR "boatbuilding" OR "knots and splices" OR "sailmaking" OR "navigation") OR title:("knots and splices" OR "boat building"
+      OR "seamanship" OR "marlinespike")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled
+      AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10817,7 +10913,8 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain (U.S. Gov) / Open Access
   tiers: []
-  notes: Bowditch American Practical Navigator, sight reduction & celestial navigation tables, compass/dead-reckoning, seamanship, wooden boatbuilding, sailmaking, and knots/splicing/rigging manuals (pairs with OpenCPN & NOAA ENC charts).
+  notes: Bowditch American Practical Navigator, sight reduction & celestial navigation tables, compass/dead-reckoning, seamanship, wooden boatbuilding,
+    sailmaking, and knots/splicing/rigging manuals (pairs with OpenCPN & NOAA ENC charts).
   verified_on: '2026-12-22'
 - id: ia-k12-homeschool-literacy
   name: K-12 Children's Education, Phonics, Arithmetic, Nature Study & Homeschool Classics (IA)
@@ -10831,8 +10928,10 @@ entries:
     provider: ia_papers
     folder: k12-homeschool-literacy
     queries:
-    - '(title:("McGuffey" OR "Ray''s Arithmetic" OR "Montessori" OR "Handbook of Nature Study" OR "Phonics") AND mediatype:texts) AND language:(eng OR English) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
-    - '(subject:("readers" OR "arithmetic -- study and teaching" OR "nature study" OR "elementary education" OR "children''s encyclopedia" OR "spelling") AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - (title:("McGuffey" OR "Ray's Arithmetic" OR "Montessori" OR "Handbook of Nature Study" OR "Phonics") AND mediatype:texts) AND language:(eng
+      OR English) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
+    - (subject:("readers" OR "arithmetic -- study and teaching" OR "nature study" OR "elementary education" OR "children's encyclopedia" OR "spelling")
+      AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending
     extensions:
     - .pdf
     - .epub
@@ -10847,6 +10946,7 @@ entries:
   checksum: Internet Archive MD5 per file
   license: Public Domain / Open Access
   tiers: []
-  notes: Complete offline K-12 literacy and homeschool foundation complementing college-level OpenStax — McGuffey Eclectic Readers, Ray's Arithmetic, phonics & spelling primers, Montessori pedagogy, and illustrated nature-study readers.
+  notes: Complete offline K-12 literacy and homeschool foundation complementing college-level OpenStax — McGuffey Eclectic Readers, Ray's Arithmetic,
+    phonics & spelling primers, Montessori pedagogy, and illustrated nature-study readers.
   verified_on: '2026-12-22'
-last_auto_synced_on: '2026-12-22'
+last_auto_synced_on: '2026-12-23'

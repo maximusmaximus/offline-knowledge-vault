@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T00:26:15+00:00",
+ "checked_at": "2026-12-23T02:36:08+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -1408,13 +1408,10 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
-   "size": null,
-   "url": "https://download.geofabrik.de/north-america/north-america-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/north-america/north-america-261222.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -1425,13 +1422,10 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
-   "size": null,
-   "url": "https://download.geofabrik.de/north-america/us/us-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/north-america/us/us-261222.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -1442,13 +1436,10 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
-   "size": null,
-   "url": "https://download.geofabrik.de/europe/europe-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/europe/europe-261222.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -1459,13 +1450,10 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
-   "size": null,
-   "url": "https://download.geofabrik.de/asia/asia-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/asia/asia-261222.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -1476,13 +1464,10 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
-   "size": null,
-   "url": "https://download.geofabrik.de/africa/africa-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/africa/africa-261222.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -1493,13 +1478,10 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
-   "size": null,
-   "url": "https://download.geofabrik.de/south-america/south-america-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/south-america/south-america-261222.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -1510,13 +1492,10 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
-   "size": null,
-   "url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261222.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -1527,13 +1506,10 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
-   "size": null,
-   "url": "https://download.geofabrik.de/central-america/central-america-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/central-america/central-america-261222.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -1544,13 +1520,10 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
-   "size": null,
-   "url": "https://download.geofabrik.de/north-america/us/california/california-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/north-america/us/california/california-261222.osm.pbf.md5",
-   "status": "ok",
-   "age_days": 1,
+   "status": "error",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "latest": null,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -1939,12 +1912,11 @@
    "refresh": "Update the app + 'Update All' maps right before going offline; monthly otherwise",
    "catalog_snapshot": "app 2026.12.02 (OSM data as of 2026-11-10 per App Store notes for prior release)",
    "verified_on": "2026-12-07",
-   "latest": "2026.12.02-5-android",
-   "date": "2026-12-02",
+   "latest": "2026.12.23-1-android",
+   "date": "2026-12-23",
    "size": null,
-   "url": "https://github.com/organicmaps/organicmaps/releases/tag/2026.12.02-5-android",
+   "url": "https://github.com/organicmaps/organicmaps/releases/tag/2026.12.23-1-android",
    "history": [
-    "2026.05.04-13-android",
     "2026.05.08-4-android",
     "2026.05.27-11-android",
     "2026.06.24-16-android",
@@ -1953,13 +1925,10 @@
     "2026.08.27-18-android",
     "2026.09.29-32-android",
     "2026.11.11-39-android",
-    "2026.12.02-5-android"
+    "2026.12.02-5-android",
+    "2026.12.23-1-android"
    ],
    "history_dates": [
-    {
-     "version": "2026.05.04-13-android",
-     "date": "2026-05-04"
-    },
     {
      "version": "2026.05.08-4-android",
      "date": "2026-05-08"
@@ -1995,10 +1964,14 @@
     {
      "version": "2026.12.02-5-android",
      "date": "2026-12-02"
+    },
+    {
+     "version": "2026.12.23-1-android",
+     "date": "2026-12-23"
     }
    ],
    "status": "ok",
-   "age_days": 21,
+   "age_days": 0,
    "flag": "NEWER than catalog"
   },
   {
@@ -5804,14 +5777,13 @@
    "refresh": "Before going offline; auto-resolves to the latest Android release APK on GitHub.",
    "catalog_snapshot": "2026.12.02-5-android",
    "verified_on": "2026-12-07",
-   "latest": "2026.12.02-5-android",
-   "date": "2026-12-02",
-   "size": 66071726,
-   "url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk",
-   "asset_name": "OrganicMaps-26120205-web-release.apk",
-   "release_url": "https://github.com/organicmaps/organicmaps/releases/tag/2026.12.02-5-android",
+   "latest": "2026.12.23-1-android",
+   "date": "2026-12-23",
+   "size": 66138937,
+   "url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.23-1-android/OrganicMaps-26122301-web-release.apk",
+   "asset_name": "OrganicMaps-26122301-web-release.apk",
+   "release_url": "https://github.com/organicmaps/organicmaps/releases/tag/2026.12.23-1-android",
    "history": [
-    "2026.01.26-11-android",
     "2026.02.18-5-android",
     "2026.03.11-12-android",
     "2026.03.11-5-android",
@@ -5825,14 +5797,10 @@
     "2026.08.27-18-android",
     "2026.09.29-32-android",
     "2026.11.11-39-android",
-    "2026.12.02-5-android"
+    "2026.12.02-5-android",
+    "2026.12.23-1-android"
    ],
    "history_dates": [
-    {
-     "version": "2026.01.26-11-android",
-     "date": "2026-01-26",
-     "size": 70450331
-    },
     {
      "version": "2026.02.18-5-android",
      "date": "2026-02-18",
@@ -5902,12 +5870,17 @@
      "version": "2026.12.02-5-android",
      "date": "2026-12-02",
      "size": 66071726
+    },
+    {
+     "version": "2026.12.23-1-android",
+     "date": "2026-12-23",
+     "size": 66138937
     }
    ],
-   "checksum_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk.sha256sum",
+   "checksum_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.23-1-android/OrganicMaps-26122301-web-release.apk.sha256sum",
    "status": "ok",
-   "age_days": 21,
-   "flag": ""
+   "age_days": 0,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "organic-maps-region-example",
@@ -5917,20 +5890,16 @@
    "refresh": "Before going offline; copy the .mwm into the phone's Organic Maps folder or just download it in the app",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 74448690,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_Sacramento_Sacramento.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 73497624,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_Sacramento_Sacramento.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -5938,11 +5907,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "kiwix-tools-windows",
@@ -6915,20 +6888,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 45466768,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_Bakersfield_Bakersfield.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 44993839,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_Bakersfield_Bakersfield.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -6936,11 +6905,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-lancaster",
@@ -6950,20 +6923,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 57710665,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_Bakersfield_Lancaster.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 57095388,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_Bakersfield_Lancaster.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -6971,11 +6940,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-chico",
@@ -6985,20 +6958,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 45738373,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_Chico.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 45125799,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_Chico.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -7006,11 +6975,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-la-north",
@@ -7020,20 +6993,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 84491191,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_LA%20North.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 83958127,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_LA%20North.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -7041,11 +7010,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-la",
@@ -7055,20 +7028,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 294730749,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_LA.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 291939788,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_LA.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -7076,11 +7045,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-redding",
@@ -7090,20 +7063,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 53406927,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_Redding.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 53065556,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_Redding.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -7111,11 +7080,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-fresno",
@@ -7125,20 +7098,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 58881239,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_Sacramento_Fresno.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 58039957,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_Sacramento_Fresno.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -7146,11 +7115,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-stockton",
@@ -7160,20 +7133,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 66715825,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_Sacramento_Stockton.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 65635972,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_Sacramento_Stockton.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -7181,11 +7150,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-san-diego",
@@ -7195,20 +7168,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 110234271,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_San%20Diego.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 108034675,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_San%20Diego.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -7216,11 +7185,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-bay-palo-alto",
@@ -7230,20 +7203,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 212400962,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_Santa_Clara_Palo%20Alto.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 208994905,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_Santa_Clara_Palo%20Alto.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -7251,11 +7220,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "omaps-ca-santa-cruz",
@@ -7265,20 +7238,16 @@
    "refresh": "Before going offline; copy .mwm files into Organic Maps folder for full California navigation.",
    "catalog_snapshot": "map data 261221",
    "verified_on": "2026-12-21",
-   "latest": "map data 261221",
-   "date": "2026-12-21",
-   "size": 35665400,
-   "url": "https://omaps.webfreak.org/maps/261221/US_California_Santa_Clara_Santa%20Cruz.mwm",
+   "latest": "map data 261222",
+   "date": "2026-12-22",
+   "size": 35582686,
+   "url": "https://omaps.webfreak.org/maps/261222/US_California_Santa_Clara_Santa%20Cruz.mwm",
    "history": [
-    "map data 261219",
     "map data 261220",
-    "map data 261221"
+    "map data 261221",
+    "map data 261222"
    ],
    "history_dates": [
-    {
-     "version": "map data 261219",
-     "date": "2026-12-19"
-    },
     {
      "version": "map data 261220",
      "date": "2026-12-20"
@@ -7286,11 +7255,15 @@
     {
      "version": "map data 261221",
      "date": "2026-12-21"
+    },
+    {
+     "version": "map data 261222",
+     "date": "2026-12-22"
     }
    ],
    "status": "ok",
-   "age_days": 2,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "trex-field-manual-vault-zim",
@@ -7378,9 +7351,6 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen4-35B-A3B-GGUF",
    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
-   "seeders": 110,
-   "magnet": "magnet:?xt=urn:btih:1b5b00e56814fdcbf01ef0823cf410dac6725d8b&xt=urn:btmh:1220425dda3b65079749f28eb077e0337473914591365975c9d102c1b515a13f4b75&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3260a77d6f04ad2a5b227b1915b6a1d148140fad%2F",
-   "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3260a77d6f04ad2a5b227b1915b6a1d148140fad/",
    "status": "ok",
    "age_days": 14,
    "flag": "NEWER than catalog"
@@ -7497,7 +7467,7 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
    "sha256": "a502159b19bc58ad4b06ad4976676de5b16f1cbbe11c99640adf7816faafab06",
-   "seeders": 23,
+   "seeders": 22,
    "magnet": "magnet:?xt=urn:btih:c224ddbc265b4be59216cf9712625704b3367810&xt=urn:btmh:12200ed38e40f148c1c7fd18084c570f850fc3cc58f2c37e5bf254f0ff9412d69430&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2FAtomicChat%2FInkling-2-Mini-Uncensored-GGUF%2F8aa839e973c8447a9c594d329efd04c74d8db5ef%2F",
    "webseed": "https://pirateface.co/api/ws/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/8aa839e973c8447a9c594d329efd04c74d8db5ef/",
    "status": "ok",
@@ -7544,7 +7514,7 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
    "sha256": "240b1703458982eb4f2d64096093481401e650a5f0ecb78c6678d33df50d870f",
-   "seeders": 11,
+   "seeders": 10,
    "magnet": "magnet:?xt=urn:btih:30cdb8c0f582fdf3501bfb20abc67b7ed0393698&xt=urn:btmh:1220b00994c4a023b3493f544ecb95b45abf7b6cc39fea497c991f0a9af52391c6b2&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fbullerwins%2FHuihui-gemma-4-26B-A4B-it-abliterated-GGUF%2F60f5df7ccfde03291d895e3b689072073cfe9e6a%2F",
    "webseed": "https://pirateface.co/api/ws/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/60f5df7ccfde03291d895e3b689072073cfe9e6a/",
    "status": "ok",
@@ -7743,6 +7713,25 @@
    "file_name": "text_model_int8.onnx",
    "model_url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX",
    "sha256": "3a0603d3a00c05a80a6ded4743c16aaac7b1e62cdcc7e362e7ce418659b96400",
+   "status": "ok",
+   "age_days": 16,
+   "flag": "NEWER than catalog"
+  },
+  {
+   "id": "img-siglip2-tokenizer-json",
+   "name": "SigLIP2 Base Patch16-224 Tokenizer (tokenizer.json \u00b7 Offline Image Search)",
+   "category": "ai",
+   "cadence": "Static / HF revision",
+   "refresh": "Hugging Face LFS SHA-256",
+   "catalog_snapshot": "2026-12",
+   "verified_on": "2026-12-22",
+   "latest": "2026-12-07 (dedd1e350003)",
+   "date": "2026-12-07",
+   "size": 34363039,
+   "url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/main/tokenizer.json?download=true",
+   "file_name": "tokenizer.json",
+   "model_url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX",
+   "sha256": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
    "status": "ok",
    "age_days": 16,
    "flag": "NEWER than catalog"
@@ -11307,8 +11296,8 @@
    "catalog_snapshot": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
    "verified_on": "2026-12-13",
    "latest": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
-   "date": null,
-   "size": null,
+   "date": "2026-12-12",
+   "size": 974011872,
    "url": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
    "history": [
     "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-8.0.9-x86_64.exe",
@@ -11333,7 +11322,7 @@
     "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe"
    ],
    "status": "ok",
-   "age_days": null,
+   "age_days": 11,
    "flag": ""
   },
   {
@@ -11344,13 +11333,13 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "2026-11-21",
    "verified_on": "2026-12-13",
-   "latest": "2026-11-23",
-   "date": "2026-11-23",
+   "latest": "2026-11-21",
+   "date": "2026-11-21",
    "size": 630345728,
    "url": "https://download.qgis.org/downloads/QGIS-OSGeo4W-4.4.0-1.msi",
    "file_name": "QGIS-OSGeo4W-4.4.0-1.msi",
    "status": "ok",
-   "age_days": 30,
+   "age_days": 32,
    "flag": ""
   },
   {
@@ -14727,6 +14716,342 @@
    "category": "survival",
    "cadence": "Rolling community uploads",
    "refresh": "okv bulk-sync --id ia-popular-cars-repair --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "librecad-windows",
+   "name": "LibreCAD 2D Architectural & Mechanical CAD Drafting \u2014 Windows (x64 Installer)",
+   "category": "software",
+   "cadence": "Periodic releases",
+   "refresh": "Auto-tracked",
+   "catalog_snapshot": "v2.2.1.6",
+   "verified_on": "2026-12-22",
+   "latest": "v2.2.1.6",
+   "date": "2026-10-17",
+   "size": 84583257,
+   "url": "https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-win64-msvc.exe",
+   "asset_name": "LibreCAD-v2.2.1.6-win64-msvc.exe",
+   "release_url": "https://github.com/LibreCAD/LibreCAD/releases/tag/v2.2.1.6",
+   "history": [
+    "v2.2.1.5",
+    "v2.2.1.6"
+   ],
+   "history_dates": [
+    {
+     "version": "v2.2.1.5",
+     "date": "2026-05-02",
+     "size": 54350692
+    },
+    {
+     "version": "v2.2.1.6",
+     "date": "2026-10-17",
+     "size": 84583257
+    }
+   ],
+   "status": "ok",
+   "age_days": 67,
+   "flag": ""
+  },
+  {
+   "id": "librecad-linux",
+   "name": "LibreCAD 2D CAD Drafting \u2014 Linux (x86_64 AppImage)",
+   "category": "software",
+   "cadence": "Periodic releases",
+   "refresh": "Auto-tracked",
+   "catalog_snapshot": "v2.2.1.6",
+   "verified_on": "2026-12-22",
+   "latest": "v2.2.1.6",
+   "date": "2026-10-17",
+   "size": 82846008,
+   "url": "https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-x86_64.AppImage",
+   "asset_name": "LibreCAD-v2.2.1.6-x86_64.AppImage",
+   "release_url": "https://github.com/LibreCAD/LibreCAD/releases/tag/v2.2.1.6",
+   "history": [
+    "v2.2.1.5",
+    "v2.2.1.6"
+   ],
+   "history_dates": [
+    {
+     "version": "v2.2.1.5",
+     "date": "2026-05-02",
+     "size": 41607480
+    },
+    {
+     "version": "v2.2.1.6",
+     "date": "2026-10-17",
+     "size": 82846008
+    }
+   ],
+   "status": "ok",
+   "age_days": 67,
+   "flag": ""
+  },
+  {
+   "id": "librecad-macos",
+   "name": "LibreCAD 2D CAD Drafting \u2014 macOS (Apple Silicon DMG)",
+   "category": "software",
+   "cadence": "Periodic releases",
+   "refresh": "Auto-tracked",
+   "catalog_snapshot": "v2.2.1.6",
+   "verified_on": "2026-12-22",
+   "latest": "v2.2.1.6",
+   "date": "2026-10-17",
+   "size": 98795332,
+   "url": "https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-arm64.dmg",
+   "asset_name": "LibreCAD-v2.2.1.6-arm64.dmg",
+   "release_url": "https://github.com/LibreCAD/LibreCAD/releases/tag/v2.2.1.6",
+   "history": [
+    "v2.2.1.5",
+    "v2.2.1.6"
+   ],
+   "history_dates": [
+    {
+     "version": "v2.2.1.5",
+     "date": "2026-05-02",
+     "size": 38913713
+    },
+    {
+     "version": "v2.2.1.6",
+     "date": "2026-10-17",
+     "size": 98795332
+    }
+   ],
+   "status": "ok",
+   "age_days": 67,
+   "flag": ""
+  },
+  {
+   "id": "opencpn-windows",
+   "name": "OpenCPN Offline Marine Navigation & ENC Chartplotter \u2014 Windows (Installer)",
+   "category": "software",
+   "cadence": "Periodic releases",
+   "refresh": "Auto-tracked",
+   "catalog_snapshot": "Release_5.14.2",
+   "verified_on": "2026-12-22",
+   "latest": "Release_5.14.2",
+   "date": "2026-09-28",
+   "size": 39390684,
+   "url": "https://github.com/OpenCPN/OpenCPN/releases/download/Release_5.14.2/opencpn_5.14.2-0%2B4828.37fcbab_setup.exe",
+   "asset_name": "opencpn_5.14.2-0+4828.37fcbab_setup.exe",
+   "release_url": "https://github.com/OpenCPN/OpenCPN/releases/tag/Release_5.14.2",
+   "history": [
+    "Release_5.12.0",
+    "Release_5.12.2",
+    "Release_5.12.4",
+    "Release_5.14.0",
+    "Release_5.14.2"
+   ],
+   "history_dates": [
+    {
+     "version": "Release_5.12.0",
+     "date": "2025-07-15",
+     "size": 38717411
+    },
+    {
+     "version": "Release_5.12.2",
+     "date": "2025-08-03",
+     "size": 38727024
+    },
+    {
+     "version": "Release_5.12.4",
+     "date": "2025-09-14",
+     "size": 38735450
+    },
+    {
+     "version": "Release_5.14.0",
+     "date": "2026-04-09",
+     "size": 39366226
+    },
+    {
+     "version": "Release_5.14.2",
+     "date": "2026-09-28",
+     "size": 39390684
+    }
+   ],
+   "status": "ok",
+   "age_days": 86,
+   "flag": ""
+  },
+  {
+   "id": "opencpn-macos",
+   "name": "OpenCPN Offline Marine Navigation & ENC Chartplotter \u2014 macOS (Universal PKG)",
+   "category": "software",
+   "cadence": "Periodic releases",
+   "refresh": "Auto-tracked",
+   "catalog_snapshot": "Release_5.14.2",
+   "verified_on": "2026-12-22",
+   "latest": "Release_5.14.2",
+   "date": "2026-09-28",
+   "size": 83168406,
+   "url": "https://github.com/OpenCPN/OpenCPN/releases/download/Release_5.14.2/OpenCPN_5.14.2-universal%2B18284.bd6986a08-14.pkg",
+   "asset_name": "OpenCPN_5.14.2-universal+18284.bd6986a08-14.pkg",
+   "release_url": "https://github.com/OpenCPN/OpenCPN/releases/tag/Release_5.14.2",
+   "history": [
+    "Release_5.12.0",
+    "Release_5.12.2",
+    "Release_5.12.4",
+    "Release_5.14.0",
+    "Release_5.14.2"
+   ],
+   "history_dates": [
+    {
+     "version": "Release_5.12.0",
+     "date": "2025-07-15",
+     "size": 80279122
+    },
+    {
+     "version": "Release_5.12.2",
+     "date": "2025-08-03",
+     "size": 80286829
+    },
+    {
+     "version": "Release_5.12.4",
+     "date": "2025-09-14",
+     "size": 80181185
+    },
+    {
+     "version": "Release_5.14.0",
+     "date": "2026-04-09",
+     "size": 83101737
+    },
+    {
+     "version": "Release_5.14.2",
+     "date": "2026-09-28",
+     "size": 83168406
+    }
+   ],
+   "status": "ok",
+   "age_days": 86,
+   "flag": ""
+  },
+  {
+   "id": "ia-blacksmith-welding-machining",
+   "name": "Blacksmithing, Welding, Foundry, Metallurgy & Machine Shop Manuals (IA)",
+   "category": "survival",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-blacksmith-welding-machining --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-carpentry-building-plumbing",
+   "name": "Carpentry, Timber Framing, Masonry, Plumbing & House Wiring Manuals (IA)",
+   "category": "survival",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-carpentry-building-plumbing --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-veterinary-livestock-care",
+   "name": "Veterinary Medicine, Livestock Health, Poultry, Dairy & Beekeeping Manuals (IA)",
+   "category": "survival",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-veterinary-livestock-care --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-small-engines-tractors-diesel",
+   "name": "Small Engines, Farm Tractors, Chainsaws, Generators & Diesel Repair Manuals (IA)",
+   "category": "survival",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-small-engines-tractors-diesel --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-water-wells-pumps-sanitation",
+   "name": "Water Wells, Hand & Ram Pumps, Cisterns, Biogas & Rural Sanitation Manuals (IA)",
+   "category": "survival",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-water-wells-pumps-sanitation --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-radio-neets-electronics",
+   "name": "U.S. Navy NEETS Electronics (24 Modules), Ham Radio, Antennas & Morse/CW Manuals (IA)",
+   "category": "tech",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-radio-neets-electronics --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-textiles-soap-practical-chem",
+   "name": "Textiles, Sewing, Weaving, Shoemaking, Soapmaking, Charcoal & Practical Chemistry (IA)",
+   "category": "survival",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-textiles-soap-practical-chem --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-austere-trauma-wilderness-med",
+   "name": "Austere Trauma, Emergency War Surgery, SOF Medical, Field Dentistry & Wilderness Medicine (IA)",
+   "category": "medical",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-austere-trauma-wilderness-med --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-navigation-seamanship-knots",
+   "name": "Celestial Navigation (Bowditch), Seamanship, Wooden Boatbuilding, Knots & Rigging (IA)",
+   "category": "survival",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-navigation-seamanship-knots --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-k12-homeschool-literacy",
+   "name": "K-12 Children's Education, Phonics, Arithmetic, Nature Study & Homeschool Classics (IA)",
+   "category": "education",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-k12-homeschool-literacy --vault <drive>",
    "catalog_snapshot": "live-ia",
    "verified_on": "2026-12-22",
    "status": "manual",

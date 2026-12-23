@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-23T00:26:15+00:00",
+ "updated_at": "2026-12-23T02:36:08+00:00",
  "entries": {
   "3d-bosl2-openscad": [
    {
@@ -2987,6 +2987,15 @@
     "source": "catalog_seen"
    }
   ],
+  "ia-austere-trauma-wilderness-med": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
   "ia-birds-trees-bhl-illustrated": [
    {
     "version": "live-ia",
@@ -2999,6 +3008,24 @@
   "ia-bitsavers": [
    {
     "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-blacksmith-welding-machining": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-carpentry-building-plumbing": [
+   {
+    "version": "live-ia",
     "date": null,
     "exact_date": false,
     "size": null,
@@ -3059,9 +3086,27 @@
     "source": "catalog_seen"
    }
   ],
+  "ia-k12-homeschool-literacy": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
   "ia-manuals-automotive": [
    {
     "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-navigation-seamanship-knots": [
+   {
+    "version": "live-ia",
     "date": null,
     "exact_date": false,
     "size": null,
@@ -3077,9 +3122,54 @@
     "source": "catalog_seen"
    }
   ],
+  "ia-radio-neets-electronics": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-small-engines-tractors-diesel": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-textiles-soap-practical-chem": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
   "ia-usda-nal": [
    {
     "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-veterinary-livestock-care": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-water-wells-pumps-sanitation": [
+   {
+    "version": "live-ia",
     "date": null,
     "exact_date": false,
     "size": null,
@@ -3206,6 +3296,22 @@
     "date": "2026-12-15",
     "exact_date": false,
     "size": 283000000,
+    "source": "catalog_seen"
+   }
+  ],
+  "img-siglip2-tokenizer-json": [
+   {
+    "version": "2026-12-07 (dedd1e350003)",
+    "date": "2026-12-07",
+    "exact_date": true,
+    "size": 34363039,
+    "source": "live"
+   },
+   {
+    "version": "2026-12",
+    "date": "2026-12-15",
+    "exact_date": false,
+    "size": 34363039,
     "source": "catalog_seen"
    }
   ],
@@ -4264,6 +4370,54 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   }
+  ],
+  "librecad-linux": [
+   {
+    "version": "v2.2.1.5",
+    "date": "2026-05-02",
+    "exact_date": true,
+    "size": 41607480,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.2.1.6",
+    "date": "2026-10-17",
+    "exact_date": true,
+    "size": 82846008,
+    "source": "history_exact"
+   }
+  ],
+  "librecad-macos": [
+   {
+    "version": "v2.2.1.5",
+    "date": "2026-05-02",
+    "exact_date": true,
+    "size": 38913713,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.2.1.6",
+    "date": "2026-10-17",
+    "exact_date": true,
+    "size": 98795332,
+    "source": "history_exact"
+   }
+  ],
+  "librecad-windows": [
+   {
+    "version": "v2.2.1.5",
+    "date": "2026-05-02",
+    "exact_date": true,
+    "size": 54350692,
+    "source": "history_exact"
+   },
+   {
+    "version": "v2.2.1.6",
+    "date": "2026-10-17",
+    "exact_date": true,
+    "size": 84583257,
+    "source": "history_exact"
    }
   ],
   "libreoffice-macos-arm64": [
@@ -7217,6 +7371,13 @@
     "exact_date": true,
     "size": 45466768,
     "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 44993839,
+    "source": "history_exact"
    }
   ],
   "omaps-ca-bay-palo-alto": [
@@ -7295,6 +7456,13 @@
     "date": "2026-12-21",
     "exact_date": true,
     "size": 212400962,
+    "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 208994905,
     "source": "history_exact"
    }
   ],
@@ -7375,6 +7543,13 @@
     "exact_date": true,
     "size": 45738373,
     "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 45125799,
+    "source": "history_exact"
    }
   ],
   "omaps-ca-fresno": [
@@ -7453,6 +7628,13 @@
     "date": "2026-12-21",
     "exact_date": true,
     "size": 58881239,
+    "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 58039957,
     "source": "history_exact"
    }
   ],
@@ -7533,6 +7715,13 @@
     "exact_date": true,
     "size": 294730749,
     "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 291939788,
+    "source": "history_exact"
    }
   ],
   "omaps-ca-la-north": [
@@ -7611,6 +7800,13 @@
     "date": "2026-12-21",
     "exact_date": true,
     "size": 84491191,
+    "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 83958127,
     "source": "history_exact"
    }
   ],
@@ -7691,6 +7887,13 @@
     "exact_date": true,
     "size": 57710665,
     "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 57095388,
+    "source": "history_exact"
    }
   ],
   "omaps-ca-redding": [
@@ -7769,6 +7972,13 @@
     "date": "2026-12-21",
     "exact_date": true,
     "size": 53406927,
+    "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 53065556,
     "source": "history_exact"
    }
   ],
@@ -7849,6 +8059,13 @@
     "exact_date": true,
     "size": 110234271,
     "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 108034675,
+    "source": "history_exact"
    }
   ],
   "omaps-ca-santa-cruz": [
@@ -7928,6 +8145,13 @@
     "exact_date": true,
     "size": 35665400,
     "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 35582686,
+    "source": "history_exact"
    }
   ],
   "omaps-ca-stockton": [
@@ -8006,6 +8230,13 @@
     "date": "2026-12-21",
     "exact_date": true,
     "size": 66715825,
+    "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 65635972,
     "source": "history_exact"
    }
   ],
@@ -8115,6 +8346,80 @@
     "exact_date": false,
     "size": null,
     "source": "catalog_seen"
+   }
+  ],
+  "opencpn-macos": [
+   {
+    "version": "Release_5.12.0",
+    "date": "2025-07-15",
+    "exact_date": true,
+    "size": 80279122,
+    "source": "history_exact"
+   },
+   {
+    "version": "Release_5.12.2",
+    "date": "2025-08-03",
+    "exact_date": true,
+    "size": 80286829,
+    "source": "history_exact"
+   },
+   {
+    "version": "Release_5.12.4",
+    "date": "2025-09-14",
+    "exact_date": true,
+    "size": 80181185,
+    "source": "history_exact"
+   },
+   {
+    "version": "Release_5.14.0",
+    "date": "2026-04-09",
+    "exact_date": true,
+    "size": 83101737,
+    "source": "history_exact"
+   },
+   {
+    "version": "Release_5.14.2",
+    "date": "2026-09-28",
+    "exact_date": true,
+    "size": 83168406,
+    "source": "history_exact"
+   }
+  ],
+  "opencpn-windows": [
+   {
+    "version": "Release_5.12.0",
+    "date": "2025-07-15",
+    "exact_date": true,
+    "size": 38717411,
+    "source": "history_exact"
+   },
+   {
+    "version": "Release_5.12.2",
+    "date": "2025-08-03",
+    "exact_date": true,
+    "size": 38727024,
+    "source": "history_exact"
+   },
+   {
+    "version": "Release_5.12.4",
+    "date": "2025-09-14",
+    "exact_date": true,
+    "size": 38735450,
+    "source": "history_exact"
+   },
+   {
+    "version": "Release_5.14.0",
+    "date": "2026-04-09",
+    "exact_date": true,
+    "size": 39366226,
+    "source": "history_exact"
+   },
+   {
+    "version": "Release_5.14.2",
+    "date": "2026-09-28",
+    "exact_date": true,
+    "size": 39390684,
+    "source": "history_exact"
    }
   ],
   "openscad-linux-appimage": [
@@ -8441,6 +8746,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026.12.23-1-android",
+    "date": "2026-12-23",
+    "exact_date": true,
+    "size": null,
+    "source": "history_exact"
    }
   ],
   "organic-maps-apk": [
@@ -8548,6 +8860,13 @@
     "exact_date": true,
     "size": 66071726,
     "source": "history_exact"
+   },
+   {
+    "version": "2026.12.23-1-android",
+    "date": "2026-12-23",
+    "exact_date": true,
+    "size": 66138937,
+    "source": "history_exact"
    }
   ],
   "organic-maps-region-example": [
@@ -8626,6 +8945,13 @@
     "date": "2026-12-21",
     "exact_date": true,
     "size": 74448690,
+    "source": "history_exact"
+   },
+   {
+    "version": "map data 261222",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": 73497624,
     "source": "history_exact"
    }
   ],
