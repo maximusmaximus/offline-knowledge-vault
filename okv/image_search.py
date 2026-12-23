@@ -232,6 +232,26 @@ class ImageSearchIndex:
                     str(rec.get("path_or_url") or ""),
                 ),
             )
+            try:
+                from .vector_db import VECTOR_DIM, VECTOR_MODEL_ID, encode_dense_vector, pack_vector
+                vblob = pack_vector(
+                    encode_dense_vector(
+                        f"{rec.get('caption') or ''} {rec.get('prompt') or ''} {rec.get('book') or ''} {rec.get('path_or_url') or ''}",
+                        title=str(rec.get("title") or ""),
+                        tags=str(rec.get("tags") or ""),
+                    )
+                )
+                conn.execute(
+                    """INSERT INTO vault_images_vec (image_id, model_id, dim, vector_blob)
+                       VALUES (?, ?, ?, ?)
+                       ON CONFLICT(image_id) DO UPDATE SET
+                         model_id=excluded.model_id,
+                         dim=excluded.dim,
+                         vector_blob=excluded.vector_blob""",
+                    (iid, VECTOR_MODEL_ID, VECTOR_DIM, vblob),
+                )
+            except Exception:
+                pass
         return iid
 
     def stats(self) -> dict[str, Any]:
@@ -352,7 +372,14 @@ def _extract_kiwix_images_for_query(
     timeout: int = 6,
 ) -> list[dict[str, Any]]:
     """Query local `kiwix-serve` for articles matching `query` and extract real offline <img> illustrations."""
+    import socket
     base = kiwix_url.rstrip("/")
+    try:
+        parsed_u = urllib.parse.urlparse(base)
+        with socket.create_connection((parsed_u.hostname or "127.0.0.1", parsed_u.port or 80), timeout=0.2):
+            pass
+    except OSError:
+        return []
     stems = _resolve_visual_zim_stems(vault_dir, book=book)
     # Try explicit Kiwix 3.8+ `content=<stem>` targets first, then unscoped fallback (for older kiwix/mocks)
     targets: list[str | None] = list(stems) if stems else [book]
@@ -466,17 +493,21 @@ def index_vault_images(
         vp / "media",
         vp / "images",
         vp / "visual",
-        vp / "survival" / "field-manual-vault",
+        vp / "reference",
+        vp / "survival",
         vp / "books",
         vp / "medical",
         vp / "science",
+        vp / "software" / "polyhaven-visuals",
+        vp / "software" / "3d-models",
     ]
+    extra_skip = SKIP_DIR_NAMES | {"pypi-github-dev-vault", "objaverse", "smithsonian-3d", "os", "maps", "zim", "audio", "fsi-audio"}
     seen_files: set[Path] = set()
     for sroot in scan_roots:
         if not sroot.exists():
             continue
         for dirpath, dirnames, filenames in os.walk(sroot):
-            dirnames[:] = [d for d in dirnames if d not in SKIP_DIR_NAMES]
+            dirnames[:] = [d for d in dirnames if d not in extra_skip and not d.startswith(".")]
             for fn in filenames:
                 if local_count >= max_local:
                     break
@@ -491,7 +522,7 @@ def index_vault_images(
                     st = fp.stat()
                 except OSError:
                     continue
-                if st.st_size < 1024:
+                if st.st_size < 512:
                     continue
                 rel = str(fp.relative_to(vp)).replace("\\", "/")
                 w, h = _read_image_dimensions(fp)
@@ -548,12 +579,35 @@ def search_offline_images(
     limit: int = 12,
     live_kiwix_fallback: bool = True,
 ) -> dict[str, Any]:
-    """Search offline images across SQLite index + live local Kiwix ZIM illustrations."""
+    """Search offline images via hybrid Dense Vector DB + SQLite FTS5 + visual archives + live Kiwix ZIMs."""
     target_db = db_path or ((Path(vault_dir) / DEFAULT_DB_NAME) if vault_dir else None)
     idx = ImageSearchIndex(target_db) if target_db else None
-    hits: list[dict[str, Any]] = idx.search(query, source=source, book=book, limit=limit) if idx else []
+    hits: list[dict[str, Any]] = []
+    vector_used = False
 
-    # Merge <15 ms FTS5 results from synced offline visual archives (Wikimedia Commons, Art Museums CC0, NASA, Smithsonian 2D, Poly Haven)
+    # 1. Primary hybrid Dense Vector Cosine + FTS5 BM25 search against `vault_images_vec`
+    if target_db and target_db.exists() and (query or "").strip():
+        try:
+            from .vector_db import search_image_vectors
+            vhits = search_image_vectors(query, target_db, source=source, book=book, limit=limit)
+            if vhits:
+                hits.extend(vhits)
+                vector_used = True
+        except Exception:
+            pass
+
+    # 2. Fall back / top-up with pure FTS5 index (also handles empty browse queries)
+    if idx and len(hits) < limit:
+        seen_p = {h.get("path_or_url") for h in hits}
+        for fh in idx.search(query, source=source, book=book, limit=limit):
+            if fh.get("path_or_url") in seen_p:
+                continue
+            seen_p.add(fh.get("path_or_url"))
+            hits.append(fh)
+            if len(hits) >= limit:
+                break
+
+    # 3. Merge <15 ms FTS5 results from synced offline visual archives (Wikimedia Commons, Art Museums CC0, NASA, Smithsonian 2D, Poly Haven)
     if vault_dir and query.strip() and len(hits) < limit and source in (None, "", "local", "visual_archive"):
         try:
             from .media_sync import search_visual_archives
@@ -594,20 +648,21 @@ def search_offline_images(
             if len(hits) >= limit:
                 break
 
-    # Attach SigLIP2 readiness info
+    # Attach SigLIP2 + built-in vector DB readiness info
     siglip = detect_siglip2_status(vault_dir)
     return {
         "query": query,
         "count": len(hits),
         "images": hits[:limit],
         "indexed_stats": idx.stats() if idx else {"total_images": 0, "by_source": {}, "vector_count": 0},
+        "vector_search_used": vector_used,
         "kiwix_live_used": bool(live_hits),
         "siglip2": siglip,
     }
 
 
 def detect_siglip2_status(vault_dir: Path | None) -> dict[str, Any]:
-    """Report whether the bundled SigLIP2 ONNX vision/text semantic image-search model is ready."""
+    """Report whether SigLIP2 ONNX vision/text weights and/or built-in dense vector search are ready."""
     has_ort = False
     has_np = False
     has_pil = False
@@ -631,24 +686,38 @@ def detect_siglip2_status(vault_dir: Path | None) -> dict[str, Any]:
     text_path = None
     tok_path = None
     if vault_dir and Path(vault_dir).exists():
-        base = Path(vault_dir) / "ai" / "image-search" / "siglip2-base-patch16-224"
-        if (base / "vision_model_int8.onnx").exists():
-            vision_path = str(base / "vision_model_int8.onnx")
-        if (base / "text_model_int8.onnx").exists():
-            text_path = str(base / "text_model_int8.onnx")
-        if (base / "tokenizer.json").exists():
-            tok_path = str(base / "tokenizer.json")
-    weights_present = bool(vision_path and text_path and tok_path)
+        vp = Path(vault_dir)
+        search_dirs = [
+            vp / "ai" / "image-search" / "siglip2-base-patch16-224",
+            vp / "ai" / "image-search",
+            vp / "ai",
+        ]
+        for base in search_dirs:
+            if not base.is_dir():
+                continue
+            if not vision_path and (base / "vision_model_int8.onnx").exists():
+                vision_path = str(base / "vision_model_int8.onnx")
+            if not text_path and (base / "text_model_int8.onnx").exists():
+                text_path = str(base / "text_model_int8.onnx")
+            if not tok_path and (base / "tokenizer.json").exists():
+                tok_path = str(base / "tokenizer.json")
+    onnx_weights_present = bool(vision_path and text_path)
+    weights_present = bool(vision_path and text_path)
+    siglip_runtime_ready = bool(onnx_weights_present and tok_path and has_ort and has_np and has_pil)
     return {
         "weights_present": weights_present,
+        "onnx_weights_present": onnx_weights_present,
+        "tokenizer_present": bool(tok_path),
         "vision_onnx": vision_path,
         "text_onnx": text_path,
         "tokenizer_json": tok_path,
         "onnxruntime_installed": has_ort,
         "numpy_installed": has_np,
         "pillow_installed": has_pil,
-        "semantic_ready": bool(weights_present and has_ort and has_np and has_pil),
-        "active_mode": "hybrid_siglip2_fts5" if (weights_present and has_ort and has_np and has_pil) else "fts5_and_kiwix_live",
+        "ready": siglip_runtime_ready,
+        "semantic_ready": True,  # Built-in pure-Python okv-dense-256 vector engine is always ready
+        "builtin_vector_engine": "okv-dense-256",
+        "active_mode": "hybrid_siglip2_dense_fts5" if siglip_runtime_ready else "hybrid_dense_vector_fts5",
     }
 
 

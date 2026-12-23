@@ -35,6 +35,7 @@
     <nav class="nav-bar" role="tablist" aria-label="Primary sections">
       <button class="nav-tab" data-tab="overview" role="tab">Overview</button>
       <button class="nav-tab active" data-tab="search" role="tab">Search &amp; Links <span class="badge" id="tabCountSearch">0</span></button>
+      <button class="nav-tab" data-tab="vectors" role="tab">Images &amp; Vector DB <span class="badge ok" id="tabBadgeVectors">No-AI</span></button>
       <button class="nav-tab" data-tab="categories" role="tab">Categories</button>
       <button class="nav-tab" data-tab="cadence" role="tab">Update Cadence &amp; Freshness</button>
       <button class="nav-tab" data-tab="wizard" role="tab">Drive Setup Wizard <span class="badge warn" id="tabBadgeWizard" style="display:none;">First Run</span></button>
@@ -815,6 +816,93 @@ python scripts/okv.py serve --wizard</pre>
           <div class="chat-input-row">
             <textarea id="chatInput" class="input" placeholder="Ask the offline skill-routed agent… (Ctrl+Enter to send)"></textarea>
             <button id="btnChatSend" class="btn btn-primary">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1B: ZERO-LLM MULTIMODAL VECTOR SEARCH (IMAGES + TEXT + HEAR) ==================== -->
+    <section id="view-vectors" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <div class="ov-eyebrow" style="margin-bottom:6px;">Zero-LLM Standalone Vector DB · Works on Any Low-RAM PC Without Agentic AI</div>
+          <h2 style="margin:0 0 4px;">Offline Images, Paired Text &amp; Audio Vector Search</h2>
+          <p style="margin:0;color:var(--text-dim);">Search all indexed vault images, illustrations, medical &amp; field guides, car manuals, textbooks, and audio tracks using pure-Python dense cosine vectors + SQLite FTS5 — no GPU or LLM required.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnVecIndex" class="btn btn-sm btn-success" title="Scan &amp; vector-index all images, books, manuals, and audio tracks into vault.db">↻ Index All Images &amp; Texts</button>
+          <button id="btnVecRefresh" class="btn btn-sm">↻ Status</button>
+        </div>
+      </div>
+
+      <div id="vecStatusBar" class="kpi-grid" style="margin-bottom:14px;"></div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center;">
+          <input id="vecSearchInput" class="input" type="search" placeholder="Search images + paired text + audio (e.g. edible mushrooms, bleeding wound, Honda brake, butchering meat, medicinal herbs, birdsong, Spanish)…" style="flex:1;min-width:240px;">
+          <select id="vecSourceFilter" class="select" style="font-size:12px;">
+            <option value="">All image sources</option>
+            <option value="visual_archive">Visual Archives (Wikimedia/Museums/NASA)</option>
+            <option value="model_3d_texture">3D Textures &amp; Renders (Poly Haven)</option>
+            <option value="kiwix_zim">Kiwix ZIM Illustrations</option>
+            <option value="local">Local Vault Images</option>
+            <option value="generated">Generated Images</option>
+          </select>
+          <button id="btnVecSearch" class="btn btn-primary">Search Vectors</button>
+          <button id="btnVecSpeak" class="btn" style="display:none;" title="Read top results aloud offline using Piper TTS">🔊 Hear Summary</button>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+          <span style="font-size:11px;color:var(--text-muted);font-weight:700;">TRY:</span>
+          <button class="chip" style="cursor:pointer;" data-vec-q="edible mushrooms foraging">Mushrooms &amp; Foraging</button>
+          <button class="chip" style="cursor:pointer;" data-vec-q="bleeding wound first aid">Bleeding &amp; Wound Care</button>
+          <button class="chip" style="cursor:pointer;" data-vec-q="Honda Toyota brake engine repair">Car Brake &amp; Engine</button>
+          <button class="chip" style="cursor:pointer;" data-vec-q="butchering meat preservation homestead">Butchering &amp; Meat Curing</button>
+          <button class="chip" style="cursor:pointer;" data-vec-q="medicinal herbs native plants">Medicinal Herbs</button>
+          <button class="chip" style="cursor:pointer;" data-vec-q="birds trees botanical illustration">Birds &amp; Trees</button>
+          <button class="chip" style="cursor:pointer;" data-vec-q="Spanish language audio lesson">Spanish Audio</button>
+          <button class="chip" style="cursor:pointer;" data-vec-q="solar panel water purification">Solar &amp; Water</button>
+        </div>
+
+        <div id="vecSearchSummary" style="font-size:12px;color:var(--text-dim);">Type any topic above to find matching offline images paired directly with relevant manuals, chapters, and audio — even on low-spec machines without an LLM.</div>
+        <div id="vecAudioSummaryWrap" style="display:none;margin-top:10px;padding:8px 10px;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;">
+          <div id="vecSpokenText" style="font-size:12px;color:var(--text);margin-bottom:6px;"></div>
+          <audio id="vecVoicePlayer" controls style="width:100%;height:34px;display:none;"></audio>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:14px;align-items:start;">
+        <!-- Matched Images Column -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:15px;">🖼️ Matched Offline Images <span class="badge" id="vecImgCount">0</span></h3>
+            <small style="color:var(--text-muted);">Ranked by dense vector cosine + FTS5</small>
+          </div>
+          <div id="vecImagesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;max-height:640px;overflow-y:auto;">
+            <div style="color:var(--text-muted);font-size:12px;">Search above to browse vector-indexed images with linked reference texts.</div>
+          </div>
+        </div>
+
+        <!-- Paired Relevant Texts & Audio Column -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:15px;">📖 Relevant Texts, Manuals &amp; Guides <span class="badge" id="vecTextCount">0</span></h3>
+              <small style="color:var(--text-muted);">Hesperian · Field Manuals · OpenStax · Cars · Homestead · Kiwix</small>
+            </div>
+            <div id="vecTextsList" style="max-height:420px;overflow-y:auto;font-size:12.2px;">
+              <div style="color:var(--text-muted);font-size:12px;">Relevant books, medical chapters, field manuals, and repair guides appear here alongside matching images.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:15px;">🔊 Matching Audio / Hear Tracks <span class="badge" id="vecAudioCount">0</span></h3>
+              <small style="color:var(--text-muted);">Playable offline MP3/WAV + Piper Read-Aloud</small>
+            </div>
+            <div id="vecAudioList" style="max-height:240px;overflow-y:auto;font-size:12px;">
+              <div style="color:var(--text-muted);font-size:12px;">Matching audiobooks, language lessons, birdsong, and historical recordings appear here with inline playback.</div>
+            </div>
           </div>
         </div>
       </div>

@@ -47,6 +47,7 @@ from .image_search import generate_offline_image, search_offline_images, select_
 from .media_sync import search_audio_library
 from .metrics import load_metrics
 from .pirateface import get_pirateface_models
+from .vector_db import index_vault_vectors, vector_search_multimodal
 from .resilience_sync import search_resilience_guides
 from .voice import discover_voice_stack, speak_offline_text, transcribe_offline_audio
 from .skills import (
@@ -213,16 +214,49 @@ def openai_tool_schemas(*, allow_sql: bool = True) -> list[dict[str, Any]]:
             "type": "function",
             "function": {
                 "name": "search_offline_images",
-                "description": "Search offline images across mounted Kiwix ZIM illustrations (Wikipedia, WikiMed, Wikispecies, iFixit, NASA APOD, Field Manuals) and local vault folders using SQLite FTS5 + SigLIP2.",
+                "description": "Search offline images across mounted Kiwix ZIM illustrations, synced visual archives, 3D renders/textures, and local vault folders using hybrid Dense Vector DB + SQLite FTS5 + optional SigLIP2.",
                 "parameters": {
                     "type": "object",
                     "properties": {
                         "query": {"type": "string", "description": "Visual search query"},
-                        "source": {"type": "string", "description": "Optional filter: local, kiwix_zim, generated, field_manual"},
-                        "book": {"type": "string", "description": "Optional ZIM book prefix filter"},
+                        "source": {"type": "string", "description": "Optional filter: local, visual_archive, model_3d_texture, kiwix_zim, generated, field_manual"},
+                        "book": {"type": "string", "description": "Optional ZIM book or collection prefix filter"},
                         "limit": {"type": "integer", "default": 10},
                     },
                     "required": ["query"],
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "vector_search_multimodal",
+                "description": "Zero-LLM multimodal vector database search returning matching offline images paired directly with relevant text guides (Hesperian, Field Manuals, OpenStax, Curated Field Guides, Car Manuals, Kiwix) AND matching audio tracks + spoken summary.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string", "description": "Natural-language search query across images, text, and audio"},
+                        "source": {"type": "string", "description": "Optional image source filter"},
+                        "limit_images": {"type": "integer", "default": 8},
+                        "limit_texts": {"type": "integer", "default": 8},
+                        "limit_audio": {"type": "integer", "default": 4},
+                        "include_audio": {"type": "boolean", "default": True},
+                    },
+                    "required": ["query"],
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "index_vault_vectors",
+                "description": "Index all vault images, visual archives, 3D textures, medical/field/car guides, textbooks, and audio tracks into the offline SQLite dense vector database (zero external dependencies).",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "max_images": {"type": "integer", "default": 25000},
+                        "max_texts": {"type": "integer", "default": 40000},
+                    },
                 },
             },
         },
@@ -1079,6 +1113,31 @@ class AIHarness:
                     limit=max(1, min(25, int(args.get("limit") or 10))),
                 )
                 out = {"ok": True, **res}
+            elif name == "vector_search_multimodal":
+                q = str(args.get("query") or "").strip()
+                out = vector_search_multimodal(
+                    q,
+                    vault_dir=self.vault_dir,
+                    db_path=(db.db_path if (has_db and db is not None) else None),
+                    catalog_file=cf,
+                    kiwix_url=self.kiwix_base_url,
+                    source=args.get("source") or None,
+                    limit_images=max(1, min(25, int(args.get("limit_images") or 8))),
+                    limit_texts=max(1, min(25, int(args.get("limit_texts") or 8))),
+                    limit_audio=max(0, min(12, int(args.get("limit_audio") or 4))),
+                    include_audio=bool(args.get("include_audio", True)),
+                )
+            elif name == "index_vault_vectors":
+                if not self.vault_dir:
+                    out = {"ok": False, "error": "No active vault directory mounted for vector indexing."}
+                else:
+                    out = index_vault_vectors(
+                        self.vault_dir,
+                        db_path=(db.db_path if (has_db and db is not None) else None),
+                        catalog_file=cf,
+                        max_images=max(100, min(100000, int(args.get("max_images") or 25000))),
+                        max_texts=max(100, min(100000, int(args.get("max_texts") or 40000))),
+                    )
             elif name == "select_image_gen_model":
                 sel = select_best_image_model(
                     str(args.get("prompt") or ""),
@@ -1563,14 +1622,42 @@ class AIHarness:
                 **base_meta,
             }
 
-        # --- Path C: Skill-Driven Grounded Database Fallback (no LLM running yet) ---
+        # --- Path C: Zero-LLM Multimodal Vector + Skill-Driven Grounded Fallback (no LLM running) ---
+        mm_res: dict[str, Any] | None = None
+        if execute_tools and self.vault_dir:
+            mm_res = run_tool(
+                "vector_search_multimodal",
+                {"query": prompt, "limit_images": 6, "limit_texts": 6, "limit_audio": 4},
+                "fallback_vector",
+            )
+
         reply_lines = [
-            f"**Skill-Routed Vault Agent** (`{profile['label']}` · {len(activated)} custom skill(s) activated, {len(tool_trace)} live database tool(s) executed; start `llama-server` for generative answers):\n"
+            f"**Standalone Zero-LLM Vector & Skill Agent** (`{profile['label']}` · {len(activated)} custom skill(s), {len(tool_trace)} offline DB/vector tool(s); works without any LLM — start `llama-server` optionally for generative answers):\n"
         ]
         if safety_warnings:
             for sw in safety_warnings:
                 reply_lines.append(f"⚠️ {sw}")
             reply_lines.append("")
+
+        if mm_res and mm_res.get("ok"):
+            if mm_res.get("images"):
+                reply_lines.append(f"**Vector-Matched Offline Images ({len(mm_res['images'])}):**")
+                for im in mm_res["images"][:6]:
+                    sc_txt = f" (sim {im['vector_score']:.2f})" if im.get("vector_score") else ""
+                    reply_lines.append(f"- 🖼️ **{im.get('title') or 'Image'}** [{im.get('source_kind', 'local')}]{sc_txt} — `{im.get('path_or_url', '')}`")
+                reply_lines.append("")
+            if mm_res.get("texts"):
+                reply_lines.append(f"**Vector-Matched Relevant Texts & Guides ({len(mm_res['texts'])}):**")
+                for tx in mm_res["texts"][:6]:
+                    col = f" · {tx['collection']}" if tx.get("collection") else ""
+                    sn = f": {(tx.get('snippet') or '')[:170]}" if tx.get("snippet") else ""
+                    reply_lines.append(f"- 📖 **[{tx.get('source_kind', 'text')}] {tx.get('title', '')}**{col} (`{tx.get('rel_path', '')}`){sn}")
+                reply_lines.append("")
+            if mm_res.get("audio"):
+                reply_lines.append(f"**Matching Offline Audio / Hear Tracks ({len(mm_res['audio'])}):**")
+                for au in mm_res["audio"][:4]:
+                    reply_lines.append(f"- 🔊 **[{au.get('collection', 'audio')}] {au.get('title', '')}** — `{au.get('rel_path', '')}`")
+                reply_lines.append("")
 
         for res in prefetched_results:
             tname = res.get("_tool")
@@ -1656,6 +1743,7 @@ class AIHarness:
             "tool_calls": tool_trace,
             "exports": exports_created,
             "citations": list(citations_map.values())[:10],
+            "multimodal": mm_res,
             "setup_hint": True,
             **base_meta,
         }
@@ -1664,6 +1752,11 @@ class AIHarness:
         if not res.get("ok"):
             return str(res.get("error") or "failed")[:140]
         t = res.get("_tool")
+        if t == "vector_search_multimodal":
+            cnts = res.get("counts") or {}
+            return f"{cnts.get('images', 0)} img, {cnts.get('texts', 0)} text, {cnts.get('audio', 0)} audio ({res.get('elapsed_ms', 0)} ms)"
+        if t == "index_vault_vectors":
+            return f"{res.get('image_vectors', 0)} img vecs, {res.get('text_vectors', 0)} text vecs"
         if t == "search_vault":
             return ", ".join(i["id"] for i in res.get("items", [])[:5]) or "0 matches"
         if t == "get_entry_details":

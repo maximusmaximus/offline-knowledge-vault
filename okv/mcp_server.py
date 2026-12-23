@@ -5,7 +5,8 @@ MCP-compatible client — 100% offline with zero external pip dependencies.
 
 Exposes:
   - Tools: all OKV vault search, SQLite read-only SQL, Kiwix ZIM search/read, PDF/PNG export,
-    Offline Image Search, Smart Image-Gen Model Selection & Synthesis, PirateFace tracker,
+    Offline Image Search, Zero-LLM Multimodal Vector DB (`vector_search_multimodal`, `index_vault_vectors`),
+    Smart Image-Gen Model Selection & Synthesis, PirateFace tracker,
     Field Manual Vault search, Resilience & Open-Education guide search (Hesperian, WHO EML, OpenStax),
     PLUS dynamic skill toggling (`list_agent_skills`, `toggle_skill`)
     and specialized sub-agent orchestration (`spawn_subagent`, `run_subagent`, `list_subagents`,

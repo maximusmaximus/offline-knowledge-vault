@@ -910,11 +910,84 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     rel_p = urllib.parse.unquote(path[len("/api/images/file/"):]).lstrip("/")
                     target = (state.vault_dir / rel_p).resolve()
                     vroot = state.vault_dir.resolve()
-                    if not str(target).startswith(str(vroot)) or not target.is_file():
+                    try:
+                        in_vault = os.path.commonpath([str(vroot), str(target)]) == str(vroot)
+                    except ValueError:
+                        in_vault = False
+                    if not in_vault or not target.is_file():
                         self._send_json({"error": "Image not found"}, 404)
                         return
                     ctype, _ = mimetypes.guess_type(str(target))
                     self._send_bytes(target.read_bytes(), ctype or "image/png")
+                    return
+                if path == "/api/vectors/status":
+                    from .vector_db import vector_db_status
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    dbp = (vp / DEFAULT_DB_NAME) if (vp_q and vp) else (state.db_path if state.db_path else None)
+                    self._send_json(vector_db_status(vp, db_path=dbp))
+                    return
+                if path == "/api/vectors/search":
+                    from .vector_db import vector_search_multimodal
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    dbp = (vp / DEFAULT_DB_NAME) if (vp_q and vp) else (state.db_path if state.db_path else None)
+                    q = qs.get("q") or ""
+                    src = qs.get("source") or None
+                    lim_img = int(qs.get("limit_images") or qs.get("limit") or 12)
+                    lim_txt = int(qs.get("limit_texts") or qs.get("limit") or 12)
+                    lim_aud = int(qs.get("limit_audio") or 6)
+                    inc_aud = (qs.get("include_audio") or "1").lower() not in ("0", "false", "no")
+                    live = (qs.get("live") or "true").lower() not in ("0", "false", "no")
+                    auto_idx = (qs.get("auto_index") or "0").lower() in ("1", "true", "yes")
+                    self._send_json(vector_search_multimodal(
+                        q,
+                        vault_dir=vp,
+                        db_path=dbp,
+                        catalog_file=state.catalog_file,
+                        kiwix_url=f"http://127.0.0.1:{state.kiwix.port}",
+                        source=src,
+                        limit_images=lim_img,
+                        limit_texts=lim_txt,
+                        limit_audio=lim_aud,
+                        include_audio=inc_aud,
+                        live_kiwix_fallback=live,
+                        auto_index=auto_idx,
+                    ))
+                    return
+                if path.startswith("/api/voice/file/"):
+                    if not state.vault_dir:
+                        self._send_json({"error": "No active vault directory"}, 404)
+                        return
+                    fname = Path(urllib.parse.unquote(path[len("/api/voice/file/"):])).name
+                    vdir = (state.vault_dir / "ai" / "voice_out").resolve()
+                    target = (vdir / fname).resolve()
+                    try:
+                        in_dir = os.path.commonpath([str(vdir), str(target)]) == str(vdir)
+                    except ValueError:
+                        in_dir = False
+                    if not in_dir or not target.is_file() or target.suffix.lower() not in (".wav", ".mp3", ".ogg"):
+                        self._send_json({"error": "Voice audio not found"}, 404)
+                        return
+                    ctype, _ = mimetypes.guess_type(str(target))
+                    self._send_bytes(target.read_bytes(), ctype or "audio/wav")
+                    return
+                if path.startswith("/api/audio/file/"):
+                    if not state.vault_dir:
+                        self._send_json({"error": "No active vault directory"}, 404)
+                        return
+                    rel_p = urllib.parse.unquote(path[len("/api/audio/file/"):]).lstrip("/")
+                    target = (state.vault_dir / rel_p).resolve()
+                    vroot = state.vault_dir.resolve()
+                    try:
+                        in_vault = os.path.commonpath([str(vroot), str(target)]) == str(vroot)
+                    except ValueError:
+                        in_vault = False
+                    if not in_vault or not target.is_file() or target.suffix.lower() not in (".mp3", ".ogg", ".wav", ".flac", ".m4a", ".opus"):
+                        self._send_json({"error": "Audio file not found"}, 404)
+                        return
+                    ctype, _ = mimetypes.guess_type(str(target))
+                    self._send_bytes(target.read_bytes(), ctype or "audio/mpeg")
                     return
                 if path == "/api/hermes/status":
                     self._send_json(hermes_status(state.vault_dir, ai_port=state.ai.port, kiwix_port=state.kiwix.port))
@@ -1785,10 +1858,31 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         dry_run=bool(body.get("dry_run", True)), verify=bool(body.get("verify", True)),
                     ))
                     return
+                if path == "/api/vectors/index":
+                    from .vector_db import index_vault_vectors
+                    vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
+                    if not vp or not vp.exists():
+                        self._send_json({"error": "No active vault directory mounted"}, 400)
+                        return
+                    dbp = (vp / DEFAULT_DB_NAME) if body.get("vault_path") else state.db_path
+                    res = index_vault_vectors(
+                        vp,
+                        db_path=dbp,
+                        catalog_file=state.catalog_file,
+                        kiwix_url=f"http://127.0.0.1:{state.kiwix.port}" if body.get("include_kiwix", False) else None,
+                        seed_zim_topics=body.get("topics") or None,
+                        max_images=int(body.get("max_images") or 25000),
+                        max_texts=int(body.get("max_texts") or 40000),
+                    )
+                    self._send_json(res)
+                    return
                 if path == "/api/voice/speak":
                     from .voice import speak_offline_text
                     vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
-                    self._send_json(speak_offline_text(str(body.get("text") or ""), vp, voice_hint=str(body.get("voice") or "")))
+                    res = speak_offline_text(str(body.get("text") or ""), vp, voice_hint=str(body.get("voice") or ""))
+                    if res.get("ok") and res.get("wav_path"):
+                        res["audio_url"] = f"/api/voice/file/{urllib.parse.quote(Path(res['wav_path']).name)}"
+                    self._send_json(res)
                     return
                 if path == "/api/voice/transcribe":
                     from .voice import transcribe_offline_audio

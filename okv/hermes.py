@@ -400,6 +400,7 @@ from okv.image_search import (  # noqa: E402
 from okv.media_sync import search_audio_library  # noqa: E402
 from okv.pirateface import get_pirateface_models  # noqa: E402
 from okv.resilience_sync import search_resilience_guides  # noqa: E402
+from okv.vector_db import index_vault_vectors, vector_db_status, vector_search_multimodal  # noqa: E402
 from okv.voice import discover_voice_stack  # noqa: E402
 
 
@@ -455,6 +456,14 @@ def main() -> int:
     p9.add_argument("--collection", default="all")
     p9.add_argument("--limit", type=int, default=12)
 
+    p10 = sub.add_parser("vector-search")
+    p10.add_argument("--query", required=True)
+    p10.add_argument("--source", default="")
+    p10.add_argument("--limit", type=int, default=10)
+
+    sub.add_parser("vector-index")
+    sub.add_parser("vector-status")
+
     sub.add_parser("voice-stack")
 
     sub.add_parser("stack")
@@ -486,6 +495,12 @@ def main() -> int:
         res = search_audio_library(args.query, vp, collection=args.collection, limit=args.limit)
     elif args.cmd == "bulk-search":
         res = search_bulk_knowledge(args.query, vp, collection=args.collection, limit=args.limit)
+    elif args.cmd == "vector-search":
+        res = vector_search_multimodal(args.query, vault_dir=vp, kiwix_url=args.kiwix_url, source=args.source or None, limit_images=args.limit, limit_texts=args.limit)
+    elif args.cmd == "vector-index":
+        res = index_vault_vectors(vp)
+    elif args.cmd == "vector-status":
+        res = vector_db_status(vp)
     elif args.cmd == "voice-stack":
         res = discover_voice_stack(vp)
     else:
@@ -818,10 +833,19 @@ def run_hermes_agent_task(
             llm_reply = {"answer": f"Hermes tool results ready (LLM backend offline: {ex})", "backend": "hermes-tools-only"}
 
     summary_lines: list[str] = []
-    if llm_reply and llm_reply.get("answer"):
-        answer = llm_reply["answer"]
+    if llm_reply and (llm_reply.get("reply") or llm_reply.get("answer")):
+        answer = llm_reply.get("reply") or llm_reply.get("answer")
     else:
-        if image_results:
+        if vault_dir and not image_results:
+            try:
+                from .vector_db import vector_search_multimodal
+                mm = vector_search_multimodal(prompt, vault_dir=vault_dir, kiwix_url=kiwix_url, limit_images=6, limit_texts=6, limit_audio=4)
+                if mm.get("images") or mm.get("texts"):
+                    image_results = {"query": prompt, "count": len(mm.get("images") or []), "images": mm.get("images") or []}
+                    summary_lines.append(mm.get("spoken_summary") or "")
+            except Exception:
+                pass
+        if image_results and not summary_lines:
             summary_lines.append(f"Found {image_results['count']} offline image(s) matching '{image_results['query']}'.")
         if image_selection:
             sel = image_selection["selected"]

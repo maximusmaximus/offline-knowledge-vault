@@ -1671,6 +1671,111 @@ def cmd_voice(a: argparse.Namespace) -> None:
         print(f"  TTS (piper):       ready={tts['ready']} binary={tts['binary'] or 'none'} voices={len(tts['voices'])}")
 
 
+def cmd_vector_index(a: argparse.Namespace) -> None:
+    from .vector_db import index_vault_vectors
+
+    p = _paths(a)
+    vp = Path(a.vault).expanduser() if a.vault else None
+    if not vp or not vp.exists():
+        sys.exit("--vault must point to an existing vault directory.")
+    dbp = Path(a.db).expanduser() if getattr(a, "db", None) else (vp / DEFAULT_DB_NAME)
+    topics = None
+    kiwix_url = None
+    if a.seed_kiwix:
+        kiwix_url = f"http://127.0.0.1:{a.kiwix_port}"
+        topics = [t.strip() for t in (a.topics or "").split(",") if t.strip()] or [
+            "mushroom", "medicinal herbs", "first aid wound", "edible plants",
+            "bird anatomy", "tree leaf", "car engine brake", "solar panel",
+            "knots", "human anatomy", "galaxy nebula", "honeybee",
+        ]
+    res = index_vault_vectors(
+        vp,
+        db_path=dbp,
+        catalog_file=p["catalog"],
+        kiwix_url=kiwix_url,
+        seed_zim_topics=topics,
+        max_images=a.max_images,
+        max_texts=a.max_texts,
+    )
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    print(f"Vector DB indexed ({res['vector_engine']} · {res['vector_dim']}d · {res['elapsed_ms']} ms · zero-LLM):")
+    print(f"  DB:            {res['db_path']}")
+    print(f"  Images:        {res['total_images']:,} total ({res['image_vectors']:,} dense vectors) -> {res['images_by_source']}")
+    print(f"  Texts & Audio: {res['text_vectors']:,} dense vectors -> {res['texts_by_source']}")
+    s2 = res.get("siglip2") or {}
+    print(f"  SigLIP2 ONNX:  weights_present={s2.get('weights_present')} runtime_ready={s2.get('ready')} active_mode={s2.get('active_mode')}")
+
+
+def cmd_vector_search(a: argparse.Namespace) -> None:
+    from .vector_db import vector_db_status, vector_search_multimodal
+
+    p = _paths(a)
+    vp = Path(a.vault).expanduser() if a.vault else None
+    dbp = Path(a.db).expanduser() if getattr(a, "db", None) else ((vp / DEFAULT_DB_NAME) if vp else None)
+    if a.status or not (a.query or "").strip():
+        st = vector_db_status(vp, db_path=dbp)
+        if a.json:
+            print(json.dumps(st, indent=2, ensure_ascii=False))
+            return
+        print(f"Vector DB Status ({st['vector_engine']} · Zero-LLM Standalone Mode):")
+        print(f"  Images: {st['total_images']:,} ({st['image_vectors']:,} vectors) | Texts: {st['text_vectors']:,} | Audio: {st['audio_vectors']:,}")
+        v = st.get("voice") or {}
+        print(f"  Voice:  Piper TTS ready={v.get('tts_ready')} ({v.get('default_voice') or 'none'}) | Whisper STT ready={v.get('stt_ready')}")
+        if st.get("needs_index"):
+            print("  Tip: Run `okv vector-index --vault <VAULT_DIR>` to populate dense vectors.")
+        return
+
+    res = vector_search_multimodal(
+        a.query,
+        vault_dir=vp,
+        db_path=dbp,
+        catalog_file=p["catalog"],
+        kiwix_url=None if a.no_kiwix else f"http://127.0.0.1:{a.kiwix_port}",
+        source=a.source or None,
+        limit_images=a.limit,
+        limit_texts=a.limit,
+        limit_audio=0 if a.no_audio else max(1, min(a.limit, 6)),
+        include_audio=not a.no_audio,
+        live_kiwix_fallback=not a.no_kiwix,
+    )
+    tts_res = None
+    if a.speak and vp:
+        from .voice import speak_offline_text
+        tts_res = speak_offline_text(res.get("spoken_summary") or "", vp, voice_hint=a.voice or "")
+        res["tts"] = tts_res
+
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+
+    c = res["counts"]
+    print(f"Multimodal Vector Search for \"{res['query']}\" ({res['elapsed_ms']} ms · LLM required: NO):")
+    print(f"  Found: {c['images']} image(s), {c['texts']} relevant text(s), {c['audio']} audio track(s)")
+    if res["images"]:
+        print("\nImages:")
+        for im in res["images"]:
+            sc = f" sim={im['vector_score']:.2f}" if im.get("vector_score") else ""
+            print(f"  [{im.get('source_kind', 'local')}{sc}] {im.get('title') or 'Image'} -> {im.get('path_or_url', '')}")
+            if im.get("paired_texts"):
+                pt = im["paired_texts"][0]
+                print(f"      -> paired text: [{pt['source_kind']}] {pt['title']}")
+    if res["texts"]:
+        print("\nRelevant Texts & Manuals:")
+        for tx in res["texts"]:
+            sc = f" sim={tx['vector_score']:.2f}" if tx.get("vector_score") else ""
+            print(f"  [{tx.get('source_kind', 'text')}{sc}] {tx.get('title', '')} ({tx.get('rel_path', '')})")
+            if tx.get("snippet"):
+                print(f"      {tx['snippet'][:180]}")
+    if res["audio"]:
+        print("\nAudio / Hear Tracks:")
+        for au in res["audio"]:
+            print(f"  [{au.get('collection', 'audio')}] {au.get('title', '')} -> {au.get('rel_path', '')}")
+    if tts_res:
+        print(f"\nSpoken Summary WAV: {tts_res.get('wav_path')} ({tts_res.get('size_human', '')})" if tts_res.get("ok") else f"\nTTS notice: {tts_res.get('error')}")
+
+
 def cmd_autostart(a: argparse.Namespace) -> None:
     exe = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" -m okv.cli'
     info = generate_autostart_files(exe)
@@ -2007,6 +2112,28 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--transcribe", help="transcribe local WAV audio file using whisper.cpp")
     s.add_argument("--model", help="optional Whisper model hint")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_voice)
+
+    s = sub.add_parser("vector-index", help="index ALL vault images, texts & audio into the zero-dependency offline vector DB"); add_db_opt(s)
+    s.add_argument("--vault", required=True, help="vault directory to vector-index")
+    s.add_argument("--max-images", type=int, default=25000, help="max images to vector-index (default: 25000)")
+    s.add_argument("--max-texts", type=int, default=40000, help="max text/audio documents to vector-index (default: 40000)")
+    s.add_argument("--seed-kiwix", action="store_true", help="also harvest & vector-index representative illustrations from running kiwix-serve")
+    s.add_argument("--topics", help="comma-separated Kiwix seed topics when --seed-kiwix is used")
+    s.add_argument("--kiwix-port", type=int, default=8080)
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_vector_index)
+
+    s = sub.add_parser("vector-search", help="zero-LLM multimodal vector search returning paired images + relevant text + audio"); add_db_opt(s)
+    s.add_argument("query", nargs="?", default="", help="search query (omit or pass --status for vector DB status)")
+    s.add_argument("--vault", help="active vault directory")
+    s.add_argument("--status", action="store_true", help="show vector DB counts, SigLIP2 & Piper/Whisper status")
+    s.add_argument("--source", help="optional image source filter (local, visual_archive, model_3d_texture, kiwix_zim, generated)")
+    s.add_argument("--limit", type=int, default=10, help="max images and texts to return (default: 10)")
+    s.add_argument("--no-audio", action="store_true", help="skip matching audio tracks")
+    s.add_argument("--no-kiwix", action="store_true", help="disable live Kiwix fallback")
+    s.add_argument("--kiwix-port", type=int, default=8080)
+    s.add_argument("--speak", action="store_true", help="read top results aloud offline via Piper TTS (no LLM needed)")
+    s.add_argument("--voice", help="optional Piper voice hint when --speak is used")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_vector_search)
 
     return p
 

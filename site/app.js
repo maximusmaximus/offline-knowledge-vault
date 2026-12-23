@@ -440,6 +440,7 @@
     if (tab === "drives" && S.appMode) refreshDrivesView();
     if (tab === "ai") refreshAiStatus();
     if (tab === "visual") refreshVisualHub();
+    if (tab === "vectors") refreshVectorHub();
   }
 
   const TECH_INFO_CATALOG = {
@@ -2566,6 +2567,20 @@
     body.textContent = text;
     div.appendChild(body);
 
+    const mm = meta.multimodal;
+    if (mm && (mm.images || []).length) {
+      const strip = document.createElement("div");
+      strip.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;";
+      strip.innerHTML = mm.images.slice(0, 6).map((im) => {
+        const srcUrl = im.preview_url || (/^https?:\/\//i.test(im.path_or_url || "") ? im.path_or_url : `/api/images/file/${encodeURI(im.path_or_url || "")}`);
+        return `<a href="${esc(im.article_url || srcUrl)}" target="_blank" rel="noopener" style="width:96px;background:var(--bg-elev);border:1px solid var(--border);border-radius:6px;overflow:hidden;text-decoration:none;color:inherit;">
+          <img src="${esc(srcUrl)}" alt="${esc(im.title || "")}" loading="lazy" style="width:96px;height:68px;object-fit:cover;display:block;background:#0b1020;">
+          <div style="padding:3px 5px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(im.title || "Image")}</div>
+        </a>`;
+      }).join("");
+      div.appendChild(strip);
+    }
+
     const exportsList = meta.exports || [];
     if (exportsList.length) {
       const eb = document.createElement("div");
@@ -3134,12 +3149,46 @@
     if ($("btnImgIndex")) {
       $("btnImgIndex").onclick = async () => {
         if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
-        toast("Indexing local vault images into SQLite FTS5…");
+        toast("Indexing all vault images & paired texts into Vector DB…");
         try {
-          const r = await apiPost("/api/images/index", { include_kiwix: false });
-          toast(`Indexed ${r.total_images} image(s) (${r.indexed_local} local)`, "ok");
+          const r = await apiPost("/api/vectors/index", { include_kiwix: false });
+          toast(`Vector DB indexed: ${(r.image_vectors || 0).toLocaleString()} image vectors, ${(r.text_vectors || 0).toLocaleString()} text vectors (${r.elapsed_ms} ms)`, "ok");
           refreshVisualHub();
+          if ($("vecStatusBar")) refreshVectorHub();
         } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+
+    // Zero-LLM Multimodal Vector Search controls
+    if ($("btnVecRefresh")) $("btnVecRefresh").onclick = refreshVectorHub;
+    if ($("btnVecSearch")) $("btnVecSearch").onclick = runMultimodalVectorSearch;
+    if ($("vecSearchInput")) {
+      $("vecSearchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); runMultimodalVectorSearch(); }
+      });
+    }
+    document.querySelectorAll("[data-vec-q]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if ($("vecSearchInput")) $("vecSearchInput").value = btn.dataset.vecQ || "";
+        runMultimodalVectorSearch();
+      });
+    });
+    if ($("btnVecIndex")) {
+      $("btnVecIndex").onclick = async () => {
+        if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+        toast("Building dense vectors for ALL vault images, texts & audio…");
+        try {
+          const r = await apiPost("/api/vectors/index", { include_kiwix: false });
+          toast(`Indexed ${(r.image_vectors || 0).toLocaleString()} image vectors + ${(r.text_vectors || 0).toLocaleString()} text/audio vectors in ${r.elapsed_ms} ms`, "ok");
+          refreshVectorHub();
+          if ($("vecSearchInput") && $("vecSearchInput").value.trim()) runMultimodalVectorSearch();
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnVecSpeak")) {
+      $("btnVecSpeak").onclick = () => {
+        const txt = (S.lastVecResult && S.lastVecResult.spoken_summary) || "";
+        if (txt) speakOfflineTextInBrowser(txt);
       };
     }
     if ($("btnHermesSetup")) {
@@ -3512,14 +3561,16 @@
 
   function renderImageSearchGrid(res) {
     if ($("imgSearchSummary")) {
-      $("imgSearchSummary").textContent = `${res.count} offline image(s) for "${res.query}" · Indexed total: ${(res.indexed_stats && res.indexed_stats.total_images) || 0} · Kiwix live: ${res.kiwix_live_used ? "yes" : "no"}`;
+      const vecBadge = res.vector_search_used ? " · Vector DB: ON" : "";
+      $("imgSearchSummary").textContent = `${res.count} offline image(s) for "${res.query}" · Indexed total: ${(res.indexed_stats && res.indexed_stats.total_images) || 0} (${(res.indexed_stats && res.indexed_stats.vector_count) || 0} vectors)${vecBadge} · Kiwix live: ${res.kiwix_live_used ? "yes" : "no"}`;
     }
     if (!$("imgSearchGrid")) return;
     $("imgSearchGrid").innerHTML = (res.images || []).length
       ? res.images.map((im) => {
           const isHttp = /^https?:\/\//i.test(im.path_or_url || "");
-          const srcUrl = isHttp ? im.path_or_url : `/api/images/file/${encodeURIComponent(im.path_or_url || "")}`;
+          const srcUrl = isHttp ? im.path_or_url : `/api/images/file/${encodeURI(im.path_or_url || "")}`;
           const linkUrl = im.article_url || srcUrl;
+          const simBadge = im.vector_score ? ` · ${(im.vector_score * 100).toFixed(0)}%` : "";
           return `
             <a href="${esc(linkUrl)}" target="_blank" rel="noopener" style="display:block;background:var(--bg-elev);border:1px solid var(--border);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;">
               <div style="height:115px;background:#0b1020;display:flex;align-items:center;justify-content:center;overflow:hidden;">
@@ -3527,11 +3578,187 @@
               </div>
               <div style="padding:6px 8px;">
                 <div style="font-size:11.6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(im.title || "Image")}</div>
-                <div style="font-size:10.5px;color:var(--text-dim);">${esc(im.source_kind)} ${im.width ? `· ${im.width}×${im.height}` : ""}</div>
+                <div style="font-size:10.5px;color:var(--text-dim);">${esc(im.source_kind)}${simBadge} ${im.width ? `· ${im.width}×${im.height}` : ""}</div>
               </div>
             </a>`;
         }).join("")
-      : `<div style="color:var(--text-muted);font-size:12px;">No matching offline images found. Try another term or start Kiwix server for live ZIM illustration search.</div>`;
+      : `<div style="color:var(--text-muted);font-size:12px;">No matching offline images found. Try another term or click Index Vault Images.</div>`;
+  }
+
+  async function refreshVectorHub() {
+    if (!$("vecStatusBar")) return;
+    if (!S.appMode) {
+      $("vecStatusBar").innerHTML = `<div class="notice-box warn" style="grid-column:1/-1;">Browser Fallback Mode: Run the local OKV app (<code>okv serve</code> or double-click your drive launcher) to search all vector-indexed offline images, paired manuals, audio tracks, and Piper TTS read-aloud with zero LLM required.</div>`;
+      return;
+    }
+    try {
+      const st = await apiGet("/api/vectors/status");
+      const v = st.voice || {};
+      const s2 = st.siglip2 || {};
+      $("vecStatusBar").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Vector Engine (No LLM Needed)</div>
+          <div class="kpi-val" style="font-size:15px;">${esc(st.vector_engine || "okv-dense-256")}</div>
+          <div class="kpi-sub">Zero-dependency ${st.vector_dim || 256}d cosine + FTS5 · SigLIP2 ONNX: ${s2.weights_present ? (s2.ready ? "Active" : "Weights ready") : "Built-in active"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Indexed Images</div>
+          <div class="kpi-val">${(st.image_vectors || 0).toLocaleString()}</div>
+          <div class="kpi-sub">${(st.total_images || 0).toLocaleString()} total in vault_images</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Indexed Texts &amp; Manuals</div>
+          <div class="kpi-val">${(st.text_vectors || 0).toLocaleString()}</div>
+          <div class="kpi-sub">Hesperian · Field Manuals · OpenStax · Cars · Homestead</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Audio &amp; Hear Tools</div>
+          <div class="kpi-val" style="font-size:15px;">${v.tts_ready ? "Piper TTS Ready" : "Audio Ready"}</div>
+          <div class="kpi-sub">${(st.audio_vectors || 0).toLocaleString()} indexed audio tracks · Whisper STT: ${v.stt_ready ? "Ready" : "Optional"}</div>
+        </div>`;
+      if ($("tabBadgeVectors")) {
+        $("tabBadgeVectors").textContent = st.image_vectors > 0 ? `${st.image_vectors}` : "No-AI";
+      }
+      if (st.needs_index && $("vecSearchSummary")) {
+        $("vecSearchSummary").innerHTML = `Vector index is empty. Click <strong>↻ Index All Images &amp; Texts</strong> above (takes a few seconds, zero AI model needed).`;
+      }
+    } catch (ex) {
+      $("vecStatusBar").innerHTML = `<div class="notice-box err" style="grid-column:1/-1;">${esc(ex.message)}</div>`;
+    }
+  }
+
+  async function speakOfflineTextInBrowser(text) {
+    if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+    if (!text) return;
+    toast("Synthesizing offline voice via Piper TTS…");
+    try {
+      const r = await apiPost("/api/voice/speak", { text: text.slice(0, 700) });
+      if (!r.ok || !r.audio_url) {
+        toast(r.error || "Piper TTS unavailable on this vault.", "warn");
+        return;
+      }
+      if ($("vecAudioSummaryWrap")) $("vecAudioSummaryWrap").style.display = "block";
+      if ($("vecSpokenText")) $("vecSpokenText").textContent = text;
+      const player = $("vecVoicePlayer");
+      if (player) {
+        player.src = `${r.audio_url}?t=${Date.now()}`;
+        player.style.display = "block";
+        player.play().catch(() => {});
+      }
+      toast(`Spoken via ${r.voice || "Piper TTS"} (${r.size_human || ""})`, "ok");
+    } catch (ex) {
+      toast(ex.message, "err");
+    }
+  }
+
+  async function runMultimodalVectorSearch() {
+    if (!S.appMode) { toast("Requires local OKV desktop/server app.", "warn"); return; }
+    const q = ($("vecSearchInput") && $("vecSearchInput").value || "").trim();
+    if (!q) { toast("Enter a search topic first.", "warn"); return; }
+    const src = $("vecSourceFilter") ? $("vecSourceFilter").value : "";
+    if ($("vecSearchSummary")) $("vecSearchSummary").textContent = `Searching dense vectors for "${q}"…`;
+    try {
+      const res = await apiGet(`/api/vectors/search?q=${encodeURIComponent(q)}&source=${encodeURIComponent(src)}&limit=14`);
+      S.lastVecResult = res;
+      const c = res.counts || {};
+      const cap = res.capabilities || {};
+      if ($("vecImgCount")) $("vecImgCount").textContent = String(c.images || 0);
+      if ($("vecTextCount")) $("vecTextCount").textContent = String(c.texts || 0);
+      if ($("vecAudioCount")) $("vecAudioCount").textContent = String(c.audio || 0);
+      if ($("vecSearchSummary")) {
+        $("vecSearchSummary").textContent = `Found ${c.images || 0} image(s), ${c.texts || 0} relevant text(s), and ${c.audio || 0} audio track(s) for "${res.query}" in ${res.elapsed_ms || 0} ms · Engine: ${cap.vector_engine || "okv-dense-256"} · LLM Required: NO`;
+      }
+      if ($("btnVecSpeak")) {
+        $("btnVecSpeak").style.display = (cap.voice_tts_ready && res.spoken_summary) ? "inline-flex" : "none";
+      }
+      if ($("vecAudioSummaryWrap") && res.spoken_summary) {
+        $("vecAudioSummaryWrap").style.display = "block";
+        if ($("vecSpokenText")) $("vecSpokenText").textContent = res.spoken_summary;
+      }
+
+      if ($("vecImagesGrid")) {
+        $("vecImagesGrid").innerHTML = (res.images || []).length
+          ? res.images.map((im) => {
+              const srcUrl = im.preview_url || (/^https?:\/\//i.test(im.path_or_url || "") ? im.path_or_url : `/api/images/file/${encodeURI(im.path_or_url || "")}`);
+              const linkUrl = im.article_url || srcUrl;
+              const simPct = im.vector_score ? `${(im.vector_score * 100).toFixed(0)}%` : (im.match_mode || "match");
+              const pairedHtml = (im.paired_texts || []).length
+                ? `<div style="margin-top:5px;padding-top:4px;border-top:1px solid var(--border);font-size:10.3px;color:var(--text-dim);">
+                     ${im.paired_texts.slice(0, 2).map((pt) => `<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(pt.title)}">📖 ${esc(pt.title)}</div>`).join("")}
+                   </div>`
+                : "";
+              return `
+                <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;">
+                  <a href="${esc(linkUrl)}" target="_blank" rel="noopener" style="height:125px;background:#0b1020;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <img src="${esc(srcUrl)}" alt="${esc(im.title || "")}" loading="lazy" style="max-width:100%;max-height:125px;object-fit:contain;">
+                  </a>
+                  <div style="padding:7px 8px;">
+                    <div style="font-size:11.6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(im.title || "")}">${esc(im.title || "Image")}</div>
+                    <div style="font-size:10.5px;color:var(--text-dim);display:flex;justify-content:space-between;gap:4px;">
+                      <span>${esc(im.source_kind || "local")}</span>
+                      <span class="chip" style="padding:0 5px;font-size:10px;">${esc(simPct)}</span>
+                    </div>
+                    ${pairedHtml}
+                  </div>
+                </div>`;
+            }).join("")
+          : `<div style="color:var(--text-muted);font-size:12px;">No matching images yet. Click <strong>↻ Index All Images &amp; Texts</strong> or try another term.</div>`;
+      }
+
+      if ($("vecTextsList")) {
+        $("vecTextsList").innerHTML = (res.texts || []).length
+          ? res.texts.map((tx, idx) => {
+              const simBadge = tx.vector_score ? `<span class="chip">${(tx.vector_score * 100).toFixed(0)}%</span>` : "";
+              const openLink = tx.url && /^https?:\/\//i.test(tx.url)
+                ? `<a href="${esc(tx.url)}" target="_blank" rel="noopener" class="btn btn-sm" style="padding:1px 6px;font-size:10.5px;">Open ↗</a>`
+                : "";
+              const speakBtn = cap.voice_tts_ready
+                ? `<button class="btn btn-sm vec-read-btn" data-vec-read-idx="${idx}" style="padding:1px 6px;font-size:10.5px;" title="Read this excerpt aloud offline">🔊 Hear</button>`
+                : "";
+              const thumbStrip = (tx.paired_images || []).filter((pi) => pi.preview_url).length
+                ? `<div style="display:flex;gap:6px;margin-top:5px;">
+                    ${tx.paired_images.slice(0, 2).map((pi) => `<a href="${esc(pi.preview_url)}" target="_blank" rel="noopener" title="${esc(pi.title)}"><img src="${esc(pi.preview_url)}" loading="lazy" style="width:44px;height:44px;object-fit:cover;border-radius:4px;border:1px solid var(--border);"></a>`).join("")}
+                   </div>`
+                : "";
+              return `
+                <div style="padding:8px 0;border-bottom:1px solid var(--border);">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                    <div>
+                      <strong>${esc(tx.title || "Untitled")}</strong>
+                      <span class="chip">${esc(tx.source_kind || "text")}</span>
+                      ${tx.collection ? `<span class="chip">${esc(tx.collection)}</span>` : ""}
+                      ${simBadge}
+                    </div>
+                    <div style="display:flex;gap:4px;flex-shrink:0;">${speakBtn}${openLink}</div>
+                  </div>
+                  ${tx.snippet ? `<div style="color:var(--text-dim);margin-top:3px;line-height:1.45;">${esc(tx.snippet)}</div>` : ""}
+                  <div style="font-size:10.8px;color:var(--text-muted);margin-top:3px;font-family:var(--mono);">${esc(tx.rel_path || "")} ${tx.size_human ? `· ${esc(tx.size_human)}` : ""}</div>
+                  ${thumbStrip}
+                </div>`;
+            }).join("")
+          : `<div style="color:var(--text-muted);font-size:12px;">No matching texts yet. Click <strong>↻ Index All Images &amp; Texts</strong> to index Hesperian, Field Manuals, OpenStax &amp; Curated Guides.</div>`;
+        $("vecTextsList").querySelectorAll(".vec-read-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            const tx = (res.texts || [])[Number(b.dataset.vecReadIdx)];
+            if (tx) speakOfflineTextInBrowser(`${tx.title}. ${tx.snippet || ""}`);
+          });
+        });
+      }
+
+      if ($("vecAudioList")) {
+        $("vecAudioList").innerHTML = (res.audio || []).length
+          ? res.audio.map((au) => `
+              <div style="padding:7px 0;border-bottom:1px solid var(--border);">
+                <div><strong>${esc(au.title || "Audio Track")}</strong> <span class="chip">${esc(au.collection || "audio")}</span> ${au.size_human ? `<span style="font-size:11px;color:var(--text-muted);">${esc(au.size_human)}</span>` : ""}</div>
+                <div style="font-size:10.8px;color:var(--text-muted);font-family:var(--mono);margin:2px 0 4px;">${esc(au.rel_path || "")}</div>
+                ${au.audio_url ? `<audio controls preload="none" src="${esc(au.audio_url)}" style="width:100%;height:32px;"></audio>` : ""}
+              </div>`).join("")
+          : `<div style="color:var(--text-muted);font-size:12px;">No matching audio tracks for this query.</div>`;
+      }
+    } catch (ex) {
+      toast(ex.message, "err");
+      if ($("vecSearchSummary")) $("vecSearchSummary").textContent = `Error: ${ex.message}`;
+    }
   }
 
   async function runOfflineImageSearch() {

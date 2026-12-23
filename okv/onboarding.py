@@ -1417,7 +1417,7 @@ def launch_onboarding_session(
                     "name": "Start Local AI (llama-server)",
                     "message": str(ex),
                     "stderr": traceback.format_exc(),
-                    "fix_hint": "Try a smaller GGUF model for your system RAM, confirm runtime/<os>/llama-server is executable, or check port 8089.",
+                    "fix_hint": "Try a smaller GGUF model for your system RAM, confirm runtime/<os>/llama-server is executable, or use the built-in Zero-LLM Images & Vector DB tab (`#vectors` / `okv vector-search`) which needs no AI model.",
                 })
         else:
             ai_out = {"started": False, "skipped": False, "error": "No local .gguf model found on drive."}
@@ -1425,7 +1425,7 @@ def launch_onboarding_session(
                 "id": "ai_model_missing",
                 "name": "Local AI Model Selection",
                 "message": "No .gguf AI model files found under ai/ on this drive.",
-                "fix_hint": "Download a GGUF model via the Drive Setup Wizard, or chat in Grounded Search Fallback mode.",
+                "fix_hint": "Download a GGUF model via the Drive Setup Wizard, or use the built-in Zero-LLM Images & Vector DB tab (`#vectors` / `okv vector-search`) to find images + paired text + audio without any AI model.",
             })
 
     out = {
