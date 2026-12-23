@@ -406,6 +406,16 @@ def published_checksum(r: dict) -> tuple[str, str] | None:
     return ("sha256" if len(hx) == 64 else "md5", hx)
 
 
+def _sanitize_http_url(url: str) -> str:
+    """Percent-encode unescaped spaces or non-ASCII characters in URL path/query (e.g. NASA Artemis API URLs)."""
+    if not url or not any(ord(ch) <= 0x20 or ord(ch) >= 0x7F for ch in url):
+        return url
+    sp = urllib.parse.urlsplit(url.strip())
+    path = urllib.parse.quote(sp.path, safe="/:@!$&'()*+,;=-._~%")
+    query = urllib.parse.quote(sp.query, safe="=&/:@!$'()*+,;?-._~%")
+    return urllib.parse.urlunsplit((sp.scheme, sp.netloc, path, query, sp.fragment))
+
+
 def stream_download_resumable(
     url: str,
     out: Path,
@@ -449,8 +459,8 @@ def stream_download_resumable(
             if on_event:
                 on_event(f"loaded {len(m_list)} mirror(s) from Metalink")
     base_candidates.append(url)
-    # Deduplicate while preserving priority order
-    unique_candidates: list[str] = list(dict.fromkeys(base_candidates))
+    # Sanitize raw spaces/non-ASCII (e.g. NASA image URLs) & deduplicate preserving priority order
+    unique_candidates: list[str] = list(dict.fromkeys(_sanitize_http_url(u) for u in base_candidates if u))
     has_explicit_alts = len(unique_candidates) > 1
     tried_slow_hosts: dict[str, float] = {}
     tried_no_range_hosts: set[str] = set()

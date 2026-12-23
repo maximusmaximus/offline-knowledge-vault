@@ -58,6 +58,15 @@ _DRM_COLLECTIONS = {"inlibrary", "printdisabled", "lending", "borrowable", "inte
 
 
 def _http_get_json(url: str, *, timeout: int = 30) -> Any:
+    if any(ord(ch) <= 0x20 or ord(ch) >= 0x7F for ch in url):
+        sp = urllib.parse.urlsplit(url.strip())
+        url = urllib.parse.urlunsplit((
+            sp.scheme,
+            sp.netloc,
+            urllib.parse.quote(sp.path, safe="/:@!$&'()*+,;=-._~%"),
+            urllib.parse.quote(sp.query, safe="=&/:@!$'()*+,;?-._~%"),
+            sp.fragment,
+        ))
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
         return json.loads(resp.read().decode("utf-8", "replace"))
