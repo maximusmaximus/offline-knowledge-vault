@@ -454,6 +454,18 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "direct_gguf": False,
         "filename_hints": ["text_model_int8.onnx"],
     },
+    "img-siglip2-tokenizer-json": {
+        "id": "img-siglip2-tokenizer-json",
+        "label": "SigLIP2 Base Patch16-224 Tokenizer (tokenizer.json · Offline Image Search)",
+        "tier": "small",
+        "params_b": 0.4,
+        "default_kit": 8000,
+        "context_tokens": 4096,
+        "skill_budget_chars": 3200,
+        "ram_gb": 0.5,
+        "direct_gguf": False,
+        "filename_hints": ["tokenizer.json"],
+    },
     # --- Offline Voice AI (Whisper STT + Piper TTS) ---
     "stt-whisper-base-en-gguf": {
         "id": "stt-whisper-base-en-gguf",

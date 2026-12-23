@@ -38,6 +38,7 @@
       <button class="nav-tab" data-tab="vectors" role="tab">Images &amp; Vector DB <span class="badge ok" id="tabBadgeVectors">No-AI</span></button>
       <button class="nav-tab" data-tab="categories" role="tab">Categories</button>
       <button class="nav-tab" data-tab="cadence" role="tab">Update Cadence &amp; Freshness</button>
+      <button class="nav-tab" data-tab="gaps" role="tab">Workflow Gaps <span class="badge warn" id="tabBadgeGaps" style="display:none;">0</span></button>
       <button class="nav-tab" data-tab="wizard" role="tab">Drive Setup Wizard <span class="badge warn" id="tabBadgeWizard" style="display:none;">First Run</span></button>
       <button class="nav-tab" data-tab="onboarding" role="tab">Machine Setup <span class="badge warn" id="tabBadgeOnboard" style="display:none;"></span></button>
       <button class="nav-tab" data-tab="drives" role="tab">Drives &amp; Auto-Sync <span class="badge ok" id="tabBadgeTx" style="display:none;"></span><span class="badge" id="tabBadgeUpdates" style="display:none;">0</span></button>
@@ -252,6 +253,103 @@ python scripts/okv.py serve --wizard</pre>
             <p class="ov-card-p">Plug your drive into any Windows, Mac, or Linux computer and click one starter file to open everything offline. On Android, plug in over USB-C and install the bundled app straight from the drive.</p>
             <div class="ov-card-foot" style="cursor:pointer;" data-ov-jump="onboarding"><span>See connected-drive setup</span><span>→</span></div>
           </div>
+        </div>
+      </div>
+
+      <!-- Living Workflow Gaps & What's Missing Section (GitHub Pages + Local App) -->
+      <div class="ov-section" id="ovGapsSection">
+        <div class="ov-sec-head">
+          <div>
+            <h3>Workflow Gaps &amp; What’s Missing</h3>
+            <p>Track what is still missing from our offline workflow and what we have already filled. Update <code>gaps.yaml</code> anytime to keep this list current on GitHub Pages.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button class="info-i-btn static" type="button" data-tech-info="workflow_gaps" aria-label="Technical details for Workflow Gaps tracker" title="How gaps.yaml &amp; GitHub Pages sync work">i</button>
+            <button class="btn btn-sm btn-primary" id="btnOvCopyGapsPrompt">Copy Agent Prompt to Fill Gaps</button>
+            <button class="btn btn-sm" data-ov-jump="gaps">Manage All Gaps →</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <button class="btn btn-sm btn-primary ov-gap-filter" data-ov-gap-filter="open">Open (<span id="ovGapsOpenCount">0</span>)</button>
+          <button class="btn btn-sm ov-gap-filter" data-ov-gap-filter="in_progress">In Progress (<span id="ovGapsProgCount">0</span>)</button>
+          <button class="btn btn-sm ov-gap-filter" data-ov-gap-filter="filled">Filled (<span id="ovGapsFilledCount">0</span>)</button>
+          <button class="btn btn-sm ov-gap-filter" data-ov-gap-filter="all">All</button>
+          <a class="btn btn-sm btn-ghost" href="https://github.com/maximusmaximus/offline-knowledge-vault/edit/main/gaps.yaml" target="_blank" rel="noopener" style="margin-left:auto;">Edit <code>gaps.yaml</code> on GitHub ↗</a>
+        </div>
+        <div class="ov-grid-2" id="ovGapsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3B: LIVING WORKFLOW GAPS & ROADMAP TRACKER ==================== -->
+    <section id="view-gaps" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <div class="ov-eyebrow" style="margin-bottom:6px;">Living Tracker · Backed by gaps.yaml &amp; Auto-Published to GitHub Pages</div>
+          <h2 style="margin:0 0 4px;">Workflow Gaps &amp; Roadmap</h2>
+          <p style="margin:0;color:var(--text-dim);">Review open workflow gaps, mark gaps filled as tools or collections land, or log a new missing item directly into <code>gaps.yaml</code>.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="info-i-btn static" type="button" data-tech-info="workflow_gaps" aria-label="Technical details for Workflow Gaps" title="Technical details">i</button>
+          <button id="btnGapsCopyPrompt" class="btn btn-sm btn-primary">Copy Agent Prompt to Fill Gaps</button>
+          <a class="btn btn-sm" href="https://github.com/maximusmaximus/offline-knowledge-vault/edit/main/gaps.yaml" target="_blank" rel="noopener">Edit <code>gaps.yaml</code> on GitHub ↗</a>
+        </div>
+      </div>
+
+      <div id="gapsKpiBar" class="kpi-grid" style="margin-bottom:14px;"></div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+          <select id="gapsFilterStatus" class="select" style="font-size:12.5px;">
+            <option value="">All statuses</option>
+            <option value="open">Open</option>
+            <option value="in_progress">In Progress</option>
+            <option value="filled">Filled</option>
+          </select>
+          <select id="gapsFilterCategory" class="select" style="font-size:12.5px;">
+            <option value="">All categories</option>
+            <option value="knowledge">Knowledge &amp; Books</option>
+            <option value="media">Media &amp; Archives</option>
+            <option value="tools">Offline Tools</option>
+            <option value="ai-vector">AI &amp; Vector DB</option>
+            <option value="workflow">Workflow &amp; UX</option>
+            <option value="hardware">Hardware</option>
+          </select>
+          <input id="gapsSearchInput" class="input" type="search" placeholder="Filter gaps by title, ID, catalog entry…" style="flex:1;min-width:200px;font-size:12.5px;">
+          <button id="btnGapsRefresh" class="btn btn-sm">↻ Refresh</button>
+        </div>
+        <div id="gapsFullList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+      <div class="card" id="gapsAddCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:15px;">Log or Update a Workflow Gap</h3>
+          <small id="gapsEditModeHint" style="color:var(--text-muted);">Saves straight to <code>gaps.yaml</code> in local app mode (or copy CLI command on GitHub Pages).</small>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:8px;">
+          <input id="gapFormTitle" class="input" placeholder="Gap title (e.g. Offline HAM digital modes guide)">
+          <select id="gapFormCategory" class="select">
+            <option value="workflow">workflow</option>
+            <option value="knowledge">knowledge</option>
+            <option value="media">media</option>
+            <option value="tools">tools</option>
+            <option value="ai-vector">ai-vector</option>
+            <option value="hardware">hardware</option>
+          </select>
+          <select id="gapFormStatus" class="select">
+            <option value="open">open</option>
+            <option value="in_progress">in_progress</option>
+            <option value="filled">filled</option>
+          </select>
+          <select id="gapFormPriority" class="select">
+            <option value="high">high priority</option>
+            <option value="medium" selected>medium priority</option>
+            <option value="low">low priority</option>
+          </select>
+        </div>
+        <textarea id="gapFormSummary" class="input" rows="2" style="width:100%;margin-bottom:8px;" placeholder="1-2 plain sentences describing what is missing from our workflow…"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="gapFormHowTo" class="input" style="flex:1;min-width:220px;" placeholder="How to fill (optional CLI command, repo, or resource)…">
+          <button id="btnGapSave" class="btn btn-primary btn-sm">+ Save Gap to gaps.yaml</button>
         </div>
       </div>
     </section>

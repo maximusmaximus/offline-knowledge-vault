@@ -223,6 +223,7 @@
 
     populateFilters();
     renderOverview();
+    refreshGapsData();
     renderSearchKpis();
     renderCategories();
     renderCadenceView();
@@ -441,9 +442,22 @@
     if (tab === "ai") refreshAiStatus();
     if (tab === "visual") refreshVisualHub();
     if (tab === "vectors") refreshVectorHub();
+    if (tab === "gaps") refreshGapsData();
   }
 
   const TECH_INFO_CATALOG = {
+    workflow_gaps: {
+      title: "Living Workflow Gaps Tracker (gaps.yaml → GitHub Pages)",
+      summary: "Every missing dataset, tool, or workflow step lives in gaps.yaml at the repository root and auto-publishes to GitHub Pages (site/data/gaps.json) on every push to main.",
+      bullets: [
+        "<strong>Update via CLI:</strong> <code>python scripts/okv.py gaps add --title \"...\" --category tools --status open --summary \"...\"</code> or <code>okv gaps set --id &lt;id&gt; --status filled</code>.",
+        "<strong>Update via API / Web UI:</strong> <code>GET /api/gaps</code> and <code>POST /api/gaps/update</code> update <code>gaps.yaml</code> live from the local OKV app.",
+        "<strong>Agentic Discovery:</strong> AI agents inspect gaps directly via the <code>get_vault_gaps</code> OpenAI/MCP tool or <code>python ai/hermes/okv_hermes_tools.py gaps</code>.",
+        "<strong>Auto-Published:</strong> Running <code>okv build-site</code> (and GitHub Actions Deploy Pages) regenerates <code>site/data/gaps.json</code> and embeds it in <code>vault-data.js</code>.",
+      ],
+      codeLabel: "CLI commands to inspect or update gaps",
+      code: "python scripts/okv.py gaps list\npython scripts/okv.py gaps add --title \"Offline HAM digital modes\" --category knowledge --priority medium --summary \"Add WSJT-X & fldigi manuals.\"\npython scripts/okv.py gaps set --id gap-pdf-embedded-images --status filled\npython scripts/okv.py build-site",
+    },
     overview_arch: {
       title: "Architecture & Offline Stack",
       summary: "Single-dependency Python application (Python 3.10+ and PyYAML only) with zero-install browser fallback and native Android USB-C companion APK.",
@@ -749,6 +763,176 @@
         const txt = ($("ovQuickCode") && $("ovQuickCode").textContent.trim()) || "";
         await copyText(txt, "Copied terminal commands to clipboard!");
       };
+    }
+
+    const GAPS_AGENT_PROMPT = "Inspect gaps.yaml in https://github.com/maximusmaximus/offline-knowledge-vault using `python scripts/okv.py gaps list` (or the `get_vault_gaps` MCP tool). Help me prioritize the top open workflow gaps, implement or download the missing books/tools/features, run tests, mark completed gaps `filled` via `okv gaps set --id <id> --status filled`, and rebuild GitHub Pages (`okv build-site`).";
+    if ($("btnOvCopyGapsPrompt")) {
+      $("btnOvCopyGapsPrompt").onclick = () => copyText(GAPS_AGENT_PROMPT, "Copied Gaps Agent Prompt to clipboard!");
+    }
+    if ($("btnGapsCopyPrompt")) {
+      $("btnGapsCopyPrompt").onclick = () => copyText(GAPS_AGENT_PROMPT, "Copied Gaps Agent Prompt to clipboard!");
+    }
+    document.querySelectorAll("[data-ov-gap-filter]").forEach((btn) => {
+      btn.onclick = () => {
+        S.ovGapFilter = btn.getAttribute("data-ov-gap-filter") || "open";
+        document.querySelectorAll("[data-ov-gap-filter]").forEach((b) => b.classList.toggle("btn-primary", b === btn));
+        renderGapsViews();
+      };
+    });
+    if ($("gapsFilterStatus")) $("gapsFilterStatus").onchange = renderGapsViews;
+    if ($("gapsFilterCategory")) $("gapsFilterCategory").onchange = renderGapsViews;
+    if ($("gapsSearchInput")) $("gapsSearchInput").oninput = renderGapsViews;
+    if ($("btnGapsRefresh")) $("btnGapsRefresh").onclick = refreshGapsData;
+    if ($("btnGapSave")) {
+      $("btnGapSave").onclick = async () => {
+        const title = ($("gapFormTitle") && $("gapFormTitle").value || "").trim();
+        if (!title) { toast("Enter a gap title first.", "warn"); return; }
+        const payload = {
+          title,
+          category: $("gapFormCategory") ? $("gapFormCategory").value : "workflow",
+          status: $("gapFormStatus") ? $("gapFormStatus").value : "open",
+          priority: $("gapFormPriority") ? $("gapFormPriority").value : "medium",
+          summary: ($("gapFormSummary") && $("gapFormSummary").value || "").trim(),
+          how_to_fill: ($("gapFormHowTo") && $("gapFormHowTo").value || "").trim(),
+        };
+        if (!S.appMode) {
+          const cliCmd = `python scripts/okv.py gaps add --title "${title.replace(/"/g, '\\"')}" --category ${payload.category} --status ${payload.status} --priority ${payload.priority} --summary "${payload.summary.replace(/"/g, '\\"')}"`;
+          await copyText(cliCmd, "Static GitHub Pages mode: copied CLI command to update gaps.yaml!");
+          return;
+        }
+        try {
+          const r = await apiPost("/api/gaps/update", payload);
+          if (r.ok) {
+            toast(`Saved gap "${r.gap.id}" to gaps.yaml!`, "ok");
+            if ($("gapFormTitle")) $("gapFormTitle").value = "";
+            if ($("gapFormSummary")) $("gapFormSummary").value = "";
+            if ($("gapFormHowTo")) $("gapFormHowTo").value = "";
+            refreshGapsData();
+          } else {
+            toast(r.error || "Could not save gap", "err");
+          }
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+  }
+
+  async function refreshGapsData() {
+    if (S.appMode) {
+      try {
+        S.gapsData = await apiGet("/api/gaps");
+      } catch (_) {
+        S.gapsData = (S.boot && S.boot.gaps) || { counts: { open: 0, in_progress: 0, filled: 0, total: 0, completion_pct: 0 }, gaps: [] };
+      }
+    } else {
+      S.gapsData = (S.boot && S.boot.gaps) || null;
+      if (!S.gapsData && window.location.protocol.startsWith("http")) {
+        try {
+          const r = await fetch("data/gaps.json");
+          if (r.ok) S.gapsData = await r.json();
+        } catch (_) {}
+      }
+      if (!S.gapsData) S.gapsData = { counts: { open: 0, in_progress: 0, filled: 0, total: 0, completion_pct: 0 }, gaps: [] };
+    }
+    renderGapsViews();
+  }
+
+  function _gapStatusBadge(st) {
+    if (st === "filled") return `<span class="badge ok">FILLED</span>`;
+    if (st === "in_progress") return `<span class="badge warn">IN PROGRESS</span>`;
+    return `<span class="badge err">OPEN</span>`;
+  }
+
+  function renderGapsViews() {
+    const data = S.gapsData || { counts: { open: 0, in_progress: 0, filled: 0, total: 0, completion_pct: 0 }, gaps: [] };
+    const c = data.counts || { open: 0, in_progress: 0, filled: 0, total: 0, completion_pct: 0 };
+    const allGaps = data.gaps || [];
+
+    if ($("tabBadgeGaps")) {
+      const activeCnt = (c.open || 0) + (c.in_progress || 0);
+      $("tabBadgeGaps").textContent = String(activeCnt);
+      $("tabBadgeGaps").style.display = activeCnt > 0 ? "inline" : "none";
+    }
+    if ($("ovGapsOpenCount")) $("ovGapsOpenCount").textContent = String(c.open || 0);
+    if ($("ovGapsProgCount")) $("ovGapsProgCount").textContent = String(c.in_progress || 0);
+    if ($("ovGapsFilledCount")) $("ovGapsFilledCount").textContent = String(c.filled || 0);
+
+    // 1. Overview (GitHub Pages landing) concise cards
+    if ($("ovGapsGrid")) {
+      const flt = S.ovGapFilter || "open";
+      const shown = allGaps.filter((g) => flt === "all" || g.status === flt).slice(0, 6);
+      $("ovGapsGrid").innerHTML = shown.length
+        ? shown.map((g) => `
+            <div class="ov-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  ${_gapStatusBadge(g.status)}
+                  <span class="chip">${esc(g.category)}</span>
+                  <span class="chip">${esc(g.priority)}</span>
+                </div>
+                <small style="color:var(--text-muted);font-family:var(--mono);font-size:10.5px;">${esc(g.updated_at || "")}</small>
+              </div>
+              <h4 style="margin:0 0 6px;">${esc(g.title)}</h4>
+              <p class="ov-card-p" style="margin:0 0 8px;">${esc(g.summary)}</p>
+              ${g.how_to_fill ? `<div style="font-size:11.3px;color:var(--text-dim);"><strong>Next step:</strong> ${esc(g.how_to_fill)}</div>` : ""}
+            </div>`).join("")
+        : `<div class="ov-card" style="grid-column:1/-1;"><p class="ov-card-p" style="margin:0;">No workflow gaps in this filter. All caught up!</p></div>`;
+    }
+
+    // 2. Full Gaps & Roadmap Tab
+    if ($("gapsKpiBar")) {
+      $("gapsKpiBar").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Open Gaps</div><div class="kpi-val">${c.open || 0}</div><div class="kpi-sub">Actionable items missing from workflow</div></div>
+        <div class="kpi-card"><div class="kpi-label">In Progress</div><div class="kpi-val">${c.in_progress || 0}</div><div class="kpi-sub">Actively syncing or building now</div></div>
+        <div class="kpi-card"><div class="kpi-label">Filled Gaps</div><div class="kpi-val">${c.filled || 0}</div><div class="kpi-sub">${c.completion_pct || 0}% of tracked roadmap closed</div></div>
+        <div class="kpi-card"><div class="kpi-label">Last Updated</div><div class="kpi-val" style="font-size:16px;">${esc(data.updated_at || "Live")}</div><div class="kpi-sub">Source: <code>gaps.yaml</code></div></div>`;
+    }
+    if ($("gapsFullList")) {
+      const fSt = $("gapsFilterStatus") ? $("gapsFilterStatus").value : "";
+      const fCat = $("gapsFilterCategory") ? $("gapsFilterCategory").value : "";
+      const fQ = ($("gapsSearchInput") && $("gapsSearchInput").value || "").trim().toLowerCase();
+      const filtered = allGaps.filter((g) => {
+        if (fSt && g.status !== fSt) return false;
+        if (fCat && g.category !== fCat) return false;
+        if (fQ && !`${g.id} ${g.title} ${g.summary} ${g.how_to_fill} ${(g.catalog_ids || []).join(" ")}`.toLowerCase().includes(fQ)) return false;
+        return true;
+      });
+      $("gapsFullList").innerHTML = filtered.length
+        ? filtered.map((g) => {
+            const cids = (g.catalog_ids || []).map((id) => `<span class="chip">${esc(id)}</span>`).join(" ");
+            const quickBtns = S.appMode
+              ? `<div style="display:flex;gap:5px;flex-shrink:0;">
+                   ${g.status !== "filled" ? `<button class="btn btn-sm btn-success gap-set-btn" data-gap-id="${esc(g.id)}" data-gap-st="filled">Mark Filled</button>` : ""}
+                   ${g.status === "filled" ? `<button class="btn btn-sm gap-set-btn" data-gap-id="${esc(g.id)}" data-gap-st="open">Re-Open</button>` : ""}
+                 </div>`
+              : "";
+            return `
+              <div style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elev);">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                  <div>
+                    ${_gapStatusBadge(g.status)}
+                    <strong style="margin-left:4px;">${esc(g.title)}</strong>
+                    <span class="chip">${esc(g.category)}</span>
+                    <span class="chip">${esc(g.priority)}</span>
+                    <code style="font-size:11px;color:var(--text-muted);margin-left:4px;">${esc(g.id)}</code>
+                  </div>
+                  ${quickBtns}
+                </div>
+                <p style="margin:6px 0 4px;font-size:12.6px;color:var(--text);">${esc(g.summary)}</p>
+                ${g.workflow_impact ? `<div style="font-size:11.8px;color:var(--text-dim);margin-bottom:3px;"><strong>Impact:</strong> ${esc(g.workflow_impact)}</div>` : ""}
+                ${g.how_to_fill ? `<div style="font-size:11.8px;color:var(--text-dim);margin-bottom:5px;"><strong>How to fill:</strong> ${esc(g.how_to_fill)}</div>` : ""}
+                ${cids ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">${cids}</div>` : ""}
+              </div>`;
+          }).join("")
+        : `<div style="color:var(--text-muted);font-size:12.5px;">No gaps match those filters.</div>`;
+
+      $("gapsFullList").querySelectorAll(".gap-set-btn").forEach((b) => {
+        b.onclick = async () => {
+          try {
+            const r = await apiPost("/api/gaps/update", { id: b.dataset.gapId, status: b.dataset.gapSt });
+            if (r.ok) { toast(`Updated ${b.dataset.gapId} -> ${b.dataset.gapSt}`, "ok"); refreshGapsData(); }
+          } catch (ex) { toast(ex.message, "err"); }
+        };
+      });
     }
   }
 

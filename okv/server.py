@@ -927,6 +927,18 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     dbp = (vp / DEFAULT_DB_NAME) if (vp_q and vp) else (state.db_path if state.db_path else None)
                     self._send_json(vector_db_status(vp, db_path=dbp))
                     return
+                if path == "/api/gaps":
+                    from .gaps import evaluate_gaps
+                    vp_q = qs.get("vault") or None
+                    vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
+                    self._send_json(evaluate_gaps(
+                        root=state.root,
+                        catalog_file=state.catalog_file,
+                        vault_dir=vp,
+                        status_filter=qs.get("status") or None,
+                        category_filter=qs.get("category") or None,
+                    ))
+                    return
                 if path == "/api/vectors/search":
                     from .vector_db import vector_search_multimodal
                     vp_q = qs.get("vault") or None
@@ -1875,6 +1887,25 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         max_texts=int(body.get("max_texts") or 40000),
                     )
                     self._send_json(res)
+                    return
+                if path == "/api/gaps/update":
+                    from .gaps import upsert_gap
+                    cids = body.get("catalog_ids")
+                    if isinstance(cids, str):
+                        cids = [x.strip() for x in cids.split(",") if x.strip()]
+                    res = upsert_gap(
+                        gap_id=body.get("id") or body.get("gap_id") or None,
+                        title=body.get("title"),
+                        category=body.get("category"),
+                        status=body.get("status"),
+                        priority=body.get("priority"),
+                        summary=body.get("summary"),
+                        workflow_impact=body.get("workflow_impact"),
+                        how_to_fill=body.get("how_to_fill"),
+                        catalog_ids=cids if isinstance(cids, list) else None,
+                        root=state.root,
+                    )
+                    self._send_json(res, status=200 if res.get("ok") else 400)
                     return
                 if path == "/api/voice/speak":
                     from .voice import speak_offline_text

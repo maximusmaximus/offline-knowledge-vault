@@ -5829,6 +5829,28 @@ entries:
     repo: onnx-community/siglip2-base-patch16-224-ONNX
     file: onnx/text_model_int8.onnx
     recursive: true
+- id: img-siglip2-tokenizer-json
+  name: SigLIP2 Base Patch16-224 Tokenizer (tokenizer.json · Offline Image Search)
+  category: ai
+  url: https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX
+  format: JSON (Tokenizer)
+  size_bytes: 34363039
+  size_gb: 0.032
+  snapshot_seen: 2026-12
+  verified_on: '2026-12-22'
+  cadence: Static / HF revision
+  refresh: Hugging Face LFS SHA-256
+  checksum: Hugging Face LFS SHA-256
+  license: Apache-2.0
+  tiers:
+  - 4000
+  - 8000
+  notes: Paired tokenizer.json completing the SigLIP2 ONNX vision/text semantic image-search bundle for full offline neural image-to-text search.
+  check:
+    type: huggingface
+    repo: onnx-community/siglip2-base-patch16-224-ONNX
+    file: tokenizer.json
+    recursive: false
 - id: hermes-agent-src
   name: Hermes Agent (NousResearch/hermes-agent · Autonomous Agent Framework)
   category: software
@@ -10409,5 +10431,422 @@ entries:
   license: Open Archival / Public Reference
   tiers: []
   notes: Balanced factory service, wiring diagram & workshop manuals specifically filling gaps for the most common everyday vehicles (Honda Civic/Accord/CR-V, Ford F-150/Ranger/Explorer/Tractor, Toyota Camry/Corolla/Tacoma/RAV4/4Runner, Jeep Wrangler/Cherokee, Subaru Outback/Forester, Chevy Silverado/S10, VW Golf/Jetta/Beetle).
+  verified_on: '2026-12-22'
+- id: librecad-windows
+  name: LibreCAD 2D Architectural & Mechanical CAD Drafting — Windows (x64 Installer)
+  category: software
+  publisher: LibreCAD
+  format: EXE
+  url: https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-win64-msvc.exe
+  check:
+    type: github_release_asset
+    repo: LibreCAD/LibreCAD
+    asset_regex: ^LibreCAD-v[\d.]+-win64-msvc\.exe$
+    per_page: 10
+  snapshot_seen: v2.2.1.6
+  size_gb: 0.085
+  size_bytes: 84583257
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: GitHub Release SHA-256
+  license: GPL-2.0
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-22'
+  notes: Lightweight 100% offline 2D DXF/DWG drafting tool for house floor plans, timber framing blueprints, plumbing/electrical schematics, and shop fabrication drawings.
+- id: librecad-linux
+  name: LibreCAD 2D CAD Drafting — Linux (x86_64 AppImage)
+  category: software
+  publisher: LibreCAD
+  format: AppImage
+  url: https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-x86_64.AppImage
+  check:
+    type: github_release_asset
+    repo: LibreCAD/LibreCAD
+    asset_regex: ^LibreCAD-v[\d.]+-x86_64\.AppImage$
+    per_page: 10
+  snapshot_seen: v2.2.1.6
+  size_gb: 0.083
+  size_bytes: 82846008
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: GitHub Release SHA-256
+  license: GPL-2.0
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-22'
+  notes: Portable Linux AppImage of LibreCAD 2D DXF drafting software for blueprints, wiring diagrams, and mechanical shop drawings.
+- id: librecad-macos
+  name: LibreCAD 2D CAD Drafting — macOS (Apple Silicon DMG)
+  category: software
+  publisher: LibreCAD
+  format: DMG
+  url: https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-arm64.dmg
+  check:
+    type: github_release_asset
+    repo: LibreCAD/LibreCAD
+    asset_regex: ^LibreCAD-v[\d.]+-arm64\.dmg$
+    per_page: 10
+  snapshot_seen: v2.2.1.6
+  size_gb: 0.099
+  size_bytes: 98795332
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: GitHub Release SHA-256
+  license: GPL-2.0
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-22'
+  notes: Native Apple Silicon macOS bundle of LibreCAD 2D CAD drafting for offline architectural and shop drawings.
+- id: opencpn-windows
+  name: OpenCPN Offline Marine Navigation & ENC Chartplotter — Windows (Installer)
+  category: software
+  publisher: OpenCPN Project
+  format: EXE
+  url: https://github.com/OpenCPN/OpenCPN/releases/download/Release_5.14.2/opencpn_5.14.2-0+4828.37fcbab_setup.exe
+  check:
+    type: github_release_asset
+    repo: OpenCPN/OpenCPN
+    asset_regex: ^opencpn_[\d.]+.*_setup\.exe$
+    per_page: 10
+  snapshot_seen: Release_5.14.2
+  size_gb: 0.039
+  size_bytes: 39390684
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: GitHub Release SHA-256
+  license: GPL-2.0+
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-22'
+  notes: Open-source offline marine chartplotter reading NOAA S-57/S-63 ENC nautical charts, AIS/GPS receivers, tides/currents, and celestial navigation routes.
+- id: opencpn-macos
+  name: OpenCPN Offline Marine Navigation & ENC Chartplotter — macOS (Universal PKG)
+  category: software
+  publisher: OpenCPN Project
+  format: PKG
+  url: https://github.com/OpenCPN/OpenCPN/releases/download/Release_5.14.2/OpenCPN_5.14.2-universal+18284.bd6986a08-14.pkg
+  check:
+    type: github_release_asset
+    repo: OpenCPN/OpenCPN
+    asset_regex: ^OpenCPN_[\d.]+-universal.*\.pkg$
+    per_page: 10
+  snapshot_seen: Release_5.14.2
+  size_gb: 0.083
+  size_bytes: 83168406
+  cadence: Periodic releases
+  refresh: Auto-tracked
+  checksum: GitHub Release SHA-256
+  license: GPL-2.0+
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-22'
+  notes: Universal Intel/Apple Silicon macOS installer for OpenCPN offline nautical chartplotter paired with bundled NOAA ENC marine charts.
+- id: ia-blacksmith-welding-machining
+  name: Blacksmithing, Welding, Foundry, Metallurgy & Machine Shop Manuals (IA)
+  category: survival
+  publisher: Internet Archive Public-Domain Trade Library
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=subject%3Ablacksmithing+OR+welding+OR+foundry+OR+lathe
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: blacksmith-welding-machining
+    queries:
+    - '(subject:(blacksmithing OR forging OR "horse-shoeing" OR "farm blacksmithing") OR title:(blacksmith OR forging OR anvil)) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:(welding OR "oxy-acetylene" OR "arc welding" OR metallurgy OR foundry OR "metal casting") OR title:("welding manual" OR "foundry practice" OR "heat treatment of steel")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:("machine shop" OR lathe OR "milling machines" OR toolmaking) OR title:("machine shop practice" OR "how to run a lathe" OR "machinist")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 25.0
+    min_free_gb: 2.0
+    default_max_items: 450
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 25.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-blacksmith-welding-machining --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain / Open Access
+  tiers: []
+  notes: Practical trade manuals covering blacksmithing, anvil forging, arc & oxy-acetylene welding, foundry metal casting, steel heat-treatment, lathe & milling machine shop operations, and hand toolmaking.
+  verified_on: '2026-12-22'
+- id: ia-carpentry-building-plumbing
+  name: Carpentry, Timber Framing, Masonry, Plumbing & House Wiring Manuals (IA)
+  category: survival
+  publisher: Internet Archive Public-Domain Building Trades
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=subject%3Acarpentry+OR+masonry+OR+plumbing+OR+%22house+wiring%22
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: carpentry-building-plumbing
+    queries:
+    - '(subject:(carpentry OR "timber framing" OR "log cabins" OR woodworking OR joinery) OR title:(carpentry OR "timber framing" OR "log cabin" OR "steel square")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:(masonry OR bricklaying OR concrete OR plastering OR roofing OR "building construction") OR title:("masonry" OR "concrete construction" OR "earthbag" OR "adobe")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:(plumbing OR "house wiring" OR "electric wiring" OR heating) OR title:("plumbing" OR "house wiring" OR "electrician" OR "pipe fitting")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 25.0
+    min_free_gb: 2.0
+    default_max_items: 450
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 25.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-carpentry-building-plumbing --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain / Open Access
+  tiers: []
+  notes: Illustrated construction trade handbooks for carpentry, framing square math, timber & log cabins, masonry/concrete/adobe, domestic plumbing & pipefitting, and residential electrical wiring.
+  verified_on: '2026-12-22'
+- id: ia-veterinary-livestock-care
+  name: Veterinary Medicine, Livestock Health, Poultry, Dairy & Beekeeping Manuals (IA)
+  category: survival
+  publisher: USDA / Internet Archive Agricultural & Veterinary Library
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=subject%3A%22veterinary+medicine%22+OR+livestock+OR+beekeeping
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: veterinary-livestock-care
+    queries:
+    - '(subject:("veterinary medicine" OR "veterinary obstetrics" OR "diseases of cattle" OR "diseases of the horse" OR "veterinary") OR title:("diseases of cattle" OR "veterinary" OR "animal diseases")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:(livestock OR goats OR sheep OR swine OR poultry OR dairying OR beekeeping) OR title:("poultry keeping" OR "goat keeping" OR "beekeeping" OR "hive and the honeybee" OR "sheep husbandry")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 20.0
+    min_free_gb: 2.0
+    default_max_items: 400
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 20.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-veterinary-livestock-care --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain / Open Access
+  tiers: []
+  notes: Classic USDA and public-domain veterinary manuals covering livestock diseases, birthing/obstetrics, wound & hoof care for cattle, goats, sheep, pigs, horses, poultry, and honeybee/apiary management.
+  verified_on: '2026-12-22'
+- id: ia-small-engines-tractors-diesel
+  name: Small Engines, Farm Tractors, Chainsaws, Generators & Diesel Repair Manuals (IA)
+  category: survival
+  publisher: Internet Archive Mechanical & Agricultural Manuals
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=subject%3A%22small+engines%22+OR+tractors+OR+%22diesel+motor%22
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: small-engines-tractors-diesel
+    queries:
+    - '(title:("small engine" OR "small gas engine" OR "Briggs and Stratton" OR "Kohler" OR "chainsaw" OR "outboard motor" OR "two-stroke" OR "generator") AND mediatype:texts) AND language:(eng OR English) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:(tractors OR "farm machinery" OR "diesel motor" OR "internal combustion engines" OR "agricultural machinery") OR title:("tractor" OR "diesel engine" OR "carburetor" OR "magneto")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 25.0
+    min_free_gb: 2.0
+    default_max_items: 450
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 25.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-small-engines-tractors-diesel --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain / Open Access
+  tiers: []
+  notes: Service and overhaul manuals for 2-stroke & 4-stroke small engines (Briggs & Stratton, Kohler, chainsaws, generators, outboards), diesel fuel injection, magnetos, carburetors, hydraulics, and farm tractors.
+  verified_on: '2026-12-22'
+- id: ia-water-wells-pumps-sanitation
+  name: Water Wells, Hand & Ram Pumps, Cisterns, Biogas & Rural Sanitation Manuals (IA)
+  category: survival
+  publisher: USAID / Practical Action / Internet Archive Appropriate Tech
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=subject%3A%22well+drilling%22+OR+%22pumping+machinery%22+OR+biogas
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: water-wells-pumps-sanitation
+    queries:
+    - '(subject:("well drilling" OR "water supply, rural" OR "pumping machinery" OR "hydraulic rams" OR "windmills") OR title:("hand dug wells" OR "well drilling" OR "hydraulic ram" OR "rainwater harvesting" OR "water pump")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:(biogas OR "sanitation, rural" OR "sewage disposal" OR "water purification" OR "composting toilets") OR title:("biogas" OR "biosand" OR "latrine" OR "septic tank" OR "rural sanitation")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 20.0
+    min_free_gb: 2.0
+    default_max_items: 400
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 20.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-water-wells-pumps-sanitation --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain / Open Access
+  tiers: []
+  notes: Appropriate-technology engineering guides for hand-dug & drilled water wells, hydraulic ram pumps, windmill/solar pumps, rainwater cisterns, biosand filters, septic/greywater, composting latrines, and biogas digesters.
+  verified_on: '2026-12-22'
+- id: ia-radio-neets-electronics
+  name: U.S. Navy NEETS Electronics (24 Modules), Ham Radio, Antennas & Morse/CW Manuals (IA)
+  category: tech
+  publisher: U.S. Navy / Internet Archive Radio & Electronics Library
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=title%3A%22NEETS%22+OR+subject%3A%22amateur+radio%22
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: radio-neets-electronics
+    queries:
+    - '(title:("NEETS" OR "Navy Electricity and Electronics Training Series" OR "Basic Electronics" AND "Navy")) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:("amateur radio" OR "radio -- handbooks" OR "radio antennas" OR "shortwave radio" OR "morse code") OR title:("radio amateur" OR "antenna handbook" OR "morse code" OR "emergency communications")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 20.0
+    min_free_gb: 2.0
+    default_max_items: 400
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 20.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-radio-neets-electronics --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain (U.S. Gov) / Open Access
+  tiers: []
+  notes: Complete U.S. Navy Electricity & Electronics Training Series (NEETS Modules 1-24) plus public-domain amateur radio handbooks, HF/VHF antenna construction, radio propagation, and Morse/CW emergency comms guides.
+  verified_on: '2026-12-22'
+- id: ia-textiles-soap-practical-chem
+  name: Textiles, Sewing, Weaving, Shoemaking, Soapmaking, Charcoal & Practical Chemistry (IA)
+  category: survival
+  publisher: Internet Archive Domestic & Industrial Crafts
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=subject%3Asoapmaking+OR+weaving+OR+shoemaking+OR+charcoal
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: textiles-soap-practical-chem
+    queries:
+    - '(subject:(soapmaking OR "soap making" OR candles OR "wood distillation" OR charcoal OR lime OR mortar OR "chemical technology") OR title:("soap making" OR "candle making" OR "charcoal burning" OR "wood ash" OR "lye" OR "lime burning")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:(weaving OR spinning OR sewing OR tailoring OR shoemaking OR "boot and shoe" OR "natural dyes" OR "textile fibers") OR title:("handloom weaving" OR "shoemaking" OR "sewing" OR "natural dyeing" OR "spinning wool")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 20.0
+    min_free_gb: 2.0
+    default_max_items: 400
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 20.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-textiles-soap-practical-chem --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain / Open Access
+  tiers: []
+  notes: Foundational self-reliance craft & chemistry books — wood-ash lye & soapmaking, tallow/beeswax candles, charcoal/biochar kilns, lime & mortar, handloom weaving, spinning, garment sewing/repair, natural dyes, and shoemaking/cobbling.
+  verified_on: '2026-12-22'
+- id: ia-austere-trauma-wilderness-med
+  name: Austere Trauma, Emergency War Surgery, SOF Medical, Field Dentistry & Wilderness Medicine (IA)
+  category: medical
+  publisher: U.S. DoD / Borden / Red Cross / Internet Archive Medical Library
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=title%3A%22Emergency+War+Surgery%22+OR+%22wilderness+medicine%22
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: austere-trauma-wilderness-med
+    queries:
+    - '(title:("Emergency War Surgery" OR "Special Operations Forces Medical" OR "Combat Lifesaver" OR "Tactical Combat Casualty" OR "Austere" AND medical) OR subject:("military medicine" OR "war surgery")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:("first aid" OR "wilderness medicine" OR "emergency nursing" OR "dental" OR "midwifery" OR "tropical medicine") OR title:("wilderness first aid" OR "field dentistry" OR "disaster medicine" OR "psychological first aid")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 20.0
+    min_free_gb: 2.0
+    default_max_items: 400
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 20.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-austere-trauma-wilderness-med --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain (U.S. Gov) / Open Access
+  tiers: []
+  notes: Public-domain austere trauma and field clinical manuals complementing Hesperian & WHO EML — Emergency War Surgery, SOF Medical Handbooks, wilderness trauma, field dentistry, tropical medicine, and disaster psychological first aid.
+  verified_on: '2026-12-22'
+- id: ia-navigation-seamanship-knots
+  name: Celestial Navigation (Bowditch), Seamanship, Wooden Boatbuilding, Knots & Rigging (IA)
+  category: survival
+  publisher: NGA / U.S. Navy / Internet Archive Maritime Library
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=title%3A%22American+Practical+Navigator%22+OR+subject%3Aseamanship
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: navigation-seamanship-knots
+    queries:
+    - '(title:("American Practical Navigator" OR "Bowditch" OR "Nautical Almanac" OR "Celestial Navigation" OR "Sight Reduction") AND mediatype:texts) AND language:(eng OR English) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:(seamanship OR "boatbuilding" OR "knots and splices" OR "sailmaking" OR "navigation") OR title:("knots and splices" OR "boat building" OR "seamanship" OR "marlinespike")) AND language:(eng OR English) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 15.0
+    min_free_gb: 2.0
+    default_max_items: 350
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 15.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-navigation-seamanship-knots --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain (U.S. Gov) / Open Access
+  tiers: []
+  notes: Bowditch American Practical Navigator, sight reduction & celestial navigation tables, compass/dead-reckoning, seamanship, wooden boatbuilding, sailmaking, and knots/splicing/rigging manuals (pairs with OpenCPN & NOAA ENC charts).
+  verified_on: '2026-12-22'
+- id: ia-k12-homeschool-literacy
+  name: K-12 Children's Education, Phonics, Arithmetic, Nature Study & Homeschool Classics (IA)
+  category: education
+  publisher: Internet Archive Children's & Education Library
+  format: PDF / EPUB (archive.org)
+  url: https://archive.org/search?query=title%3AMcGuffey+OR+subject%3A%22elementary+education%22
+  check:
+    type: none
+  sync_bulk:
+    provider: ia_papers
+    folder: k12-homeschool-literacy
+    queries:
+    - '(title:("McGuffey" OR "Ray''s Arithmetic" OR "Montessori" OR "Handbook of Nature Study" OR "Phonics") AND mediatype:texts) AND language:(eng OR English) AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    - '(subject:("readers" OR "arithmetic -- study and teaching" OR "nature study" OR "elementary education" OR "children''s encyclopedia" OR "spelling") AND language:(eng OR English)) AND mediatype:texts AND -collection:inlibrary AND -collection:printdisabled AND -collection:lending'
+    extensions:
+    - .pdf
+    - .epub
+    max_gb: 20.0
+    min_free_gb: 2.0
+    default_max_items: 400
+    max_files_per_item: 2
+  snapshot_seen: live-ia
+  size_gb: 20.0
+  cadence: Rolling archival digitization
+  refresh: okv bulk-sync --id ia-k12-homeschool-literacy --vault <drive>
+  checksum: Internet Archive MD5 per file
+  license: Public Domain / Open Access
+  tiers: []
+  notes: Complete offline K-12 literacy and homeschool foundation complementing college-level OpenStax — McGuffey Eclectic Readers, Ray's Arithmetic, phonics & spelling primers, Montessori pedagogy, and illustrated nature-study readers.
   verified_on: '2026-12-22'
 last_auto_synced_on: '2026-12-22'

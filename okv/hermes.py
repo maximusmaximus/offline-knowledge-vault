@@ -53,19 +53,39 @@ def search_field_manuals(
     fm_dir = vp / "survival" / "field-manual-vault"
     csv_path = fm_dir / "index.csv"
     zim_candidates = sorted(vp.rglob("field-manual-vault*.zim"))
-    md_zip = fm_dir / "FieldManualVault_MD_2026-11.zip"
+    zip_candidates = sorted(
+        list((vp / "survival").glob("FieldManualVault_MD*.zip"))
+        + list(fm_dir.glob("FieldManualVault_MD*.zip"))
+    )
+    md_zip = zip_candidates[-1] if zip_candidates else (fm_dir / "FieldManualVault_MD_2026-11.zip")
     full_dir = fm_dir / "full-archive"
 
-    if not csv_path.exists():
+    csv_text: str | None = None
+    index_source = ""
+    if csv_path.exists():
+        csv_text = csv_path.read_text(encoding="utf-8", errors="replace")
+        index_source = str(csv_path.relative_to(vp)).replace("\\", "/")
+    elif md_zip.is_file():
+        import zipfile
+        try:
+            with zipfile.ZipFile(md_zip, "r") as zf:
+                cand = next((n for n in zf.namelist() if n.lower().endswith("index.csv")), None)
+                if cand:
+                    csv_text = zf.read(cand).decode("utf-8", errors="replace")
+                    index_source = f"{str(md_zip.relative_to(vp)).replace(chr(92), '/')}!{cand}"
+        except Exception:
+            csv_text = None
+
+    if csv_text is None:
         return {
             "ok": True,
             "installed": False,
             "zim_present": bool(zim_candidates),
-            "md_zip_present": md_zip.exists(),
+            "md_zip_present": md_zip.is_file(),
             "full_archive_present": full_dir.exists() and any(full_dir.iterdir()) if full_dir.exists() else False,
             "total_indexed": 0,
             "results": [],
-            "hint": "Field Manual Vault index.csv not found yet under survival/field-manual-vault/index.csv",
+            "hint": "Field Manual Vault index.csv not found under survival/field-manual-vault/index.csv or inside survival/FieldManualVault_MD*.zip",
         }
 
     tokens = [t.lower() for t in re.findall(r"[A-Za-z0-9.\-]+", query or "") if len(t) >= 2]
@@ -73,55 +93,55 @@ def search_field_manuals(
     f_low = (family or "").lower().strip()
     t_low = (pub_type or "").lower().strip()
 
+    import io
     scored: list[tuple[int, dict[str, Any]]] = []
     total = 0
-    with open(csv_path, encoding="utf-8", errors="replace", newline="") as fh:
-        reader = csv.DictReader(fh)
-        for row in reader:
-            total += 1
-            if b_low and b_low not in str(row.get("branch") or "").lower():
-                continue
-            if f_low and f_low not in str(row.get("family") or "").lower():
-                continue
-            if t_low and t_low != str(row.get("pub_type") or "").lower():
-                continue
+    reader = csv.DictReader(io.StringIO(csv_text, newline=""))
+    for row in reader:
+        total += 1
+        if b_low and b_low not in str(row.get("branch") or "").lower():
+            continue
+        if f_low and f_low not in str(row.get("family") or "").lower():
+            continue
+        if t_low and t_low != str(row.get("pub_type") or "").lower():
+            continue
 
-            desig = str(row.get("designation") or "")
-            title = str(row.get("title") or "")
-            fam = str(row.get("family") or "")
-            grp = str(row.get("group") or "")
-            hay = f"{desig} {title} {fam} {grp} {row.get('pub_type', '')} {row.get('branch', '')}".lower()
+        desig = str(row.get("designation") or "")
+        title = str(row.get("title") or "")
+        fam = str(row.get("family") or "")
+        grp = str(row.get("group") or "")
+        hay = f"{desig} {title} {fam} {grp} {row.get('pub_type', '')} {row.get('branch', '')}".lower()
 
-            if tokens:
-                score = 0
-                for tok in tokens:
-                    if tok in desig.lower():
-                        score += 6
-                    elif tok in title.lower():
-                        score += 4
-                    elif tok in hay:
-                        score += 2
-                if score == 0:
-                    continue
-                if (query or "").strip().lower() in title.lower() or (query or "").strip().lower() in desig.lower():
-                    score += 10
-            else:
-                score = 1
+        if tokens:
+            score = 0
+            for tok in tokens:
+                if tok in desig.lower():
+                    score += 6
+                elif tok in title.lower():
+                    score += 4
+                elif tok in hay:
+                    score += 2
+            if score == 0:
+                continue
+            if (query or "").strip().lower() in title.lower() or (query or "").strip().lower() in desig.lower():
+                score += 10
+        else:
+            score = 1
 
-            scored.append((score, {
-                "id": row.get("id") or "",
-                "designation": desig,
-                "title": title,
-                "edition_date": row.get("edition_date") or "",
-                "status": row.get("status") or "",
-                "branch": row.get("branch") or "",
-                "pub_type": row.get("pub_type") or "",
-                "family": fam,
-                "group": grp,
-                "pdf_path": row.get("pdf_path") or "",
-                "epub_path": row.get("epub_path") or "",
-                "md_path": row.get("md_path") or "",
-            }))
+        scored.append((score, {
+            "id": row.get("id") or "",
+            "designation": desig,
+            "title": title,
+            "edition_date": row.get("edition_date") or "",
+            "status": row.get("status") or "",
+            "branch": row.get("branch") or "",
+            "pub_type": row.get("pub_type") or "",
+            "family": fam,
+            "group": grp,
+            "pdf_path": row.get("pdf_path") or "",
+            "epub_path": row.get("epub_path") or "",
+            "md_path": row.get("md_path") or "",
+        }))
 
     scored.sort(key=lambda x: (-x[0], x[1]["designation"]))
     lim = max(1, min(int(limit), 50))
@@ -129,11 +149,12 @@ def search_field_manuals(
         "ok": True,
         "installed": True,
         "query": query,
+        "index_source": index_source,
         "total_indexed": total,
         "matched": len(scored),
         "zim_present": bool(zim_candidates),
         "zim_file": str(zim_candidates[-1].name) if zim_candidates else None,
-        "md_zip_present": md_zip.exists(),
+        "md_zip_present": md_zip.is_file(),
         "full_archive_present": full_dir.exists() and any(full_dir.iterdir()) if full_dir.exists() else False,
         "results": [r for _, r in scored[:lim]],
     }
@@ -369,6 +390,35 @@ Use this skill to search primary biomedical & STEM literature, MIT university co
 - Tool: `search_bulk_knowledge(query="...", collection="all", limit=12)`
 - Portable CLI: `python ai/hermes/okv_hermes_tools.py bulk-search --query "<query>"`
 """,
+        "okv-trades-workshop/SKILL.md": """---
+name: okv-trades-workshop
+description: Search offline Blacksmithing, Welding, Machining, Carpentry, Masonry, Plumbing, Wiring, Small Engines, Tractors, Water Wells, Veterinary, U.S. Navy NEETS Radio, Soap/Textiles & Bowditch Navigation manuals.
+version: 2.0.0
+tags: [blacksmith, welding, carpentry, plumbing, small-engines, veterinary, water, neets, soap, navigation]
+---
+# OKV Master Trades, Small Engines, Veterinary & Off-Grid Crafts Skill
+
+Use this skill to locate practical shop, building, mechanical, veterinary, water-system, radio/electronics, craft chemistry, and maritime navigation manuals plus paired diagrams offline.
+
+## Tools & CLI Commands
+- Tool: `search_bulk_knowledge(query="...", collection="all", limit=12)` and `vector_search_multimodal(query="...")`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py vector-search --query "<query>"`
+- Check remaining workflow gaps: `python ai/hermes/okv_hermes_tools.py gaps`
+""",
+        "okv-k12-homeschool/SKILL.md": """---
+name: okv-k12-homeschool
+description: Search offline K-12 children's education, McGuffey Readers, Ray's Arithmetic, Montessori pedagogy, phonics, nature study, and OpenStax textbooks.
+version: 2.0.0
+tags: [k12, homeschool, phonics, mcguffey, arithmetic, montessori, children, education]
+---
+# OKV K-12 Homeschool, Literacy & Open Education Skill
+
+Use this skill to retrieve age-appropriate reading primers, arithmetic workbooks, nature study guides, and OpenStax STEM textbooks 100% offline.
+
+## Tools & CLI Commands
+- Tool: `search_bulk_knowledge(query="...", collection="ia-k12-homeschool-literacy", limit=12)` and `search_resilience_guides(query="...", source="openstax")`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py bulk-search --query "<query>" --collection ia-k12-homeschool-literacy`
+""",
     }
 
 
@@ -398,6 +448,7 @@ from okv.image_search import (  # noqa: E402
     select_best_image_model,
 )
 from okv.media_sync import search_audio_library  # noqa: E402
+from okv.gaps import evaluate_gaps  # noqa: E402
 from okv.pirateface import get_pirateface_models  # noqa: E402
 from okv.resilience_sync import search_resilience_guides  # noqa: E402
 from okv.vector_db import index_vault_vectors, vector_db_status, vector_search_multimodal  # noqa: E402
@@ -464,6 +515,10 @@ def main() -> int:
     sub.add_parser("vector-index")
     sub.add_parser("vector-status")
 
+    p11 = sub.add_parser("gaps")
+    p11.add_argument("--status", default="")
+    p11.add_argument("--category", default="")
+
     sub.add_parser("voice-stack")
 
     sub.add_parser("stack")
@@ -501,6 +556,8 @@ def main() -> int:
         res = index_vault_vectors(vp)
     elif args.cmd == "vector-status":
         res = vector_db_status(vp)
+    elif args.cmd == "gaps":
+        res = evaluate_gaps(root=APP_DIR if APP_DIR.exists() else None, vault_dir=vp, status_filter=args.status or None, category_filter=args.category or None)
     elif args.cmd == "voice-stack":
         res = discover_voice_stack(vp)
     else:

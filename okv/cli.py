@@ -1776,6 +1776,52 @@ def cmd_vector_search(a: argparse.Namespace) -> None:
         print(f"\nSpoken Summary WAV: {tts_res.get('wav_path')} ({tts_res.get('size_human', '')})" if tts_res.get("ok") else f"\nTTS notice: {tts_res.get('error')}")
 
 
+def cmd_gaps(a: argparse.Namespace) -> None:
+    from .gaps import evaluate_gaps, upsert_gap
+
+    p = _paths(a)
+    vp = Path(a.vault).expanduser() if a.vault else None
+    if a.action == "list":
+        res = evaluate_gaps(
+            root=p["root"],
+            catalog_file=p["catalog"],
+            vault_dir=vp,
+            status_filter=a.status or None,
+            category_filter=a.category or None,
+        )
+        if a.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return
+        c = res["counts"]
+        print(f"OKV Workflow Gaps ({c['open']} open, {c['in_progress']} in_progress, {c['filled']} filled · {c['completion_pct']}% filled):")
+        for g in res["gaps"]:
+            print(f"  [{g['status']:<11}] ({g['priority']:<6} | {g['category']:<9}) {g['id']}: {g['title']}")
+            if g.get("summary"):
+                print(f"      {g['summary'][:160]}")
+        return
+
+    cids = [x.strip() for x in (a.catalog_ids or "").split(",") if x.strip()] if a.catalog_ids is not None else None
+    res = upsert_gap(
+        gap_id=a.id,
+        title=a.title,
+        category=a.category,
+        status=a.status,
+        priority=a.priority,
+        summary=a.summary,
+        workflow_impact=a.impact,
+        how_to_fill=a.how_to_fill,
+        catalog_ids=cids,
+        root=p["root"],
+    )
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    if not res.get("ok"):
+        sys.exit(f"Error: {res.get('error')}")
+    g = res["gap"]
+    print(f"Gap {res['action']}: [{g['status']}] {g['id']} — {g['title']} (saved to {res['gaps_file']})")
+
+
 def cmd_autostart(a: argparse.Namespace) -> None:
     exe = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" -m okv.cli'
     info = generate_autostart_files(exe)
@@ -2134,6 +2180,20 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--speak", action="store_true", help="read top results aloud offline via Piper TTS (no LLM needed)")
     s.add_argument("--voice", help="optional Piper voice hint when --speak is used")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_vector_search)
+
+    s = sub.add_parser("gaps", help="view, add, or update workflow gaps in gaps.yaml (auto-published to GitHub Pages)")
+    s.add_argument("action", nargs="?", default="list", choices=["list", "add", "set"])
+    s.add_argument("--id", help="gap id (e.g. gap-pdf-embedded-images)")
+    s.add_argument("--title", help="short title of the workflow gap")
+    s.add_argument("--category", choices=["knowledge", "media", "tools", "ai-vector", "workflow", "hardware"])
+    s.add_argument("--status", choices=["open", "in_progress", "filled"])
+    s.add_argument("--priority", choices=["high", "medium", "low"])
+    s.add_argument("--summary", help="1-2 sentence plain-language summary")
+    s.add_argument("--impact", help="what is limited in the workflow until filled")
+    s.add_argument("--how-to-fill", dest="how_to_fill", help="actionable steps or CLI command to fill the gap")
+    s.add_argument("--catalog-ids", dest="catalog_ids", help="comma-separated related catalog IDs")
+    s.add_argument("--vault", help="optional vault directory for live drive presence checks")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_gaps)
 
     return p
 

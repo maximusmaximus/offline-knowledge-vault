@@ -37,6 +37,7 @@ import contextlib
 import csv
 import datetime as dt
 import hashlib
+import io
 import json
 import math
 import operator
@@ -48,6 +49,7 @@ import struct
 import time
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -290,6 +292,40 @@ CONCEPT_CLUSTERS: dict[str, tuple[str, ...]] = {
         "wheel", "code", "coding", "programming", "git", "docker", "server", "network",
         "ssh", "encrypt", "encryption", "crypto", "veracrypt", "keepass", "firewall",
         "recovery", "iso", "bios", "bootloader", "ventoy", "sqlite", "database",
+    ),
+    "trades_metalwork": (
+        "blacksmith", "blacksmithing", "forging", "forge", "anvil", "welding", "weld",
+        "oxyacetylene", "metallurgy", "foundry", "casting", "smelting", "lathe", "milling",
+        "machining", "machinist", "toolmaking", "steel", "iron", "tempering", "quench",
+        "brazing", "sheetmetal", "rivet",
+    ),
+    "trades_building": (
+        "carpentry", "carpenter", "framing", "timber", "joinery", "masonry", "bricklaying",
+        "concrete", "mortar", "plastering", "plumbing", "pipefitting", "roofing", "wiring",
+        "electrician", "cabin", "adobe", "earthbag", "cob", "blueprint", "librecad",
+    ),
+    "veterinary_care": (
+        "veterinary", "vet", "livestock", "farrier", "hoof", "udder", "mastitis",
+        "calving", "lambing", "flock", "herd", "poultry", "apiary", "beekeeping", "hive",
+        "honeybee", "equine", "bovine", "caprine", "ovine", "husbandry",
+    ),
+    "small_engines": (
+        "smallengine", "chainsaw", "briggs", "stratton", "kohler", "outboard", "twostroke",
+        "fourstroke", "magneto", "carburetor", "tractor", "tractors", "hydraulics", "pto",
+        "generator", "diesel", "mower", "tiller",
+    ),
+    "crafts_chem": (
+        "soapmaking", "soap", "lye", "potash", "tallow", "candle", "candles", "weaving",
+        "handloom", "spinning", "sewing", "tailoring", "shoemaking", "cobbler", "charcoal",
+        "biochar", "kiln", "lime", "distillation", "dyeing", "dyes",
+    ),
+    "maritime_nav": (
+        "bowditch", "celestial", "sextant", "almanac", "seamanship", "boatbuilding",
+        "sailmaking", "splicing", "rigging", "marlinespike", "opencpn", "enc", "nautical",
+    ),
+    "k12_education": (
+        "mcguffey", "montessori", "phonics", "spelling", "arithmetic", "homeschool",
+        "elementary", "primary", "kindergarten", "primer", "reader", "readers", "k12",
     ),
 }
 
@@ -1111,33 +1147,52 @@ def _collect_all_text_records(
                     "size_human": human_bytes(sz) if sz else "",
                 })
 
-    # 5. Field Manual Vault (6,472 U.S. military publications in index.csv)
+    # 5. Field Manual Vault (6,472 U.S. military publications in unpacked index.csv OR directly inside FieldManualVault_MD*.zip!)
     fm_csv = vault_dir / "survival" / "field-manual-vault" / "index.csv"
+    fm_rows_iter = None
+    fm_rel_src = "survival/field-manual-vault/index.csv"
     if fm_csv.is_file():
         try:
-            with fm_csv.open("r", encoding="utf-8", errors="replace", newline="") as fh:
-                for row in csv.DictReader(fh):
-                    desig = (row.get("designation") or row.get("id") or "").strip()
-                    title = (row.get("title") or "").strip()
-                    branch = (row.get("branch") or "").strip()
-                    fam = (row.get("family") or "").strip()
-                    grp = (row.get("group") or "").strip()
-                    if not (desig or title):
-                        continue
-                    _add({
-                        "doc_id": _make_id("fm", f"{desig}:{title}"),
-                        "source_kind": "field_manual",
-                        "collection": f"Field Manual Vault ({branch or 'US'})",
-                        "title": f"{desig} — {title}" if desig else title,
-                        "snippet": f"Public-release military field manual ({branch} / {fam} / {grp}): {title}",
-                        "rel_path": "survival/field-manual-vault/index.csv",
-                        "url": "",
-                        "tags": f"field manual survival {desig} {branch} {fam} {grp}",
-                        "license": "Public Domain (U.S. Gov)",
-                        "size_human": "",
-                    })
+            fm_rows_iter = list(csv.DictReader(io.StringIO(fm_csv.read_text(encoding="utf-8", errors="replace"), newline="")))
         except Exception:
-            pass
+            fm_rows_iter = None
+    else:
+        fm_zips = sorted(
+            list((vault_dir / "survival").glob("FieldManualVault_MD*.zip"))
+            + list((vault_dir / "survival" / "field-manual-vault").glob("FieldManualVault_MD*.zip"))
+        )
+        if fm_zips:
+            zp = fm_zips[-1]
+            try:
+                with zipfile.ZipFile(zp, "r") as zf:
+                    cand = next((n for n in zf.namelist() if n.lower().endswith("index.csv")), None)
+                    if cand:
+                        raw_csv = zf.read(cand).decode("utf-8", errors="replace")
+                        fm_rows_iter = list(csv.DictReader(io.StringIO(raw_csv, newline="")))
+                        fm_rel_src = f"{str(zp.relative_to(vault_dir)).replace(chr(92), '/')}!{cand}"
+            except Exception:
+                fm_rows_iter = None
+    if fm_rows_iter:
+        for row in fm_rows_iter:
+            desig = (row.get("designation") or row.get("id") or "").strip()
+            title = (row.get("title") or "").strip()
+            branch = (row.get("branch") or "").strip()
+            fam = (row.get("family") or "").strip()
+            grp = (row.get("group") or "").strip()
+            if not (desig or title):
+                continue
+            _add({
+                "doc_id": _make_id("fm", f"{desig}:{title}"),
+                "source_kind": "field_manual",
+                "collection": f"Field Manual Vault ({branch or 'US'})",
+                "title": f"{desig} — {title}" if desig else title,
+                "snippet": f"Public-release military field manual ({branch} / {fam} / {grp}): {title}",
+                "rel_path": fm_rel_src,
+                "url": "",
+                "tags": f"field manual survival {desig} {branch} {fam} {grp}",
+                "license": "Public Domain (U.S. Gov)",
+                "size_human": "",
+            })
 
     # 6. Local Vault Docs already indexed in `vault.db` (`local_docs` table)
     try:
@@ -1194,6 +1249,123 @@ def _collect_all_text_records(
     return docs
 
 
+def extract_epub_illustrations(
+    vault_dir: Path,
+    *,
+    max_books: int = 200,
+    max_images_per_book: int = 6,
+    max_total_images: int = 1200,
+    min_bytes: int = 12_000,
+) -> dict[str, Any]:
+    """Zero-dependency extractor pulling real embedded illustrations from synced `.epub` books.
+
+    Writes extracted PNG/JPG/WEBP plates into `<vault>/media/book-illustrations/<collection>/<book>/`
+    alongside JSON metadata sidecars carrying parent book title, author & subjects so they are
+    automatically indexed and semantically searchable in `vault_images_vec`.
+    """
+    vp = Path(vault_dir).expanduser().resolve()
+    out_root = vp / "media" / "book-illustrations"
+    manifest_path = out_root / ".okv-epub-extracted.json"
+    done_books: dict[str, int] = {}
+    if manifest_path.is_file():
+        try:
+            loaded = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                done_books = loaded
+        except Exception:
+            done_books = {}
+
+    books_processed = 0
+    images_extracted = 0
+    skip_words = ("icon", "logo", "spacer", "bullet", "divider", "ornament", "barcode", "thumb")
+
+    state_files: list[Path] = []
+    for pat in ("*/.okv-bulk-state.json", "*/*/.okv-bulk-state.json", "*/*/.okv-ia-state.json", "*/*/*/.okv-ia-state.json"):
+        state_files.extend(sorted(vp.glob(pat)))
+
+    for sf in state_files:
+        if books_processed >= max_books or images_extracted >= max_total_images:
+            break
+        col_dir = sf.parent
+        col_name = col_dir.name
+        try:
+            state = json.loads(sf.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(state, dict):
+            continue
+        for key, rec in state.items():
+            if books_processed >= max_books or images_extracted >= max_total_images:
+                break
+            if not isinstance(rec, dict):
+                continue
+            frel = str(rec.get("file") or "")
+            if not frel.lower().endswith(".epub"):
+                continue
+            epub_path = col_dir / frel
+            if not epub_path.is_file():
+                continue
+            bkey = f"{col_name}/{frel}"
+            if bkey in done_books:
+                continue
+
+            book_title = str(rec.get("title") or _human_title_from_filename(epub_path.name)).strip()
+            creator = str(rec.get("creator") or "").strip()
+            subjs = rec.get("subjects") or []
+            subj_str = " ".join(str(s) for s in subjs) if isinstance(subjs, list) else str(subjs)
+            book_slug = re.sub(r"[^A-Za-z0-9_\-]+", "_", epub_path.stem)[:48].strip("_") or hashlib.sha1(bkey.encode("utf-8")).hexdigest()[:10]
+            dest_dir = out_root / col_name / book_slug
+
+            extracted_here = 0
+            try:
+                with zipfile.ZipFile(epub_path, "r") as zf:
+                    img_infos = [
+                        zi for zi in zf.infolist()
+                        if not zi.is_dir()
+                        and zi.file_size >= min_bytes
+                        and Path(zi.filename).suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
+                        and not any(sw in Path(zi.filename).name.lower() for sw in skip_words)
+                    ]
+                    # Prefer larger, higher-detail plates first (skip tiny decorative vignettes)
+                    img_infos.sort(key=lambda zi: zi.file_size, reverse=True)
+                    for idx_i, zi in enumerate(img_infos[:max_images_per_book], 1):
+                        if images_extracted >= max_total_images:
+                            break
+                        dest_dir.mkdir(parents=True, exist_ok=True)
+                        ext = Path(zi.filename).suffix.lower()
+                        out_img = dest_dir / f"plate_{idx_i:02d}{ext}"
+                        if not out_img.exists():
+                            out_img.write_bytes(zf.read(zi.filename))
+                        sc_path = out_img.with_suffix(".json")
+                        if not sc_path.exists():
+                            sc_path.write_text(
+                                json.dumps({
+                                    "title": f"{book_title} — Plate {idx_i}",
+                                    "caption": f"Illustration from '{book_title}'{' by ' + creator if creator else ''} ({col_name.replace('-', ' ')}): {subj_str[:200]}",
+                                    "tags": f"book illustration {col_name.replace('-', ' ')} {creator} {subj_str}".strip(),
+                                    "book": book_title,
+                                    "source_epub": frel,
+                                }, ensure_ascii=False),
+                                encoding="utf-8",
+                            )
+                        extracted_here += 1
+                        images_extracted += 1
+            except Exception:
+                extracted_here = 0
+            done_books[bkey] = extracted_here
+            books_processed += 1
+
+    if books_processed > 0:
+        out_root.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(json.dumps(done_books, indent=2), encoding="utf-8")
+    return {
+        "ok": True,
+        "books_scanned": books_processed,
+        "images_extracted": images_extracted,
+        "total_books_tracked": len(done_books),
+    }
+
+
 def index_vault_vectors(
     vault_dir: Path,
     *,
@@ -1203,6 +1375,7 @@ def index_vault_vectors(
     seed_zim_topics: list[str] | None = None,
     max_images: int = 25000,
     max_texts: int = 40000,
+    extract_epub_images: bool = True,
 ) -> dict[str, Any]:
     """Index ALL vault images AND paired text/audio knowledge into SQLite dense vectors (`vault.db`).
 
@@ -1215,6 +1388,13 @@ def index_vault_vectors(
     vp = Path(vault_dir).expanduser().resolve()
     target_db = Path(db_path) if db_path else (vp / DEFAULT_DB_NAME)
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+    epub_extract_info = {"books_scanned": 0, "images_extracted": 0}
+    if extract_epub_images:
+        try:
+            epub_extract_info = extract_epub_illustrations(vp)
+        except Exception:
+            pass
 
     # 1. Gather images from fast state files first (rich metadata!)
     visual_state_imgs, audio_docs = _iter_media_state_records(vp, catalog_file)
@@ -1519,6 +1699,7 @@ def index_vault_vectors(
         "llm_required": False,
         "indexed_images": len(img_rows),
         "indexed_kiwix_images": zim_seeded,
+        "epub_illustrations": epub_extract_info,
         "total_images": total_imgs,
         "image_vectors": total_img_vecs,
         "text_vectors": total_text_vecs,

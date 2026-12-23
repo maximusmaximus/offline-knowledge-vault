@@ -464,7 +464,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**291 items, 2727.2 GB** (catalog sizes; leave 10% headroom for updates).
+**297 items, 2727.6 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -496,6 +496,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `tts-piper-en-lessac-high` | Piper Offline Voice — en_US Lessac High (ONNX 114 MB) | 113.9 MB | ai |
 | `img-siglip2-vision-onnx` | SigLIP2 Base Patch16-224 Vision Encoder (ONNX INT8 · Offline Image Search) | 95.0 MB | ai |
 | `tts-piper-en-amy-medium` | Piper Offline Voice — en_US Amy Medium (ONNX 63 MB) | 63.2 MB | ai |
+| `img-siglip2-tokenizer-json` | SigLIP2 Base Patch16-224 Tokenizer (tokenizer.json · Offline Image Search) | 34.4 MB | ai |
 | `gutenberg-mul` | Project Gutenberg - all languages (ZIM) | 236.00 GB | books |
 | `gutenberg-en` | Project Gutenberg - all English books (ZIM, with covers) | 206.00 GB | books |
 | `open-library-dump` | Open Library full data dump (editions, works, authors) | 18.38 GB | books |
@@ -626,12 +627,16 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `librera-android-apk` | Librera Reader FOSS — Android Universal APK (PDF/EPUB/DjVu) | 128.5 MB | software |
 | `hermes-agent-src` | Hermes Agent (NousResearch/hermes-agent · Autonomous Agent Framework) | 117.0 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
+| `librecad-macos` | LibreCAD 2D CAD Drafting — macOS (Apple Silicon DMG) | 98.8 MB | software |
 | `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
 | `wireshark-windows` | Wireshark Network Protocol Analyzer — Windows (x64 Installer) | 98.6 MB | software |
 | `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `audacity-macos` | Audacity Multi-Track Audio Editor — macOS (Universal DMG) | 92.0 MB | software |
+| `librecad-windows` | LibreCAD 2D Architectural & Mechanical CAD Drafting — Windows (x64 Installer) | 84.6 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
 | `thunderbird-windows` | Mozilla Thunderbird Offline Email & Calendar — Windows (x64) | 90.0 MB | software |
+| `librecad-linux` | LibreCAD 2D CAD Drafting — Linux (x86_64 AppImage) | 82.8 MB | software |
+| `opencpn-macos` | OpenCPN Offline Marine Navigation & ENC Chartplotter — macOS (Universal PKG) | 83.2 MB | software |
 | `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 78.2 MB | software |
 | `git-windows` | Git for Windows (64-bit Installer + Git Bash) | 75.2 MB | software |
 | `audacity-linux-appimage` | Audacity Multi-Track Audio Editor — Linux (x86_64 AppImage) | 73.7 MB | software |
@@ -650,6 +655,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `gpg4win-windows` | Gpg4win (GnuPG + Kleopatra OpenPGP) — Windows | 44.8 MB | software |
 | `veracrypt-windows` | VeraCrypt Disk & Container Encryption — Windows (Setup EXE) | 44.5 MB | software |
 | `meshtastic-android-apk` | Meshtastic Off-Grid LoRa Mesh Messenger — Android FOSS APK | 41.8 MB | software |
+| `opencpn-windows` | OpenCPN Offline Marine Navigation & ENC Chartplotter — Windows (Installer) | 39.4 MB | software |
 | `openscad-linux-appimage` | OpenSCAD Scriptable Solid 3D CAD — Linux (x86_64 AppImage) | 40.8 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
 | `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 32.8 MB | software |
@@ -764,7 +770,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**358 items, 7062.6 GB** (catalog sizes; leave 10% headroom for updates).
+**364 items, 7063.0 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -804,6 +810,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `tts-piper-en-lessac-high` | Piper Offline Voice — en_US Lessac High (ONNX 114 MB) | 113.9 MB | ai |
 | `img-siglip2-vision-onnx` | SigLIP2 Base Patch16-224 Vision Encoder (ONNX INT8 · Offline Image Search) | 95.0 MB | ai |
 | `tts-piper-en-amy-medium` | Piper Offline Voice — en_US Amy Medium (ONNX 63 MB) | 63.2 MB | ai |
+| `img-siglip2-tokenizer-json` | SigLIP2 Base Patch16-224 Tokenizer (tokenizer.json · Offline Image Search) | 34.4 MB | ai |
 | `gutenberg-mul` | Project Gutenberg - all languages (ZIM) | 236.00 GB | books |
 | `gutenberg-en` | Project Gutenberg - all English books (ZIM, with covers) | 206.00 GB | books |
 | `librivox-curated-audio` | LibriVox Public-Domain Audiobooks — Curated Classics, History & Science (MP3/OGG) | 200.00 GB | books |
@@ -981,12 +988,16 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `inkscape-windows` | Inkscape Vector Graphics Editor — Windows (Reference Link) | 0.12 GB | software |
 | `hermes-agent-src` | Hermes Agent (NousResearch/hermes-agent · Autonomous Agent Framework) | 117.0 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
+| `librecad-macos` | LibreCAD 2D CAD Drafting — macOS (Apple Silicon DMG) | 98.8 MB | software |
 | `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
 | `wireshark-windows` | Wireshark Network Protocol Analyzer — Windows (x64 Installer) | 98.6 MB | software |
 | `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `audacity-macos` | Audacity Multi-Track Audio Editor — macOS (Universal DMG) | 92.0 MB | software |
+| `librecad-windows` | LibreCAD 2D Architectural & Mechanical CAD Drafting — Windows (x64 Installer) | 84.6 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
 | `thunderbird-windows` | Mozilla Thunderbird Offline Email & Calendar — Windows (x64) | 90.0 MB | software |
+| `librecad-linux` | LibreCAD 2D CAD Drafting — Linux (x86_64 AppImage) | 82.8 MB | software |
+| `opencpn-macos` | OpenCPN Offline Marine Navigation & ENC Chartplotter — macOS (Universal PKG) | 83.2 MB | software |
 | `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 78.2 MB | software |
 | `git-windows` | Git for Windows (64-bit Installer + Git Bash) | 75.2 MB | software |
 | `audacity-linux-appimage` | Audacity Multi-Track Audio Editor — Linux (x86_64 AppImage) | 73.7 MB | software |
@@ -1005,6 +1016,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `gpg4win-windows` | Gpg4win (GnuPG + Kleopatra OpenPGP) — Windows | 44.8 MB | software |
 | `veracrypt-windows` | VeraCrypt Disk & Container Encryption — Windows (Setup EXE) | 44.5 MB | software |
 | `meshtastic-android-apk` | Meshtastic Off-Grid LoRa Mesh Messenger — Android FOSS APK | 41.8 MB | software |
+| `opencpn-windows` | OpenCPN Offline Marine Navigation & ENC Chartplotter — Windows (Installer) | 39.4 MB | software |
 | `openscad-linux-appimage` | OpenSCAD Scriptable Solid 3D CAD — Linux (x86_64 AppImage) | 40.8 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
 | `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 32.8 MB | software |

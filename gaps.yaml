@@ -1,0 +1,180 @@
+# Living Workflow Gaps & Roadmap Tracker for Offline Knowledge Vault (OKV)
+# Edit this file directly, via `okv gaps add|set`, via `/api/gaps/update`, or via an AI agent.
+# Every push to `main` automatically publishes this tracker to GitHub Pages (`site/data/gaps.json`).
+
+schema_version: 1
+updated_at: '2026-12-22'
+gaps:
+  # ==================== OPEN / ACTIVE WORKFLOW GAPS ====================
+  - id: gap-siglip2-onnx-wheels
+    title: Offline Python ML Wheel Bundle for Full Neural SigLIP2 Vision Search
+    category: ai-vector
+    status: in_progress
+    priority: high
+    summary: Built-in pure-Python dense vectors (`okv-dense-256`) work on every PC today, and SigLIP2 weights + tokenizer are bundled, but neural pixel-level image-to-image embeddings require offline `onnxruntime`, `numpy`, and `pillow` wheels installed from the drive.
+    workflow_impact: Without these wheels, visual search relies on captions, tags, sidecars, and concept clusters instead of raw image pixels.
+    how_to_fill: Finish syncing `pypi-github-dev-vault` (Option B), then run `pip install --no-index --find-links <vault>/tech/pypi-dev-vault/wheels onnxruntime numpy pillow` via `okv onboard`.
+    catalog_ids:
+      - img-siglip2-vision-onnx
+      - img-siglip2-text-onnx
+      - img-siglip2-tokenizer-json
+      - pypi-github-dev-vault
+    updated_at: '2026-12-22'
+
+  - id: gap-pdf-embedded-images
+    title: Embedded Image Extraction From Scanned PDF Manuals (Beyond EPUBs)
+    category: ai-vector
+    status: open
+    priority: high
+    summary: Embedded illustrations inside `.epub` books are now extracted and vector-indexed automatically, but illustrations inside binary `.pdf` manuals (like factory car shop manuals and BHL plates) still need a zero-dependency or `pymupdf` image extractor.
+    workflow_impact: PDFs are searchable by title, subject, and text metadata, yet individual wiring diagrams or botanical plates inside PDF pages do not yet appear as standalone thumbnails.
+    how_to_fill: Add an optional PDF XObject JPEG/PNG extractor in `okv/vector_db.py` (using pure-Python PDF stream scanning or offline `pymupdf`/`pypdf` wheel) and hook into `okv vector-index`.
+    catalog_ids:
+      - ia-popular-cars-repair
+      - ia-birds-trees-bhl-illustrated
+      - pypi-github-dev-vault
+    updated_at: '2026-12-22'
+
+  - id: gap-argos-translate-sync
+    title: Auto-Downloadable Offline Neural Translation Packs (Argos Translate)
+    category: tools
+    status: open
+    priority: medium
+    summary: Offline multilingual translation (`argos-translate`) is listed in the catalog as a reference entry, but `.argosmodel` language pair packs are not yet auto-downloaded and wired into the local web UI.
+    workflow_impact: Users can search multilingual Wikipedias and FSI audio offline, but cannot yet translate arbitrary offline medical or technical pages between languages automatically.
+    how_to_fill: Add an auto-sync module for `argos-translate` open `.argosmodel` packages from the Argos package index and expose `/api/translate` + an agent tool.
+    catalog_ids:
+      - argos-translate
+    updated_at: '2026-12-22'
+
+  - id: gap-browser-mic-whisper
+    title: Browser Microphone Push-to-Talk Button Wired to Offline Whisper STT
+    category: workflow
+    status: open
+    priority: medium
+    summary: Offline Piper TTS read-aloud works with one click in the browser, and `whisper.cpp` STT works via CLI and `/api/voice/transcribe`, but the web UI does not yet record microphone audio directly into `/api/voice/transcribe`.
+    workflow_impact: Hands-free voice queries currently require passing a local WAV path rather than clicking a microphone button in the search bar.
+    how_to_fill: Add a Web Audio API WAV recorder button next to the Vector DB and AI Chat search boxes that uploads WAV bytes to `POST /api/voice/transcribe` and submits the transcript.
+    catalog_ids:
+      - voice-whisper-cpp-windows
+      - voice-whisper-base-en
+      - voice-whisper-large-v3-turbo
+    updated_at: '2026-12-22'
+
+  - id: gap-post-sync-auto-reindex
+    title: Automatic Post-Sync Vector & FTS Re-Index Hook
+    category: workflow
+    status: open
+    priority: medium
+    summary: After background media, bulk, or 3D sync batches complete, users currently trigger `okv vector-index` or click "Index All Images & Texts" manually to refresh `vault.db`.
+    workflow_impact: Newly downloaded images and books sit on disk until the next manual vector re-index pass.
+    how_to_fill: Trigger an incremental `index_vault_vectors()` refresh automatically at the end of `sync_media_collection`, `sync_bulk_collection`, `sync_3d_collection`, and `TransferManager` jobs.
+    catalog_ids: []
+    updated_at: '2026-12-22'
+
+  - id: gap-standard-ebooks-opds
+    title: Automated Standard Ebooks OPDS & CoMaps/FAA Chart Syncers
+    category: knowledge
+    status: open
+    priority: low
+    summary: Standard Ebooks (typeset classics), CoMaps regional extracts, and FAA VFR aviation sectional charts remain manual/external links rather than one-command resumable sync modules.
+    workflow_impact: Pilots, mariners, and literature readers must download updated VFR GeoTIFFs or Standard Ebooks EPUB bundles separately before dropping them onto the drive.
+    how_to_fill: Add resumable sync providers for the Standard Ebooks public OPDS feed and FAA 56-day VFR GeoTIFF index inside `okv/bulk_sync.py`.
+    catalog_ids:
+      - standard-ebooks
+      - faa-vfr-charts
+      - comaps
+    updated_at: '2026-12-22'
+
+  - id: gap-8tb-option-b-fill
+    title: Ongoing 8 TB Drive Fill (Visual Archives, Audio, Bulk Science & Trade Packs)
+    category: media
+    status: in_progress
+    priority: high
+    summary: Multi-terabyte background syncs are actively streaming Objaverse 3D, Birdsong, Wikimedia Commons (14 categories), Art Museums CC0, NASA Images, LibriVox, MIT OCW, USGS Topos, PyPI, Field Guides, and the 10 new Trade/Survival packs onto the 8 TB drive.
+    workflow_impact: Visual archives and newly added trade/K-12 book collections reach full offline depth as the background sync jobs finish.
+    how_to_fill: Monitor active sync logs (`okv-option-b-8tb.log`, `okv-field-guides-8tb.log`, `okv-gap-packs-8tb.log`, `okv-3d-sync-8tb.log`), then run `okv vector-index` and `okv doctor`.
+    catalog_ids:
+      - wikimedia-commons-visual-pack
+      - images-art-museums-cc0
+      - images-nasa-library
+      - ia-blacksmith-welding-machining
+      - ia-carpentry-building-plumbing
+      - ia-veterinary-livestock-care
+      - ia-small-engines-tractors-diesel
+      - ia-water-wells-pumps-sanitation
+      - ia-radio-neets-electronics
+      - ia-textiles-soap-practical-chem
+      - ia-austere-trauma-wilderness-med
+      - ia-navigation-seamanship-knots
+      - ia-k12-homeschool-literacy
+    updated_at: '2026-12-22'
+
+  # ==================== RECENTLY FILLED GAPS ====================
+  - id: gap-zero-llm-vector-db
+    title: Zero-LLM Multimodal Vector DB for Images, Paired Text & Audio
+    category: ai-vector
+    status: filled
+    priority: high
+    summary: Added pure-Python 256-dim dense cosine vector indexing (`okv/vector_db.py`) + hybrid FTS5 search so low-RAM PCs without any LLM can search images paired with relevant manuals, clinical snippets, and playable audio/Piper read-aloud.
+    workflow_impact: Resolved — works in ~250 ms with zero GPU, zero LLM, and zero extra pip packages via `#vectors`, `okv vector-search`, MCP, Hermes, and `AIHarness` fallback.
+    how_to_fill: Filled via `okv/vector_db.py`, `GET /api/vectors/search`, `POST /api/vectors/index`, `#vectors` Web UI tab, and `okv vector-index`.
+    catalog_ids:
+      - img-siglip2-vision-onnx
+      - img-siglip2-text-onnx
+      - img-siglip2-tokenizer-json
+    updated_at: '2026-12-22'
+
+  - id: gap-field-manuals-zip-index
+    title: Index All 6,472 U.S. Field Manuals Directly From Bundled ZIP Archive
+    category: knowledge
+    status: filled
+    priority: high
+    summary: Updated `search_field_manuals` and `index_vault_vectors` to read `FieldManualVault/index.csv` directly inside `FieldManualVault_MD_*.zip` with zero manual unpacking.
+    workflow_impact: Resolved — all 6,472 U.S. Army/USMC/Navy/Air Force/Joint publications are now immediately vector-indexed and searchable by agents and zero-LLM search.
+    how_to_fill: Filled in `okv/hermes.py` and `okv/vector_db.py`.
+    catalog_ids:
+      - trex-field-manual-vault-md
+      - trex-field-manual-vault-zim
+    updated_at: '2026-12-22'
+
+  - id: gap-trades-vet-engines-k12-books
+    title: Practical Trades, Veterinary, Small Engines, Water, NEETS Radio, Crafts, Navigation & K-12 Books + CAD/Marine Tools
+    category: knowledge
+    status: filled
+    priority: high
+    summary: Added 10 auto-syncable public-domain book packs (355k+ open IA titles covering blacksmithing/welding, carpentry/plumbing/wiring, veterinary/livestock, small engines/tractors/diesel, water wells/pumps, U.S. Navy NEETS/ham radio, soap/textiles/chemistry, austere trauma/war surgery, Bowditch celestial navigation, and K-12 homeschool classics) plus LibreCAD 2D drafting, OpenCPN marine chartplotter, and SigLIP2 tokenizer.
+    workflow_impact: Resolved — all 16 catalog entries are auto-downloadable and wired into the new `trades-workshop-master` SOUL persona, 4 new toggleable SKILL packs, MCP, Hermes, and vector indexing.
+    how_to_fill: Filled in `catalog.yaml`, `okv/agent_registry.py`, `okv/hermes.py`, and synced via `okv bulk-sync` / `okv download`.
+    catalog_ids:
+      - ia-blacksmith-welding-machining
+      - ia-carpentry-building-plumbing
+      - ia-veterinary-livestock-care
+      - ia-small-engines-tractors-diesel
+      - ia-water-wells-pumps-sanitation
+      - ia-radio-neets-electronics
+      - ia-textiles-soap-practical-chem
+      - ia-austere-trauma-wilderness-med
+      - ia-navigation-seamanship-knots
+      - ia-k12-homeschool-literacy
+      - librecad-windows
+      - opencpn-windows
+      - img-siglip2-tokenizer-json
+    updated_at: '2026-12-22'
+
+  - id: gap-illustrated-field-guides-cars
+    title: Illustrated Field Guides (Herbs, Mushrooms, Birds, Trees, Indigenous, Animal Processing) & Popular Car Repair Manuals
+    category: knowledge
+    status: filled
+    priority: high
+    summary: Added 5 multi-query illustrated Internet Archive book packs plus 14 curated Wikimedia Commons illustration categories and embedded EPUB illustration extraction into the vector database.
+    workflow_impact: Resolved — homestead butchering/preservation (588 books done), herbs/mushrooms, BHL birds/trees, indigenous ethnobotany, and Honda/Ford/Toyota/Jeep/Subaru/Chevy/VW manuals are auto-syncing and agentically searchable.
+    how_to_fill: Filled in `catalog.yaml`, `okv/media_sync.py`, `okv/vector_db.py`, and `okv/agent_registry.py`.
+    catalog_ids:
+      - ia-animal-processing-homestead
+      - ia-herbs-foraging-mushrooms
+      - ia-birds-trees-bhl-illustrated
+      - ia-indigenous-ethnobotany
+      - ia-popular-cars-repair
+      - wikimedia-commons-visual-pack
+    updated_at: '2026-12-22'

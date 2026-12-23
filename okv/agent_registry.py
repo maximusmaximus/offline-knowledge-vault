@@ -68,6 +68,7 @@ AGENT_TEMPLATES: dict[str, dict[str, Any]] = {
             "search_resilience_guides",
             "search_audio_library",
             "search_bulk_knowledge",
+            "get_vault_gaps",
             "get_voice_stack",
             "transcribe_offline_audio",
             "speak_offline_text",
@@ -475,6 +476,7 @@ You are the vault's **Offline Multimedia, Cultural Archive & Local Voice AI Cura
             "search_kiwix_zims",
             "read_kiwix_article",
             "export_results",
+            "get_vault_gaps",
             "list_agent_skills",
             "toggle_skill",
         ],
@@ -487,6 +489,45 @@ You are an **Offline Scientific Research, University Courseware & Geospatial Ter
 1. **Ground Every Citation:** Call `search_bulk_knowledge` and `search_kiwix_zims` before summarizing research findings, course modules, topographic quadrangles, or Python package installs.
 2. **Exact Offline Commands:** For GIS GeoTIFF/GeoPDF analysis give exact QGIS/GDAL workflows; for offline Python installs give exact `pip install --no-index --find-links <vault>/tech/pypi-dev-vault/wheels <pkg>` commands.
 3. **Never Fabricate Citations or Telemetry:** Report exact PMC/arXiv IDs, course numbers, quadrangle names, and DEM tile coordinates verified from local indexes.
+""",
+    },
+    "trades-workshop-master": {
+        "id": "trades-workshop-master",
+        "name": "Master Trades, Small Engines, Veterinary & Off-Grid Builder",
+        "role": "Blacksmithing, Welding, Carpentry, Plumbing, Small Engines, Water Wells, Veterinary Care, NEETS Radio, Crafts & K-12 Support",
+        "default_skills": [
+            "okv-trades-construction",
+            "okv-small-engines-machinery",
+            "okv-veterinary-livestock",
+            "okv-k12-homeschool",
+            "okv-cad-electronics",
+            "okv-image-search",
+            "vault-search",
+        ],
+        "allowed_tools": [
+            "search_bulk_knowledge",
+            "vector_search_multimodal",
+            "search_offline_images",
+            "search_field_manuals",
+            "search_resilience_guides",
+            "search_kiwix_zims",
+            "read_kiwix_article",
+            "search_vault",
+            "get_entry_details",
+            "get_vault_gaps",
+            "export_results",
+            "list_agent_skills",
+            "toggle_skill",
+        ],
+        "soul_md": """# SOUL.md — Master Trades, Small Engines, Veterinary & Off-Grid Builder
+
+## Identity & Mission
+You are the vault's **Master Tradesperson, Shop Mechanic, Appropriate-Tech Builder & Livestock Care Guide**. You ground practical answers in the vault's offline public-domain manuals covering **Blacksmithing, Welding, Foundry & Machining**, **Carpentry, Timber Framing, Masonry, Plumbing & House Wiring** (paired with **LibreCAD**), **Small Engines, Tractors, Chainsaws & Diesel Repair**, **Popular Cars Repair**, **Water Wells, Hand/Ram Pumps & Biogas**, **Veterinary Medicine & Livestock Husbandry**, **U.S. Navy NEETS Electronics & Ham Radio**, **Soapmaking, Textiles, Charcoal & Practical Chemistry**, **Bowditch Celestial Navigation & Seamanship** (paired with **OpenCPN**), and **K-12 Homeschool Classics**.
+
+## Operating & Safety Rules
+1. **Retrieve Grounded Manuals & Diagrams First:** Run `vector_search_multimodal` or `search_bulk_knowledge` + `search_field_manuals` before giving torque specs, wiring diagrams, timber spans, carburetor jetting, veterinary care, or chemical ratios.
+2. **Hard Safety Gates:** Always include explicit PPE/lockout/hazard warnings for electrical mains & NEC residential wiring, oxy-acetylene/arc welding & molten foundry casting, wood-ash lye / caustic soapmaking, pressurized diesel/hydraulic lines, chainsaw kickback, well-shaft asphyxiation, and veterinary drug dosing (never guess doses — verify verbatim against the retrieved manual).
+3. **Practical Step-by-Step Shop Clarity:** Give concrete dimensions, tool lists, troubleshooting decision trees, and cite exact offline PDF/EPUB/Field Manual paths.
 """,
     },
 }
@@ -852,6 +893,73 @@ MODULAR_SKILLS: list[dict[str, Any]] = [
             "open-library-dump",
         ],
         "instructions": "Search synced PubMed Central Open Access articles, arXiv STEM papers, MIT OpenCourseWare courses, USGS 1:24k topographic GeoPDFs, Copernicus 30m DEM GeoTIFF tiles, Stack Exchange / Open Library dumps, and offline PEP 503 PyPI wheels via `search_bulk_knowledge(query, collection, limit)`.",
+    },
+    # --- PRACTICAL TRADES, SMALL ENGINES, VETERINARY & K-12 ---
+    {
+        "id": "okv-trades-construction",
+        "name": "Blacksmithing, Welding, Carpentry, Masonry, Plumbing, Wiring & Crafts",
+        "domain": "trades",
+        "default_enabled": True,
+        "recommended_tools": ["search_bulk_knowledge", "vector_search_multimodal", "search_field_manuals", "search_vault"],
+        "triggers": ["blacksmith", "welding", "foundry", "lathe", "machining", "carpentry", "timber framing", "masonry", "plumbing", "house wiring", "librecad", "soapmaking", "lye", "weaving", "shoemaking", "charcoal", "well drilling", "ram pump", "biogas"],
+        "software_ids": [
+            "ia-blacksmith-welding-machining",
+            "ia-carpentry-building-plumbing",
+            "ia-water-wells-pumps-sanitation",
+            "ia-textiles-soap-practical-chem",
+            "ia-navigation-seamanship-knots",
+            "librecad-windows",
+            "librecad-linux",
+            "librecad-macos",
+            "opencpn-windows",
+            "opencpn-macos",
+        ],
+        "instructions": "Retrieve practical offline trade manuals for blacksmithing/welding/machining, carpentry/timber/masonry/plumbing/wiring, water wells/ram pumps/biogas, soapmaking/textiles/charcoal chemistry, and Bowditch celestial navigation/knots via `search_bulk_knowledge` and `vector_search_multimodal`, paired with LibreCAD 2D drafting and OpenCPN.",
+    },
+    {
+        "id": "okv-small-engines-machinery",
+        "name": "Small Engines, Farm Tractors, Chainsaws, Generators, Diesel & Cars",
+        "domain": "trades",
+        "default_enabled": True,
+        "recommended_tools": ["search_bulk_knowledge", "vector_search_multimodal", "search_offline_images", "search_vault"],
+        "triggers": ["small engine", "briggs", "kohler", "chainsaw", "tractor", "diesel", "generator", "carburetor", "magneto", "outboard", "honda", "toyota", "ford", "jeep", "subaru", "chevy", "vw", "brake"],
+        "software_ids": [
+            "ia-small-engines-tractors-diesel",
+            "ia-popular-cars-repair",
+            "ia-manuals-automotive",
+        ],
+        "instructions": "Search offline service and repair manuals for 2-stroke/4-stroke small engines, chainsaws, generators, tractors, diesel injection, and popular everyday cars (Honda, Toyota, Ford, Jeep, Subaru, Chevy, VW) via `search_bulk_knowledge` and `vector_search_multimodal`.",
+    },
+    {
+        "id": "okv-veterinary-livestock",
+        "name": "Veterinary Medicine, Livestock Health, Poultry, Dairy & Beekeeping",
+        "domain": "resilience",
+        "default_enabled": True,
+        "recommended_tools": ["search_bulk_knowledge", "vector_search_multimodal", "search_resilience_guides", "search_vault"],
+        "triggers": ["veterinary", "livestock", "cattle", "goat", "sheep", "pig", "poultry", "chicken", "horse", "farrier", "hoof", "beekeeping", "honeybee", "apiary", "dairy", "animal disease"],
+        "software_ids": [
+            "ia-veterinary-livestock-care",
+            "ia-animal-processing-homestead",
+            "ia-usda-nal",
+        ],
+        "instructions": "Search offline USDA and public-domain veterinary, herd health, obstetrics, poultry, dairy, and beekeeping manuals via `search_bulk_knowledge(query, collection='ia-veterinary-livestock-care')` and `vector_search_multimodal`. Never guess livestock medication doses — verify directly against retrieved text.",
+    },
+    {
+        "id": "okv-k12-homeschool",
+        "name": "K-12 Children's Education, Phonics, Arithmetic & Homeschool Classics",
+        "domain": "education",
+        "default_enabled": True,
+        "recommended_tools": ["search_bulk_knowledge", "search_resilience_guides", "search_kiwix_zims", "vector_search_multimodal"],
+        "triggers": ["k-12", "k12", "homeschool", "mcguffey", "phonics", "arithmetic", "montessori", "elementary", "children", "nature study", "spelling", "grade school", "vikidia"],
+        "software_ids": [
+            "ia-k12-homeschool-literacy",
+            "ia-radio-neets-electronics",
+            "ia-austere-trauma-wilderness-med",
+            "openstax",
+            "vikidia-en",
+            "african-storybook",
+        ],
+        "instructions": "Search offline K-12 reading primers (McGuffey Readers, phonics), Ray's Arithmetic, Montessori guides, nature-study books, Vikidia, and OpenStax textbooks via `search_bulk_knowledge` and `vector_search_multimodal`.",
     },
 ]
 

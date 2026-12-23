@@ -263,6 +263,20 @@ def openai_tool_schemas(*, allow_sql: bool = True) -> list[dict[str, Any]]:
         {
             "type": "function",
             "function": {
+                "name": "get_vault_gaps",
+                "description": "Inspect the living workflow gaps & roadmap tracker (`gaps.yaml`) showing open, in-progress, and filled knowledge, media, tool, vector-DB, and workflow gaps.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "status": {"type": "string", "description": "Optional filter: open, in_progress, filled"},
+                        "category": {"type": "string", "description": "Optional filter: knowledge, media, tools, ai-vector, workflow, hardware"},
+                    },
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
                 "name": "select_image_gen_model",
                 "description": "Select the best installed local GGUF image-generation model (FLUX.3 Image Klein, FLUX.2 Klein 4B, Z-Image-Turbo, Qwen-Image-2.1-Turbo) based on prompt intent and host RAM/VRAM.",
                 "parameters": {
@@ -1138,6 +1152,15 @@ class AIHarness:
                         max_images=max(100, min(100000, int(args.get("max_images") or 25000))),
                         max_texts=max(100, min(100000, int(args.get("max_texts") or 40000))),
                     )
+            elif name == "get_vault_gaps":
+                from .gaps import evaluate_gaps
+                out = evaluate_gaps(
+                    root=self.root,
+                    catalog_file=cf,
+                    vault_dir=self.vault_dir,
+                    status_filter=args.get("status") or None,
+                    category_filter=args.get("category") or None,
+                )
             elif name == "select_image_gen_model":
                 sel = select_best_image_model(
                     str(args.get("prompt") or ""),
@@ -1757,6 +1780,9 @@ class AIHarness:
             return f"{cnts.get('images', 0)} img, {cnts.get('texts', 0)} text, {cnts.get('audio', 0)} audio ({res.get('elapsed_ms', 0)} ms)"
         if t == "index_vault_vectors":
             return f"{res.get('image_vectors', 0)} img vecs, {res.get('text_vectors', 0)} text vecs"
+        if t == "get_vault_gaps":
+            c = res.get("counts") or {}
+            return f"{c.get('open', 0)} open, {c.get('in_progress', 0)} active, {c.get('filled', 0)} filled"
         if t == "search_vault":
             return ", ".join(i["id"] for i in res.get("items", [])[:5]) or "0 matches"
         if t == "get_entry_details":
