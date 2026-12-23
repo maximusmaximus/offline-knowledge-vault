@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-22T23:55:37+00:00",
+ "updated_at": "2026-12-23T00:26:15+00:00",
  "entries": {
   "3d-bosl2-openscad": [
    {
@@ -1845,6 +1845,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "2026-12-22T21:21:12Z",
+    "date": "2026-12-22",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
    }
   ],
   "geofabrik-central-america": [
@@ -2230,6 +2237,13 @@
    {
     "version": "2026-12-21T21:22:51Z",
     "date": "2026-12-21",
+    "exact_date": true,
+    "size": null,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-22T21:21:12Z",
+    "date": "2026-12-22",
     "exact_date": true,
     "size": null,
     "source": "live"
@@ -2964,6 +2978,24 @@
     "source": "history_exact"
    }
   ],
+  "ia-animal-processing-homestead": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-birds-trees-bhl-illustrated": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
   "ia-bitsavers": [
    {
     "version": "continuous",
@@ -3009,9 +3041,36 @@
     "source": "catalog_seen"
    }
   ],
+  "ia-herbs-foraging-mushrooms": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-indigenous-ethnobotany": [
+   {
+    "version": "live-ia",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
   "ia-manuals-automotive": [
    {
     "version": "continuous",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_seen"
+   }
+  ],
+  "ia-popular-cars-repair": [
+   {
+    "version": "live-ia",
     "date": null,
     "exact_date": false,
     "size": null,

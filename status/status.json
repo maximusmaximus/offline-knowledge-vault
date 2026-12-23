@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T23:55:37+00:00",
+ "checked_at": "2026-12-23T00:26:15+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -32,7 +32,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 105,
+   "age_days": 106,
    "flag": ""
   },
   {
@@ -66,7 +66,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 179,
+   "age_days": 180,
    "flag": ""
   },
   {
@@ -100,7 +100,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 96,
+   "age_days": 97,
    "flag": ""
   },
   {
@@ -134,7 +134,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 29,
+   "age_days": 30,
    "flag": ""
   },
   {
@@ -168,7 +168,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -202,7 +202,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 123,
+   "age_days": 124,
    "flag": ""
   },
   {
@@ -236,7 +236,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 73,
+   "age_days": 74,
    "flag": ""
   },
   {
@@ -270,7 +270,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 71,
+   "age_days": 72,
    "flag": ""
   },
   {
@@ -304,7 +304,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 71,
+   "age_days": 72,
    "flag": ""
   },
   {
@@ -338,7 +338,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 69,
+   "age_days": 70,
    "flag": ""
   },
   {
@@ -372,7 +372,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 68,
+   "age_days": 69,
    "flag": ""
   },
   {
@@ -406,7 +406,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -440,7 +440,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -474,7 +474,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 69,
+   "age_days": 70,
    "flag": ""
   },
   {
@@ -508,7 +508,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 70,
+   "age_days": 71,
    "flag": ""
   },
   {
@@ -542,7 +542,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 29,
+   "age_days": 30,
    "flag": ""
   },
   {
@@ -576,7 +576,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 68,
+   "age_days": 69,
    "flag": ""
   },
   {
@@ -610,7 +610,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 61,
+   "age_days": 62,
    "flag": ""
   },
   {
@@ -644,7 +644,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 70,
+   "age_days": 71,
    "flag": ""
   },
   {
@@ -678,7 +678,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 215,
+   "age_days": 216,
    "flag": ""
   },
   {
@@ -712,7 +712,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -746,7 +746,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 227,
+   "age_days": 228,
    "flag": ""
   },
   {
@@ -780,7 +780,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 69,
+   "age_days": 70,
    "flag": ""
   },
   {
@@ -814,7 +814,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 145,
+   "age_days": 146,
    "flag": ""
   },
   {
@@ -848,7 +848,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 120,
+   "age_days": 121,
    "flag": ""
   },
   {
@@ -882,7 +882,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 43,
+   "age_days": 44,
    "flag": ""
   },
   {
@@ -916,7 +916,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 67,
+   "age_days": 68,
    "flag": ""
   },
   {
@@ -950,7 +950,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 10,
+   "age_days": 11,
    "flag": ""
   },
   {
@@ -984,7 +984,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 58,
+   "age_days": 59,
    "flag": ""
   },
   {
@@ -1018,7 +1018,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 53,
+   "age_days": 54,
    "flag": ""
   },
   {
@@ -1052,7 +1052,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 69,
+   "age_days": 70,
    "flag": ""
   },
   {
@@ -1086,7 +1086,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 91,
+   "age_days": 92,
    "flag": ""
   },
   {
@@ -1120,7 +1120,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 50,
+   "age_days": 51,
    "flag": ""
   },
   {
@@ -1154,7 +1154,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 71,
+   "age_days": 72,
    "flag": ""
   },
   {
@@ -1182,7 +1182,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 319,
+   "age_days": 320,
    "flag": ""
   },
   {
@@ -1216,7 +1216,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -1250,7 +1250,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 28,
+   "age_days": 29,
    "flag": ""
   },
   {
@@ -1284,7 +1284,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 65,
+   "age_days": 66,
    "flag": ""
   },
   {
@@ -1301,7 +1301,7 @@
    "url": "https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream.xml.bz2",
    "file_name": "enwiki-latest-pages-articles-multistream.xml.bz2",
    "status": "ok",
-   "age_days": 19,
+   "age_days": 20,
    "flag": ""
   },
   {
@@ -1324,7 +1324,7 @@
     "2026-12-01"
    ],
    "status": "ok",
-   "age_days": 21,
+   "age_days": 22,
    "flag": ""
   },
   {
@@ -1341,7 +1341,7 @@
    "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.bz2",
    "file_name": "latest-all.json.bz2",
    "status": "ok",
-   "age_days": 7,
+   "age_days": 8,
    "flag": ""
   },
   {
@@ -1358,7 +1358,7 @@
    "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-truthy.nt.bz2",
    "file_name": "latest-truthy.nt.bz2",
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -1397,7 +1397,7 @@
    ],
    "checksum_url": "https://planet.openstreetmap.org/pbf/planet-261214.osm.pbf.md5",
    "status": "ok",
-   "age_days": 8,
+   "age_days": 9,
    "flag": "NEWER than catalog"
   },
   {
@@ -1414,7 +1414,7 @@
    "url": "https://download.geofabrik.de/north-america/north-america-261222.osm.pbf",
    "checksum_url": "https://download.geofabrik.de/north-america/north-america-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1425,11 +1425,11 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
    "size": null,
-   "url": "https://download.geofabrik.de/north-america/us/us-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/north-america/us/us-261221.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/north-america/us/us-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/us/us-261222.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
    "flag": ""
@@ -1448,7 +1448,7 @@
    "url": "https://download.geofabrik.de/europe/europe-261222.osm.pbf",
    "checksum_url": "https://download.geofabrik.de/europe/europe-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1465,7 +1465,7 @@
    "url": "https://download.geofabrik.de/asia/asia-261222.osm.pbf",
    "checksum_url": "https://download.geofabrik.de/asia/asia-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1482,7 +1482,7 @@
    "url": "https://download.geofabrik.de/africa/africa-261222.osm.pbf",
    "checksum_url": "https://download.geofabrik.de/africa/africa-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1499,7 +1499,7 @@
    "url": "https://download.geofabrik.de/south-america/south-america-261222.osm.pbf",
    "checksum_url": "https://download.geofabrik.de/south-america/south-america-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1516,7 +1516,7 @@
    "url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261222.osm.pbf",
    "checksum_url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1533,7 +1533,7 @@
    "url": "https://download.geofabrik.de/central-america/central-america-261222.osm.pbf",
    "checksum_url": "https://download.geofabrik.de/central-america/central-america-261222.osm.pbf.md5",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1544,11 +1544,11 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-21T21:22:51Z",
-   "date": "2026-12-21",
+   "latest": "2026-12-22T21:21:12Z",
+   "date": "2026-12-22",
    "size": null,
-   "url": "https://download.geofabrik.de/north-america/us/california/california-261221.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/north-america/us/california/california-261221.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/north-america/us/california/california-261222.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/us/california/california-261222.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
    "flag": ""
@@ -1567,6 +1567,7 @@
    "url": "https://build.protomaps.com/20261222.pmtiles",
    "b3sum": "e73da77a476eb8ca75cb576f9d21381e98f6a84f0eb9d60689c249a60cde13c8",
    "history": [
+    "20260507",
     "20260519",
     "20260527",
     "20260707",
@@ -1574,7 +1575,6 @@
     "20260720",
     "20260722",
     "20260811",
-    "20261216",
     "20261217",
     "20261218",
     "20261219",
@@ -1583,6 +1583,11 @@
     "20261222"
    ],
    "history_dates": [
+    {
+     "version": "20260507",
+     "date": "2026-05-07",
+     "size": 135525204784
+    },
     {
      "version": "20260519",
      "date": "2026-05-19",
@@ -1619,11 +1624,6 @@
      "size": 137295889397
     },
     {
-     "version": "20261216",
-     "date": "2026-12-16",
-     "size": 140444880723
-    },
-    {
      "version": "20261217",
      "date": "2026-12-17",
      "size": 140449324598
@@ -1655,7 +1655,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1672,6 +1672,7 @@
    "url": "https://build.protomaps.com/20261222.pmtiles",
    "b3sum": "e73da77a476eb8ca75cb576f9d21381e98f6a84f0eb9d60689c249a60cde13c8",
    "history": [
+    "20260507",
     "20260519",
     "20260527",
     "20260707",
@@ -1679,7 +1680,6 @@
     "20260720",
     "20260722",
     "20260811",
-    "20261216",
     "20261217",
     "20261218",
     "20261219",
@@ -1688,6 +1688,11 @@
     "20261222"
    ],
    "history_dates": [
+    {
+     "version": "20260507",
+     "date": "2026-05-07",
+     "size": 135525204784
+    },
     {
      "version": "20260519",
      "date": "2026-05-19",
@@ -1724,11 +1729,6 @@
      "size": 137295889397
     },
     {
-     "version": "20261216",
-     "date": "2026-12-16",
-     "size": 140444880723
-    },
-    {
      "version": "20261217",
      "date": "2026-12-17",
      "size": 140449324598
@@ -1760,7 +1760,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1777,7 +1777,7 @@
    "url": "https://download.mapterhorn.com/planet.pmtiles",
    "file_name": "planet.pmtiles",
    "status": "ok",
-   "age_days": 102,
+   "age_days": 103,
    "flag": ""
   },
   {
@@ -1794,7 +1794,7 @@
    "url": "https://naciscdn.org/naturalearth/packages/natural_earth_vector.zip",
    "file_name": "natural_earth_vector.zip",
    "status": "ok",
-   "age_days": 1683,
+   "age_days": 1684,
    "flag": ""
   },
   {
@@ -1811,7 +1811,7 @@
    "url": "https://naciscdn.org/naturalearth/packages/Natural_Earth_quick_start.zip",
    "file_name": "Natural_Earth_quick_start.zip",
    "status": "ok",
-   "age_days": 1684,
+   "age_days": 1685,
    "flag": ""
   },
   {
@@ -1841,7 +1841,7 @@
    "url": "https://download.geonames.org/export/dump/allCountries.zip",
    "file_name": "allCountries.zip",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -1858,7 +1858,7 @@
    "url": "https://download1.graphhopper.com/public/photon-db-planet-1.0-latest.tar.bz2",
    "file_name": "photon-db-planet-1.0-latest.tar.bz2",
    "status": "ok",
-   "age_days": 7,
+   "age_days": 8,
    "flag": ""
   },
   {
@@ -1928,7 +1928,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 51,
+   "age_days": 52,
    "flag": "NEWER than catalog"
   },
   {
@@ -1998,7 +1998,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 20,
+   "age_days": 21,
    "flag": "NEWER than catalog"
   },
   {
@@ -2027,7 +2027,7 @@
    "size": null,
    "url": "https://download.osmand.net/",
    "status": "ok",
-   "age_days": 21,
+   "age_days": 22,
    "flag": ""
   },
   {
@@ -2044,7 +2044,7 @@
    "url": "https://charts.noaa.gov/ENCs/All_ENCs.zip",
    "file_name": "All_ENCs.zip",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -2091,7 +2091,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 391,
+   "age_days": 392,
    "flag": ""
   },
   {
@@ -2119,7 +2119,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 388,
+   "age_days": 389,
    "flag": ""
   },
   {
@@ -2149,7 +2149,7 @@
    "url": "https://gutenberg.pglaf.org/cache/epub/feeds/txt-files.tar.zip",
    "file_name": "txt-files.tar.zip",
    "status": "ok",
-   "age_days": 43,
+   "age_days": 44,
    "flag": ""
   },
   {
@@ -2166,7 +2166,7 @@
    "url": "https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv.gz",
    "file_name": "pg_catalog.csv.gz",
    "status": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "flag": ""
   },
   {
@@ -2249,7 +2249,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 21,
+   "age_days": 22,
    "flag": ""
   },
   {
@@ -2296,7 +2296,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 91,
+   "age_days": 92,
    "flag": ""
   },
   {
@@ -2324,7 +2324,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 36,
+   "age_days": 37,
    "flag": ""
   },
   {
@@ -2358,7 +2358,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 50,
+   "age_days": 51,
    "flag": ""
   },
   {
@@ -2386,7 +2386,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1366,
+   "age_days": 1367,
    "flag": ""
   },
   {
@@ -2431,7 +2431,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 162,
+   "age_days": 163,
    "flag": "NEWER than catalog"
   },
   {
@@ -2465,7 +2465,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 25,
+   "age_days": 26,
    "flag": ""
   },
   {
@@ -2499,7 +2499,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 95,
+   "age_days": 96,
    "flag": ""
   },
   {
@@ -2533,7 +2533,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 29,
+   "age_days": 30,
    "flag": ""
   },
   {
@@ -2567,7 +2567,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 340,
+   "age_days": 341,
    "flag": ""
   },
   {
@@ -2601,7 +2601,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 340,
+   "age_days": 341,
    "flag": ""
   },
   {
@@ -2629,7 +2629,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 704,
+   "age_days": 705,
    "flag": ""
   },
   {
@@ -2657,7 +2657,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 705,
+   "age_days": 706,
    "flag": ""
   },
   {
@@ -2685,7 +2685,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 704,
+   "age_days": 705,
    "flag": ""
   },
   {
@@ -2713,7 +2713,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 705,
+   "age_days": 706,
    "flag": ""
   },
   {
@@ -2747,7 +2747,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 340,
+   "age_days": 341,
    "flag": ""
   },
   {
@@ -2781,7 +2781,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 340,
+   "age_days": 341,
    "flag": ""
   },
   {
@@ -2815,7 +2815,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 340,
+   "age_days": 341,
    "flag": ""
   },
   {
@@ -2849,7 +2849,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 36,
+   "age_days": 37,
    "flag": ""
   },
   {
@@ -2883,7 +2883,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 33,
+   "age_days": 34,
    "flag": ""
   },
   {
@@ -2930,7 +2930,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 404,
+   "age_days": 405,
    "flag": ""
   },
   {
@@ -2964,7 +2964,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 717,
+   "age_days": 718,
    "flag": ""
   },
   {
@@ -2998,7 +2998,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 768,
+   "age_days": 769,
    "flag": ""
   },
   {
@@ -3032,7 +3032,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 95,
+   "age_days": 96,
    "flag": ""
   },
   {
@@ -3066,7 +3066,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 52,
+   "age_days": 53,
    "flag": ""
   },
   {
@@ -3100,7 +3100,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 22,
+   "age_days": 23,
    "flag": ""
   },
   {
@@ -3134,7 +3134,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 22,
+   "age_days": 23,
    "flag": ""
   },
   {
@@ -3168,7 +3168,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 845,
+   "age_days": 846,
    "flag": ""
   },
   {
@@ -3202,7 +3202,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 941,
+   "age_days": 942,
    "flag": ""
   },
   {
@@ -3236,7 +3236,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 845,
+   "age_days": 846,
    "flag": ""
   },
   {
@@ -3270,7 +3270,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 620,
+   "age_days": 621,
    "flag": ""
   },
   {
@@ -3304,7 +3304,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 845,
+   "age_days": 846,
    "flag": ""
   },
   {
@@ -3332,7 +3332,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 620,
+   "age_days": 621,
    "flag": ""
   },
   {
@@ -3360,7 +3360,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 68,
+   "age_days": 69,
    "flag": ""
   },
   {
@@ -3394,7 +3394,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 25,
+   "age_days": 26,
    "flag": ""
   },
   {
@@ -3428,7 +3428,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 746,
+   "age_days": 747,
    "flag": ""
   },
   {
@@ -3462,7 +3462,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 95,
+   "age_days": 96,
    "flag": ""
   },
   {
@@ -3496,7 +3496,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 45,
+   "age_days": 46,
    "flag": ""
   },
   {
@@ -3530,7 +3530,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 299,
+   "age_days": 300,
    "flag": ""
   },
   {
@@ -3564,7 +3564,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 185,
+   "age_days": 186,
    "flag": ""
   },
   {
@@ -3598,7 +3598,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 8,
+   "age_days": 9,
    "flag": ""
   },
   {
@@ -3626,7 +3626,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 102,
+   "age_days": 103,
    "flag": ""
   },
   {
@@ -3654,7 +3654,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 209,
+   "age_days": 210,
    "flag": ""
   },
   {
@@ -3688,7 +3688,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 719,
+   "age_days": 720,
    "flag": ""
   },
   {
@@ -3722,7 +3722,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 84,
+   "age_days": 85,
    "flag": ""
   },
   {
@@ -3756,7 +3756,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 43,
+   "age_days": 44,
    "flag": ""
   },
   {
@@ -3790,7 +3790,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 50,
+   "age_days": 51,
    "flag": ""
   },
   {
@@ -3824,7 +3824,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 123,
+   "age_days": 124,
    "flag": ""
   },
   {
@@ -3858,7 +3858,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -3892,7 +3892,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 61,
+   "age_days": 62,
    "flag": ""
   },
   {
@@ -3926,7 +3926,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -3960,7 +3960,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 61,
+   "age_days": 62,
    "flag": ""
   },
   {
@@ -3994,7 +3994,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -4028,7 +4028,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -4062,7 +4062,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -4096,7 +4096,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4130,7 +4130,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -4164,7 +4164,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -4198,7 +4198,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4232,7 +4232,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -4266,7 +4266,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -4300,7 +4300,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4334,7 +4334,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 123,
+   "age_days": 124,
    "flag": ""
   },
   {
@@ -4368,7 +4368,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 61,
+   "age_days": 62,
    "flag": ""
   },
   {
@@ -4402,7 +4402,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -4472,7 +4472,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 72,
+   "age_days": 73,
    "flag": ""
   },
   {
@@ -4506,7 +4506,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 52,
+   "age_days": 53,
    "flag": ""
   },
   {
@@ -4540,7 +4540,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 78,
+   "age_days": 79,
    "flag": ""
   },
   {
@@ -4574,7 +4574,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 78,
+   "age_days": 79,
    "flag": ""
   },
   {
@@ -4608,7 +4608,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 82,
+   "age_days": 83,
    "flag": ""
   },
   {
@@ -4642,7 +4642,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 82,
+   "age_days": 83,
    "flag": ""
   },
   {
@@ -4676,7 +4676,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 82,
+   "age_days": 83,
    "flag": ""
   },
   {
@@ -4710,7 +4710,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 81,
+   "age_days": 82,
    "flag": ""
   },
   {
@@ -4744,7 +4744,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 82,
+   "age_days": 83,
    "flag": ""
   },
   {
@@ -4778,7 +4778,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 82,
+   "age_days": 83,
    "flag": ""
   },
   {
@@ -4812,7 +4812,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 81,
+   "age_days": 82,
    "flag": ""
   },
   {
@@ -4846,7 +4846,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 82,
+   "age_days": 83,
    "flag": ""
   },
   {
@@ -4880,7 +4880,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 52,
+   "age_days": 53,
    "flag": ""
   },
   {
@@ -4914,7 +4914,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 82,
+   "age_days": 83,
    "flag": ""
   },
   {
@@ -4948,7 +4948,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 34,
+   "age_days": 35,
    "flag": ""
   },
   {
@@ -4976,7 +4976,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 32,
+   "age_days": 33,
    "flag": ""
   },
   {
@@ -5010,7 +5010,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 61,
+   "age_days": 62,
    "flag": ""
   },
   {
@@ -5044,7 +5044,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 172,
+   "age_days": 173,
    "flag": ""
   },
   {
@@ -5078,7 +5078,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 56,
+   "age_days": 57,
    "flag": ""
   },
   {
@@ -5112,7 +5112,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 145,
+   "age_days": 146,
    "flag": ""
   },
   {
@@ -5146,7 +5146,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 538,
+   "age_days": 539,
    "flag": ""
   },
   {
@@ -5352,7 +5352,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 85,
+   "age_days": 86,
    "flag": "NEWER than catalog"
   },
   {
@@ -5386,7 +5386,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 127,
+   "age_days": 128,
    "flag": ""
   },
   {
@@ -5425,7 +5425,7 @@
    ],
    "checksum_url": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_linux-x86_64-4.0.0.tar.gz.md5",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -5495,7 +5495,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 34,
+   "age_days": 35,
    "flag": "NEWER than catalog"
   },
   {
@@ -5607,7 +5607,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 153,
+   "age_days": 154,
    "flag": ""
   },
   {
@@ -5641,7 +5641,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 95,
+   "age_days": 96,
    "flag": ""
   },
   {
@@ -5675,7 +5675,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 71,
+   "age_days": 72,
    "flag": ""
   },
   {
@@ -5709,7 +5709,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 10,
+   "age_days": 11,
    "flag": ""
   },
   {
@@ -5737,7 +5737,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 81,
+   "age_days": 82,
    "flag": ""
   },
   {
@@ -5771,7 +5771,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 61,
+   "age_days": 62,
    "flag": ""
   },
   {
@@ -5793,7 +5793,7 @@
    ],
    "checksum_url": "https://download.kiwix.org/release/kiwix-android/org.kiwix.kiwixmobile.standalone-4.0.1.apk.md5",
    "status": "ok",
-   "age_days": 34,
+   "age_days": 35,
    "flag": ""
   },
   {
@@ -5906,7 +5906,7 @@
    ],
    "checksum_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk.sha256sum",
    "status": "ok",
-   "age_days": 20,
+   "age_days": 21,
    "flag": ""
   },
   {
@@ -5941,7 +5941,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -5963,7 +5963,7 @@
    ],
    "checksum_url": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_win-x86_64-4.0.0.zip.md5",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -6075,7 +6075,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 153,
+   "age_days": 154,
    "flag": ""
   },
   {
@@ -6187,7 +6187,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -6299,7 +6299,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -6326,7 +6326,7 @@
    ],
    "checksum_url": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_macos-x86_64-4.0.0.tar.gz.md5",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -6438,7 +6438,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -6564,7 +6564,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 153,
+   "age_days": 154,
    "flag": ""
   },
   {
@@ -6676,7 +6676,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 153,
+   "age_days": 154,
    "flag": ""
   },
   {
@@ -6695,7 +6695,7 @@
    "model_url": "https://huggingface.co/unsloth/gemma-3-270m-it-GGUF",
    "sha256": "b1baabd6b729e4041822220d3e648e00d99cac5df86b10dffb77bcccf0688e39",
    "status": "ok",
-   "age_days": 494,
+   "age_days": 495,
    "flag": ""
   },
   {
@@ -6714,7 +6714,7 @@
    "model_url": "https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF",
    "sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
    "status": "ok",
-   "age_days": 782,
+   "age_days": 783,
    "flag": ""
   },
   {
@@ -6733,7 +6733,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF",
    "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
    "status": "ok",
-   "age_days": 295,
+   "age_days": 296,
    "flag": ""
   },
   {
@@ -6752,7 +6752,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF",
    "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
    "status": "ok",
-   "age_days": 295,
+   "age_days": 296,
    "flag": ""
   },
   {
@@ -6771,7 +6771,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
    "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
    "status": "ok",
-   "age_days": 295,
+   "age_days": 296,
    "flag": ""
   },
   {
@@ -6790,7 +6790,7 @@
    "model_url": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF",
    "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
    "status": "ok",
-   "age_days": 158,
+   "age_days": 159,
    "flag": ""
   },
   {
@@ -6809,7 +6809,7 @@
    "model_url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
    "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
    "status": "ok",
-   "age_days": 158,
+   "age_days": 159,
    "flag": ""
   },
   {
@@ -6828,7 +6828,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
    "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
    "status": "ok",
-   "age_days": 295,
+   "age_days": 296,
    "flag": ""
   },
   {
@@ -6847,7 +6847,7 @@
    "model_url": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF",
    "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
    "status": "ok",
-   "age_days": 158,
+   "age_days": 159,
    "flag": ""
   },
   {
@@ -6866,7 +6866,7 @@
    "model_url": "https://huggingface.co/unsloth/gpt-oss-20b-GGUF",
    "sha256": "c27536640e410032865dc68781d80a08b98f8db5e93575919af8ccc0568aeb4f",
    "status": "ok",
-   "age_days": 368,
+   "age_days": 369,
    "flag": ""
   },
   {
@@ -6885,7 +6885,7 @@
    "model_url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF",
    "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f",
    "status": "ok",
-   "age_days": 158,
+   "age_days": 159,
    "flag": ""
   },
   {
@@ -6904,7 +6904,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF",
    "sha256": "84b5f7f112156d63836a01a69dc3f11a6ba63b10a23b8ca7a7efaf52d5a2d806",
    "status": "ok",
-   "age_days": 292,
+   "age_days": 293,
    "flag": ""
   },
   {
@@ -6939,7 +6939,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -6974,7 +6974,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7009,7 +7009,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7044,7 +7044,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7079,7 +7079,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7114,7 +7114,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7149,7 +7149,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7184,7 +7184,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7219,7 +7219,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7254,7 +7254,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7289,7 +7289,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7306,7 +7306,7 @@
    "url": "https://files.trex-arms.com/vault/2026-11/field-manual-vault_eng_2026-11.zim",
    "file_name": "field-manual-vault_eng_2026-11.zim",
    "status": "ok",
-   "age_days": 19,
+   "age_days": 20,
    "flag": ""
   },
   {
@@ -7323,7 +7323,7 @@
    "url": "https://files.trex-arms.com/vault/2026-11/FieldManualVault_MD_2026-11.zip",
    "file_name": "FieldManualVault_MD_2026-11.zip",
    "status": "ok",
-   "age_days": 34,
+   "age_days": 35,
    "flag": ""
   },
   {
@@ -7340,7 +7340,7 @@
    "url": "https://files.trex-arms.com/vault/2026-11/FieldManualVault_citation-map_2026-11.zip",
    "file_name": "FieldManualVault_citation-map_2026-11.zip",
    "status": "ok",
-   "age_days": 34,
+   "age_days": 35,
    "flag": ""
   },
   {
@@ -7357,7 +7357,7 @@
    "url": "https://files.trex-arms.com/vault/2026-11/FieldManualVault_2026-11.torrent",
    "file_name": "FieldManualVault_2026-11.torrent",
    "status": "ok",
-   "age_days": 34,
+   "age_days": 35,
    "flag": ""
   },
   {
@@ -7382,7 +7382,7 @@
    "magnet": "magnet:?xt=urn:btih:1b5b00e56814fdcbf01ef0823cf410dac6725d8b&xt=urn:btmh:1220425dda3b65079749f28eb077e0337473914591365975c9d102c1b515a13f4b75&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3260a77d6f04ad2a5b227b1915b6a1d148140fad%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3260a77d6f04ad2a5b227b1915b6a1d148140fad/",
    "status": "ok",
-   "age_days": 13,
+   "age_days": 14,
    "flag": "NEWER than catalog"
   },
   {
@@ -7404,7 +7404,7 @@
    "pirateface_url": "https://pirateface.co/model/unsloth/Inkling-2-Mini-GGUF",
    "sha256": "78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae",
    "status": "ok",
-   "age_days": 29,
+   "age_days": 30,
    "flag": "NEWER than catalog"
   },
   {
@@ -7426,7 +7426,7 @@
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen3.8-27B-GGUF",
    "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529",
    "status": "ok",
-   "age_days": 40,
+   "age_days": 41,
    "flag": "NEWER than catalog"
   },
   {
@@ -7451,7 +7451,7 @@
    "magnet": "magnet:?xt=urn:btih:e967daaddbf24d579a209009ac9b7d7fedd99aa9&xt=urn:btmh:122099cb0da4c141f28cf827d749bb2201184bc4def175bbc48713cc29d0d528708a&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FMuse-Glimmer-30B-GGUF%2Ffaa5b025c584459c13febfa5c59883516710ae39%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Muse-Glimmer-30B-GGUF/faa5b025c584459c13febfa5c59883516710ae39/",
    "status": "ok",
-   "age_days": 134,
+   "age_days": 135,
    "flag": "NEWER than catalog"
   },
   {
@@ -7476,7 +7476,7 @@
    "magnet": "magnet:?xt=urn:btih:ff4fccc03bcfd9a2da9da522e0f9949a9541878e&xt=urn:btmh:122072640f78a8119539893961b6636baf9bdba1f1b0403a7d045624be90d89b5cd0&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fopenbmb%2FMiniCPM-o-4_5-gguf%2Fdb25077c33951fe163b42986fba0132e279872a2%2F",
    "webseed": "https://pirateface.co/api/ws/openbmb/MiniCPM-o-4_5-gguf/db25077c33951fe163b42986fba0132e279872a2/",
    "status": "ok",
-   "age_days": 43,
+   "age_days": 44,
    "flag": "NEWER than catalog"
   },
   {
@@ -7497,11 +7497,11 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
    "sha256": "a502159b19bc58ad4b06ad4976676de5b16f1cbbe11c99640adf7816faafab06",
-   "seeders": 22,
+   "seeders": 23,
    "magnet": "magnet:?xt=urn:btih:c224ddbc265b4be59216cf9712625704b3367810&xt=urn:btmh:12200ed38e40f148c1c7fd18084c570f850fc3cc58f2c37e5bf254f0ff9412d69430&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2FAtomicChat%2FInkling-2-Mini-Uncensored-GGUF%2F8aa839e973c8447a9c594d329efd04c74d8db5ef%2F",
    "webseed": "https://pirateface.co/api/ws/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/8aa839e973c8447a9c594d329efd04c74d8db5ef/",
    "status": "ok",
-   "age_days": 8,
+   "age_days": 9,
    "flag": "NEWER than catalog"
   },
   {
@@ -7523,7 +7523,7 @@
    "pirateface_url": "https://pirateface.co/model/gbuzhf/Ornith-1.5-35B-A3B-Abliterated-MTP-UD-APEX-GGUF",
    "sha256": "f5f5868619860b310b70c73e39aceb0e30a226b97f0331971b804e9bc0683323",
    "status": "ok",
-   "age_days": 114,
+   "age_days": 115,
    "flag": "NEWER than catalog"
   },
   {
@@ -7548,7 +7548,7 @@
    "magnet": "magnet:?xt=urn:btih:30cdb8c0f582fdf3501bfb20abc67b7ed0393698&xt=urn:btmh:1220b00994c4a023b3493f544ecb95b45abf7b6cc39fea497c991f0a9af52391c6b2&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fbullerwins%2FHuihui-gemma-4-26B-A4B-it-abliterated-GGUF%2F60f5df7ccfde03291d895e3b689072073cfe9e6a%2F",
    "webseed": "https://pirateface.co/api/ws/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/60f5df7ccfde03291d895e3b689072073cfe9e6a/",
    "status": "ok",
-   "age_days": 255,
+   "age_days": 256,
    "flag": "NEWER than catalog"
   },
   {
@@ -7570,7 +7570,7 @@
    "pirateface_url": "https://pirateface.co/model/mradermacher/gemma-4-12b-heretic-abliterated-i1-GGUF",
    "sha256": "3d291c0c892048573feb874b155f4f04ff514560ff16617830b7207c5716ecd0",
    "status": "ok",
-   "age_days": 172,
+   "age_days": 173,
    "flag": "NEWER than catalog"
   },
   {
@@ -7592,7 +7592,7 @@
    "pirateface_url": "https://pirateface.co/model/lemuralabs/Llama-3.2-3B-Uncensored-GGUF",
    "sha256": "f71ffc4383890374d140a69cd8d6da6179ab4cc00cc9609deadcb3c8766bb387",
    "status": "ok",
-   "age_days": 139,
+   "age_days": 140,
    "flag": "NEWER than catalog"
   },
   {
@@ -7611,7 +7611,7 @@
    "model_url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF",
    "sha256": "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a",
    "status": "ok",
-   "age_days": 416,
+   "age_days": 417,
    "flag": "NEWER than catalog"
   },
   {
@@ -7630,7 +7630,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF",
    "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
    "status": "ok",
-   "age_days": 489,
+   "age_days": 490,
    "flag": "NEWER than catalog"
   },
   {
@@ -7649,7 +7649,7 @@
    "model_url": "https://huggingface.co/leejet/flux-3-image-klein-GGUF",
    "sha256": "22d0b1fa05f5ef63fa68eebe801a680e0456cb786af28be5952e10fb5c9004b2",
    "status": "ok",
-   "age_days": 38,
+   "age_days": 39,
    "flag": "NEWER than catalog"
   },
   {
@@ -7668,7 +7668,7 @@
    "model_url": "https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF",
    "sha256": "0b25d143c8469b342bc5af3bce92b783bf6b0636d285f7b2f75e38af63af9a15",
    "status": "ok",
-   "age_days": 54,
+   "age_days": 55,
    "flag": "NEWER than catalog"
   },
   {
@@ -7687,7 +7687,7 @@
    "model_url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF",
    "sha256": "4ab6bceb1f0b82c9e725f123848018eac662a6fc1d467c019e13e701afb7b55c",
    "status": "ok",
-   "age_days": 54,
+   "age_days": 55,
    "flag": "NEWER than catalog"
   },
   {
@@ -7706,7 +7706,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-GGUF",
    "sha256": "8940e8b522af886e0c0f5afddf720e82dd223cb9a43580b5f61c4d740452ac20",
    "status": "ok",
-   "age_days": 41,
+   "age_days": 42,
    "flag": "NEWER than catalog"
   },
   {
@@ -7725,7 +7725,7 @@
    "model_url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX",
    "sha256": "0dd31785a2713f1113ef2272472165c69d580473dae38d7b47568ac587795e70",
    "status": "ok",
-   "age_days": 15,
+   "age_days": 16,
    "flag": "NEWER than catalog"
   },
   {
@@ -7744,7 +7744,7 @@
    "model_url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX",
    "sha256": "3a0603d3a00c05a80a6ded4743c16aaac7b1e62cdcc7e362e7ce418659b96400",
    "status": "ok",
-   "age_days": 15,
+   "age_days": 16,
    "flag": "NEWER than catalog"
   },
   {
@@ -7779,7 +7779,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "flag": ""
   },
   {
@@ -7891,7 +7891,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -8003,7 +8003,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -8115,7 +8115,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -8227,7 +8227,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -8339,7 +8339,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -8358,7 +8358,7 @@
    "model_url": "https://huggingface.co/Comfy-Org/flux2-dev",
    "sha256": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
    "status": "ok",
-   "age_days": 55,
+   "age_days": 56,
    "flag": "NEWER than catalog"
   },
   {
@@ -8377,7 +8377,7 @@
    "model_url": "https://huggingface.co/Comfy-Org/z_image_turbo",
    "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
    "status": "ok",
-   "age_days": 90,
+   "age_days": 91,
    "flag": "NEWER than catalog"
   },
   {
@@ -8396,7 +8396,7 @@
    "model_url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI",
    "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
    "status": "ok",
-   "age_days": 90,
+   "age_days": 91,
    "flag": "NEWER than catalog"
   },
   {
@@ -8415,7 +8415,7 @@
    "model_url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF",
    "sha256": "30ba2c7dd3127a4561b6cba9d13d0f711c91bdb38742e2f56d73c8cb596bd06d",
    "status": "ok",
-   "age_days": 416,
+   "age_days": 417,
    "flag": "NEWER than catalog"
   },
   {
@@ -8434,7 +8434,7 @@
    "model_url": "https://huggingface.co/openbmb/MiniCPM-o-4_5-gguf",
    "sha256": "1453678cc4e4fe18de241952962e234f265cb8dda780773526103ab8ba82f421",
    "status": "ok",
-   "age_days": 43,
+   "age_days": 44,
    "flag": "NEWER than catalog"
   },
   {
@@ -8546,7 +8546,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1133,
+   "age_days": 1134,
    "flag": ""
   },
   {
@@ -8653,7 +8653,7 @@
    ],
    "checksum_url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/sha256.txt",
    "status": "ok",
-   "age_days": 18,
+   "age_days": 19,
    "flag": ""
   },
   {
@@ -8760,7 +8760,7 @@
    ],
    "checksum_url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/sha256.txt",
    "status": "ok",
-   "age_days": 18,
+   "age_days": 19,
    "flag": ""
   },
   {
@@ -8779,7 +8779,7 @@
     "ubuntu-24.04.4-desktop-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 315,
+   "age_days": 316,
    "flag": ""
   },
   {
@@ -8800,7 +8800,7 @@
     "ubuntu-24.04.5-live-server-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 104,
+   "age_days": 105,
    "flag": ""
   },
   {
@@ -8821,7 +8821,7 @@
    ],
    "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-extended-3.25.1-x86_64.iso.sha256",
    "status": "ok",
-   "age_days": 7,
+   "age_days": 8,
    "flag": ""
   },
   {
@@ -8855,7 +8855,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 71,
+   "age_days": 72,
    "flag": ""
   },
   {
@@ -8883,7 +8883,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 19,
+   "age_days": 20,
    "flag": ""
   },
   {
@@ -8917,7 +8917,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 27,
+   "age_days": 28,
    "flag": ""
   },
   {
@@ -8951,7 +8951,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 692,
+   "age_days": 693,
    "flag": ""
   },
   {
@@ -8985,7 +8985,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 71,
+   "age_days": 72,
    "flag": ""
   },
   {
@@ -9019,7 +9019,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 84,
+   "age_days": 85,
    "flag": ""
   },
   {
@@ -9053,7 +9053,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 87,
+   "age_days": 88,
    "flag": ""
   },
   {
@@ -9087,7 +9087,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -9121,7 +9121,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -9155,7 +9155,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -9189,7 +9189,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -9223,7 +9223,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -9257,7 +9257,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -9291,7 +9291,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -9325,7 +9325,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -9359,7 +9359,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -9393,7 +9393,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -9410,7 +9410,7 @@
    "url": "https://iris.who.int/server/api/core/bitstreams/289a875c-cc89-4914-90ad-eb3c578ebaf6/content",
    "file_name": "WHO-MHP-HPS-EML-2023.02-eng.pdf",
    "status": "ok",
-   "age_days": 460,
+   "age_days": 461,
    "flag": ""
   },
   {
@@ -9427,7 +9427,7 @@
    "url": "https://iris.who.int/server/api/core/bitstreams/47e5d35a-5791-4cb3-a446-1e56bbeca634/content",
    "file_name": "WHO-MHP-HPS-EML-2023.03-eng.pdf",
    "status": "ok",
-   "age_days": 459,
+   "age_days": 460,
    "flag": ""
   },
   {
@@ -9597,7 +9597,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 56,
+   "age_days": 57,
    "flag": ""
   },
   {
@@ -9643,7 +9643,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 46,
+   "age_days": 47,
    "flag": ""
   },
   {
@@ -9689,7 +9689,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 46,
+   "age_days": 47,
    "flag": ""
   },
   {
@@ -9729,7 +9729,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 56,
+   "age_days": 57,
    "flag": ""
   },
   {
@@ -9769,7 +9769,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 3,
+   "age_days": 4,
    "flag": ""
   },
   {
@@ -9815,7 +9815,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 7,
+   "age_days": 8,
    "flag": ""
   },
   {
@@ -9835,7 +9835,7 @@
     "ubuntu-26.04.1-desktop-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 118,
+   "age_days": 119,
    "flag": ""
   },
   {
@@ -9855,7 +9855,7 @@
     "ubuntu-26.04.1-live-server-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 118,
+   "age_days": 119,
    "flag": ""
   },
   {
@@ -9875,7 +9875,7 @@
     "xubuntu-26.04.1-desktop-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 118,
+   "age_days": 119,
    "flag": ""
   },
   {
@@ -9895,7 +9895,7 @@
     "lubuntu-26.04.1-desktop-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 118,
+   "age_days": 119,
    "flag": ""
   },
   {
@@ -9914,7 +9914,7 @@
     "linuxmint-22.3-xfce-64bit.iso"
    ],
    "status": "ok",
-   "age_days": 348,
+   "age_days": 349,
    "flag": ""
   },
   {
@@ -9933,7 +9933,7 @@
     "debian-live-13.8.0-amd64-xfce.iso"
    ],
    "status": "ok",
-   "age_days": 31,
+   "age_days": 32,
    "flag": ""
   },
   {
@@ -9952,7 +9952,7 @@
     "void-live-x86_64-20250202-xfce.iso"
    ],
    "status": "ok",
-   "age_days": 688,
+   "age_days": 689,
    "flag": ""
   },
   {
@@ -9971,7 +9971,7 @@
     "CorePlus-16.2.iso"
    ],
    "status": "ok",
-   "age_days": 449,
+   "age_days": 450,
    "flag": ""
   },
   {
@@ -9990,7 +9990,7 @@
     "archlinux-2026.12.01-x86_64.iso"
    ],
    "status": "ok",
-   "age_days": 21,
+   "age_days": 22,
    "flag": ""
   },
   {
@@ -10009,7 +10009,7 @@
     "https://download.tails.net/tails/stable/tails-amd64-7.19.1/tails-amd64-7.19.1.iso"
    ],
    "status": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "flag": "NEWER than catalog"
   },
   {
@@ -10028,7 +10028,7 @@
     "https://fastly-cdn.system-rescue.org/releases/13.04/systemrescue-13.04-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 3,
+   "age_days": 4,
    "flag": ""
   },
   {
@@ -10085,7 +10085,7 @@
    "file_name": "LibreOffice_26.8.3_Win_x86-64.msi",
    "checksum_url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/win/x86_64/LibreOffice_26.8.3_Win_x86-64.msi.sha256",
    "status": "ok",
-   "age_days": 41,
+   "age_days": 42,
    "flag": ""
   },
   {
@@ -10103,7 +10103,7 @@
    "file_name": "LibreOffice_26.8.3_MacOS_aarch64.dmg",
    "checksum_url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg.sha256",
    "status": "ok",
-   "age_days": 24,
+   "age_days": 25,
    "flag": ""
   },
   {
@@ -10131,7 +10131,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -10159,7 +10159,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -10187,7 +10187,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -10206,7 +10206,7 @@
     "/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe"
    ],
    "status": "ok",
-   "age_days": 260,
+   "age_days": 261,
    "flag": ""
   },
   {
@@ -10270,7 +10270,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "flag": ""
   },
   {
@@ -10334,7 +10334,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "flag": ""
   },
   {
@@ -10398,7 +10398,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "flag": ""
   },
   {
@@ -10415,7 +10415,7 @@
    "url": "https://download.mozilla.org/?product=firefox-esr-latest-ssl&os=win64&lang=en-US",
    "file_name": "Firefox Setup 153.9.0esr.exe",
    "status": "ok",
-   "age_days": 14,
+   "age_days": 15,
    "flag": ""
   },
   {
@@ -10432,7 +10432,7 @@
    "url": "https://download.mozilla.org/?product=thunderbird-latest-ssl&os=win64&lang=en-US",
    "file_name": "Thunderbird Setup 162.0.exe",
    "status": "ok",
-   "age_days": 14,
+   "age_days": 15,
    "flag": ""
   },
   {
@@ -10544,7 +10544,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 6,
+   "age_days": 7,
    "flag": ""
   },
   {
@@ -10573,7 +10573,7 @@
    ],
    "checksum_url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.msi.DIGEST",
    "status": "ok",
-   "age_days": 62,
+   "age_days": 63,
    "flag": ""
   },
   {
@@ -10673,7 +10673,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 62,
+   "age_days": 63,
    "flag": ""
   },
   {
@@ -10773,7 +10773,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 62,
+   "age_days": 63,
    "flag": ""
   },
   {
@@ -10861,7 +10861,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 9,
+   "age_days": 10,
    "flag": ""
   },
   {
@@ -10937,7 +10937,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 50,
+   "age_days": 51,
    "flag": ""
   },
   {
@@ -10983,7 +10983,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 50,
+   "age_days": 51,
    "flag": ""
   },
   {
@@ -11021,7 +11021,7 @@
     "gpg4win-5.1.2.exe"
    ],
    "status": "ok",
-   "age_days": 32,
+   "age_days": 33,
    "flag": ""
   },
   {
@@ -11067,7 +11067,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 14,
+   "age_days": 15,
    "flag": ""
   },
   {
@@ -11113,7 +11113,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 14,
+   "age_days": 15,
    "flag": ""
   },
   {
@@ -11177,7 +11177,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 25,
+   "age_days": 26,
    "flag": ""
   },
   {
@@ -11194,7 +11194,7 @@
    "url": "https://briarproject.org/apk/briar.apk",
    "file_name": "briar.apk",
    "status": "ok",
-   "age_days": 53,
+   "age_days": 54,
    "flag": ""
   },
   {
@@ -11211,7 +11211,7 @@
    "url": "https://f-droid.org/F-Droid.apk",
    "file_name": "F-Droid.apk",
    "status": "ok",
-   "age_days": 46,
+   "age_days": 47,
    "flag": ""
   },
   {
@@ -11239,7 +11239,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 19,
+   "age_days": 20,
    "flag": ""
   },
   {
@@ -11267,7 +11267,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 19,
+   "age_days": 20,
    "flag": ""
   },
   {
@@ -11295,7 +11295,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 19,
+   "age_days": 20,
    "flag": ""
   },
   {
@@ -11307,8 +11307,8 @@
    "catalog_snapshot": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
    "verified_on": "2026-12-13",
    "latest": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
-   "date": "2026-12-12",
-   "size": 974011872,
+   "date": null,
+   "size": null,
    "url": "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe",
    "history": [
     "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-8.0.9-x86_64.exe",
@@ -11333,7 +11333,7 @@
     "https://downloads.kicad.org/kicad/windows/explore/stable/download/kicad-10.0.9-x86_64.exe"
    ],
    "status": "ok",
-   "age_days": 10,
+   "age_days": null,
    "flag": ""
   },
   {
@@ -11344,13 +11344,13 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "2026-11-21",
    "verified_on": "2026-12-13",
-   "latest": "2026-11-21",
-   "date": "2026-11-21",
+   "latest": "2026-11-23",
+   "date": "2026-11-23",
    "size": 630345728,
    "url": "https://download.qgis.org/downloads/QGIS-OSGeo4W-4.4.0-1.msi",
    "file_name": "QGIS-OSGeo4W-4.4.0-1.msi",
    "status": "ok",
-   "age_days": 31,
+   "age_days": 30,
    "flag": ""
   },
   {
@@ -11378,7 +11378,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 2144,
+   "age_days": 2145,
    "flag": ""
   },
   {
@@ -11406,7 +11406,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 2144,
+   "age_days": 2145,
    "flag": ""
   },
   {
@@ -11464,7 +11464,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1491,
+   "age_days": 1492,
    "flag": ""
   },
   {
@@ -11492,7 +11492,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1491,
+   "age_days": 1492,
    "flag": ""
   },
   {
@@ -11520,7 +11520,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1491,
+   "age_days": 1492,
    "flag": ""
   },
   {
@@ -11552,7 +11552,7 @@
     "vlc-3.0.24-win64.exe"
    ],
    "status": "ok",
-   "age_days": 92,
+   "age_days": 93,
    "flag": ""
   },
   {
@@ -11571,7 +11571,7 @@
     "VLC-Android-3.7.2-arm64-v8a.apk"
    ],
    "status": "ok",
-   "age_days": 69,
+   "age_days": 70,
    "flag": ""
   },
   {
@@ -11599,7 +11599,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -11627,7 +11627,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -11650,7 +11650,7 @@
     "gimp-3.2.8-setup.exe"
    ],
    "status": "ok",
-   "age_days": 49,
+   "age_days": 50,
    "flag": ""
   },
   {
@@ -11683,7 +11683,7 @@
     "blender-5.3.1-windows-x64.msi"
    ],
    "status": "ok",
-   "age_days": 14,
+   "age_days": 15,
    "flag": ""
   },
   {
@@ -11703,7 +11703,7 @@
     "blender-5.3.1-linux-x64.tar.xz"
    ],
    "status": "ok",
-   "age_days": 14,
+   "age_days": 15,
    "flag": ""
   },
   {
@@ -11723,7 +11723,7 @@
     "blender-5.3.1-macos-arm64.dmg"
    ],
    "status": "ok",
-   "age_days": 14,
+   "age_days": 15,
    "flag": ""
   },
   {
@@ -11763,7 +11763,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 50,
+   "age_days": 51,
    "flag": ""
   },
   {
@@ -11803,7 +11803,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 50,
+   "age_days": 51,
    "flag": ""
   },
   {
@@ -11891,7 +11891,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 50,
+   "age_days": 51,
    "flag": ""
   },
   {
@@ -12003,7 +12003,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "flag": ""
   },
   {
@@ -12067,7 +12067,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 30,
+   "age_days": 31,
    "flag": ""
   },
   {
@@ -12131,7 +12131,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 30,
+   "age_days": 31,
    "flag": ""
   },
   {
@@ -12153,7 +12153,7 @@
     "kdenlive-26.08.3_standalone.exe"
    ],
    "status": "ok",
-   "age_days": 46,
+   "age_days": 47,
    "flag": ""
   },
   {
@@ -12175,7 +12175,7 @@
     "kdenlive-26.08.3-x86_64.AppImage"
    ],
    "status": "ok",
-   "age_days": 46,
+   "age_days": 47,
    "flag": ""
   },
   {
@@ -12287,7 +12287,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 45,
+   "age_days": 46,
    "flag": ""
   },
   {
@@ -12399,7 +12399,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 45,
+   "age_days": 46,
    "flag": ""
   },
   {
@@ -12469,7 +12469,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 22,
+   "age_days": 23,
    "flag": ""
   },
   {
@@ -12486,7 +12486,7 @@
    "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-amd64.exe",
    "file_name": "python-3.14.9-amd64.exe",
    "status": "ok",
-   "age_days": 62,
+   "age_days": 63,
    "flag": ""
   },
   {
@@ -12598,7 +12598,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 55,
+   "age_days": 56,
    "flag": ""
   },
   {
@@ -12644,7 +12644,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 55,
+   "age_days": 56,
    "flag": ""
   },
   {
@@ -12678,7 +12678,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 797,
+   "age_days": 798,
    "flag": ""
   },
   {
@@ -12790,7 +12790,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 296,
+   "age_days": 297,
    "flag": ""
   },
   {
@@ -12854,7 +12854,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 31,
+   "age_days": 32,
    "flag": ""
   },
   {
@@ -12966,7 +12966,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 35,
+   "age_days": 36,
    "flag": ""
   },
   {
@@ -12983,7 +12983,7 @@
    "url": "https://www.cgsecurity.org/testdisk-7.2.win64.zip",
    "file_name": "testdisk-7.2.win64.zip",
    "status": "ok",
-   "age_days": 1054,
+   "age_days": 1055,
    "flag": ""
   },
   {
@@ -13043,7 +13043,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 579,
+   "age_days": 580,
    "flag": ""
   },
   {
@@ -13107,7 +13107,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 8,
+   "age_days": 9,
    "flag": ""
   },
   {
@@ -13183,7 +13183,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 8,
+   "age_days": 9,
    "flag": ""
   },
   {
@@ -13259,7 +13259,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 8,
+   "age_days": 9,
    "flag": ""
   },
   {
@@ -13311,7 +13311,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 12,
+   "age_days": 13,
    "flag": ""
   },
   {
@@ -13363,7 +13363,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 12,
+   "age_days": 13,
    "flag": ""
   },
   {
@@ -13382,7 +13382,7 @@
    "model_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K",
    "sha256": "9d943391eed4e53cc9aec084ca57bf805731fb5b8ebf3b3ea814377771d2be71",
    "status": "ok",
-   "age_days": 132,
+   "age_days": 133,
    "flag": ""
   },
   {
@@ -13401,7 +13401,7 @@
    "model_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K",
    "sha256": "3bcbc8168aea8ac0b29e7e9aa5029fdefe84f99cd1bb768074ac02d9a6793db5",
    "status": "ok",
-   "age_days": 132,
+   "age_days": 133,
    "flag": ""
   },
   {
@@ -13472,7 +13472,7 @@
    ],
    "file_name": "BOSL2-v2.0.794.zip",
    "status": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "flag": ""
   },
   {
@@ -13611,7 +13611,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 8,
+   "age_days": 9,
    "flag": "updated since catalog"
   },
   {
@@ -13717,7 +13717,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 20,
+   "age_days": 21,
    "flag": ""
   },
   {
@@ -13799,7 +13799,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 287,
+   "age_days": 288,
    "flag": ""
   },
   {
@@ -13833,7 +13833,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 145,
+   "age_days": 146,
    "flag": ""
   },
   {
@@ -13861,7 +13861,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 704,
+   "age_days": 705,
    "flag": ""
   },
   {
@@ -13895,7 +13895,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 340,
+   "age_days": 341,
    "flag": ""
   },
   {
@@ -13929,7 +13929,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 340,
+   "age_days": 341,
    "flag": ""
   },
   {
@@ -13957,7 +13957,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 22,
+   "age_days": 23,
    "flag": ""
   },
   {
@@ -13985,7 +13985,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 29,
+   "age_days": 30,
    "flag": ""
   },
   {
@@ -14019,7 +14019,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 710,
+   "age_days": 711,
    "flag": ""
   },
   {
@@ -14047,7 +14047,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 676,
+   "age_days": 677,
    "flag": ""
   },
   {
@@ -14081,7 +14081,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 554,
+   "age_days": 555,
    "flag": ""
   },
   {
@@ -14115,7 +14115,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 30,
+   "age_days": 31,
    "flag": ""
   },
   {
@@ -14294,7 +14294,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 32,
+   "age_days": 33,
    "flag": ""
   },
   {
@@ -14370,7 +14370,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 32,
+   "age_days": 33,
    "flag": ""
   },
   {
@@ -14398,7 +14398,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1134,
+   "age_days": 1135,
    "flag": ""
   },
   {
@@ -14426,7 +14426,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1134,
+   "age_days": 1135,
    "flag": ""
   },
   {
@@ -14454,7 +14454,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1134,
+   "age_days": 1135,
    "flag": ""
   },
   {
@@ -14473,7 +14473,7 @@
    "model_url": "https://huggingface.co/ggerganov/whisper.cpp",
    "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
    "status": "ok",
-   "age_days": 784,
+   "age_days": 785,
    "flag": "NEWER than catalog"
   },
   {
@@ -14492,7 +14492,7 @@
    "model_url": "https://huggingface.co/ggerganov/whisper.cpp",
    "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
    "status": "ok",
-   "age_days": 784,
+   "age_days": 785,
    "flag": "NEWER than catalog"
   },
   {
@@ -14511,7 +14511,7 @@
    "model_url": "https://huggingface.co/rhasspy/piper-voices",
    "sha256": "cf9ccdec59f05adee47173f6fb4d89e8b0c5f30c178748d2572fe4efd1d2724c",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": "NEWER than catalog"
   },
   {
@@ -14530,7 +14530,7 @@
    "model_url": "https://huggingface.co/rhasspy/piper-voices",
    "sha256": "b3990d7606e183ec8dbfba70a4607074f162de1a0c412e0180d1ff60bb154eca",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": "NEWER than catalog"
   },
   {
@@ -14549,7 +14549,7 @@
    "model_url": "https://huggingface.co/rhasspy/piper-voices",
    "sha256": "4cabf7c3a638017137f34a1516522032d4fe3f38228a843cc9b764ddcbcd9e09",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": "NEWER than catalog"
   },
   {
@@ -14663,6 +14663,71 @@
    "cadence": "Continuous CC0 studio releases",
    "refresh": "okv media-sync --id images-polyhaven-hdri-textures --vault <drive>",
    "catalog_snapshot": "live-api",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-animal-processing-homestead",
+   "name": "Animal Processing, Butchering, Hide Tanning & Homesteading Illustrated Library (IA)",
+   "category": "survival",
+   "cadence": "Rolling community digitization",
+   "refresh": "okv bulk-sync --id ia-animal-processing-homestead --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-herbs-foraging-mushrooms",
+   "name": "Illustrated Medicinal Herbs, Native Plants, Wild Edibles & Mushroom Field Guides (IA)",
+   "category": "survival",
+   "cadence": "Rolling community digitization",
+   "refresh": "okv bulk-sync --id ia-herbs-foraging-mushrooms --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-birds-trees-bhl-illustrated",
+   "name": "Illustrated Birds, Trees, Forestry & Biodiversity Heritage Library Natural History Plates (IA)",
+   "category": "science",
+   "cadence": "Continuous BHL museum library digitization (286k+ volumes)",
+   "refresh": "okv bulk-sync --id ia-birds-trees-bhl-illustrated --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-indigenous-ethnobotany",
+   "name": "Indigenous Practices, Ethnobotany, Traditional Ecological Knowledge & Primitive Skills (IA)",
+   "category": "survival",
+   "cadence": "Rolling archival digitization",
+   "refresh": "okv bulk-sync --id ia-indigenous-ethnobotany --vault <drive>",
+   "catalog_snapshot": "live-ia",
+   "verified_on": "2026-12-22",
+   "status": "manual",
+   "latest": null,
+   "age_days": null,
+   "flag": ""
+  },
+  {
+   "id": "ia-popular-cars-repair",
+   "name": "Popular Cars & Light Trucks Factory Service & Repair Manuals (Ford, Honda, Toyota, Jeep, Subaru, Chevy, VW)",
+   "category": "survival",
+   "cadence": "Rolling community uploads",
+   "refresh": "okv bulk-sync --id ia-popular-cars-repair --vault <drive>",
+   "catalog_snapshot": "live-ia",
    "verified_on": "2026-12-22",
    "status": "manual",
    "latest": null,
