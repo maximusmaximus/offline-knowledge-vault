@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T07:06:39+00:00",
+ "checked_at": "2026-12-23T13:54:55+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -1561,13 +1561,12 @@
    "refresh": "Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).",
    "catalog_snapshot": "20261222 (v4.15.2)",
    "verified_on": "2026-12-22",
-   "latest": "20261222 (v4.15.2)",
-   "date": "2026-12-22",
-   "size": 140521408980,
-   "url": "https://build.protomaps.com/20261222.pmtiles",
-   "b3sum": "e73da77a476eb8ca75cb576f9d21381e98f6a84f0eb9d60689c249a60cde13c8",
+   "latest": "20261223 (v4.15.2)",
+   "date": "2026-12-23",
+   "size": 140539412980,
+   "url": "https://build.protomaps.com/20261223.pmtiles",
+   "b3sum": "33c78ecf06b05febfd6f7b10b483dfa077e08fab9f9c3184ea0add121ac8443d",
    "history": [
-    "20260507",
     "20260519",
     "20260527",
     "20260707",
@@ -1580,14 +1579,10 @@
     "20261219",
     "20261220",
     "20261221",
-    "20261222"
+    "20261222",
+    "20261223"
    ],
    "history_dates": [
-    {
-     "version": "20260507",
-     "date": "2026-05-07",
-     "size": 135525204784
-    },
     {
      "version": "20260519",
      "date": "2026-05-19",
@@ -1652,11 +1647,16 @@
      "version": "20261222",
      "date": "2026-12-22",
      "size": 140521408980
+    },
+    {
+     "version": "20261223",
+     "date": "2026-12-23",
+     "size": 140539412980
     }
    ],
    "status": "ok",
-   "age_days": 1,
-   "flag": ""
+   "age_days": 0,
+   "flag": "updated since catalog"
   },
   {
    "id": "protomaps-region-extract",
@@ -1666,13 +1666,12 @@
    "refresh": "Every 3-6 months",
    "catalog_snapshot": "20261222 (v4.15.2)",
    "verified_on": "2026-12-22",
-   "latest": "20261222 (v4.15.2)",
-   "date": "2026-12-22",
-   "size": 140521408980,
-   "url": "https://build.protomaps.com/20261222.pmtiles",
-   "b3sum": "e73da77a476eb8ca75cb576f9d21381e98f6a84f0eb9d60689c249a60cde13c8",
+   "latest": "20261223 (v4.15.2)",
+   "date": "2026-12-23",
+   "size": 140539412980,
+   "url": "https://build.protomaps.com/20261223.pmtiles",
+   "b3sum": "33c78ecf06b05febfd6f7b10b483dfa077e08fab9f9c3184ea0add121ac8443d",
    "history": [
-    "20260507",
     "20260519",
     "20260527",
     "20260707",
@@ -1685,14 +1684,10 @@
     "20261219",
     "20261220",
     "20261221",
-    "20261222"
+    "20261222",
+    "20261223"
    ],
    "history_dates": [
-    {
-     "version": "20260507",
-     "date": "2026-05-07",
-     "size": 135525204784
-    },
     {
      "version": "20260519",
      "date": "2026-05-19",
@@ -1757,11 +1752,16 @@
      "version": "20261222",
      "date": "2026-12-22",
      "size": 140521408980
+    },
+    {
+     "version": "20261223",
+     "date": "2026-12-23",
+     "size": 140539412980
     }
    ],
    "status": "ok",
-   "age_days": 1,
-   "flag": ""
+   "age_days": 0,
+   "flag": "updated since catalog"
   },
   {
    "id": "mapterhorn-terrain",
@@ -1833,8 +1833,8 @@
    "category": "maps",
    "cadence": "Daily (files regenerated daily; daily modification files provided)",
    "refresh": "Every 6-12 months",
-   "catalog_snapshot": "2026-12-22",
-   "verified_on": "2026-12-22",
+   "catalog_snapshot": "2026-12-23",
+   "verified_on": "2026-12-23",
    "latest": "2026-12-23",
    "date": "2026-12-23",
    "size": 422627734,
@@ -1852,14 +1852,14 @@
    "refresh": "Every 6 months, matching your Photon major version (1.3.0 latest release)",
    "catalog_snapshot": "2026-12-15",
    "verified_on": "2026-12-16",
-   "latest": "2026-12-15",
-   "date": "2026-12-15",
-   "size": 63669520870,
+   "latest": "2026-12-22",
+   "date": "2026-12-22",
+   "size": 63659175204,
    "url": "https://download1.graphhopper.com/public/photon-db-planet-1.0-latest.tar.bz2",
    "file_name": "photon-db-planet-1.0-latest.tar.bz2",
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "osm-routing-osrm-valhalla-graphhopper",
@@ -6084,82 +6084,32 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13638",
-   "verified_on": "2026-12-22",
-   "latest": "b13642",
+   "catalog_snapshot": "b13642",
+   "verified_on": "2026-12-23",
+   "latest": "b13656",
    "date": "2026-12-23",
-   "size": 27765248,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13642/llama-b13642-bin-win-cpu-x64.zip",
-   "asset_name": "llama-b13642-bin-win-cpu-x64.zip",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13642",
+   "size": 27765643,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13656/llama-b13656-bin-win-cpu-x64.zip",
+   "asset_name": "llama-b13656-bin-win-cpu-x64.zip",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13656",
    "history": [
-    "b13608",
-    "b13611",
-    "b13614",
-    "b13623",
-    "b13627",
-    "b13628",
-    "b13630",
-    "b13633",
-    "b13636",
-    "b13637",
     "b13638",
     "b13639",
     "b13640",
     "b13641",
-    "b13642"
+    "b13642",
+    "b13643",
+    "b13644",
+    "b13645",
+    "b13646",
+    "b13647",
+    "b13648",
+    "b13649",
+    "b13654",
+    "b13655",
+    "b13656"
    ],
    "history_dates": [
-    {
-     "version": "b13608",
-     "date": "2026-12-22",
-     "size": 27750890
-    },
-    {
-     "version": "b13611",
-     "date": "2026-12-22",
-     "size": 27750891
-    },
-    {
-     "version": "b13614",
-     "date": "2026-12-22",
-     "size": 27751232
-    },
-    {
-     "version": "b13623",
-     "date": "2026-12-22",
-     "size": 27751073
-    },
-    {
-     "version": "b13627",
-     "date": "2026-12-22",
-     "size": 27754986
-    },
-    {
-     "version": "b13628",
-     "date": "2026-12-22",
-     "size": 27755889
-    },
-    {
-     "version": "b13630",
-     "date": "2026-12-22",
-     "size": 27765230
-    },
-    {
-     "version": "b13633",
-     "date": "2026-12-22",
-     "size": 27765146
-    },
-    {
-     "version": "b13636",
-     "date": "2026-12-22",
-     "size": 27765259
-    },
-    {
-     "version": "b13637",
-     "date": "2026-12-22",
-     "size": 27765314
-    },
     {
      "version": "b13638",
      "date": "2026-12-22",
@@ -6184,6 +6134,56 @@
      "version": "b13642",
      "date": "2026-12-23",
      "size": 27765248
+    },
+    {
+     "version": "b13643",
+     "date": "2026-12-23",
+     "size": 27764774
+    },
+    {
+     "version": "b13644",
+     "date": "2026-12-23",
+     "size": 27765199
+    },
+    {
+     "version": "b13645",
+     "date": "2026-12-23",
+     "size": 27764836
+    },
+    {
+     "version": "b13646",
+     "date": "2026-12-23",
+     "size": 27765103
+    },
+    {
+     "version": "b13647",
+     "date": "2026-12-23",
+     "size": 27764985
+    },
+    {
+     "version": "b13648",
+     "date": "2026-12-23",
+     "size": 27765097
+    },
+    {
+     "version": "b13649",
+     "date": "2026-12-23",
+     "size": 27765325
+    },
+    {
+     "version": "b13654",
+     "date": "2026-12-23",
+     "size": 27764842
+    },
+    {
+     "version": "b13655",
+     "date": "2026-12-23",
+     "size": 27765555
+    },
+    {
+     "version": "b13656",
+     "date": "2026-12-23",
+     "size": 27765643
     }
    ],
    "status": "ok",
@@ -6196,82 +6196,32 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13638",
-   "verified_on": "2026-12-22",
-   "latest": "b13642",
+   "catalog_snapshot": "b13642",
+   "verified_on": "2026-12-23",
+   "latest": "b13656",
    "date": "2026-12-23",
-   "size": 24813951,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13642/llama-b13642-bin-ubuntu-x64.tar.gz",
-   "asset_name": "llama-b13642-bin-ubuntu-x64.tar.gz",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13642",
+   "size": 24813630,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13656/llama-b13656-bin-ubuntu-x64.tar.gz",
+   "asset_name": "llama-b13656-bin-ubuntu-x64.tar.gz",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13656",
    "history": [
-    "b13608",
-    "b13611",
-    "b13614",
-    "b13623",
-    "b13627",
-    "b13628",
-    "b13630",
-    "b13633",
-    "b13636",
-    "b13637",
     "b13638",
     "b13639",
     "b13640",
     "b13641",
-    "b13642"
+    "b13642",
+    "b13643",
+    "b13644",
+    "b13645",
+    "b13646",
+    "b13647",
+    "b13648",
+    "b13649",
+    "b13654",
+    "b13655",
+    "b13656"
    ],
    "history_dates": [
-    {
-     "version": "b13608",
-     "date": "2026-12-22",
-     "size": 24795525
-    },
-    {
-     "version": "b13611",
-     "date": "2026-12-22",
-     "size": 24797427
-    },
-    {
-     "version": "b13614",
-     "date": "2026-12-22",
-     "size": 24797033
-    },
-    {
-     "version": "b13623",
-     "date": "2026-12-22",
-     "size": 24797487
-    },
-    {
-     "version": "b13627",
-     "date": "2026-12-22",
-     "size": 24799653
-    },
-    {
-     "version": "b13628",
-     "date": "2026-12-22",
-     "size": 24799081
-    },
-    {
-     "version": "b13630",
-     "date": "2026-12-22",
-     "size": 24813261
-    },
-    {
-     "version": "b13633",
-     "date": "2026-12-22",
-     "size": 24813377
-    },
-    {
-     "version": "b13636",
-     "date": "2026-12-22",
-     "size": 24813288
-    },
-    {
-     "version": "b13637",
-     "date": "2026-12-22",
-     "size": 24813215
-    },
     {
      "version": "b13638",
      "date": "2026-12-22",
@@ -6296,6 +6246,56 @@
      "version": "b13642",
      "date": "2026-12-23",
      "size": 24813951
+    },
+    {
+     "version": "b13643",
+     "date": "2026-12-23",
+     "size": 24813834
+    },
+    {
+     "version": "b13644",
+     "date": "2026-12-23",
+     "size": 24814171
+    },
+    {
+     "version": "b13645",
+     "date": "2026-12-23",
+     "size": 24813703
+    },
+    {
+     "version": "b13646",
+     "date": "2026-12-23",
+     "size": 24814510
+    },
+    {
+     "version": "b13647",
+     "date": "2026-12-23",
+     "size": 24813867
+    },
+    {
+     "version": "b13648",
+     "date": "2026-12-23",
+     "size": 24813852
+    },
+    {
+     "version": "b13649",
+     "date": "2026-12-23",
+     "size": 24813897
+    },
+    {
+     "version": "b13654",
+     "date": "2026-12-23",
+     "size": 24814031
+    },
+    {
+     "version": "b13655",
+     "date": "2026-12-23",
+     "size": 24813270
+    },
+    {
+     "version": "b13656",
+     "date": "2026-12-23",
+     "size": 24813630
     }
    ],
    "status": "ok",
@@ -6335,82 +6335,32 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13638",
-   "verified_on": "2026-12-22",
-   "latest": "b13642",
+   "catalog_snapshot": "b13642",
+   "verified_on": "2026-12-23",
+   "latest": "b13656",
    "date": "2026-12-23",
-   "size": 17904610,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13642/llama-b13642-bin-macos-arm64.tar.gz",
-   "asset_name": "llama-b13642-bin-macos-arm64.tar.gz",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13642",
+   "size": 17905493,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13656/llama-b13656-bin-macos-arm64.tar.gz",
+   "asset_name": "llama-b13656-bin-macos-arm64.tar.gz",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13656",
    "history": [
-    "b13608",
-    "b13611",
-    "b13614",
-    "b13623",
-    "b13627",
-    "b13628",
-    "b13630",
-    "b13633",
-    "b13636",
-    "b13637",
     "b13638",
     "b13639",
     "b13640",
     "b13641",
-    "b13642"
+    "b13642",
+    "b13643",
+    "b13644",
+    "b13645",
+    "b13646",
+    "b13647",
+    "b13648",
+    "b13649",
+    "b13654",
+    "b13655",
+    "b13656"
    ],
    "history_dates": [
-    {
-     "version": "b13608",
-     "date": "2026-12-22",
-     "size": 17896317
-    },
-    {
-     "version": "b13611",
-     "date": "2026-12-22",
-     "size": 17897643
-    },
-    {
-     "version": "b13614",
-     "date": "2026-12-22",
-     "size": 17897541
-    },
-    {
-     "version": "b13623",
-     "date": "2026-12-22",
-     "size": 17897200
-    },
-    {
-     "version": "b13627",
-     "date": "2026-12-22",
-     "size": 17899724
-    },
-    {
-     "version": "b13628",
-     "date": "2026-12-22",
-     "size": 17899803
-    },
-    {
-     "version": "b13630",
-     "date": "2026-12-22",
-     "size": 17904723
-    },
-    {
-     "version": "b13633",
-     "date": "2026-12-22",
-     "size": 17904672
-    },
-    {
-     "version": "b13636",
-     "date": "2026-12-22",
-     "size": 17904741
-    },
-    {
-     "version": "b13637",
-     "date": "2026-12-22",
-     "size": 17904698
-    },
     {
      "version": "b13638",
      "date": "2026-12-22",
@@ -6435,6 +6385,56 @@
      "version": "b13642",
      "date": "2026-12-23",
      "size": 17904610
+    },
+    {
+     "version": "b13643",
+     "date": "2026-12-23",
+     "size": 17904625
+    },
+    {
+     "version": "b13644",
+     "date": "2026-12-23",
+     "size": 17904653
+    },
+    {
+     "version": "b13645",
+     "date": "2026-12-23",
+     "size": 17904660
+    },
+    {
+     "version": "b13646",
+     "date": "2026-12-23",
+     "size": 17904599
+    },
+    {
+     "version": "b13647",
+     "date": "2026-12-23",
+     "size": 17904659
+    },
+    {
+     "version": "b13648",
+     "date": "2026-12-23",
+     "size": 17904637
+    },
+    {
+     "version": "b13649",
+     "date": "2026-12-23",
+     "size": 17904811
+    },
+    {
+     "version": "b13654",
+     "date": "2026-12-23",
+     "size": 17905059
+    },
+    {
+     "version": "b13655",
+     "date": "2026-12-23",
+     "size": 17905478
+    },
+    {
+     "version": "b13656",
+     "date": "2026-12-23",
+     "size": 17905493
     }
    ],
    "status": "ok",
@@ -7378,7 +7378,7 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen4-35B-A3B-GGUF",
    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
-   "seeders": 113,
+   "seeders": 169,
    "magnet": "magnet:?xt=urn:btih:1b5b00e56814fdcbf01ef0823cf410dac6725d8b&xt=urn:btmh:1220425dda3b65079749f28eb077e0337473914591365975c9d102c1b515a13f4b75&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3260a77d6f04ad2a5b227b1915b6a1d148140fad%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3260a77d6f04ad2a5b227b1915b6a1d148140fad/",
    "status": "ok",
@@ -7447,7 +7447,7 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Muse-Glimmer-30B-GGUF",
    "sha256": "27c27bc0cc2591344a9ef977d57aa79a9d36ddebee59660bd2abbf738f940f5b",
-   "seeders": 13,
+   "seeders": 12,
    "magnet": "magnet:?xt=urn:btih:e967daaddbf24d579a209009ac9b7d7fedd99aa9&xt=urn:btmh:122099cb0da4c141f28cf827d749bb2201184bc4def175bbc48713cc29d0d528708a&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FMuse-Glimmer-30B-GGUF%2Ffaa5b025c584459c13febfa5c59883516710ae39%2F",
    "webseed": "https://pirateface.co/api/ws/unsloth/Muse-Glimmer-30B-GGUF/faa5b025c584459c13febfa5c59883516710ae39/",
    "status": "ok",
@@ -7494,7 +7494,7 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
    "sha256": "a502159b19bc58ad4b06ad4976676de5b16f1cbbe11c99640adf7816faafab06",
-   "seeders": 23,
+   "seeders": 22,
    "magnet": "magnet:?xt=urn:btih:c224ddbc265b4be59216cf9712625704b3367810&xt=urn:btmh:12200ed38e40f148c1c7fd18084c570f850fc3cc58f2c37e5bf254f0ff9412d69430&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2FAtomicChat%2FInkling-2-Mini-Uncensored-GGUF%2F8aa839e973c8447a9c594d329efd04c74d8db5ef%2F",
    "webseed": "https://pirateface.co/api/ws/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/8aa839e973c8447a9c594d329efd04c74d8db5ef/",
    "status": "ok",
@@ -7541,6 +7541,9 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
    "sha256": "240b1703458982eb4f2d64096093481401e650a5f0ecb78c6678d33df50d870f",
+   "seeders": 10,
+   "magnet": "magnet:?xt=urn:btih:30cdb8c0f582fdf3501bfb20abc67b7ed0393698&xt=urn:btmh:1220b00994c4a023b3493f544ecb95b45abf7b6cc39fea497c991f0a9af52391c6b2&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fbullerwins%2FHuihui-gemma-4-26B-A4B-it-abliterated-GGUF%2F60f5df7ccfde03291d895e3b689072073cfe9e6a%2F",
+   "webseed": "https://pirateface.co/api/ws/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/60f5df7ccfde03291d895e3b689072073cfe9e6a/",
    "status": "ok",
    "age_days": 256,
    "flag": "NEWER than catalog"
@@ -11351,13 +11354,13 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "2026-11-21",
    "verified_on": "2026-12-13",
-   "latest": "2026-11-23",
-   "date": "2026-11-23",
+   "latest": "2026-11-21",
+   "date": "2026-11-21",
    "size": 630345728,
    "url": "https://download.qgis.org/downloads/QGIS-OSGeo4W-4.4.0-1.msi",
    "file_name": "QGIS-OSGeo4W-4.4.0-1.msi",
    "status": "ok",
-   "age_days": 30,
+   "age_days": 32,
    "flag": ""
   },
   {
@@ -13001,10 +13004,19 @@
    "refresh": "Auto-tracked",
    "catalog_snapshot": "Wireshark-5.0.1-x64.exe",
    "verified_on": "2026-12-18",
-   "status": "error",
-   "error": "RuntimeError: no match in listing https://2.na.dl.wireshark.org/win64/",
-   "latest": null,
-   "age_days": null,
+   "latest": "Wireshark-5.0.1-x64.exe",
+   "date": "2026-12-16",
+   "size": 98599440,
+   "url": "https://2.na.dl.wireshark.org/win64/Wireshark-5.0.1-x64.exe",
+   "history": [
+    "Wireshark-4.4.20-x64.exe",
+    "Wireshark-4.6.10-x64.exe",
+    "Wireshark-4.6.11-x64.exe",
+    "Wireshark-5.0.0-x64.exe",
+    "Wireshark-5.0.1-x64.exe"
+   ],
+   "status": "ok",
+   "age_days": 7,
    "flag": ""
   },
   {

@@ -1230,10 +1230,10 @@ entries:
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261222.pmtiles
+  url: https://build.protomaps.com/20261223.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261222 (v4.15.2)
+  snapshot_seen: 20261223 (v4.15.2)
   size_gb: 130.9
   cadence: Daily builds; bucket retains every build from the past week plus the latest build of each patch version
   refresh: Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).
@@ -1244,11 +1244,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://docs.protomaps.com/basemaps/downloads
-  verified_on: '2026-12-22'
+  verified_on: '2026-12-23'
   previous_snapshots_seen:
-  - '20260720'
-  - '20261215'
-  - '20261220'
   - 20261220 (v4.15.2)
   - '20260722'
   - '20260811'
@@ -1258,15 +1255,18 @@ entries:
   - '20261217'
   - '20261218'
   - '20261222'
+  - 20261222 (v4.15.2)
+  - '20261219'
+  - '20261223'
 - id: protomaps-region-extract
   name: Protomaps regional extract (your area, via pmtiles extract)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261222.pmtiles
+  url: https://build.protomaps.com/20261223.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261222 (v4.15.2)
+  snapshot_seen: 20261223 (v4.15.2)
   size_gb: 5
   size_note: Depends on bbox/maxzoom; 5 GB is a planning placeholder for a US state to z15 (unverified estimate)
   cadence: Daily (source builds)
@@ -1276,11 +1276,8 @@ entries:
   tiers:
   - 64
   - 256
-  verified_on: '2026-12-22'
+  verified_on: '2026-12-23'
   previous_snapshots_seen:
-  - '20260720'
-  - '20261215'
-  - '20261220'
   - 20261220 (v4.15.2)
   - '20260722'
   - '20260811'
@@ -1290,6 +1287,9 @@ entries:
   - '20261217'
   - '20261218'
   - '20261222'
+  - 20261222 (v4.15.2)
+  - '20261219'
+  - '20261223'
 - id: mapterhorn-terrain
   name: Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12)
   category: maps
@@ -1431,7 +1431,7 @@ entries:
   check:
     type: http
     url: https://download1.graphhopper.com/public/photon-db-planet-1.0-latest.tar.bz2
-  snapshot_seen: '2026-12-15'
+  snapshot_seen: '2026-12-22'
   size_gb: 59.3
   cadence: Recurring rebuilds (1.x DB 2026-12-01, master 2026-12-03); exact schedule not stated - unverified
   refresh: Every 6 months, matching your Photon major version (1.3.0 latest release)
@@ -1441,10 +1441,11 @@ entries:
   - 4000
   - 8000
   notes: Regional DB dumps exist per continent on the same page; supports EN/DE/FR + local names only.
-  verified_on: '2026-12-16'
+  verified_on: '2026-12-23'
   previous_snapshots_seen:
   - 2026-12-01 (1.x DB)
   - '2026-12-08'
+  - '2026-12-15'
 - id: osm-routing-osrm-valhalla-graphhopper
   name: Offline routing engines (OSRM / Valhalla / GraphHopper) - build from a Geofabrik extract
   category: maps
@@ -4535,15 +4536,15 @@ entries:
   category: software
   publisher: ggml-org
   format: zip
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13642/llama-b13642-bin-win-cpu-x64.zip
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13656/llama-b13656-bin-win-cpu-x64.zip
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-win-cpu-x64\.zip$
     include_prerelease: true
-  snapshot_seen: b13642
+  snapshot_seen: b13656
   size_gb: 0.026
-  size_bytes: 27765248
+  size_bytes: 27765643
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4559,32 +4560,32 @@ entries:
   sizes_rechecked_on: '2026-12-23'
   notes: Zero-install portable Windows CPU inference runtime for every GGUF model. Auto-extracted into runtime/windows/llama.cpp.
   previous_snapshots_seen:
-  - b13614
-  - b13623
-  - b13627
-  - b13628
-  - b13630
-  - b13633
-  - b13636
-  - b13637
-  - b13638
-  - b13639
   - b13640
   - b13641
+  - b13642
+  - b13643
+  - b13644
+  - b13645
+  - b13646
+  - b13647
+  - b13648
+  - b13649
+  - b13654
+  - b13655
 - id: llama-cpp-linux
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13642/llama-b13642-bin-ubuntu-x64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13656/llama-b13656-bin-ubuntu-x64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-ubuntu-x64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13642
+  snapshot_seen: b13656
   size_gb: 0.023
-  size_bytes: 24813951
+  size_bytes: 24813630
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4600,18 +4601,18 @@ entries:
   sizes_rechecked_on: '2026-12-23'
   notes: Portable Linux x64 CPU inference runtime for every GGUF model. Auto-extracted into runtime/linux/llama.cpp.
   previous_snapshots_seen:
-  - b13614
-  - b13623
-  - b13627
-  - b13628
-  - b13630
-  - b13633
-  - b13636
-  - b13637
-  - b13638
-  - b13639
   - b13640
   - b13641
+  - b13642
+  - b13643
+  - b13644
+  - b13645
+  - b13646
+  - b13647
+  - b13648
+  - b13649
+  - b13654
+  - b13655
 - id: kiwix-tools-macos
   name: kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2)
   category: software
@@ -4654,15 +4655,15 @@ entries:
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13642/llama-b13642-bin-macos-arm64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13656/llama-b13656-bin-macos-arm64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-macos-arm64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13642
+  snapshot_seen: b13656
   size_gb: 0.017
-  size_bytes: 17904610
+  size_bytes: 17905493
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4677,18 +4678,18 @@ entries:
   sizes_rechecked_on: '2026-12-23'
   notes: Portable macOS arm64 inference runtime with Metal GPU acceleration for Apple Silicon (M1–M4). Auto-extracted into runtime/macos/llama.cpp-arm64.
   previous_snapshots_seen:
-  - b13614
-  - b13623
-  - b13627
-  - b13628
-  - b13630
-  - b13633
-  - b13636
-  - b13637
-  - b13638
-  - b13639
   - b13640
   - b13641
+  - b13642
+  - b13643
+  - b13644
+  - b13645
+  - b13646
+  - b13647
+  - b13648
+  - b13649
+  - b13654
+  - b13655
 - id: llama-cpp-macos-x64
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64
   category: software

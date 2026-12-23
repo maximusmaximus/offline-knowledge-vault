@@ -1,9 +1,9 @@
 {
  "summary": {
-  "generated_at": "2026-12-23T07:06:39+00:00",
+  "generated_at": "2026-12-23T13:54:55+00:00",
   "total_entries": 442,
-  "live_ok": 379,
-  "live_error": 2,
+  "live_ok": 380,
+  "live_error": 1,
   "live_manual": 61,
   "observed_count": 280,
   "observed_avg_days": 105.8,
@@ -142,18 +142,18 @@
     "next_expected_date": "2026-12-08"
    },
    {
+    "id": "qgis-windows",
+    "cycle_pct": 1600.0,
+    "age_days": 32,
+    "avg_update_days": 2.0,
+    "next_expected_date": "2026-11-23"
+   },
+   {
     "id": "sdrplusplus-windows",
     "cycle_pct": 1560.7,
     "age_days": 1492,
     "avg_update_days": 95.6,
     "next_expected_date": "2023-02-26"
-   },
-   {
-    "id": "qgis-windows",
-    "cycle_pct": 1500.0,
-    "age_days": 30,
-    "avg_update_days": 2.0,
-    "next_expected_date": "2026-11-25"
    },
    {
     "id": "beready-uk",
@@ -204,7 +204,7 @@
    "observed_avg_days": 9.8,
    "observed_median_days": 3.8,
    "combined_avg_days": 14.0,
-   "avg_age_days": 102.2
+   "avg_age_days": 101.9
   },
   "books": {
    "title": "Books & literature",
@@ -1775,13 +1775,13 @@
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 10.0,
+   "avg_update_days": 9.6,
    "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 118,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 24,
-   "observed_intervals": 23,
+   "observed_snapshots": 25,
+   "observed_intervals": 24,
    "intervals_days": [
     1,
     1,
@@ -1800,7 +1800,6 @@
     1
    ],
    "snapshot_dates": [
-    "2026-12-08",
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
@@ -1814,26 +1813,27 @@
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
    ],
-   "latest_date": "2026-12-22",
-   "age_days": 1,
-   "next_expected_date": "2027-01-01",
-   "cycle_pct": 10.0,
-   "avg_label": "10 d (obs, 23)"
+   "latest_date": "2026-12-23",
+   "age_days": 0,
+   "next_expected_date": "2027-01-02",
+   "cycle_pct": 0.0,
+   "avg_label": "9.6 d (obs, 24)"
   },
   "protomaps-region-extract": {
    "id": "protomaps-region-extract",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 10.0,
+   "avg_update_days": 9.6,
    "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 118,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 24,
-   "observed_intervals": 23,
+   "observed_snapshots": 25,
+   "observed_intervals": 24,
    "intervals_days": [
     1,
     1,
@@ -1852,7 +1852,6 @@
     1
    ],
    "snapshot_dates": [
-    "2026-12-08",
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
@@ -1866,13 +1865,14 @@
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
    ],
-   "latest_date": "2026-12-22",
-   "age_days": 1,
-   "next_expected_date": "2027-01-01",
-   "cycle_pct": 10.0,
-   "avg_label": "10 d (obs, 23)"
+   "latest_date": "2026-12-23",
+   "age_days": 0,
+   "next_expected_date": "2027-01-02",
+   "cycle_pct": 0.0,
+   "avg_label": "9.6 d (obs, 24)"
   },
   "mapterhorn-terrain": {
    "id": "mapterhorn-terrain",
@@ -2017,22 +2017,24 @@
    "min_interval_days": 7,
    "max_interval_days": 7,
    "expected_interval_days": 120.0,
-   "observed_snapshots": 3,
-   "observed_intervals": 2,
+   "observed_snapshots": 4,
+   "observed_intervals": 3,
    "intervals_days": [
+    7,
     7,
     7
    ],
    "snapshot_dates": [
     "2026-12-01",
     "2026-12-08",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-22"
    ],
-   "latest_date": "2026-12-15",
-   "age_days": 8,
-   "next_expected_date": "2026-12-22",
-   "cycle_pct": 114.3,
-   "avg_label": "7.0 d (obs, 2)"
+   "latest_date": "2026-12-22",
+   "age_days": 1,
+   "next_expected_date": "2026-12-29",
+   "cycle_pct": 14.3,
+   "avg_label": "7.0 d (obs, 3)"
   },
   "osm-routing-osrm-valhalla-graphhopper": {
    "id": "osm-routing-osrm-valhalla-graphhopper",
@@ -9396,10 +9398,10 @@
     "2026-11-21",
     "2026-11-23"
    ],
-   "latest_date": "2026-11-23",
-   "age_days": 30,
-   "next_expected_date": "2026-11-25",
-   "cycle_pct": 1500.0,
+   "latest_date": "2026-11-21",
+   "age_days": 32,
+   "next_expected_date": "2026-11-23",
+   "cycle_pct": 1600.0,
    "avg_label": "2.0 d (obs, 1)"
   },
   "openscad-windows": {
