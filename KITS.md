@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.920 GB** (1,920,104,101 bytes, decimal GB = 1.788 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.9 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.920 GB** (1,920,117,561 bytes, decimal GB = 1.788 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.9 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -464,7 +464,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**297 items, 2727.6 GB** (catalog sizes; leave 10% headroom for updates).
+**297 items, 2727.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -562,7 +562,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
 | `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
-| `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.20 GB | reference |
+| `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.40 GB | reference |
 | `enwiki-dump-articles` | English Wikipedia raw XML dump (pages-articles-multistream, current revisions) | 27.13 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
@@ -646,9 +646,9 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `home-assistant-core` | Home Assistant Core — Source & Release Tracker | 0.05 GB | software |
 | `keepassxc-linux-appimage` | KeePassXC Offline Password Manager — Linux (x86_64 AppImage) | 52.1 MB | software |
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
+| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 48.9 MB | software |
 | `vlc-android-apk` | VLC Media Player — Android (arm64-v8a APK) | 49.6 MB | software |
 | `audacity-windows` | Audacity Multi-Track Audio Editor — Windows (x64 MSI) | 49.8 MB | software |
-| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 48.7 MB | software |
 | `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 48.8 MB | software |
 | `keepassxc-macos-arm64` | KeePassXC Offline Password Manager — macOS (Apple Silicon DMG) | 47.3 MB | software |
 | `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 46.3 MB | software |
@@ -658,7 +658,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `opencpn-windows` | OpenCPN Offline Marine Navigation & ENC Chartplotter — Windows (Installer) | 39.4 MB | software |
 | `openscad-linux-appimage` | OpenSCAD Scriptable Solid 3D CAD — Linux (x86_64 AppImage) | 40.8 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
-| `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 32.8 MB | software |
+| `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 33.0 MB | software |
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
 | `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
@@ -770,7 +770,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**364 items, 7063.0 GB** (catalog sizes; leave 10% headroom for updates).
+**364 items, 7063.2 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -897,7 +897,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikimedia-commons-visual-pack` | Wikimedia Commons Featured, Quality & Scientific Pictures Pack (Offline Image Search) | 180.00 GB | reference |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
-| `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.20 GB | reference |
+| `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.40 GB | reference |
 | `enwiki-dump-articles` | English Wikipedia raw XML dump (pages-articles-multistream, current revisions) | 27.13 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
@@ -1007,9 +1007,9 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `home-assistant-core` | Home Assistant Core — Source & Release Tracker | 0.05 GB | software |
 | `keepassxc-linux-appimage` | KeePassXC Offline Password Manager — Linux (x86_64 AppImage) | 52.1 MB | software |
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
+| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 48.9 MB | software |
 | `vlc-android-apk` | VLC Media Player — Android (arm64-v8a APK) | 49.6 MB | software |
 | `audacity-windows` | Audacity Multi-Track Audio Editor — Windows (x64 MSI) | 49.8 MB | software |
-| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 48.7 MB | software |
 | `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 48.8 MB | software |
 | `keepassxc-macos-arm64` | KeePassXC Offline Password Manager — macOS (Apple Silicon DMG) | 47.3 MB | software |
 | `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 46.3 MB | software |
@@ -1019,7 +1019,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `opencpn-windows` | OpenCPN Offline Marine Navigation & ENC Chartplotter — Windows (Installer) | 39.4 MB | software |
 | `openscad-linux-appimage` | OpenSCAD Scriptable Solid 3D CAD — Linux (x86_64 AppImage) | 40.8 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
-| `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 32.8 MB | software |
+| `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 33.0 MB | software |
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
 | `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |

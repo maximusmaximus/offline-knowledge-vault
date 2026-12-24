@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T13:54:55+00:00",
+ "checked_at": "2026-12-24T13:58:43+00:00",
  "rows": [
   {
    "id": "wikipedia-en-maxi",
@@ -32,7 +32,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 106,
+   "age_days": 107,
    "flag": ""
   },
   {
@@ -66,7 +66,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 180,
+   "age_days": 181,
    "flag": ""
   },
   {
@@ -100,7 +100,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 97,
+   "age_days": 98,
    "flag": ""
   },
   {
@@ -134,7 +134,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 30,
+   "age_days": 31,
    "flag": ""
   },
   {
@@ -168,7 +168,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "flag": ""
   },
   {
@@ -202,7 +202,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 124,
+   "age_days": 125,
    "flag": ""
   },
   {
@@ -236,7 +236,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 74,
+   "age_days": 75,
    "flag": ""
   },
   {
@@ -270,7 +270,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 72,
+   "age_days": 73,
    "flag": ""
   },
   {
@@ -304,7 +304,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 72,
+   "age_days": 73,
    "flag": ""
   },
   {
@@ -338,7 +338,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 70,
+   "age_days": 71,
    "flag": ""
   },
   {
@@ -372,7 +372,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 69,
+   "age_days": 70,
    "flag": ""
   },
   {
@@ -406,7 +406,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "flag": ""
   },
   {
@@ -440,7 +440,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "flag": ""
   },
   {
@@ -474,7 +474,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 70,
+   "age_days": 71,
    "flag": ""
   },
   {
@@ -508,7 +508,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 71,
+   "age_days": 72,
    "flag": ""
   },
   {
@@ -542,7 +542,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 30,
+   "age_days": 31,
    "flag": ""
   },
   {
@@ -576,7 +576,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 69,
+   "age_days": 70,
    "flag": ""
   },
   {
@@ -610,7 +610,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 62,
+   "age_days": 63,
    "flag": ""
   },
   {
@@ -644,7 +644,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 71,
+   "age_days": 72,
    "flag": ""
   },
   {
@@ -678,7 +678,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 216,
+   "age_days": 217,
    "flag": ""
   },
   {
@@ -712,7 +712,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "flag": ""
   },
   {
@@ -746,7 +746,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 228,
+   "age_days": 229,
    "flag": ""
   },
   {
@@ -780,7 +780,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 70,
+   "age_days": 71,
    "flag": ""
   },
   {
@@ -814,7 +814,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 146,
+   "age_days": 147,
    "flag": ""
   },
   {
@@ -848,7 +848,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 121,
+   "age_days": 122,
    "flag": ""
   },
   {
@@ -882,7 +882,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 44,
+   "age_days": 45,
    "flag": ""
   },
   {
@@ -916,7 +916,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 68,
+   "age_days": 69,
    "flag": ""
   },
   {
@@ -950,7 +950,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 11,
+   "age_days": 12,
    "flag": ""
   },
   {
@@ -984,7 +984,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 59,
+   "age_days": 60,
    "flag": ""
   },
   {
@@ -1018,7 +1018,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 54,
+   "age_days": 55,
    "flag": ""
   },
   {
@@ -1052,7 +1052,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 70,
+   "age_days": 71,
    "flag": ""
   },
   {
@@ -1086,7 +1086,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 92,
+   "age_days": 93,
    "flag": ""
   },
   {
@@ -1120,7 +1120,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 51,
+   "age_days": 52,
    "flag": ""
   },
   {
@@ -1154,7 +1154,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 72,
+   "age_days": 73,
    "flag": ""
   },
   {
@@ -1182,7 +1182,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 320,
+   "age_days": 321,
    "flag": ""
   },
   {
@@ -1216,7 +1216,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "flag": ""
   },
   {
@@ -1250,7 +1250,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 29,
+   "age_days": 30,
    "flag": ""
   },
   {
@@ -1284,7 +1284,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 66,
+   "age_days": 67,
    "flag": ""
   },
   {
@@ -1301,7 +1301,7 @@
    "url": "https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream.xml.bz2",
    "file_name": "enwiki-latest-pages-articles-multistream.xml.bz2",
    "status": "ok",
-   "age_days": 20,
+   "age_days": 21,
    "flag": ""
   },
   {
@@ -1324,7 +1324,7 @@
     "2026-12-01"
    ],
    "status": "ok",
-   "age_days": 22,
+   "age_days": 23,
    "flag": ""
   },
   {
@@ -1335,14 +1335,14 @@
    "refresh": "Every few months at most; this is a data-science asset, not a reader",
    "catalog_snapshot": "2026-12-15",
    "verified_on": "2026-12-16",
-   "latest": "2026-12-15",
-   "date": "2026-12-15",
-   "size": 104412760500,
+   "latest": "2026-12-23",
+   "date": "2026-12-23",
+   "size": 104581008988,
    "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.bz2",
    "file_name": "latest-all.json.bz2",
    "status": "ok",
-   "age_days": 8,
-   "flag": ""
+   "age_days": 1,
+   "flag": "updated since catalog"
   },
   {
    "id": "wikidata-truthy-nt",
@@ -1358,7 +1358,7 @@
    "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-truthy.nt.bz2",
    "file_name": "latest-truthy.nt.bz2",
    "status": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "flag": ""
   },
   {
@@ -1397,7 +1397,7 @@
    ],
    "checksum_url": "https://planet.openstreetmap.org/pbf/planet-261214.osm.pbf.md5",
    "status": "ok",
-   "age_days": 9,
+   "age_days": 10,
    "flag": "NEWER than catalog"
   },
   {
@@ -1408,14 +1408,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
+   "latest": "2026-12-23T21:21:27Z",
+   "date": "2026-12-23",
    "size": null,
    "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf",
    "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/north-america-latest.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-us",
@@ -1425,14 +1425,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
+   "latest": "2026-12-23T21:21:27Z",
+   "date": "2026-12-23",
    "size": null,
-   "url": "https://download.geofabrik.de/north-america/us/us-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/north-america/us/us-261222.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/north-america/us/us-261223.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/us/us-261223.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-europe",
@@ -1442,14 +1442,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
+   "latest": "2026-12-23T21:21:27Z",
+   "date": "2026-12-23",
    "size": null,
    "url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf",
    "checksum_url": "https://ftp.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/europe-latest.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-asia",
@@ -1459,14 +1459,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
+   "latest": "2026-12-23T21:21:27Z",
+   "date": "2026-12-23",
    "size": null,
-   "url": "https://download.geofabrik.de/asia/asia-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/asia/asia-261222.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/asia/asia-261223.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/asia/asia-261223.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-africa",
@@ -1476,14 +1476,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
+   "latest": "2026-12-23T21:21:27Z",
+   "date": "2026-12-23",
    "size": null,
-   "url": "https://download.geofabrik.de/africa/africa-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/africa/africa-261222.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/africa/africa-261223.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/africa/africa-261223.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-south-america",
@@ -1493,14 +1493,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
+   "latest": "2026-12-23T21:21:27Z",
+   "date": "2026-12-23",
    "size": null,
-   "url": "https://download.geofabrik.de/south-america/south-america-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/south-america/south-america-261222.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/south-america/south-america-261223.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/south-america/south-america-261223.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-australia-oceania",
@@ -1510,14 +1510,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
+   "latest": "2026-12-23T21:21:27Z",
+   "date": "2026-12-23",
    "size": null,
-   "url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261222.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261223.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/australia-oceania/australia-oceania-261223.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-central-america",
@@ -1527,14 +1527,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
+   "latest": "2026-12-23T21:21:27Z",
+   "date": "2026-12-23",
    "size": null,
-   "url": "https://download.geofabrik.de/central-america/central-america-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/central-america/central-america-261222.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/central-america/central-america-261223.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/central-america/central-america-261223.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "updated since catalog"
   },
   {
    "id": "geofabrik-california",
@@ -1544,14 +1544,14 @@
    "refresh": "Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.",
    "catalog_snapshot": "2026-12-21T21:22:51Z",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22T21:21:12Z",
-   "date": "2026-12-22",
+   "latest": "2026-12-23T21:21:27Z",
+   "date": "2026-12-23",
    "size": null,
-   "url": "https://download.geofabrik.de/north-america/us/california/california-261222.osm.pbf",
-   "checksum_url": "https://download.geofabrik.de/north-america/us/california/california-261222.osm.pbf.md5",
+   "url": "https://download.geofabrik.de/north-america/us/california/california-261223.osm.pbf",
+   "checksum_url": "https://download.geofabrik.de/north-america/us/california/california-261223.osm.pbf.md5",
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "updated since catalog"
   },
   {
    "id": "protomaps-planet",
@@ -1559,13 +1559,13 @@
    "category": "maps",
    "cadence": "Daily builds; bucket retains every build from the past week plus the latest build of each patch version",
    "refresh": "Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).",
-   "catalog_snapshot": "20261222 (v4.15.2)",
-   "verified_on": "2026-12-22",
-   "latest": "20261223 (v4.15.2)",
-   "date": "2026-12-23",
-   "size": 140539412980,
-   "url": "https://build.protomaps.com/20261223.pmtiles",
-   "b3sum": "33c78ecf06b05febfd6f7b10b483dfa077e08fab9f9c3184ea0add121ac8443d",
+   "catalog_snapshot": "20261223 (v4.15.2)",
+   "verified_on": "2026-12-23",
+   "latest": "20261224 (v4.15.2)",
+   "date": "2026-12-24",
+   "size": 140556437143,
+   "url": "https://build.protomaps.com/20261224.pmtiles",
+   "b3sum": "396bde695c0fb5345ea5ae8292e5508f3cd04754734e8d592ba70ecd35a829e1",
    "history": [
     "20260519",
     "20260527",
@@ -1574,13 +1574,13 @@
     "20260720",
     "20260722",
     "20260811",
-    "20261217",
     "20261218",
     "20261219",
     "20261220",
     "20261221",
     "20261222",
-    "20261223"
+    "20261223",
+    "20261224"
    ],
    "history_dates": [
     {
@@ -1619,11 +1619,6 @@
      "size": 137295889397
     },
     {
-     "version": "20261217",
-     "date": "2026-12-17",
-     "size": 140449324598
-    },
-    {
      "version": "20261218",
      "date": "2026-12-18",
      "size": 140461951965
@@ -1652,6 +1647,11 @@
      "version": "20261223",
      "date": "2026-12-23",
      "size": 140539412980
+    },
+    {
+     "version": "20261224",
+     "date": "2026-12-24",
+     "size": 140556437143
     }
    ],
    "status": "ok",
@@ -1664,13 +1664,13 @@
    "category": "maps",
    "cadence": "Daily (source builds)",
    "refresh": "Every 3-6 months",
-   "catalog_snapshot": "20261222 (v4.15.2)",
-   "verified_on": "2026-12-22",
-   "latest": "20261223 (v4.15.2)",
-   "date": "2026-12-23",
-   "size": 140539412980,
-   "url": "https://build.protomaps.com/20261223.pmtiles",
-   "b3sum": "33c78ecf06b05febfd6f7b10b483dfa077e08fab9f9c3184ea0add121ac8443d",
+   "catalog_snapshot": "20261223 (v4.15.2)",
+   "verified_on": "2026-12-23",
+   "latest": "20261224 (v4.15.2)",
+   "date": "2026-12-24",
+   "size": 140556437143,
+   "url": "https://build.protomaps.com/20261224.pmtiles",
+   "b3sum": "396bde695c0fb5345ea5ae8292e5508f3cd04754734e8d592ba70ecd35a829e1",
    "history": [
     "20260519",
     "20260527",
@@ -1679,13 +1679,13 @@
     "20260720",
     "20260722",
     "20260811",
-    "20261217",
     "20261218",
     "20261219",
     "20261220",
     "20261221",
     "20261222",
-    "20261223"
+    "20261223",
+    "20261224"
    ],
    "history_dates": [
     {
@@ -1724,11 +1724,6 @@
      "size": 137295889397
     },
     {
-     "version": "20261217",
-     "date": "2026-12-17",
-     "size": 140449324598
-    },
-    {
      "version": "20261218",
      "date": "2026-12-18",
      "size": 140461951965
@@ -1757,6 +1752,11 @@
      "version": "20261223",
      "date": "2026-12-23",
      "size": 140539412980
+    },
+    {
+     "version": "20261224",
+     "date": "2026-12-24",
+     "size": 140556437143
     }
    ],
    "status": "ok",
@@ -1777,7 +1777,7 @@
    "url": "https://download.mapterhorn.com/planet.pmtiles",
    "file_name": "planet.pmtiles",
    "status": "ok",
-   "age_days": 103,
+   "age_days": 104,
    "flag": ""
   },
   {
@@ -1794,7 +1794,7 @@
    "url": "https://naciscdn.org/naturalearth/packages/natural_earth_vector.zip",
    "file_name": "natural_earth_vector.zip",
    "status": "ok",
-   "age_days": 1684,
+   "age_days": 1685,
    "flag": ""
   },
   {
@@ -1811,7 +1811,7 @@
    "url": "https://naciscdn.org/naturalearth/packages/Natural_Earth_quick_start.zip",
    "file_name": "Natural_Earth_quick_start.zip",
    "status": "ok",
-   "age_days": 1685,
+   "age_days": 1686,
    "flag": ""
   },
   {
@@ -1835,9 +1835,9 @@
    "refresh": "Every 6-12 months",
    "catalog_snapshot": "2026-12-23",
    "verified_on": "2026-12-23",
-   "latest": "2026-12-23",
-   "date": "2026-12-23",
-   "size": 422627734,
+   "latest": "2026-12-24",
+   "date": "2026-12-24",
+   "size": 422630482,
    "url": "https://download.geonames.org/export/dump/allCountries.zip",
    "file_name": "allCountries.zip",
    "status": "ok",
@@ -1850,16 +1850,16 @@
    "category": "maps",
    "cadence": "Recurring rebuilds (1.x DB 2026-12-01, master 2026-12-03); exact schedule not stated - unverified",
    "refresh": "Every 6 months, matching your Photon major version (1.3.0 latest release)",
-   "catalog_snapshot": "2026-12-15",
-   "verified_on": "2026-12-16",
+   "catalog_snapshot": "2026-12-22",
+   "verified_on": "2026-12-23",
    "latest": "2026-12-22",
    "date": "2026-12-22",
    "size": 63659175204,
    "url": "https://download1.graphhopper.com/public/photon-db-planet-1.0-latest.tar.bz2",
    "file_name": "photon-db-planet-1.0-latest.tar.bz2",
    "status": "ok",
-   "age_days": 1,
-   "flag": "updated since catalog"
+   "age_days": 2,
+   "flag": ""
   },
   {
    "id": "osm-routing-osrm-valhalla-graphhopper",
@@ -1928,7 +1928,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 52,
+   "age_days": 53,
    "flag": "NEWER than catalog"
   },
   {
@@ -1998,7 +1998,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -2027,7 +2027,7 @@
    "size": null,
    "url": "https://download.osmand.net/",
    "status": "ok",
-   "age_days": 22,
+   "age_days": 23,
    "flag": ""
   },
   {
@@ -2038,9 +2038,9 @@
    "refresh": "Before any voyage; not for navigation once outdated",
    "catalog_snapshot": "2026-12-22",
    "verified_on": "2026-12-22",
-   "latest": "2026-12-22",
-   "date": "2026-12-22",
-   "size": 798061447,
+   "latest": "2026-12-23",
+   "date": "2026-12-23",
+   "size": 798113366,
    "url": "https://charts.noaa.gov/ENCs/All_ENCs.zip",
    "file_name": "All_ENCs.zip",
    "status": "ok",
@@ -2091,7 +2091,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 392,
+   "age_days": 393,
    "flag": ""
   },
   {
@@ -2119,7 +2119,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 389,
+   "age_days": 390,
    "flag": ""
   },
   {
@@ -2149,7 +2149,7 @@
    "url": "https://gutenberg.pglaf.org/cache/epub/feeds/txt-files.tar.zip",
    "file_name": "txt-files.tar.zip",
    "status": "ok",
-   "age_days": 44,
+   "age_days": 45,
    "flag": ""
   },
   {
@@ -2166,7 +2166,7 @@
    "url": "https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv.gz",
    "file_name": "pg_catalog.csv.gz",
    "status": "ok",
-   "age_days": 3,
+   "age_days": 4,
    "flag": ""
   },
   {
@@ -2249,7 +2249,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 22,
+   "age_days": 23,
    "flag": ""
   },
   {
@@ -2296,7 +2296,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 92,
+   "age_days": 93,
    "flag": ""
   },
   {
@@ -2324,7 +2324,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 37,
+   "age_days": 38,
    "flag": ""
   },
   {
@@ -2358,7 +2358,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 51,
+   "age_days": 52,
    "flag": ""
   },
   {
@@ -2386,7 +2386,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1367,
+   "age_days": 1368,
    "flag": ""
   },
   {
@@ -2431,7 +2431,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 163,
+   "age_days": 164,
    "flag": "NEWER than catalog"
   },
   {
@@ -2465,7 +2465,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 26,
+   "age_days": 27,
    "flag": ""
   },
   {
@@ -2499,7 +2499,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 96,
+   "age_days": 97,
    "flag": ""
   },
   {
@@ -2533,7 +2533,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 30,
+   "age_days": 31,
    "flag": ""
   },
   {
@@ -2567,7 +2567,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 341,
+   "age_days": 342,
    "flag": ""
   },
   {
@@ -2601,7 +2601,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 341,
+   "age_days": 342,
    "flag": ""
   },
   {
@@ -2629,7 +2629,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 705,
+   "age_days": 706,
    "flag": ""
   },
   {
@@ -2657,7 +2657,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 706,
+   "age_days": 707,
    "flag": ""
   },
   {
@@ -2685,7 +2685,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 705,
+   "age_days": 706,
    "flag": ""
   },
   {
@@ -2713,7 +2713,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 706,
+   "age_days": 707,
    "flag": ""
   },
   {
@@ -2747,7 +2747,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 341,
+   "age_days": 342,
    "flag": ""
   },
   {
@@ -2781,7 +2781,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 341,
+   "age_days": 342,
    "flag": ""
   },
   {
@@ -2815,7 +2815,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 341,
+   "age_days": 342,
    "flag": ""
   },
   {
@@ -2849,7 +2849,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 37,
+   "age_days": 38,
    "flag": ""
   },
   {
@@ -2883,7 +2883,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 34,
+   "age_days": 35,
    "flag": ""
   },
   {
@@ -2930,7 +2930,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 405,
+   "age_days": 406,
    "flag": ""
   },
   {
@@ -2964,7 +2964,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 718,
+   "age_days": 719,
    "flag": ""
   },
   {
@@ -2998,7 +2998,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 769,
+   "age_days": 770,
    "flag": ""
   },
   {
@@ -3032,7 +3032,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 96,
+   "age_days": 97,
    "flag": ""
   },
   {
@@ -3066,7 +3066,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 53,
+   "age_days": 54,
    "flag": ""
   },
   {
@@ -3100,7 +3100,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 23,
+   "age_days": 24,
    "flag": ""
   },
   {
@@ -3134,7 +3134,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 23,
+   "age_days": 24,
    "flag": ""
   },
   {
@@ -3168,7 +3168,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 846,
+   "age_days": 847,
    "flag": ""
   },
   {
@@ -3202,7 +3202,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 942,
+   "age_days": 943,
    "flag": ""
   },
   {
@@ -3236,7 +3236,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 846,
+   "age_days": 847,
    "flag": ""
   },
   {
@@ -3270,7 +3270,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 621,
+   "age_days": 622,
    "flag": ""
   },
   {
@@ -3304,7 +3304,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 846,
+   "age_days": 847,
    "flag": ""
   },
   {
@@ -3332,7 +3332,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 621,
+   "age_days": 622,
    "flag": ""
   },
   {
@@ -3360,7 +3360,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 69,
+   "age_days": 70,
    "flag": ""
   },
   {
@@ -3394,7 +3394,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 26,
+   "age_days": 27,
    "flag": ""
   },
   {
@@ -3428,7 +3428,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 747,
+   "age_days": 748,
    "flag": ""
   },
   {
@@ -3462,7 +3462,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 96,
+   "age_days": 97,
    "flag": ""
   },
   {
@@ -3496,7 +3496,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 46,
+   "age_days": 47,
    "flag": ""
   },
   {
@@ -3530,7 +3530,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 300,
+   "age_days": 301,
    "flag": ""
   },
   {
@@ -3564,7 +3564,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 186,
+   "age_days": 187,
    "flag": ""
   },
   {
@@ -3598,7 +3598,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 9,
+   "age_days": 10,
    "flag": ""
   },
   {
@@ -3626,7 +3626,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 103,
+   "age_days": 104,
    "flag": ""
   },
   {
@@ -3654,7 +3654,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 210,
+   "age_days": 211,
    "flag": ""
   },
   {
@@ -3688,7 +3688,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 720,
+   "age_days": 721,
    "flag": ""
   },
   {
@@ -3722,7 +3722,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 85,
+   "age_days": 86,
    "flag": ""
   },
   {
@@ -3756,7 +3756,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 44,
+   "age_days": 45,
    "flag": ""
   },
   {
@@ -3790,7 +3790,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 51,
+   "age_days": 52,
    "flag": ""
   },
   {
@@ -3824,7 +3824,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 124,
+   "age_days": 125,
    "flag": ""
   },
   {
@@ -3858,7 +3858,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -3892,7 +3892,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 62,
+   "age_days": 63,
    "flag": ""
   },
   {
@@ -3926,7 +3926,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 65,
+   "age_days": 66,
    "flag": ""
   },
   {
@@ -3960,7 +3960,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 62,
+   "age_days": 63,
    "flag": ""
   },
   {
@@ -3994,7 +3994,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4028,7 +4028,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4062,7 +4062,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4096,7 +4096,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 65,
+   "age_days": 66,
    "flag": ""
   },
   {
@@ -4130,7 +4130,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4164,7 +4164,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4198,7 +4198,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 65,
+   "age_days": 66,
    "flag": ""
   },
   {
@@ -4232,7 +4232,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4266,7 +4266,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4300,7 +4300,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 65,
+   "age_days": 66,
    "flag": ""
   },
   {
@@ -4334,7 +4334,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 124,
+   "age_days": 125,
    "flag": ""
   },
   {
@@ -4368,7 +4368,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 62,
+   "age_days": 63,
    "flag": ""
   },
   {
@@ -4402,7 +4402,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -4472,7 +4472,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 73,
+   "age_days": 74,
    "flag": ""
   },
   {
@@ -4506,7 +4506,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 53,
+   "age_days": 54,
    "flag": ""
   },
   {
@@ -4540,7 +4540,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 79,
+   "age_days": 80,
    "flag": ""
   },
   {
@@ -4574,7 +4574,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 79,
+   "age_days": 80,
    "flag": ""
   },
   {
@@ -4608,7 +4608,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 83,
+   "age_days": 84,
    "flag": ""
   },
   {
@@ -4642,7 +4642,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 83,
+   "age_days": 84,
    "flag": ""
   },
   {
@@ -4676,7 +4676,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 83,
+   "age_days": 84,
    "flag": ""
   },
   {
@@ -4710,7 +4710,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 82,
+   "age_days": 83,
    "flag": ""
   },
   {
@@ -4744,7 +4744,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 83,
+   "age_days": 84,
    "flag": ""
   },
   {
@@ -4778,7 +4778,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 83,
+   "age_days": 84,
    "flag": ""
   },
   {
@@ -4812,7 +4812,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 82,
+   "age_days": 83,
    "flag": ""
   },
   {
@@ -4846,7 +4846,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 83,
+   "age_days": 84,
    "flag": ""
   },
   {
@@ -4880,7 +4880,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 53,
+   "age_days": 54,
    "flag": ""
   },
   {
@@ -4914,7 +4914,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 83,
+   "age_days": 84,
    "flag": ""
   },
   {
@@ -4948,7 +4948,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 35,
+   "age_days": 36,
    "flag": ""
   },
   {
@@ -4976,7 +4976,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 33,
+   "age_days": 34,
    "flag": ""
   },
   {
@@ -5010,7 +5010,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 62,
+   "age_days": 63,
    "flag": ""
   },
   {
@@ -5044,7 +5044,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 173,
+   "age_days": 174,
    "flag": ""
   },
   {
@@ -5078,7 +5078,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 57,
+   "age_days": 58,
    "flag": ""
   },
   {
@@ -5112,7 +5112,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 146,
+   "age_days": 147,
    "flag": ""
   },
   {
@@ -5146,7 +5146,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 539,
+   "age_days": 540,
    "flag": ""
   },
   {
@@ -5352,7 +5352,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 86,
+   "age_days": 87,
    "flag": "NEWER than catalog"
   },
   {
@@ -5386,7 +5386,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 128,
+   "age_days": 129,
    "flag": ""
   },
   {
@@ -5425,7 +5425,7 @@
    ],
    "checksum_url": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_linux-x86_64-4.0.0.tar.gz.md5",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -5495,7 +5495,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 35,
+   "age_days": 36,
    "flag": "NEWER than catalog"
   },
   {
@@ -5607,7 +5607,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 154,
+   "age_days": 155,
    "flag": ""
   },
   {
@@ -5641,7 +5641,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 96,
+   "age_days": 97,
    "flag": ""
   },
   {
@@ -5675,7 +5675,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 72,
+   "age_days": 73,
    "flag": ""
   },
   {
@@ -5709,7 +5709,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 11,
+   "age_days": 12,
    "flag": ""
   },
   {
@@ -5737,7 +5737,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 82,
+   "age_days": 83,
    "flag": ""
   },
   {
@@ -5771,7 +5771,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 62,
+   "age_days": 63,
    "flag": ""
   },
   {
@@ -5793,7 +5793,7 @@
    ],
    "checksum_url": "https://download.kiwix.org/release/kiwix-android/org.kiwix.kiwixmobile.standalone-4.0.1.apk.md5",
    "status": "ok",
-   "age_days": 35,
+   "age_days": 36,
    "flag": ""
   },
   {
@@ -5906,7 +5906,7 @@
    ],
    "checksum_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.23-1-android/OrganicMaps-26122301-web-release.apk.sha256sum",
    "status": "ok",
-   "age_days": 0,
+   "age_days": 1,
    "flag": ""
   },
   {
@@ -5941,7 +5941,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -5963,7 +5963,7 @@
    ],
    "checksum_url": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_win-x86_64-4.0.0.zip.md5",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -6075,7 +6075,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 154,
+   "age_days": 155,
    "flag": ""
   },
   {
@@ -6084,106 +6084,106 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13642",
+   "catalog_snapshot": "b13656",
    "verified_on": "2026-12-23",
-   "latest": "b13656",
-   "date": "2026-12-23",
-   "size": 27765643,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13656/llama-b13656-bin-win-cpu-x64.zip",
-   "asset_name": "llama-b13656-bin-win-cpu-x64.zip",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13656",
+   "latest": "b13689",
+   "date": "2026-12-24",
+   "size": 27771354,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13689/llama-b13689-bin-win-cpu-x64.zip",
+   "asset_name": "llama-b13689-bin-win-cpu-x64.zip",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13689",
    "history": [
-    "b13638",
-    "b13639",
-    "b13640",
-    "b13641",
-    "b13642",
-    "b13643",
-    "b13644",
-    "b13645",
-    "b13646",
-    "b13647",
-    "b13648",
-    "b13649",
-    "b13654",
-    "b13655",
-    "b13656"
+    "b13672",
+    "b13673",
+    "b13675",
+    "b13676",
+    "b13677",
+    "b13678",
+    "b13679",
+    "b13680",
+    "b13681",
+    "b13682",
+    "b13683",
+    "b13685",
+    "b13687",
+    "b13688",
+    "b13689"
    ],
    "history_dates": [
     {
-     "version": "b13638",
-     "date": "2026-12-22",
-     "size": 27764963
+     "version": "b13672",
+     "date": "2026-12-23",
+     "size": 27768427
     },
     {
-     "version": "b13639",
+     "version": "b13673",
      "date": "2026-12-23",
-     "size": 27765292
+     "size": 27768393
     },
     {
-     "version": "b13640",
+     "version": "b13675",
      "date": "2026-12-23",
-     "size": 27765244
+     "size": 27768569
     },
     {
-     "version": "b13641",
+     "version": "b13676",
      "date": "2026-12-23",
-     "size": 27765311
+     "size": 27768768
     },
     {
-     "version": "b13642",
+     "version": "b13677",
      "date": "2026-12-23",
-     "size": 27765248
+     "size": 27768732
     },
     {
-     "version": "b13643",
+     "version": "b13678",
      "date": "2026-12-23",
-     "size": 27764774
+     "size": 27768623
     },
     {
-     "version": "b13644",
-     "date": "2026-12-23",
-     "size": 27765199
+     "version": "b13679",
+     "date": "2026-12-24",
+     "size": 27769117
     },
     {
-     "version": "b13645",
-     "date": "2026-12-23",
-     "size": 27764836
+     "version": "b13680",
+     "date": "2026-12-24",
+     "size": 27768846
     },
     {
-     "version": "b13646",
-     "date": "2026-12-23",
-     "size": 27765103
+     "version": "b13681",
+     "date": "2026-12-24",
+     "size": 27768959
     },
     {
-     "version": "b13647",
-     "date": "2026-12-23",
-     "size": 27764985
+     "version": "b13682",
+     "date": "2026-12-24",
+     "size": 27768982
     },
     {
-     "version": "b13648",
-     "date": "2026-12-23",
-     "size": 27765097
+     "version": "b13683",
+     "date": "2026-12-24",
+     "size": 27768909
     },
     {
-     "version": "b13649",
-     "date": "2026-12-23",
-     "size": 27765325
+     "version": "b13685",
+     "date": "2026-12-24",
+     "size": 27768209
     },
     {
-     "version": "b13654",
-     "date": "2026-12-23",
-     "size": 27764842
+     "version": "b13687",
+     "date": "2026-12-24",
+     "size": 27769251
     },
     {
-     "version": "b13655",
-     "date": "2026-12-23",
-     "size": 27765555
+     "version": "b13688",
+     "date": "2026-12-24",
+     "size": 27771206
     },
     {
-     "version": "b13656",
-     "date": "2026-12-23",
-     "size": 27765643
+     "version": "b13689",
+     "date": "2026-12-24",
+     "size": 27771354
     }
    ],
    "status": "ok",
@@ -6196,106 +6196,106 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13642",
+   "catalog_snapshot": "b13656",
    "verified_on": "2026-12-23",
-   "latest": "b13656",
-   "date": "2026-12-23",
-   "size": 24813630,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13656/llama-b13656-bin-ubuntu-x64.tar.gz",
-   "asset_name": "llama-b13656-bin-ubuntu-x64.tar.gz",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13656",
+   "latest": "b13689",
+   "date": "2026-12-24",
+   "size": 24821379,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13689/llama-b13689-bin-ubuntu-x64.tar.gz",
+   "asset_name": "llama-b13689-bin-ubuntu-x64.tar.gz",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13689",
    "history": [
-    "b13638",
-    "b13639",
-    "b13640",
-    "b13641",
-    "b13642",
-    "b13643",
-    "b13644",
-    "b13645",
-    "b13646",
-    "b13647",
-    "b13648",
-    "b13649",
-    "b13654",
-    "b13655",
-    "b13656"
+    "b13672",
+    "b13673",
+    "b13675",
+    "b13676",
+    "b13677",
+    "b13678",
+    "b13679",
+    "b13680",
+    "b13681",
+    "b13682",
+    "b13683",
+    "b13685",
+    "b13687",
+    "b13688",
+    "b13689"
    ],
    "history_dates": [
     {
-     "version": "b13638",
-     "date": "2026-12-22",
-     "size": 24813799
+     "version": "b13672",
+     "date": "2026-12-23",
+     "size": 24820451
     },
     {
-     "version": "b13639",
+     "version": "b13673",
      "date": "2026-12-23",
-     "size": 24813957
+     "size": 24820316
     },
     {
-     "version": "b13640",
+     "version": "b13675",
      "date": "2026-12-23",
-     "size": 24813974
+     "size": 24821044
     },
     {
-     "version": "b13641",
+     "version": "b13676",
      "date": "2026-12-23",
-     "size": 24813995
+     "size": 24820881
     },
     {
-     "version": "b13642",
+     "version": "b13677",
      "date": "2026-12-23",
-     "size": 24813951
+     "size": 24821000
     },
     {
-     "version": "b13643",
+     "version": "b13678",
      "date": "2026-12-23",
-     "size": 24813834
+     "size": 24821060
     },
     {
-     "version": "b13644",
-     "date": "2026-12-23",
-     "size": 24814171
+     "version": "b13679",
+     "date": "2026-12-24",
+     "size": 24821091
     },
     {
-     "version": "b13645",
-     "date": "2026-12-23",
-     "size": 24813703
+     "version": "b13680",
+     "date": "2026-12-24",
+     "size": 24821098
     },
     {
-     "version": "b13646",
-     "date": "2026-12-23",
-     "size": 24814510
+     "version": "b13681",
+     "date": "2026-12-24",
+     "size": 24819567
     },
     {
-     "version": "b13647",
-     "date": "2026-12-23",
-     "size": 24813867
+     "version": "b13682",
+     "date": "2026-12-24",
+     "size": 24819421
     },
     {
-     "version": "b13648",
-     "date": "2026-12-23",
-     "size": 24813852
+     "version": "b13683",
+     "date": "2026-12-24",
+     "size": 24819461
     },
     {
-     "version": "b13649",
-     "date": "2026-12-23",
-     "size": 24813897
+     "version": "b13685",
+     "date": "2026-12-24",
+     "size": 24817944
     },
     {
-     "version": "b13654",
-     "date": "2026-12-23",
-     "size": 24814031
+     "version": "b13687",
+     "date": "2026-12-24",
+     "size": 24819561
     },
     {
-     "version": "b13655",
-     "date": "2026-12-23",
-     "size": 24813270
+     "version": "b13688",
+     "date": "2026-12-24",
+     "size": 24822662
     },
     {
-     "version": "b13656",
-     "date": "2026-12-23",
-     "size": 24813630
+     "version": "b13689",
+     "date": "2026-12-24",
+     "size": 24821379
     }
    ],
    "status": "ok",
@@ -6326,7 +6326,7 @@
    ],
    "checksum_url": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_macos-x86_64-4.0.0.tar.gz.md5",
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -6335,106 +6335,106 @@
    "category": "software",
    "cadence": "Continuous / daily CI builds on GitHub",
    "refresh": "Auto-updated to latest build by CI; sync before going offline.",
-   "catalog_snapshot": "b13642",
+   "catalog_snapshot": "b13656",
    "verified_on": "2026-12-23",
-   "latest": "b13656",
-   "date": "2026-12-23",
-   "size": 17905493,
-   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13656/llama-b13656-bin-macos-arm64.tar.gz",
-   "asset_name": "llama-b13656-bin-macos-arm64.tar.gz",
-   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13656",
+   "latest": "b13689",
+   "date": "2026-12-24",
+   "size": 17910559,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13689/llama-b13689-bin-macos-arm64.tar.gz",
+   "asset_name": "llama-b13689-bin-macos-arm64.tar.gz",
+   "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13689",
    "history": [
-    "b13638",
-    "b13639",
-    "b13640",
-    "b13641",
-    "b13642",
-    "b13643",
-    "b13644",
-    "b13645",
-    "b13646",
-    "b13647",
-    "b13648",
-    "b13649",
-    "b13654",
-    "b13655",
-    "b13656"
+    "b13672",
+    "b13673",
+    "b13675",
+    "b13676",
+    "b13677",
+    "b13678",
+    "b13679",
+    "b13680",
+    "b13681",
+    "b13682",
+    "b13683",
+    "b13685",
+    "b13687",
+    "b13688",
+    "b13689"
    ],
    "history_dates": [
     {
-     "version": "b13638",
-     "date": "2026-12-22",
-     "size": 17904633
+     "version": "b13672",
+     "date": "2026-12-23",
+     "size": 17906617
     },
     {
-     "version": "b13639",
+     "version": "b13673",
      "date": "2026-12-23",
-     "size": 17904515
+     "size": 17906621
     },
     {
-     "version": "b13640",
+     "version": "b13675",
      "date": "2026-12-23",
-     "size": 17904652
+     "size": 17906482
     },
     {
-     "version": "b13641",
+     "version": "b13676",
      "date": "2026-12-23",
-     "size": 17904512
+     "size": 17906454
     },
     {
-     "version": "b13642",
+     "version": "b13677",
      "date": "2026-12-23",
-     "size": 17904610
+     "size": 17906467
     },
     {
-     "version": "b13643",
+     "version": "b13678",
      "date": "2026-12-23",
-     "size": 17904625
+     "size": 17906539
     },
     {
-     "version": "b13644",
-     "date": "2026-12-23",
-     "size": 17904653
+     "version": "b13679",
+     "date": "2026-12-24",
+     "size": 17906510
     },
     {
-     "version": "b13645",
-     "date": "2026-12-23",
-     "size": 17904660
+     "version": "b13680",
+     "date": "2026-12-24",
+     "size": 17906441
     },
     {
-     "version": "b13646",
-     "date": "2026-12-23",
-     "size": 17904599
+     "version": "b13681",
+     "date": "2026-12-24",
+     "size": 17906490
     },
     {
-     "version": "b13647",
-     "date": "2026-12-23",
-     "size": 17904659
+     "version": "b13682",
+     "date": "2026-12-24",
+     "size": 17906348
     },
     {
-     "version": "b13648",
-     "date": "2026-12-23",
-     "size": 17904637
+     "version": "b13683",
+     "date": "2026-12-24",
+     "size": 17906451
     },
     {
-     "version": "b13649",
-     "date": "2026-12-23",
-     "size": 17904811
+     "version": "b13685",
+     "date": "2026-12-24",
+     "size": 17906314
     },
     {
-     "version": "b13654",
-     "date": "2026-12-23",
-     "size": 17905059
+     "version": "b13687",
+     "date": "2026-12-24",
+     "size": 17906609
     },
     {
-     "version": "b13655",
-     "date": "2026-12-23",
-     "size": 17905478
+     "version": "b13688",
+     "date": "2026-12-24",
+     "size": 17910385
     },
     {
-     "version": "b13656",
-     "date": "2026-12-23",
-     "size": 17905493
+     "version": "b13689",
+     "date": "2026-12-24",
+     "size": 17910559
     }
    ],
    "status": "ok",
@@ -6564,7 +6564,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 154,
+   "age_days": 155,
    "flag": ""
   },
   {
@@ -6676,7 +6676,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 154,
+   "age_days": 155,
    "flag": ""
   },
   {
@@ -6695,7 +6695,7 @@
    "model_url": "https://huggingface.co/unsloth/gemma-3-270m-it-GGUF",
    "sha256": "b1baabd6b729e4041822220d3e648e00d99cac5df86b10dffb77bcccf0688e39",
    "status": "ok",
-   "age_days": 495,
+   "age_days": 496,
    "flag": ""
   },
   {
@@ -6714,7 +6714,7 @@
    "model_url": "https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF",
    "sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
    "status": "ok",
-   "age_days": 783,
+   "age_days": 784,
    "flag": ""
   },
   {
@@ -6733,7 +6733,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF",
    "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
    "status": "ok",
-   "age_days": 296,
+   "age_days": 297,
    "flag": ""
   },
   {
@@ -6752,7 +6752,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF",
    "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
    "status": "ok",
-   "age_days": 296,
+   "age_days": 297,
    "flag": ""
   },
   {
@@ -6771,7 +6771,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
    "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
    "status": "ok",
-   "age_days": 296,
+   "age_days": 297,
    "flag": ""
   },
   {
@@ -6790,7 +6790,7 @@
    "model_url": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF",
    "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
    "status": "ok",
-   "age_days": 159,
+   "age_days": 160,
    "flag": ""
   },
   {
@@ -6809,7 +6809,7 @@
    "model_url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
    "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
    "status": "ok",
-   "age_days": 159,
+   "age_days": 160,
    "flag": ""
   },
   {
@@ -6828,7 +6828,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
    "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
    "status": "ok",
-   "age_days": 296,
+   "age_days": 297,
    "flag": ""
   },
   {
@@ -6847,7 +6847,7 @@
    "model_url": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF",
    "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
    "status": "ok",
-   "age_days": 159,
+   "age_days": 160,
    "flag": ""
   },
   {
@@ -6866,7 +6866,7 @@
    "model_url": "https://huggingface.co/unsloth/gpt-oss-20b-GGUF",
    "sha256": "c27536640e410032865dc68781d80a08b98f8db5e93575919af8ccc0568aeb4f",
    "status": "ok",
-   "age_days": 369,
+   "age_days": 370,
    "flag": ""
   },
   {
@@ -6885,7 +6885,7 @@
    "model_url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF",
    "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f",
    "status": "ok",
-   "age_days": 159,
+   "age_days": 160,
    "flag": ""
   },
   {
@@ -6904,7 +6904,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF",
    "sha256": "84b5f7f112156d63836a01a69dc3f11a6ba63b10a23b8ca7a7efaf52d5a2d806",
    "status": "ok",
-   "age_days": 293,
+   "age_days": 294,
    "flag": ""
   },
   {
@@ -6939,7 +6939,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -6974,7 +6974,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7009,7 +7009,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7044,7 +7044,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7079,7 +7079,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7114,7 +7114,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7149,7 +7149,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7184,7 +7184,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7219,7 +7219,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7254,7 +7254,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7289,7 +7289,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "flag": ""
   },
   {
@@ -7306,7 +7306,7 @@
    "url": "https://files.trex-arms.com/vault/2026-11/field-manual-vault_eng_2026-11.zim",
    "file_name": "field-manual-vault_eng_2026-11.zim",
    "status": "ok",
-   "age_days": 20,
+   "age_days": 21,
    "flag": ""
   },
   {
@@ -7323,7 +7323,7 @@
    "url": "https://files.trex-arms.com/vault/2026-11/FieldManualVault_MD_2026-11.zip",
    "file_name": "FieldManualVault_MD_2026-11.zip",
    "status": "ok",
-   "age_days": 35,
+   "age_days": 36,
    "flag": ""
   },
   {
@@ -7340,7 +7340,7 @@
    "url": "https://files.trex-arms.com/vault/2026-11/FieldManualVault_citation-map_2026-11.zip",
    "file_name": "FieldManualVault_citation-map_2026-11.zip",
    "status": "ok",
-   "age_days": 35,
+   "age_days": 36,
    "flag": ""
   },
   {
@@ -7357,7 +7357,7 @@
    "url": "https://files.trex-arms.com/vault/2026-11/FieldManualVault_2026-11.torrent",
    "file_name": "FieldManualVault_2026-11.torrent",
    "status": "ok",
-   "age_days": 35,
+   "age_days": 36,
    "flag": ""
   },
   {
@@ -7378,11 +7378,8 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen4-35B-A3B-GGUF",
    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
-   "seeders": 169,
-   "magnet": "magnet:?xt=urn:btih:1b5b00e56814fdcbf01ef0823cf410dac6725d8b&xt=urn:btmh:1220425dda3b65079749f28eb077e0337473914591365975c9d102c1b515a13f4b75&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FQwen4-35B-A3B-GGUF%2F3260a77d6f04ad2a5b227b1915b6a1d148140fad%2F",
-   "webseed": "https://pirateface.co/api/ws/unsloth/Qwen4-35B-A3B-GGUF/3260a77d6f04ad2a5b227b1915b6a1d148140fad/",
    "status": "ok",
-   "age_days": 14,
+   "age_days": 15,
    "flag": "NEWER than catalog"
   },
   {
@@ -7404,7 +7401,7 @@
    "pirateface_url": "https://pirateface.co/model/unsloth/Inkling-2-Mini-GGUF",
    "sha256": "78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae",
    "status": "ok",
-   "age_days": 30,
+   "age_days": 31,
    "flag": "NEWER than catalog"
   },
   {
@@ -7426,7 +7423,7 @@
    "pirateface_url": "https://pirateface.co/model/unsloth/Qwen3.8-27B-GGUF",
    "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529",
    "status": "ok",
-   "age_days": 41,
+   "age_days": 42,
    "flag": "NEWER than catalog"
   },
   {
@@ -7447,11 +7444,8 @@
    "track": "stock",
    "pirateface_url": "https://pirateface.co/model/unsloth/Muse-Glimmer-30B-GGUF",
    "sha256": "27c27bc0cc2591344a9ef977d57aa79a9d36ddebee59660bd2abbf738f940f5b",
-   "seeders": 12,
-   "magnet": "magnet:?xt=urn:btih:e967daaddbf24d579a209009ac9b7d7fedd99aa9&xt=urn:btmh:122099cb0da4c141f28cf827d749bb2201184bc4def175bbc48713cc29d0d528708a&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Funsloth%2FMuse-Glimmer-30B-GGUF%2Ffaa5b025c584459c13febfa5c59883516710ae39%2F",
-   "webseed": "https://pirateface.co/api/ws/unsloth/Muse-Glimmer-30B-GGUF/faa5b025c584459c13febfa5c59883516710ae39/",
    "status": "ok",
-   "age_days": 135,
+   "age_days": 136,
    "flag": "NEWER than catalog"
   },
   {
@@ -7473,7 +7467,7 @@
    "pirateface_url": "https://pirateface.co/model/openbmb/MiniCPM-o-4_5-gguf",
    "sha256": "1237a97ee081b8abebc47aa7dad565701e8f5f904cdc92f6723ac4281bbc0932",
    "status": "ok",
-   "age_days": 44,
+   "age_days": 45,
    "flag": "NEWER than catalog"
   },
   {
@@ -7494,11 +7488,8 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
    "sha256": "a502159b19bc58ad4b06ad4976676de5b16f1cbbe11c99640adf7816faafab06",
-   "seeders": 22,
-   "magnet": "magnet:?xt=urn:btih:c224ddbc265b4be59216cf9712625704b3367810&xt=urn:btmh:12200ed38e40f148c1c7fd18084c570f850fc3cc58f2c37e5bf254f0ff9412d69430&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2FAtomicChat%2FInkling-2-Mini-Uncensored-GGUF%2F8aa839e973c8447a9c594d329efd04c74d8db5ef%2F",
-   "webseed": "https://pirateface.co/api/ws/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/8aa839e973c8447a9c594d329efd04c74d8db5ef/",
    "status": "ok",
-   "age_days": 9,
+   "age_days": 10,
    "flag": "NEWER than catalog"
   },
   {
@@ -7520,7 +7511,7 @@
    "pirateface_url": "https://pirateface.co/model/gbuzhf/Ornith-1.5-35B-A3B-Abliterated-MTP-UD-APEX-GGUF",
    "sha256": "f5f5868619860b310b70c73e39aceb0e30a226b97f0331971b804e9bc0683323",
    "status": "ok",
-   "age_days": 115,
+   "age_days": 116,
    "flag": "NEWER than catalog"
   },
   {
@@ -7541,11 +7532,8 @@
    "track": "uncensored",
    "pirateface_url": "https://pirateface.co/model/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
    "sha256": "240b1703458982eb4f2d64096093481401e650a5f0ecb78c6678d33df50d870f",
-   "seeders": 10,
-   "magnet": "magnet:?xt=urn:btih:30cdb8c0f582fdf3501bfb20abc67b7ed0393698&xt=urn:btmh:1220b00994c4a023b3493f544ecb95b45abf7b6cc39fea497c991f0a9af52391c6b2&tr=udp%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.pirateface.co%3A6969%2Fannounce&ws=https%3A%2F%2Fpirateface.co%2Fapi%2Fws%2Fbullerwins%2FHuihui-gemma-4-26B-A4B-it-abliterated-GGUF%2F60f5df7ccfde03291d895e3b689072073cfe9e6a%2F",
-   "webseed": "https://pirateface.co/api/ws/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/60f5df7ccfde03291d895e3b689072073cfe9e6a/",
    "status": "ok",
-   "age_days": 256,
+   "age_days": 257,
    "flag": "NEWER than catalog"
   },
   {
@@ -7567,7 +7555,7 @@
    "pirateface_url": "https://pirateface.co/model/mradermacher/gemma-4-12b-heretic-abliterated-i1-GGUF",
    "sha256": "3d291c0c892048573feb874b155f4f04ff514560ff16617830b7207c5716ecd0",
    "status": "ok",
-   "age_days": 173,
+   "age_days": 174,
    "flag": "NEWER than catalog"
   },
   {
@@ -7589,7 +7577,7 @@
    "pirateface_url": "https://pirateface.co/model/lemuralabs/Llama-3.2-3B-Uncensored-GGUF",
    "sha256": "f71ffc4383890374d140a69cd8d6da6179ab4cc00cc9609deadcb3c8766bb387",
    "status": "ok",
-   "age_days": 140,
+   "age_days": 141,
    "flag": "NEWER than catalog"
   },
   {
@@ -7608,7 +7596,7 @@
    "model_url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF",
    "sha256": "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a",
    "status": "ok",
-   "age_days": 417,
+   "age_days": 418,
    "flag": "NEWER than catalog"
   },
   {
@@ -7627,7 +7615,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF",
    "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
    "status": "ok",
-   "age_days": 490,
+   "age_days": 491,
    "flag": "NEWER than catalog"
   },
   {
@@ -7646,7 +7634,7 @@
    "model_url": "https://huggingface.co/leejet/flux-3-image-klein-GGUF",
    "sha256": "22d0b1fa05f5ef63fa68eebe801a680e0456cb786af28be5952e10fb5c9004b2",
    "status": "ok",
-   "age_days": 39,
+   "age_days": 40,
    "flag": "NEWER than catalog"
   },
   {
@@ -7665,7 +7653,7 @@
    "model_url": "https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF",
    "sha256": "0b25d143c8469b342bc5af3bce92b783bf6b0636d285f7b2f75e38af63af9a15",
    "status": "ok",
-   "age_days": 55,
+   "age_days": 56,
    "flag": "NEWER than catalog"
   },
   {
@@ -7684,7 +7672,7 @@
    "model_url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF",
    "sha256": "4ab6bceb1f0b82c9e725f123848018eac662a6fc1d467c019e13e701afb7b55c",
    "status": "ok",
-   "age_days": 55,
+   "age_days": 56,
    "flag": "NEWER than catalog"
   },
   {
@@ -7703,7 +7691,7 @@
    "model_url": "https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-GGUF",
    "sha256": "8940e8b522af886e0c0f5afddf720e82dd223cb9a43580b5f61c4d740452ac20",
    "status": "ok",
-   "age_days": 42,
+   "age_days": 43,
    "flag": "NEWER than catalog"
   },
   {
@@ -7722,7 +7710,7 @@
    "model_url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX",
    "sha256": "0dd31785a2713f1113ef2272472165c69d580473dae38d7b47568ac587795e70",
    "status": "ok",
-   "age_days": 16,
+   "age_days": 17,
    "flag": "NEWER than catalog"
   },
   {
@@ -7741,7 +7729,7 @@
    "model_url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX",
    "sha256": "3a0603d3a00c05a80a6ded4743c16aaac7b1e62cdcc7e362e7ce418659b96400",
    "status": "ok",
-   "age_days": 16,
+   "age_days": 17,
    "flag": "NEWER than catalog"
   },
   {
@@ -7760,7 +7748,7 @@
    "model_url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX",
    "sha256": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
    "status": "ok",
-   "age_days": 16,
+   "age_days": 17,
    "flag": "NEWER than catalog"
   },
   {
@@ -7771,20 +7759,16 @@
    "refresh": "Auto-checked via GitHub Releases",
    "catalog_snapshot": "v1.0.8",
    "verified_on": "2026-12-20",
-   "latest": "v1.0.8",
-   "date": "2026-12-20",
+   "latest": "v1.1.0",
+   "date": "2026-12-23",
    "size": null,
-   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0",
    "history": [
-    "v1.0.6",
     "v1.0.7",
-    "v1.0.8"
+    "v1.0.8",
+    "v1.1.0"
    ],
    "history_dates": [
-    {
-     "version": "v1.0.6",
-     "date": "2026-12-16"
-    },
     {
      "version": "v1.0.7",
      "date": "2026-12-18"
@@ -7792,11 +7776,15 @@
     {
      "version": "v1.0.8",
      "date": "2026-12-20"
+    },
+    {
+     "version": "v1.1.0",
+     "date": "2026-12-23"
     }
    ],
    "status": "ok",
-   "age_days": 3,
-   "flag": ""
+   "age_days": 1,
+   "flag": "NEWER than catalog"
   },
   {
    "id": "sd-cpp-windows-vulkan",
@@ -7806,85 +7794,30 @@
    "refresh": "Auto-updated from GitHub Releases",
    "catalog_snapshot": "master-1288-addada6",
    "verified_on": "2026-12-22",
-   "latest": "master-1288-addada6",
-   "date": "2026-12-22",
-   "size": 32826391,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-win-vulkan-x64.zip",
-   "asset_name": "sd-master-addada6-bin-win-vulkan-x64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1288-addada6",
+   "latest": "master-1300-43c763e",
+   "date": "2026-12-23",
+   "size": 32961382,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1300-43c763e/sd-master-43c763e-bin-win-vulkan-x64.zip",
+   "asset_name": "sd-master-43c763e-bin-win-vulkan-x64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1300-43c763e",
    "history": [
-    "master-1274-31912cc",
-    "master-1275-3bde50d",
-    "master-1276-24a221f",
-    "master-1277-43b13fd",
-    "master-1278-f5917dd",
-    "master-1279-6e8dc5d",
-    "master-1280-e368242",
-    "master-1281-b76a6c3",
-    "master-1282-96eeca1",
-    "master-1283-9c4cbc6",
-    "master-1284-a299e1b",
     "master-1285-bb0f1a6",
     "master-1286-5078b7a",
     "master-1287-6e5e6da",
-    "master-1288-addada6"
+    "master-1288-addada6",
+    "master-1289-238a791",
+    "master-1290-a23ce37",
+    "master-1291-6dcded7",
+    "master-1292-3375dd8",
+    "master-1293-4d6d662",
+    "master-1294-d47b15f",
+    "master-1295-0ea696d",
+    "master-1297-56bf821",
+    "master-1298-20c6e04",
+    "master-1299-3972554",
+    "master-1300-43c763e"
    ],
    "history_dates": [
-    {
-     "version": "master-1274-31912cc",
-     "date": "2026-12-20",
-     "size": 32788879
-    },
-    {
-     "version": "master-1275-3bde50d",
-     "date": "2026-12-20",
-     "size": 32791239
-    },
-    {
-     "version": "master-1276-24a221f",
-     "date": "2026-12-20",
-     "size": 32799274
-    },
-    {
-     "version": "master-1277-43b13fd",
-     "date": "2026-12-20",
-     "size": 32804170
-    },
-    {
-     "version": "master-1278-f5917dd",
-     "date": "2026-12-20",
-     "size": 32800677
-    },
-    {
-     "version": "master-1279-6e8dc5d",
-     "date": "2026-12-21",
-     "size": 32803908
-    },
-    {
-     "version": "master-1280-e368242",
-     "date": "2026-12-21",
-     "size": 32804950
-    },
-    {
-     "version": "master-1281-b76a6c3",
-     "date": "2026-12-21",
-     "size": 32809323
-    },
-    {
-     "version": "master-1282-96eeca1",
-     "date": "2026-12-22",
-     "size": 32809092
-    },
-    {
-     "version": "master-1283-9c4cbc6",
-     "date": "2026-12-22",
-     "size": 32809194
-    },
-    {
-     "version": "master-1284-a299e1b",
-     "date": "2026-12-22",
-     "size": 32811686
-    },
     {
      "version": "master-1285-bb0f1a6",
      "date": "2026-12-22",
@@ -7904,11 +7837,66 @@
      "version": "master-1288-addada6",
      "date": "2026-12-22",
      "size": 32826391
+    },
+    {
+     "version": "master-1289-238a791",
+     "date": "2026-12-23",
+     "size": 32826342
+    },
+    {
+     "version": "master-1290-a23ce37",
+     "date": "2026-12-23",
+     "size": 32826916
+    },
+    {
+     "version": "master-1291-6dcded7",
+     "date": "2026-12-23",
+     "size": 32827829
+    },
+    {
+     "version": "master-1292-3375dd8",
+     "date": "2026-12-23",
+     "size": 32829079
+    },
+    {
+     "version": "master-1293-4d6d662",
+     "date": "2026-12-23",
+     "size": 32830073
+    },
+    {
+     "version": "master-1294-d47b15f",
+     "date": "2026-12-23",
+     "size": 32830711
+    },
+    {
+     "version": "master-1295-0ea696d",
+     "date": "2026-12-23",
+     "size": 32857017
+    },
+    {
+     "version": "master-1297-56bf821",
+     "date": "2026-12-23",
+     "size": 32942392
+    },
+    {
+     "version": "master-1298-20c6e04",
+     "date": "2026-12-23",
+     "size": 32942371
+    },
+    {
+     "version": "master-1299-3972554",
+     "date": "2026-12-23",
+     "size": 32958562
+    },
+    {
+     "version": "master-1300-43c763e",
+     "date": "2026-12-23",
+     "size": 32961382
     }
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "NEWER than catalog"
   },
   {
    "id": "sd-cpp-windows-cpu",
@@ -7918,85 +7906,30 @@
    "refresh": "Auto-updated from GitHub Releases",
    "catalog_snapshot": "master-1288-addada6",
    "verified_on": "2026-12-22",
-   "latest": "master-1288-addada6",
-   "date": "2026-12-22",
-   "size": 20739417,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-win-cpu-x64.zip",
-   "asset_name": "sd-master-addada6-bin-win-cpu-x64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1288-addada6",
+   "latest": "master-1300-43c763e",
+   "date": "2026-12-23",
+   "size": 20744525,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1300-43c763e/sd-master-43c763e-bin-win-cpu-x64.zip",
+   "asset_name": "sd-master-43c763e-bin-win-cpu-x64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1300-43c763e",
    "history": [
-    "master-1274-31912cc",
-    "master-1275-3bde50d",
-    "master-1276-24a221f",
-    "master-1277-43b13fd",
-    "master-1278-f5917dd",
-    "master-1279-6e8dc5d",
-    "master-1280-e368242",
-    "master-1281-b76a6c3",
-    "master-1282-96eeca1",
-    "master-1283-9c4cbc6",
-    "master-1284-a299e1b",
     "master-1285-bb0f1a6",
     "master-1286-5078b7a",
     "master-1287-6e5e6da",
-    "master-1288-addada6"
+    "master-1288-addada6",
+    "master-1289-238a791",
+    "master-1290-a23ce37",
+    "master-1291-6dcded7",
+    "master-1292-3375dd8",
+    "master-1293-4d6d662",
+    "master-1294-d47b15f",
+    "master-1295-0ea696d",
+    "master-1297-56bf821",
+    "master-1298-20c6e04",
+    "master-1299-3972554",
+    "master-1300-43c763e"
    ],
    "history_dates": [
-    {
-     "version": "master-1274-31912cc",
-     "date": "2026-12-20",
-     "size": 20709471
-    },
-    {
-     "version": "master-1275-3bde50d",
-     "date": "2026-12-20",
-     "size": 20709992
-    },
-    {
-     "version": "master-1276-24a221f",
-     "date": "2026-12-20",
-     "size": 20718442
-    },
-    {
-     "version": "master-1277-43b13fd",
-     "date": "2026-12-20",
-     "size": 20720336
-    },
-    {
-     "version": "master-1278-f5917dd",
-     "date": "2026-12-20",
-     "size": 20719875
-    },
-    {
-     "version": "master-1279-6e8dc5d",
-     "date": "2026-12-21",
-     "size": 20720358
-    },
-    {
-     "version": "master-1280-e368242",
-     "date": "2026-12-21",
-     "size": 20723050
-    },
-    {
-     "version": "master-1281-b76a6c3",
-     "date": "2026-12-21",
-     "size": 20730796
-    },
-    {
-     "version": "master-1282-96eeca1",
-     "date": "2026-12-22",
-     "size": 20724473
-    },
-    {
-     "version": "master-1283-9c4cbc6",
-     "date": "2026-12-22",
-     "size": 20730997
-    },
-    {
-     "version": "master-1284-a299e1b",
-     "date": "2026-12-22",
-     "size": 20728829
-    },
     {
      "version": "master-1285-bb0f1a6",
      "date": "2026-12-22",
@@ -8016,11 +7949,66 @@
      "version": "master-1288-addada6",
      "date": "2026-12-22",
      "size": 20739417
+    },
+    {
+     "version": "master-1289-238a791",
+     "date": "2026-12-23",
+     "size": 20739357
+    },
+    {
+     "version": "master-1290-a23ce37",
+     "date": "2026-12-23",
+     "size": 20741627
+    },
+    {
+     "version": "master-1291-6dcded7",
+     "date": "2026-12-23",
+     "size": 20740744
+    },
+    {
+     "version": "master-1292-3375dd8",
+     "date": "2026-12-23",
+     "size": 20741799
+    },
+    {
+     "version": "master-1293-4d6d662",
+     "date": "2026-12-23",
+     "size": 20743000
+    },
+    {
+     "version": "master-1294-d47b15f",
+     "date": "2026-12-23",
+     "size": 20743022
+    },
+    {
+     "version": "master-1295-0ea696d",
+     "date": "2026-12-23",
+     "size": 20743059
+    },
+    {
+     "version": "master-1297-56bf821",
+     "date": "2026-12-23",
+     "size": 20739024
+    },
+    {
+     "version": "master-1298-20c6e04",
+     "date": "2026-12-23",
+     "size": 20738965
+    },
+    {
+     "version": "master-1299-3972554",
+     "date": "2026-12-23",
+     "size": 20739031
+    },
+    {
+     "version": "master-1300-43c763e",
+     "date": "2026-12-23",
+     "size": 20744525
     }
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "NEWER than catalog"
   },
   {
    "id": "sd-cpp-windows-cuda12",
@@ -8030,85 +8018,30 @@
    "refresh": "Auto-updated from GitHub Releases",
    "catalog_snapshot": "master-1288-addada6",
    "verified_on": "2026-12-22",
-   "latest": "master-1288-addada6",
-   "date": "2026-12-22",
-   "size": 450317594,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-win-cuda12-x64.zip",
-   "asset_name": "sd-master-addada6-bin-win-cuda12-x64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1288-addada6",
+   "latest": "master-1300-43c763e",
+   "date": "2026-12-23",
+   "size": 450326547,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1300-43c763e/sd-master-43c763e-bin-win-cuda12-x64.zip",
+   "asset_name": "sd-master-43c763e-bin-win-cuda12-x64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1300-43c763e",
    "history": [
-    "master-1274-31912cc",
-    "master-1275-3bde50d",
-    "master-1276-24a221f",
-    "master-1277-43b13fd",
-    "master-1278-f5917dd",
-    "master-1279-6e8dc5d",
-    "master-1280-e368242",
-    "master-1281-b76a6c3",
-    "master-1282-96eeca1",
-    "master-1283-9c4cbc6",
-    "master-1284-a299e1b",
     "master-1285-bb0f1a6",
     "master-1286-5078b7a",
     "master-1287-6e5e6da",
-    "master-1288-addada6"
+    "master-1288-addada6",
+    "master-1289-238a791",
+    "master-1290-a23ce37",
+    "master-1291-6dcded7",
+    "master-1292-3375dd8",
+    "master-1293-4d6d662",
+    "master-1294-d47b15f",
+    "master-1295-0ea696d",
+    "master-1297-56bf821",
+    "master-1298-20c6e04",
+    "master-1299-3972554",
+    "master-1300-43c763e"
    ],
    "history_dates": [
-    {
-     "version": "master-1274-31912cc",
-     "date": "2026-12-20",
-     "size": 445927574
-    },
-    {
-     "version": "master-1275-3bde50d",
-     "date": "2026-12-20",
-     "size": 445928024
-    },
-    {
-     "version": "master-1276-24a221f",
-     "date": "2026-12-20",
-     "size": 445936471
-    },
-    {
-     "version": "master-1277-43b13fd",
-     "date": "2026-12-20",
-     "size": 445938666
-    },
-    {
-     "version": "master-1278-f5917dd",
-     "date": "2026-12-20",
-     "size": 445938425
-    },
-    {
-     "version": "master-1279-6e8dc5d",
-     "date": "2026-12-21",
-     "size": 445937685
-    },
-    {
-     "version": "master-1280-e368242",
-     "date": "2026-12-21",
-     "size": 450304851
-    },
-    {
-     "version": "master-1281-b76a6c3",
-     "date": "2026-12-21",
-     "size": 450311482
-    },
-    {
-     "version": "master-1282-96eeca1",
-     "date": "2026-12-22",
-     "size": 450309156
-    },
-    {
-     "version": "master-1283-9c4cbc6",
-     "date": "2026-12-22",
-     "size": 450309217
-    },
-    {
-     "version": "master-1284-a299e1b",
-     "date": "2026-12-22",
-     "size": 450312434
-    },
     {
      "version": "master-1285-bb0f1a6",
      "date": "2026-12-22",
@@ -8128,11 +8061,66 @@
      "version": "master-1288-addada6",
      "date": "2026-12-22",
      "size": 450317594
+    },
+    {
+     "version": "master-1289-238a791",
+     "date": "2026-12-23",
+     "size": 450318239
+    },
+    {
+     "version": "master-1290-a23ce37",
+     "date": "2026-12-23",
+     "size": 450319529
+    },
+    {
+     "version": "master-1291-6dcded7",
+     "date": "2026-12-23",
+     "size": 450318256
+    },
+    {
+     "version": "master-1292-3375dd8",
+     "date": "2026-12-23",
+     "size": 450335302
+    },
+    {
+     "version": "master-1293-4d6d662",
+     "date": "2026-12-23",
+     "size": 450332388
+    },
+    {
+     "version": "master-1294-d47b15f",
+     "date": "2026-12-23",
+     "size": 450335376
+    },
+    {
+     "version": "master-1295-0ea696d",
+     "date": "2026-12-23",
+     "size": 450327697
+    },
+    {
+     "version": "master-1297-56bf821",
+     "date": "2026-12-23",
+     "size": 450335752
+    },
+    {
+     "version": "master-1298-20c6e04",
+     "date": "2026-12-23",
+     "size": 450329475
+    },
+    {
+     "version": "master-1299-3972554",
+     "date": "2026-12-23",
+     "size": 450332934
+    },
+    {
+     "version": "master-1300-43c763e",
+     "date": "2026-12-23",
+     "size": 450326547
     }
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "NEWER than catalog"
   },
   {
    "id": "sd-cpp-linux-vulkan",
@@ -8142,85 +8130,30 @@
    "refresh": "Auto-updated from GitHub Releases",
    "catalog_snapshot": "master-1288-addada6",
    "verified_on": "2026-12-22",
-   "latest": "master-1288-addada6",
-   "date": "2026-12-22",
-   "size": 48734206,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
-   "asset_name": "sd-master-addada6-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1288-addada6",
+   "latest": "master-1300-43c763e",
+   "date": "2026-12-23",
+   "size": 48886215,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1300-43c763e/sd-master-43c763e-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+   "asset_name": "sd-master-43c763e-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1300-43c763e",
    "history": [
-    "master-1274-31912cc",
-    "master-1275-3bde50d",
-    "master-1276-24a221f",
-    "master-1277-43b13fd",
-    "master-1278-f5917dd",
-    "master-1279-6e8dc5d",
-    "master-1280-e368242",
-    "master-1281-b76a6c3",
-    "master-1282-96eeca1",
-    "master-1283-9c4cbc6",
-    "master-1284-a299e1b",
     "master-1285-bb0f1a6",
     "master-1286-5078b7a",
     "master-1287-6e5e6da",
-    "master-1288-addada6"
+    "master-1288-addada6",
+    "master-1289-238a791",
+    "master-1290-a23ce37",
+    "master-1291-6dcded7",
+    "master-1292-3375dd8",
+    "master-1293-4d6d662",
+    "master-1294-d47b15f",
+    "master-1295-0ea696d",
+    "master-1297-56bf821",
+    "master-1298-20c6e04",
+    "master-1299-3972554",
+    "master-1300-43c763e"
    ],
    "history_dates": [
-    {
-     "version": "master-1274-31912cc",
-     "date": "2026-12-20",
-     "size": 48686402
-    },
-    {
-     "version": "master-1275-3bde50d",
-     "date": "2026-12-20",
-     "size": 48685765
-    },
-    {
-     "version": "master-1276-24a221f",
-     "date": "2026-12-20",
-     "size": 48697147
-    },
-    {
-     "version": "master-1277-43b13fd",
-     "date": "2026-12-20",
-     "size": 48700812
-    },
-    {
-     "version": "master-1278-f5917dd",
-     "date": "2026-12-20",
-     "size": 48700400
-    },
-    {
-     "version": "master-1279-6e8dc5d",
-     "date": "2026-12-21",
-     "size": 48700706
-    },
-    {
-     "version": "master-1280-e368242",
-     "date": "2026-12-21",
-     "size": 48704588
-    },
-    {
-     "version": "master-1281-b76a6c3",
-     "date": "2026-12-21",
-     "size": 48713322
-    },
-    {
-     "version": "master-1282-96eeca1",
-     "date": "2026-12-22",
-     "size": 48714199
-    },
-    {
-     "version": "master-1283-9c4cbc6",
-     "date": "2026-12-22",
-     "size": 48713420
-    },
-    {
-     "version": "master-1284-a299e1b",
-     "date": "2026-12-22",
-     "size": 48721366
-    },
     {
      "version": "master-1285-bb0f1a6",
      "date": "2026-12-22",
@@ -8240,11 +8173,66 @@
      "version": "master-1288-addada6",
      "date": "2026-12-22",
      "size": 48734206
+    },
+    {
+     "version": "master-1289-238a791",
+     "date": "2026-12-23",
+     "size": 48736364
+    },
+    {
+     "version": "master-1290-a23ce37",
+     "date": "2026-12-23",
+     "size": 48735635
+    },
+    {
+     "version": "master-1291-6dcded7",
+     "date": "2026-12-23",
+     "size": 48737729
+    },
+    {
+     "version": "master-1292-3375dd8",
+     "date": "2026-12-23",
+     "size": 48738791
+    },
+    {
+     "version": "master-1293-4d6d662",
+     "date": "2026-12-23",
+     "size": 48736573
+    },
+    {
+     "version": "master-1294-d47b15f",
+     "date": "2026-12-23",
+     "size": 48737369
+    },
+    {
+     "version": "master-1295-0ea696d",
+     "date": "2026-12-23",
+     "size": 48761610
+    },
+    {
+     "version": "master-1297-56bf821",
+     "date": "2026-12-23",
+     "size": 48869141
+    },
+    {
+     "version": "master-1298-20c6e04",
+     "date": "2026-12-23",
+     "size": 48869139
+    },
+    {
+     "version": "master-1299-3972554",
+     "date": "2026-12-23",
+     "size": 48884187
+    },
+    {
+     "version": "master-1300-43c763e",
+     "date": "2026-12-23",
+     "size": 48886215
     }
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "NEWER than catalog"
   },
   {
    "id": "sd-cpp-macos-arm64",
@@ -8254,85 +8242,30 @@
    "refresh": "Auto-updated from GitHub Releases",
    "catalog_snapshot": "master-1288-addada6",
    "verified_on": "2026-12-22",
-   "latest": "master-1288-addada6",
-   "date": "2026-12-22",
-   "size": 48825507,
-   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1288-addada6/sd-master-addada6-bin-Darwin-macOS-26.7.3-arm64.zip",
-   "asset_name": "sd-master-addada6-bin-Darwin-macOS-26.7.3-arm64.zip",
-   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1288-addada6",
+   "latest": "master-1300-43c763e",
+   "date": "2026-12-23",
+   "size": 48836939,
+   "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1300-43c763e/sd-master-43c763e-bin-Darwin-macOS-26.7.3-arm64.zip",
+   "asset_name": "sd-master-43c763e-bin-Darwin-macOS-26.7.3-arm64.zip",
+   "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1300-43c763e",
    "history": [
-    "master-1274-31912cc",
-    "master-1275-3bde50d",
-    "master-1276-24a221f",
-    "master-1277-43b13fd",
-    "master-1278-f5917dd",
-    "master-1279-6e8dc5d",
-    "master-1280-e368242",
-    "master-1281-b76a6c3",
-    "master-1282-96eeca1",
-    "master-1283-9c4cbc6",
-    "master-1284-a299e1b",
     "master-1285-bb0f1a6",
     "master-1286-5078b7a",
     "master-1287-6e5e6da",
-    "master-1288-addada6"
+    "master-1288-addada6",
+    "master-1289-238a791",
+    "master-1290-a23ce37",
+    "master-1291-6dcded7",
+    "master-1292-3375dd8",
+    "master-1293-4d6d662",
+    "master-1294-d47b15f",
+    "master-1295-0ea696d",
+    "master-1297-56bf821",
+    "master-1298-20c6e04",
+    "master-1299-3972554",
+    "master-1300-43c763e"
    ],
    "history_dates": [
-    {
-     "version": "master-1274-31912cc",
-     "date": "2026-12-20",
-     "size": 48757107
-    },
-    {
-     "version": "master-1275-3bde50d",
-     "date": "2026-12-20",
-     "size": 48760805
-    },
-    {
-     "version": "master-1276-24a221f",
-     "date": "2026-12-20",
-     "size": 48773643
-    },
-    {
-     "version": "master-1277-43b13fd",
-     "date": "2026-12-20",
-     "size": 48777231
-    },
-    {
-     "version": "master-1278-f5917dd",
-     "date": "2026-12-20",
-     "size": 48775825
-    },
-    {
-     "version": "master-1279-6e8dc5d",
-     "date": "2026-12-21",
-     "size": 48777694
-    },
-    {
-     "version": "master-1280-e368242",
-     "date": "2026-12-21",
-     "size": 48781148
-    },
-    {
-     "version": "master-1281-b76a6c3",
-     "date": "2026-12-21",
-     "size": 48796575
-    },
-    {
-     "version": "master-1282-96eeca1",
-     "date": "2026-12-22",
-     "size": 48797770
-    },
-    {
-     "version": "master-1283-9c4cbc6",
-     "date": "2026-12-22",
-     "size": 48795246
-    },
-    {
-     "version": "master-1284-a299e1b",
-     "date": "2026-12-22",
-     "size": 48812375
-    },
     {
      "version": "master-1285-bb0f1a6",
      "date": "2026-12-22",
@@ -8352,11 +8285,66 @@
      "version": "master-1288-addada6",
      "date": "2026-12-22",
      "size": 48825507
+    },
+    {
+     "version": "master-1289-238a791",
+     "date": "2026-12-23",
+     "size": 48827710
+    },
+    {
+     "version": "master-1290-a23ce37",
+     "date": "2026-12-23",
+     "size": 48827463
+    },
+    {
+     "version": "master-1291-6dcded7",
+     "date": "2026-12-23",
+     "size": 48830267
+    },
+    {
+     "version": "master-1292-3375dd8",
+     "date": "2026-12-23",
+     "size": 48833748
+    },
+    {
+     "version": "master-1293-4d6d662",
+     "date": "2026-12-23",
+     "size": 48837186
+    },
+    {
+     "version": "master-1294-d47b15f",
+     "date": "2026-12-23",
+     "size": 48837739
+    },
+    {
+     "version": "master-1295-0ea696d",
+     "date": "2026-12-23",
+     "size": 48836488
+    },
+    {
+     "version": "master-1297-56bf821",
+     "date": "2026-12-23",
+     "size": 48836638
+    },
+    {
+     "version": "master-1298-20c6e04",
+     "date": "2026-12-23",
+     "size": 48836801
+    },
+    {
+     "version": "master-1299-3972554",
+     "date": "2026-12-23",
+     "size": 48836548
+    },
+    {
+     "version": "master-1300-43c763e",
+     "date": "2026-12-23",
+     "size": 48836939
     }
    ],
    "status": "ok",
    "age_days": 1,
-   "flag": ""
+   "flag": "NEWER than catalog"
   },
   {
    "id": "flux2-vae-safetensors",
@@ -8374,7 +8362,7 @@
    "model_url": "https://huggingface.co/Comfy-Org/flux2-dev",
    "sha256": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
    "status": "ok",
-   "age_days": 56,
+   "age_days": 57,
    "flag": "NEWER than catalog"
   },
   {
@@ -8393,7 +8381,7 @@
    "model_url": "https://huggingface.co/Comfy-Org/z_image_turbo",
    "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
    "status": "ok",
-   "age_days": 91,
+   "age_days": 92,
    "flag": "NEWER than catalog"
   },
   {
@@ -8412,7 +8400,7 @@
    "model_url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI",
    "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
    "status": "ok",
-   "age_days": 91,
+   "age_days": 92,
    "flag": "NEWER than catalog"
   },
   {
@@ -8431,7 +8419,7 @@
    "model_url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF",
    "sha256": "30ba2c7dd3127a4561b6cba9d13d0f711c91bdb38742e2f56d73c8cb596bd06d",
    "status": "ok",
-   "age_days": 417,
+   "age_days": 418,
    "flag": "NEWER than catalog"
   },
   {
@@ -8450,7 +8438,7 @@
    "model_url": "https://huggingface.co/openbmb/MiniCPM-o-4_5-gguf",
    "sha256": "1453678cc4e4fe18de241952962e234f265cb8dda780773526103ab8ba82f421",
    "status": "ok",
-   "age_days": 44,
+   "age_days": 45,
    "flag": "NEWER than catalog"
   },
   {
@@ -8562,7 +8550,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1134,
+   "age_days": 1135,
    "flag": ""
   },
   {
@@ -8669,7 +8657,7 @@
    ],
    "checksum_url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/sha256.txt",
    "status": "ok",
-   "age_days": 19,
+   "age_days": 20,
    "flag": ""
   },
   {
@@ -8776,7 +8764,7 @@
    ],
    "checksum_url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/sha256.txt",
    "status": "ok",
-   "age_days": 19,
+   "age_days": 20,
    "flag": ""
   },
   {
@@ -8795,7 +8783,7 @@
     "ubuntu-24.04.4-desktop-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 316,
+   "age_days": 317,
    "flag": ""
   },
   {
@@ -8816,7 +8804,7 @@
     "ubuntu-24.04.5-live-server-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 105,
+   "age_days": 106,
    "flag": ""
   },
   {
@@ -8837,7 +8825,7 @@
    ],
    "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-extended-3.25.1-x86_64.iso.sha256",
    "status": "ok",
-   "age_days": 8,
+   "age_days": 9,
    "flag": ""
   },
   {
@@ -8871,7 +8859,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 72,
+   "age_days": 73,
    "flag": ""
   },
   {
@@ -8899,7 +8887,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 20,
+   "age_days": 21,
    "flag": ""
   },
   {
@@ -8933,7 +8921,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 28,
+   "age_days": 29,
    "flag": ""
   },
   {
@@ -8967,7 +8955,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 693,
+   "age_days": 694,
    "flag": ""
   },
   {
@@ -9001,7 +8989,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 72,
+   "age_days": 73,
    "flag": ""
   },
   {
@@ -9035,7 +9023,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 85,
+   "age_days": 86,
    "flag": ""
   },
   {
@@ -9069,7 +9057,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 88,
+   "age_days": 89,
    "flag": ""
   },
   {
@@ -9103,7 +9091,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 65,
+   "age_days": 66,
    "flag": ""
   },
   {
@@ -9137,7 +9125,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 65,
+   "age_days": 66,
    "flag": ""
   },
   {
@@ -9171,7 +9159,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -9205,7 +9193,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 65,
+   "age_days": 66,
    "flag": ""
   },
   {
@@ -9239,7 +9227,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -9273,7 +9261,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -9307,7 +9295,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -9341,7 +9329,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -9375,7 +9363,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 65,
+   "age_days": 66,
    "flag": ""
   },
   {
@@ -9409,7 +9397,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 64,
+   "age_days": 65,
    "flag": ""
   },
   {
@@ -9426,7 +9414,7 @@
    "url": "https://iris.who.int/server/api/core/bitstreams/289a875c-cc89-4914-90ad-eb3c578ebaf6/content",
    "file_name": "WHO-MHP-HPS-EML-2023.02-eng.pdf",
    "status": "ok",
-   "age_days": 461,
+   "age_days": 462,
    "flag": ""
   },
   {
@@ -9443,7 +9431,7 @@
    "url": "https://iris.who.int/server/api/core/bitstreams/47e5d35a-5791-4cb3-a446-1e56bbeca634/content",
    "file_name": "WHO-MHP-HPS-EML-2023.03-eng.pdf",
    "status": "ok",
-   "age_days": 460,
+   "age_days": 461,
    "flag": ""
   },
   {
@@ -9613,7 +9601,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 57,
+   "age_days": 58,
    "flag": ""
   },
   {
@@ -9659,7 +9647,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 47,
+   "age_days": 48,
    "flag": ""
   },
   {
@@ -9705,7 +9693,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 47,
+   "age_days": 48,
    "flag": ""
   },
   {
@@ -9745,7 +9733,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 57,
+   "age_days": 58,
    "flag": ""
   },
   {
@@ -9785,7 +9773,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -9831,7 +9819,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 8,
+   "age_days": 9,
    "flag": ""
   },
   {
@@ -9851,7 +9839,7 @@
     "ubuntu-26.04.1-desktop-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 119,
+   "age_days": 120,
    "flag": ""
   },
   {
@@ -9871,7 +9859,7 @@
     "ubuntu-26.04.1-live-server-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 119,
+   "age_days": 120,
    "flag": ""
   },
   {
@@ -9891,7 +9879,7 @@
     "xubuntu-26.04.1-desktop-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 119,
+   "age_days": 120,
    "flag": ""
   },
   {
@@ -9911,7 +9899,7 @@
     "lubuntu-26.04.1-desktop-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 119,
+   "age_days": 120,
    "flag": ""
   },
   {
@@ -9930,7 +9918,7 @@
     "linuxmint-22.3-xfce-64bit.iso"
    ],
    "status": "ok",
-   "age_days": 349,
+   "age_days": 350,
    "flag": ""
   },
   {
@@ -9949,7 +9937,7 @@
     "debian-live-13.8.0-amd64-xfce.iso"
    ],
    "status": "ok",
-   "age_days": 32,
+   "age_days": 33,
    "flag": ""
   },
   {
@@ -9968,7 +9956,7 @@
     "void-live-x86_64-20250202-xfce.iso"
    ],
    "status": "ok",
-   "age_days": 689,
+   "age_days": 690,
    "flag": ""
   },
   {
@@ -9987,7 +9975,7 @@
     "CorePlus-16.2.iso"
    ],
    "status": "ok",
-   "age_days": 450,
+   "age_days": 451,
    "flag": ""
   },
   {
@@ -10006,7 +9994,7 @@
     "archlinux-2026.12.01-x86_64.iso"
    ],
    "status": "ok",
-   "age_days": 22,
+   "age_days": 23,
    "flag": ""
   },
   {
@@ -10025,7 +10013,7 @@
     "https://download.tails.net/tails/stable/tails-amd64-7.19.1/tails-amd64-7.19.1.iso"
    ],
    "status": "ok",
-   "age_days": 6,
+   "age_days": 7,
    "flag": "NEWER than catalog"
   },
   {
@@ -10044,7 +10032,7 @@
     "https://fastly-cdn.system-rescue.org/releases/13.04/systemrescue-13.04-amd64.iso"
    ],
    "status": "ok",
-   "age_days": 4,
+   "age_days": 5,
    "flag": ""
   },
   {
@@ -10101,7 +10089,7 @@
    "file_name": "LibreOffice_26.8.3_Win_x86-64.msi",
    "checksum_url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/win/x86_64/LibreOffice_26.8.3_Win_x86-64.msi.sha256",
    "status": "ok",
-   "age_days": 42,
+   "age_days": 43,
    "flag": ""
   },
   {
@@ -10119,7 +10107,7 @@
    "file_name": "LibreOffice_26.8.3_MacOS_aarch64.dmg",
    "checksum_url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg.sha256",
    "status": "ok",
-   "age_days": 25,
+   "age_days": 26,
    "flag": ""
   },
   {
@@ -10147,7 +10135,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "flag": ""
   },
   {
@@ -10175,7 +10163,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "flag": ""
   },
   {
@@ -10203,7 +10191,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "flag": ""
   },
   {
@@ -10222,7 +10210,7 @@
     "/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe"
    ],
    "status": "ok",
-   "age_days": 261,
+   "age_days": 262,
    "flag": ""
   },
   {
@@ -10286,7 +10274,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 3,
+   "age_days": 4,
    "flag": ""
   },
   {
@@ -10350,7 +10338,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 3,
+   "age_days": 4,
    "flag": ""
   },
   {
@@ -10414,7 +10402,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 3,
+   "age_days": 4,
    "flag": ""
   },
   {
@@ -10431,7 +10419,7 @@
    "url": "https://download.mozilla.org/?product=firefox-esr-latest-ssl&os=win64&lang=en-US",
    "file_name": "Firefox Setup 153.9.0esr.exe",
    "status": "ok",
-   "age_days": 15,
+   "age_days": 16,
    "flag": ""
   },
   {
@@ -10448,7 +10436,7 @@
    "url": "https://download.mozilla.org/?product=thunderbird-latest-ssl&os=win64&lang=en-US",
    "file_name": "Thunderbird Setup 162.0.exe",
    "status": "ok",
-   "age_days": 15,
+   "age_days": 16,
    "flag": ""
   },
   {
@@ -10560,7 +10548,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 7,
+   "age_days": 8,
    "flag": ""
   },
   {
@@ -10589,7 +10577,7 @@
    ],
    "checksum_url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.msi.DIGEST",
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -10689,7 +10677,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -10789,7 +10777,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -10877,7 +10865,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 10,
+   "age_days": 11,
    "flag": ""
   },
   {
@@ -10953,7 +10941,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 51,
+   "age_days": 52,
    "flag": ""
   },
   {
@@ -10999,7 +10987,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 51,
+   "age_days": 52,
    "flag": ""
   },
   {
@@ -11037,7 +11025,7 @@
     "gpg4win-5.1.2.exe"
    ],
    "status": "ok",
-   "age_days": 33,
+   "age_days": 34,
    "flag": ""
   },
   {
@@ -11083,7 +11071,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 15,
+   "age_days": 16,
    "flag": ""
   },
   {
@@ -11129,7 +11117,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 15,
+   "age_days": 16,
    "flag": ""
   },
   {
@@ -11147,7 +11135,6 @@
    "asset_name": "androidApp-fdroid-universal-release.apk",
    "release_url": "https://github.com/meshtastic/Meshtastic-Android/releases/tag/v2.8.5",
    "history": [
-    "v2.8.0",
     "v2.8.1",
     "v2.8.2",
     "v2.8.3",
@@ -11155,11 +11142,6 @@
     "v2.8.5"
    ],
    "history_dates": [
-    {
-     "version": "v2.8.0",
-     "date": "2026-07-29",
-     "size": 20117615
-    },
     {
      "version": "v2.8.1",
      "date": "2026-08-20",
@@ -11187,7 +11169,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 26,
+   "age_days": 27,
    "flag": ""
   },
   {
@@ -11204,7 +11186,7 @@
    "url": "https://briarproject.org/apk/briar.apk",
    "file_name": "briar.apk",
    "status": "ok",
-   "age_days": 54,
+   "age_days": 55,
    "flag": ""
   },
   {
@@ -11221,7 +11203,7 @@
    "url": "https://f-droid.org/F-Droid.apk",
    "file_name": "F-Droid.apk",
    "status": "ok",
-   "age_days": 47,
+   "age_days": 48,
    "flag": ""
   },
   {
@@ -11249,7 +11231,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 20,
+   "age_days": 21,
    "flag": ""
   },
   {
@@ -11277,7 +11259,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 20,
+   "age_days": 21,
    "flag": ""
   },
   {
@@ -11305,7 +11287,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 20,
+   "age_days": 21,
    "flag": ""
   },
   {
@@ -11360,7 +11342,7 @@
    "url": "https://download.qgis.org/downloads/QGIS-OSGeo4W-4.4.0-1.msi",
    "file_name": "QGIS-OSGeo4W-4.4.0-1.msi",
    "status": "ok",
-   "age_days": 32,
+   "age_days": 33,
    "flag": ""
   },
   {
@@ -11388,7 +11370,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 2145,
+   "age_days": 2146,
    "flag": ""
   },
   {
@@ -11416,7 +11398,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 2145,
+   "age_days": 2146,
    "flag": ""
   },
   {
@@ -11474,7 +11456,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1492,
+   "age_days": 1493,
    "flag": ""
   },
   {
@@ -11502,7 +11484,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1492,
+   "age_days": 1493,
    "flag": ""
   },
   {
@@ -11530,7 +11512,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1492,
+   "age_days": 1493,
    "flag": ""
   },
   {
@@ -11562,7 +11544,7 @@
     "vlc-3.0.24-win64.exe"
    ],
    "status": "ok",
-   "age_days": 93,
+   "age_days": 94,
    "flag": ""
   },
   {
@@ -11581,7 +11563,7 @@
     "VLC-Android-3.7.2-arm64-v8a.apk"
    ],
    "status": "ok",
-   "age_days": 70,
+   "age_days": 71,
    "flag": ""
   },
   {
@@ -11593,8 +11575,8 @@
    "catalog_snapshot": "latest",
    "verified_on": "2026-12-13",
    "latest": "latest",
-   "date": "2026-12-22",
-   "size": 206335101,
+   "date": "2026-12-23",
+   "size": 206367830,
    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
    "asset_name": "ffmpeg-master-latest-win64-gpl.zip",
    "release_url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest",
@@ -11604,8 +11586,8 @@
    "history_dates": [
     {
      "version": "latest",
-     "date": "2026-12-22",
-     "size": 206335101
+     "date": "2026-12-23",
+     "size": 206367830
     }
    ],
    "status": "ok",
@@ -11621,8 +11603,8 @@
    "catalog_snapshot": "latest",
    "verified_on": "2026-12-13",
    "latest": "latest",
-   "date": "2026-12-22",
-   "size": 64992176,
+   "date": "2026-12-23",
+   "size": 65132536,
    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz",
    "asset_name": "ffmpeg-master-latest-linux64-gpl.tar.xz",
    "release_url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest",
@@ -11632,8 +11614,8 @@
    "history_dates": [
     {
      "version": "latest",
-     "date": "2026-12-22",
-     "size": 64992176
+     "date": "2026-12-23",
+     "size": 65132536
     }
    ],
    "status": "ok",
@@ -11660,7 +11642,7 @@
     "gimp-3.2.8-setup.exe"
    ],
    "status": "ok",
-   "age_days": 50,
+   "age_days": 51,
    "flag": ""
   },
   {
@@ -11693,7 +11675,7 @@
     "blender-5.3.1-windows-x64.msi"
    ],
    "status": "ok",
-   "age_days": 15,
+   "age_days": 16,
    "flag": ""
   },
   {
@@ -11713,7 +11695,7 @@
     "blender-5.3.1-linux-x64.tar.xz"
    ],
    "status": "ok",
-   "age_days": 15,
+   "age_days": 16,
    "flag": ""
   },
   {
@@ -11733,7 +11715,7 @@
     "blender-5.3.1-macos-arm64.dmg"
    ],
    "status": "ok",
-   "age_days": 15,
+   "age_days": 16,
    "flag": ""
   },
   {
@@ -11773,7 +11755,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 51,
+   "age_days": 52,
    "flag": ""
   },
   {
@@ -11813,7 +11795,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 51,
+   "age_days": 52,
    "flag": ""
   },
   {
@@ -11901,7 +11883,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 51,
+   "age_days": 52,
    "flag": ""
   },
   {
@@ -12013,7 +11995,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 3,
+   "age_days": 4,
    "flag": ""
   },
   {
@@ -12077,7 +12059,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 31,
+   "age_days": 32,
    "flag": ""
   },
   {
@@ -12141,7 +12123,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 31,
+   "age_days": 32,
    "flag": ""
   },
   {
@@ -12163,7 +12145,7 @@
     "kdenlive-26.08.3_standalone.exe"
    ],
    "status": "ok",
-   "age_days": 47,
+   "age_days": 48,
    "flag": ""
   },
   {
@@ -12185,7 +12167,7 @@
     "kdenlive-26.08.3-x86_64.AppImage"
    ],
    "status": "ok",
-   "age_days": 47,
+   "age_days": 48,
    "flag": ""
   },
   {
@@ -12297,7 +12279,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 46,
+   "age_days": 47,
    "flag": ""
   },
   {
@@ -12409,7 +12391,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 46,
+   "age_days": 47,
    "flag": ""
   },
   {
@@ -12479,7 +12461,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 23,
+   "age_days": 24,
    "flag": ""
   },
   {
@@ -12496,7 +12478,7 @@
    "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-amd64.exe",
    "file_name": "python-3.14.9-amd64.exe",
    "status": "ok",
-   "age_days": 63,
+   "age_days": 64,
    "flag": ""
   },
   {
@@ -12608,7 +12590,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 56,
+   "age_days": 57,
    "flag": ""
   },
   {
@@ -12654,7 +12636,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 56,
+   "age_days": 57,
    "flag": ""
   },
   {
@@ -12688,7 +12670,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 798,
+   "age_days": 799,
    "flag": ""
   },
   {
@@ -12800,7 +12782,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 297,
+   "age_days": 298,
    "flag": ""
   },
   {
@@ -12864,7 +12846,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 32,
+   "age_days": 33,
    "flag": ""
   },
   {
@@ -12976,7 +12958,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 36,
+   "age_days": 37,
    "flag": ""
   },
   {
@@ -12993,7 +12975,7 @@
    "url": "https://www.cgsecurity.org/testdisk-7.2.win64.zip",
    "file_name": "testdisk-7.2.win64.zip",
    "status": "ok",
-   "age_days": 1055,
+   "age_days": 1056,
    "flag": ""
   },
   {
@@ -13016,7 +12998,7 @@
     "Wireshark-5.0.1-x64.exe"
    ],
    "status": "ok",
-   "age_days": 7,
+   "age_days": 8,
    "flag": ""
   },
   {
@@ -13062,7 +13044,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 580,
+   "age_days": 581,
    "flag": ""
   },
   {
@@ -13126,7 +13108,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 9,
+   "age_days": 10,
    "flag": ""
   },
   {
@@ -13202,7 +13184,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 9,
+   "age_days": 10,
    "flag": ""
   },
   {
@@ -13278,7 +13260,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 9,
+   "age_days": 10,
    "flag": ""
   },
   {
@@ -13330,7 +13312,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 13,
+   "age_days": 14,
    "flag": ""
   },
   {
@@ -13382,7 +13364,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 13,
+   "age_days": 14,
    "flag": ""
   },
   {
@@ -13401,7 +13383,7 @@
    "model_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K",
    "sha256": "9d943391eed4e53cc9aec084ca57bf805731fb5b8ebf3b3ea814377771d2be71",
    "status": "ok",
-   "age_days": 133,
+   "age_days": 134,
    "flag": ""
   },
   {
@@ -13420,7 +13402,7 @@
    "model_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K",
    "sha256": "3bcbc8168aea8ac0b29e7e9aa5029fdefe84f99cd1bb768074ac02d9a6793db5",
    "status": "ok",
-   "age_days": 133,
+   "age_days": 134,
    "flag": ""
   },
   {
@@ -13491,7 +13473,7 @@
    ],
    "file_name": "BOSL2-v2.0.794.zip",
    "status": "ok",
-   "age_days": 3,
+   "age_days": 4,
    "flag": ""
   },
   {
@@ -13630,7 +13612,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 9,
+   "age_days": 10,
    "flag": "updated since catalog"
   },
   {
@@ -13736,7 +13718,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 21,
+   "age_days": 22,
    "flag": ""
   },
   {
@@ -13818,7 +13800,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 288,
+   "age_days": 289,
    "flag": ""
   },
   {
@@ -13852,7 +13834,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 146,
+   "age_days": 147,
    "flag": ""
   },
   {
@@ -13880,7 +13862,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 705,
+   "age_days": 706,
    "flag": ""
   },
   {
@@ -13914,7 +13896,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 341,
+   "age_days": 342,
    "flag": ""
   },
   {
@@ -13948,7 +13930,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 341,
+   "age_days": 342,
    "flag": ""
   },
   {
@@ -13976,7 +13958,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 23,
+   "age_days": 24,
    "flag": ""
   },
   {
@@ -14004,7 +13986,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 30,
+   "age_days": 31,
    "flag": ""
   },
   {
@@ -14038,7 +14020,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 711,
+   "age_days": 712,
    "flag": ""
   },
   {
@@ -14066,7 +14048,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 677,
+   "age_days": 678,
    "flag": ""
   },
   {
@@ -14100,7 +14082,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 555,
+   "age_days": 556,
    "flag": ""
   },
   {
@@ -14134,7 +14116,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 31,
+   "age_days": 32,
    "flag": ""
   },
   {
@@ -14313,7 +14295,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 33,
+   "age_days": 34,
    "flag": ""
   },
   {
@@ -14389,7 +14371,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 33,
+   "age_days": 34,
    "flag": ""
   },
   {
@@ -14417,7 +14399,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1135,
+   "age_days": 1136,
    "flag": ""
   },
   {
@@ -14445,7 +14427,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1135,
+   "age_days": 1136,
    "flag": ""
   },
   {
@@ -14473,7 +14455,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 1135,
+   "age_days": 1136,
    "flag": ""
   },
   {
@@ -14492,7 +14474,7 @@
    "model_url": "https://huggingface.co/ggerganov/whisper.cpp",
    "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
    "status": "ok",
-   "age_days": 785,
+   "age_days": 786,
    "flag": "NEWER than catalog"
   },
   {
@@ -14511,7 +14493,7 @@
    "model_url": "https://huggingface.co/ggerganov/whisper.cpp",
    "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
    "status": "ok",
-   "age_days": 785,
+   "age_days": 786,
    "flag": "NEWER than catalog"
   },
   {
@@ -14530,7 +14512,7 @@
    "model_url": "https://huggingface.co/rhasspy/piper-voices",
    "sha256": "cf9ccdec59f05adee47173f6fb4d89e8b0c5f30c178748d2572fe4efd1d2724c",
    "status": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "flag": "NEWER than catalog"
   },
   {
@@ -14549,7 +14531,7 @@
    "model_url": "https://huggingface.co/rhasspy/piper-voices",
    "sha256": "b3990d7606e183ec8dbfba70a4607074f162de1a0c412e0180d1ff60bb154eca",
    "status": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "flag": "NEWER than catalog"
   },
   {
@@ -14568,7 +14550,7 @@
    "model_url": "https://huggingface.co/rhasspy/piper-voices",
    "sha256": "4cabf7c3a638017137f34a1516522032d4fe3f38228a843cc9b764ddcbcd9e09",
    "status": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "flag": "NEWER than catalog"
   },
   {
@@ -14784,7 +14766,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 67,
+   "age_days": 68,
    "flag": ""
   },
   {
@@ -14818,7 +14800,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 67,
+   "age_days": 68,
    "flag": ""
   },
   {
@@ -14852,7 +14834,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 67,
+   "age_days": 68,
    "flag": ""
   },
   {
@@ -14904,7 +14886,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 86,
+   "age_days": 87,
    "flag": ""
   },
   {
@@ -14956,7 +14938,7 @@
     }
    ],
    "status": "ok",
-   "age_days": 86,
+   "age_days": 87,
    "flag": ""
   },
   {
