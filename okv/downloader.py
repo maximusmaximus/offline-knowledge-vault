@@ -437,6 +437,7 @@ def stream_download_resumable(
     progress_reset_bytes: int = 4 * 1024 * 1024,
     on_mirror: Callable[[str, int], None] | None = None,
     on_event: Callable[[str], None] | None = None,
+    extra_headers: dict[str, str] | None = None,
 ) -> int:
     """Pure-Python resumable HTTP downloader with Metalink/redirect mirror retry, slow-mirror failover & cancellation."""
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -530,6 +531,8 @@ def stream_download_resumable(
             except Exception:
                 part_meta = {}
         hdrs = {"User-Agent": UA}
+        if extra_headers:
+            hdrs.update(extra_headers)
         sent_if_range = False
         if existing > 0:
             hdrs["Range"] = f"bytes={existing}-"

@@ -280,6 +280,96 @@ class TestOptionBCatalogAndSyncEngines(unittest.TestCase):
                 srv.shutdown()
                 srv.server_close()
 
+    def test_museum_cc0_artic_headers_and_nga_fallback(self) -> None:
+        """Regression: ARTIC IIIF requires browser UA + Referer (else 403) and NGA CSV streams cleanly when CMA is down."""
+        import http.server
+        import socketserver
+        from unittest import mock
+        import okv.media_sync as ms
+
+        fake_jpg = b"\xff\xd8\xff\xe0" + b"MUSEUM_IMG" * 200
+        seen_artic_ref: list[str] = []
+
+        class _MuseumHandler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, fmt, *args):
+                return
+
+            def do_GET(self):
+                if self.path.startswith("/cma"):
+                    self.send_error(504, "CMA Gateway Timeout")
+                    return
+                if self.path.startswith("/artic/search"):
+                    body = json.dumps({
+                        "data": [{"id": 28560, "title": "The Bedroom", "artist_display": "Vincent van Gogh",
+                                  "date_display": "1889", "medium_display": "Oil on canvas",
+                                  "department_title": "Painting", "image_id": "abc-123"}]
+                    }).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                if self.path.startswith("/iiif/abc-123/"):
+                    ref = self.headers.get("Referer", "")
+                    ua = self.headers.get("User-Agent", "")
+                    seen_artic_ref.append(ref)
+                    if "artic.edu" not in ref or "Mozilla/" not in ua:
+                        self.send_error(403, "Forbidden")
+                        return
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/jpeg")
+                    self.send_header("Content-Length", str(len(fake_jpg)))
+                    self.end_headers()
+                    self.wfile.write(fake_jpg)
+                    return
+                if self.path.startswith("/nga/published_images.csv"):
+                    base = f"http://127.0.0.1:{self.server.server_address[1]}/nga-iiif/uuid-99"
+                    csv_body = (
+                        "uuid,iiifurl,iiifthumburl,viewtype,sequence,width,height,maxpixels,openaccess,created,modified,depictstmsobjectid,assistivetext\n"
+                        f'uuid-99,{base},{base}/thumb.jpg,primary,0,1200,900,,1,2020-01-01,2026-01-01,17387,"Blue ceramic jugs with painted birds."\n'
+                    ).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/plain; charset=utf-8")
+                    self.send_header("Content-Length", str(len(csv_body)))
+                    self.end_headers()
+                    self.wfile.write(csv_body)
+                    return
+                if self.path.startswith("/nga-iiif/uuid-99/"):
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/jpeg")
+                    self.send_header("Content-Length", str(len(fake_jpg)))
+                    self.end_headers()
+                    self.wfile.write(fake_jpg)
+                    return
+                self.send_error(404)
+
+        httpd = socketserver.TCPServer(("127.0.0.1", 0), _MuseumHandler)
+        port = httpd.server_address[1]
+        th = threading.Thread(target=httpd.serve_forever, daemon=True)
+        th.start()
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                vp = Path(td)
+                with (
+                    mock.patch.object(ms, "CLEVELAND_API", f"http://127.0.0.1:{port}/cma"),
+                    mock.patch.object(ms, "ARTIC_API", f"http://127.0.0.1:{port}/artic/search"),
+                    mock.patch.object(ms, "ARTIC_IIIF", f"http://127.0.0.1:{port}/iiif"),
+                    mock.patch.object(ms, "NGA_OPENDATA_CSV", f"http://127.0.0.1:{port}/nga/published_images.csv"),
+                ):
+                    rep = sync_media_collection(
+                        "images-art-museums-cc0", vp, catalog_file=ROOT / "catalog.yaml", max_items=6,
+                    )
+                self.assertTrue(rep["ok"])
+                self.assertEqual(rep["downloaded"], 2)
+                self.assertTrue(any("artic.edu" in r for r in seen_artic_ref))
+                hits = search_visual_archives("ceramic jugs birds", vp, catalog_file=ROOT / "catalog.yaml")
+                self.assertEqual(hits["total_matches"], 1)
+                self.assertIn("National Gallery of Art", hits["results"][0]["creator"])
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

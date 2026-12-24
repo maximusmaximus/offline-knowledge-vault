@@ -18,8 +18,10 @@ index (`media_fts.sqlite`) for <15 ms offline search via `search_audio_library()
 """
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import hashlib
+import io
 import json
 import os
 import re
@@ -48,6 +50,11 @@ WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
 CLEVELAND_API = "https://openaccess-api.clevelandart.org/api/artworks/"
 ARTIC_API = "https://api.artic.edu/api/v1/artworks/search"
 ARTIC_IIIF = "https://www.artic.edu/iiif/2"
+NGA_OPENDATA_CSV = "https://raw.githubusercontent.com/NationalGalleryOfArt/opendata/main/data/published_images.csv"
+BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 NASA_IMG_API = "https://images-api.nasa.gov/search"
 SMITHSONIAN_S3_BASE = "https://smithsonian-open-access.s3.amazonaws.com"
 POLYHAVEN_API = "https://api.polyhaven.com"
@@ -642,7 +649,7 @@ def _sync_wikimedia_commons(
     return {"downloaded": downloaded, "skipped": skipped, "failed": failed, "total_bytes": used_bytes, "items": items_out}
 
 
-# ── Provider 3: World Art Museums CC0 (`museum_cc0`: Cleveland + Art Institute)
+# ── Provider 3: World Art Museums CC0 (`museum_cc0`: Cleveland + NGA + Art Institute)
 
 def _sync_museum_cc0(
     spec: dict[str, Any],
@@ -657,29 +664,32 @@ def _sync_museum_cc0(
 ) -> dict[str, Any]:
     state = _load_state(col_dir)
     used_bytes = sum(int(r.get("size_bytes") or 0) for r in state.values() if r.get("file") and (col_dir / str(r["file"])).is_file())
-    on_log(f"[museum_cc0] syncing Cleveland Museum & Art Institute of Chicago CC0 artworks (cap={human_bytes(budget_bytes)}, used={human_bytes(used_bytes)})")
+    on_log(
+        f"[museum_cc0] syncing Cleveland Museum, National Gallery of Art (NGA) & Art Institute of Chicago "
+        f"CC0 artworks (cap={human_bytes(budget_bytes)}, used={human_bytes(used_bytes)})"
+    )
 
     downloaded = skipped = failed = 0
     items_out: list[dict[str, Any]] = []
-    half = max(5, max_items // 2)
+    third = max(2, max_items // 3)
 
-    # Part A: Cleveland Museum of Art CC0 Open Access API
+    # Part A: Cleveland Museum of Art CC0 Open Access API (fast timeout; skips gracefully if offline)
     cma_skip = 0
     cma_seen = 0
-    while cma_seen < half and used_bytes < budget_bytes:
-        lim = min(100, half - cma_seen)
+    while cma_seen < third and used_bytes < budget_bytes:
+        lim = min(100, third - cma_seen)
         try:
-            doc = _http_get_json(f"{CLEVELAND_API}?cc0=1&has_image=1&limit={lim}&skip={cma_skip}", timeout=30)
+            doc = _http_get_json(f"{CLEVELAND_API}?cc0=1&has_image=1&limit={lim}&skip={cma_skip}", timeout=15)
         except Exception as ex:
             failed += 1
-            on_log(f"[error] Cleveland API: {ex}")
+            on_log(f"[error] Cleveland API (skipping to NGA/ARTIC): {ex}")
             break
         rows = doc.get("data") or []
         if not rows:
             break
         cma_skip += len(rows)
         for aw in rows:
-            if cma_seen >= half or used_bytes >= budget_bytes:
+            if cma_seen >= third or used_bytes >= budget_bytes:
                 break
             if not _has_headroom(col_dir, min_free_floor):
                 used_bytes = budget_bytes
@@ -732,11 +742,18 @@ def _sync_museum_cc0(
                 failed += 1
                 on_log(f"[error] CMA {aid}: {ex}")
 
-    # Part B: Art Institute of Chicago CC0 IIIF API
+    # Part B: Art Institute of Chicago CC0 IIIF API (browser UA + Referer; Elasticsearch cap <= 10,000 hits)
+    artic_cap = min(9500, max(2, (max_items - cma_seen) // 2))
+    artic_headers = {
+        "User-Agent": BROWSER_UA,
+        "Referer": "https://www.artic.edu/",
+        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+    }
     aic_page = 1
     aic_seen = 0
-    while aic_seen < half and used_bytes < budget_bytes:
-        lim = min(100, half - aic_seen)
+    aic_consec_err = 0
+    while aic_seen < artic_cap and aic_page <= 95 and used_bytes < budget_bytes and aic_consec_err < 15:
+        lim = min(100, artic_cap - aic_seen)
         qs = urllib.parse.urlencode({
             "query[term][is_public_domain]": "true",
             "fields": "id,title,artist_display,date_display,medium_display,department_title,image_id",
@@ -754,7 +771,7 @@ def _sync_museum_cc0(
             break
         aic_page += 1
         for aw in rows:
-            if aic_seen >= half or used_bytes >= budget_bytes:
+            if aic_seen >= artic_cap or used_bytes >= budget_bytes or aic_consec_err >= 15:
                 break
             if not _has_headroom(col_dir, min_free_floor):
                 used_bytes = budget_bytes
@@ -771,6 +788,7 @@ def _sync_museum_cc0(
                 continue
             title = str(aw.get("title") or f"ARTIC_{aid}")
             img_url = f"{ARTIC_IIIF}/{image_id}/full/1200,/0/default.jpg"
+            alt_url = f"{ARTIC_IIIF}/{image_id}/full/843,/0/default.jpg"
             safe_f = _safe_name(f"artic_{aid}_{title}.jpg", f"artic_{aid}.jpg", max_len=90)
             rel = f"artic/{safe_f}"
             if dry_run:
@@ -778,10 +796,18 @@ def _sync_museum_cc0(
                 continue
             out_path = col_dir / "artic" / safe_f
             try:
-                sz_got = stream_download_resumable(img_url, out_path, min_speed_bps=0, retries=3)
+                sz_got = stream_download_resumable(
+                    img_url,
+                    out_path,
+                    mirror_urls=[alt_url],
+                    min_speed_bps=0,
+                    retries=2,
+                    extra_headers=artic_headers,
+                )
                 if sz_got < 1024:
                     out_path.unlink(missing_ok=True)
                     raise ValueError("Invalid image size")
+                aic_consec_err = 0
                 state[ikey] = {
                     "title": title,
                     "creator": str(aw.get("artist_display") or "")[:160],
@@ -798,12 +824,83 @@ def _sync_museum_cc0(
                 used_bytes += sz_got
                 downloaded += 1
                 items_out.append({"id": ikey, "title": title, "status": "done", "file": rel, "size_bytes": sz_got})
-                if downloaded % 50 == 0:
+                if downloaded % 50 == 0 or downloaded <= 3:
                     _save_state(col_dir, state)
                     on_log(f"[museum_cc0] {downloaded} artworks synced ({skipped} skipped, {human_bytes(used_bytes)})")
             except Exception as ex:
                 failed += 1
+                aic_consec_err += 1
                 on_log(f"[error] ARTIC {aid}: {ex}")
+
+    # Part C: National Gallery of Art (Washington, D.C.) CC0 Open Data CSV + IIIF (50k+ artworks with rich alt-text)
+    nga_cap = max(0, max_items - cma_seen - aic_seen)
+    nga_seen = 0
+    if nga_cap > 0 and used_bytes < budget_bytes:
+        try:
+            req = urllib.request.Request(NGA_OPENDATA_CSV, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=45, context=get_ssl_context()) as resp:
+                reader = csv.DictReader(io.TextIOWrapper(resp, encoding="utf-8", errors="replace"))
+                for row in reader:
+                    if nga_seen >= nga_cap or used_bytes >= budget_bytes:
+                        break
+                    if not _has_headroom(col_dir, min_free_floor):
+                        used_bytes = budget_bytes
+                        break
+                    if str(row.get("openaccess") or "").strip() != "1":
+                        continue
+                    if str(row.get("viewtype") or "").strip().lower() not in ("primary", ""):
+                        continue
+                    iiif_base = str(row.get("iiifurl") or "").strip().rstrip("/")
+                    uuid_s = str(row.get("uuid") or "").strip()
+                    if not iiif_base.startswith("http") or not uuid_s:
+                        continue
+                    nga_seen += 1
+                    obj_id = str(row.get("depictstmsobjectid") or uuid_s[:12]).strip()
+                    ikey = f"nga:{uuid_s}"
+                    existing = state.get(ikey)
+                    if existing and existing.get("file") and (col_dir / str(existing["file"])).is_file():
+                        skipped += 1
+                        continue
+                    alt_txt = str(row.get("assistivetext") or "").strip()
+                    short_title = alt_txt.split(".")[0][:72].strip() if alt_txt else f"NGA Artwork {obj_id}"
+                    title = short_title or f"NGA Artwork {obj_id}"
+                    img_url = f"{iiif_base}/full/!1200,1200/0/default.jpg"
+                    safe_f = _safe_name(f"nga_{obj_id}_{uuid_s[:8]}.jpg", f"nga_{uuid_s[:12]}.jpg", max_len=90)
+                    rel = f"nga/{safe_f}"
+                    if dry_run:
+                        items_out.append({"id": ikey, "title": title, "status": "planned", "file": rel})
+                        continue
+                    out_path = col_dir / "nga" / safe_f
+                    try:
+                        sz_got = stream_download_resumable(img_url, out_path, min_speed_bps=0, retries=3)
+                        if sz_got < 1024:
+                            out_path.unlink(missing_ok=True)
+                            raise ValueError("Invalid image size")
+                        state[ikey] = {
+                            "title": title,
+                            "creator": "National Gallery of Art, Washington",
+                            "tags": ["National Gallery of Art", "CC0 Open Access", "Fine Art"],
+                            "description": alt_txt[:400],
+                            "license": "CC0 1.0 (National Gallery of Art)",
+                            "media_kind": "image",
+                            "url": img_url,
+                            "file": rel,
+                            "size_bytes": sz_got,
+                            "sha256": file_hash(out_path, "sha256") if verify else None,
+                            "downloaded": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                        }
+                        used_bytes += sz_got
+                        downloaded += 1
+                        items_out.append({"id": ikey, "title": title, "status": "done", "file": rel, "size_bytes": sz_got})
+                        if downloaded % 50 == 0 or downloaded <= 3:
+                            _save_state(col_dir, state)
+                            on_log(f"[museum_cc0] {downloaded} artworks synced ({skipped} skipped, {human_bytes(used_bytes)})")
+                    except Exception as ex:
+                        failed += 1
+                        on_log(f"[error] NGA {obj_id}: {ex}")
+        except Exception as ex:
+            failed += 1
+            on_log(f"[error] NGA OpenData CSV: {ex}")
 
     if not dry_run:
         _save_state(col_dir, state)
