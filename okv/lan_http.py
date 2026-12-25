@@ -544,7 +544,7 @@ def handle_lan_get(
 
     if path == "/api/lan/setup/questions":
         cfg = get_active_lan_config(state)
-        hi = inspect_host_system(state.vault_dir)
+        hi = inspect_host_system()
         handler._send_json(get_adaptive_lan_questions(cfg, host_info=hi, vault_dir=state.vault_dir))
         return True
 
@@ -651,12 +651,12 @@ def handle_lan_post(
         return True
 
     if path == "/api/lan/setup/questions":
-        hi = inspect_host_system(state.vault_dir)
+        hi = inspect_host_system()
         handler._send_json(get_adaptive_lan_questions(body, host_info=hi, vault_dir=state.vault_dir))
         return True
 
     if path == "/api/lan/setup/apply":
-        hi = inspect_host_system(state.vault_dir)
+        hi = inspect_host_system()
         cfg = build_lan_config(body.get("answers") or body, host_info=hi)
         vp = Path(state.vault_dir or state.root)
         cfg_path = save_lan_config(vp, cfg)

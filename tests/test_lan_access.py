@@ -217,6 +217,9 @@ class TestOfflineLANSharingAndRBAC(unittest.TestCase):
                 # Physical host console (127.0.0.1, no X-Forwarded-For) stays reachable for owner setup/lockdown
                 st_host, _, _ = _http_req(f"{base}/api/lan/status")
                 self.assertEqual(st_host, 200)
+                st_q, _, b_q = _http_req(f"{base}/api/lan/setup/questions", method="POST", data={"topology": "pc_hotspot", "enabled_groups": ["admins", "kids"]})
+                self.assertEqual(st_q, 200)
+                self.assertEqual(len(json.loads(b_q)["steps"]), 8)
 
                 # 2. Field medic Bearer token -> allowed search, Kiwix proxy rewritten, MCP read_tools allowed, SQL & admin blocked!
                 med_hdr = {**lan_hdr, "Authorization": f"Bearer {dev_tok}"}

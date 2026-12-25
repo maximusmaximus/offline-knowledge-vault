@@ -1972,7 +1972,7 @@ def cmd_network(a: argparse.Namespace) -> None:
         return
 
     if action == "setup":
-        hi = inspect_host_system(vp)
+        hi = inspect_host_system()
         cfg = load_lan_config(vp)
         if a.json:
             print(json.dumps(get_adaptive_lan_questions(cfg, host_info=hi, vault_dir=vp), indent=2)); return
