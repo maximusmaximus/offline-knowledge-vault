@@ -1,0 +1,725 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-25T01:58:16+00:00",
+ "summary": "Share any Offline Knowledge Vault drive safely across an air-gapped Wi-Fi router, Ethernet switch, or PC hotspot with strict scrypt authentication, user groups, device approvals, QR join cards, Caddy local HTTPS (for phone mic/Whisper STT), Kiwix auth proxy, and AI concurrency queues.",
+ "default_config": {
+  "schema_version": 1,
+  "topology": "existing_router",
+  "access_mode": "strict_accounts",
+  "kiosk_mode": false,
+  "require_auth_localhost": false,
+  "enabled_groups": [
+   "admins",
+   "adults",
+   "kids",
+   "field_medic",
+   "workshop_ops",
+   "guests"
+  ],
+  "kids_safe_default": true,
+  "kids_quiet_hours": "21:00-07:00",
+  "guest_pass_ttl_hours": 24,
+  "onboarding_mode": "qr_pending_approval",
+  "tls_mode": "caddy_8443",
+  "hostname": "okv.local",
+  "http_port": 8765,
+  "https_port": 8443,
+  "kiwix_port": 8080,
+  "maps_port": 8082,
+  "shared_services": [
+   "kiwix_proxy",
+   "ai_chat",
+   "vector_db",
+   "voice_stt_tts",
+   "mcp_http",
+   "apk_downloads"
+  ],
+  "share_kiwix": true,
+  "host_only_destructive": true,
+  "allow_remote_admin_destructive": false,
+  "compute_profile": "conservative",
+  "max_concurrent_ai": 1,
+  "max_ai_queue": 6,
+  "ai_max_tokens_cap": 1024,
+  "generate_firewall_script": true,
+  "startup_mode": "manual_launcher",
+  "updated_at": "2026-12-25T01:58:16+00:00"
+ },
+ "questions": [
+  {
+   "step": 1,
+   "id": "topology",
+   "title": "How are devices connected to this computer?",
+   "subtitle": "Shapes interface discovery, air-gap guidance, and firewall subnet rules.",
+   "input": "single_buttons",
+   "value": "existing_router",
+   "options": [
+    {
+     "value": "existing_router",
+     "label": "Existing Wi-Fi Router",
+     "badge": "Recommended",
+     "desc": "Host PC and phones share a home/shelter router (works with internet unplugged)."
+    },
+    {
+     "value": "ethernet_switch",
+     "label": "Wired Ethernet Switch",
+     "badge": "Fastest",
+     "desc": "Lab, workshop, or EOC LAN connected via switch / patch cables."
+    },
+    {
+     "value": "pc_hotspot",
+     "label": "This PC as Air-Gapped Hotspot",
+     "badge": "No Router",
+     "desc": "Broadcast Wi-Fi directly from this PC (e.g. Windows Hotspot / Linux AP)."
+    },
+    {
+     "value": "multi_vlan",
+     "label": "Segmented / Multi-VLAN",
+     "badge": "Advanced",
+     "desc": "Separate trusted admin, household, and guest subnets with CIDR rules."
+    }
+   ],
+   "follow_ups": []
+  },
+  {
+   "step": 2,
+   "id": "access_mode",
+   "title": "What authentication level should LAN sharing enforce?",
+   "subtitle": "Localhost (127.0.0.1) stays zero-friction; LAN always protects admin & AI.",
+   "input": "single_buttons",
+   "value": "strict_accounts",
+   "options": [
+    {
+     "value": "strict_accounts",
+     "label": "Strictly Require Login / Pairing",
+     "badge": "Recommended",
+     "desc": "Every LAN browser or app must sign in or pair via QR before viewing vault data."
+    },
+    {
+     "value": "strict_plus_kiosk",
+     "label": "Strict + Optional Read-Only Kiosk",
+     "badge": "Shelter Ready",
+     "desc": "Guests can search + browse Kiwix + approved reference packs only (AI/voice/SQL/exports blocked)."
+    },
+    {
+     "value": "manual_only",
+     "label": "Maximum Lockdown",
+     "badge": "Zero Trust",
+     "desc": "No kiosk, no auto-approved invites — every user & device requires manual Admin approval."
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "id": "enabled_groups",
+   "title": "Which household or team groups will use this vault?",
+   "subtitle": "Selecting groups dynamically unlocks tailored safety & pass-expiry options below.",
+   "input": "multi_buttons",
+   "value": [
+    "admins",
+    "adults",
+    "kids",
+    "field_medic",
+    "workshop_ops",
+    "guests"
+   ],
+   "options": [
+    {
+     "value": "admins",
+     "label": "Admins (Owners)",
+     "badge": "Required",
+     "locked": true,
+     "desc": "Manage users, devices, backups, and vault sync."
+    },
+    {
+     "value": "adults",
+     "label": "Adults / Household",
+     "badge": "Recommended",
+     "desc": "Full search, Kiwix, media, exports, and stock AI agents."
+    },
+    {
+     "value": "kids",
+     "label": "Kids & K-12 Students",
+     "badge": "Safe Filter",
+     "desc": "Encyclopedias, K-12, nature & stories; blocks uncensored AI, SQL & mature/weapons manuals."
+    },
+    {
+     "value": "field_medic",
+     "label": "Field Medics & Ops",
+     "badge": "Emergency",
+     "desc": "Medical, Hesperian, WHO, Field Manuals, topos, voice STT/TTS & medic agents."
+    },
+    {
+     "value": "workshop_ops",
+     "label": "Workshop & Trades",
+     "badge": "Builder",
+     "desc": "Cars, small engines, blacksmithing, solar, electronics, 3D STLs & CAD."
+    },
+    {
+     "value": "guests",
+     "label": "Guests (Read-Only)",
+     "badge": "Temporary",
+     "desc": "Time-boxed read-only reference search & Kiwix browsing."
+    }
+   ],
+   "follow_ups": [
+    {
+     "id": "kids_quiet_hours",
+     "label": "Kids quiet hours",
+     "input": "single_buttons",
+     "value": "21:00-07:00",
+     "options": [
+      {
+       "value": "21:00-07:00",
+       "label": "9 PM – 7 AM"
+      },
+      {
+       "value": "20:00-06:30",
+       "label": "8 PM – 6:30 AM"
+      },
+      {
+       "value": "none",
+       "label": "No quiet hours"
+      }
+     ]
+    },
+    {
+     "id": "guest_pass_ttl_hours",
+     "label": "Default guest pass duration",
+     "input": "single_buttons",
+     "value": 24,
+     "options": [
+      {
+       "value": 4,
+       "label": "4 hours"
+      },
+      {
+       "value": 24,
+       "label": "24 hours"
+      },
+      {
+       "value": 168,
+       "label": "7 days"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "id": "onboarding_mode",
+   "title": "How should new phones, tablets & laptops join?",
+   "subtitle": "Controls what happens when someone scans a pairing QR code or enters a 6-digit PIN.",
+   "input": "single_buttons",
+   "value": "qr_pending_approval",
+   "options": [
+    {
+     "value": "qr_pending_approval",
+     "label": "QR -> Pending Approval Queue",
+     "badge": "Recommended",
+     "desc": "New devices wait in Devices -> Pending until Admin clicks Approve (auto-approve optional per invite)."
+    },
+    {
+     "value": "qr_auto_approve_invites",
+     "label": "Valid Invite Auto-Approves",
+     "badge": "Fast Onboarding",
+     "desc": "Any device holding a fresh unexpired single-use QR/PIN activates immediately."
+    },
+    {
+     "value": "admin_issued_only",
+     "label": "Admin-Issued Only",
+     "badge": "Strictest",
+     "desc": "Disable self-pairing completely; Admins create every account and device token."
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "id": "tls_mode",
+   "title": "Enable Local HTTPS for phone microphone & clipboard?",
+   "subtitle": "Caddy binary tracked in catalog.yaml (download caddy-windows/linux/macos).",
+   "input": "single_buttons",
+   "value": "caddy_8443",
+   "options": [
+    {
+     "value": "caddy_8443",
+     "label": "Caddy Local HTTPS :8443 (okv.local)",
+     "badge": "Recommended",
+     "desc": "No admin rights needed; enables phone mic (Whisper STT), clipboard & encrypted LAN traffic. HTTP fallback on :8765."
+    },
+    {
+     "value": "caddy_443",
+     "label": "Caddy HTTPS :443 (Clean URLs)",
+     "badge": "Requires Admin",
+     "desc": "Standard https://okv.local with zero port suffix; needs elevated/root port binding."
+    },
+    {
+     "value": "plain_http_only",
+     "label": "Plain HTTP :8765 Only",
+     "badge": "Simplest",
+     "desc": "Zero certificate install on phones, but browsers block mic/clipboard over LAN."
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "id": "shared_services",
+   "title": "Which vault capabilities should LAN devices reach?",
+   "subtitle": "Kiwix and llama-server stay private on 127.0.0.1 and are proxied through OKV RBAC.",
+   "input": "multi_buttons",
+   "value": [
+    "kiwix_proxy",
+    "ai_chat",
+    "vector_db",
+    "voice_stt_tts",
+    "mcp_http",
+    "apk_downloads"
+   ],
+   "options": [
+    {
+     "value": "kiwix_proxy",
+     "label": "Kiwix ZIMs (Auth-Proxied)",
+     "badge": "Core",
+     "desc": "Serves Wikipedia, WikiMed, manuals via `/kiwix/*` instead of exposing raw port 8080."
+    },
+    {
+     "value": "vector_db",
+     "label": "Images & Vector DB",
+     "badge": "Zero-LLM",
+     "desc": "Fast multimodal search returning paired images, books & audio clips."
+    },
+    {
+     "value": "ai_chat",
+     "label": "Local AI Chat & Agents",
+     "badge": "Queued",
+     "desc": "Runs `llama-server` on loopback behind OKV quotas & concurrency queue."
+    },
+    {
+     "value": "voice_stt_tts",
+     "label": "Voice STT (Whisper) & Piper TTS",
+     "badge": "HTTPS Best",
+     "desc": "Read-aloud works everywhere; phone mic STT needs Caddy HTTPS."
+    },
+    {
+     "value": "mcp_http",
+     "label": "Scoped HTTP MCP (/api/mcp)",
+     "badge": "Laptops/IDEs",
+     "desc": "Lets LAN VSCodium, Claude Desktop or Hermes call OKV tools via Bearer token."
+    },
+    {
+     "value": "apk_downloads",
+     "label": "Client APK & Root CA Page",
+     "badge": "Phone Setup",
+     "desc": "Offers `OKV-ANDROID.apk`, Kiwix APK & Root CA certificate directly over LAN."
+    }
+   ],
+   "follow_ups": [
+    {
+     "id": "host_only_destructive",
+     "label": "Destructive routes (drive clean, DB remove, installer, firewall, config)",
+     "input": "single_buttons",
+     "value": true,
+     "options": [
+      {
+       "value": true,
+       "label": "Host Console (127.0.0.1) Only (Recommended)"
+      },
+      {
+       "value": false,
+       "label": "Allow Authenticated Admins Over HTTPS LAN"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "id": "compute_profile",
+   "title": "Protect host PC performance (detected ~16.0 GB RAM)",
+   "subtitle": "Prevents multiple LAN devices from overwhelming RAM or CPU during AI generation.",
+   "input": "single_buttons",
+   "value": "conservative",
+   "options": [
+    {
+     "value": "conservative",
+     "label": "Conservative (1 AI job at a time)",
+     "badge": "Recommended",
+     "desc": "Queues extra chats gracefully; ideal for laptops & <=16 GB RAM hosts."
+    },
+    {
+     "value": "balanced",
+     "label": "Balanced (2 concurrent AI jobs)",
+     "badge": "Mid-Range",
+     "desc": "Smooth for 24–48 GB RAM desktops serving a busy household."
+    },
+    {
+     "value": "power_server",
+     "label": "Power Server (4 concurrent AI jobs)",
+     "badge": "64+ GB RAM",
+     "desc": "For dedicated workstation/server boxes with fast GPU & >=64 GB RAM."
+    },
+    {
+     "value": "knowledge_only",
+     "label": "Knowledge Only (0 LAN AI)",
+     "badge": "Low Power",
+     "desc": "Disable LAN AI compute completely; ultra-lightweight for Pi / battery backup."
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "id": "startup_mode",
+   "title": "Hostname, firewall script & startup mode",
+   "subtitle": "OKV generates reviewable firewall scripts — it never silently alters OS firewall rules.",
+   "input": "single_buttons",
+   "value": "manual_launcher",
+   "options": [
+    {
+     "value": "manual_launcher",
+     "label": "Manual Launch Script + Join Card",
+     "badge": "Recommended",
+     "desc": "Generates `OKV-START-LAN` scripts, Caddyfile, firewall script & printable QR Join Card."
+    },
+    {
+     "value": "auto_start_lan",
+     "label": "Start LAN Mode Automatically at Login",
+     "badge": "Always-On",
+     "desc": "Marks LAN hub config for home-server boot automation + generates Join Card."
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "admins",
+   "name": "Administrators",
+   "description": "Vault owners managing users, devices, network sharing, backups, and host operations.",
+   "profile_id": "admin_full",
+   "is_builtin": true
+  },
+  {
+   "id": "adults",
+   "name": "Adults & Household",
+   "description": "Standard household members with full library search, media, and stock AI agents.",
+   "profile_id": "member_standard",
+   "is_builtin": true
+  },
+  {
+   "id": "kids",
+   "name": "Kids & Students",
+   "description": "Safe-filtered K-12 learning, encyclopedias, illustrations, and audiobooks.",
+   "profile_id": "kids_safe",
+   "is_builtin": true
+  },
+  {
+   "id": "field_medic",
+   "name": "Field Medics & Ops",
+   "description": "Emergency healthcare, austere manuals, topo maps, and voice-enabled field agents.",
+   "profile_id": "field_medic_ops",
+   "is_builtin": true
+  },
+  {
+   "id": "workshop_ops",
+   "name": "Workshop & Trades",
+   "description": "Repair manuals, small engines, electronics, solar energy, and 3D CAD libraries.",
+   "profile_id": "workshop_trades",
+   "is_builtin": true
+  },
+  {
+   "id": "guests",
+   "name": "Guests",
+   "description": "Temporary read-only visitors restricted to search and Kiwix reference packs.",
+   "profile_id": "guest_readonly",
+   "is_builtin": true
+  }
+ ],
+ "profiles": [
+  {
+   "id": "admin_full",
+   "name": "Administrator (Full Vault)",
+   "description": "Full access to search, Kiwix, vector DB, readonly SQL, all AI models/agents/skills, exports, MCP, and user/device management.",
+   "allowed_categories": [
+    "*"
+   ],
+   "content_rating": "all",
+   "db_access": "readonly_sql",
+   "allowed_agents": [
+    "*"
+   ],
+   "allowed_skills": [
+    "*"
+   ],
+   "model_track": "stock_and_uncensored",
+   "allow_kiwix": true,
+   "allow_image_gen": true,
+   "allow_voice": true,
+   "allow_exports": true,
+   "mcp_scope": "agent_tools",
+   "allow_admin": true,
+   "allow_destructive": true,
+   "ai_daily_quota": 500,
+   "ai_max_tokens": 2048,
+   "max_concurrent_ai": 2,
+   "is_builtin": true
+  },
+  {
+   "id": "member_standard",
+   "name": "Household Member (Standard)",
+   "description": "Full knowledge search, Kiwix, vector DB, audio/images, exports, voice, and standard stock/curated AI agents (no admin or drive wipe).",
+   "allowed_categories": [
+    "*"
+   ],
+   "content_rating": "family",
+   "db_access": "vector_search",
+   "allowed_agents": [
+    "coordinator",
+    "visual-analyst",
+    "farmer-mentor",
+    "energy-advisor",
+    "media-curator",
+    "science-researcher",
+    "creative-media",
+    "trades-workshop-master",
+    "village-health-worker"
+   ],
+   "allowed_skills": [
+    "*"
+   ],
+   "model_track": "stock_only",
+   "allow_kiwix": true,
+   "allow_image_gen": true,
+   "allow_voice": true,
+   "allow_exports": true,
+   "mcp_scope": "read_tools",
+   "allow_admin": false,
+   "allow_destructive": false,
+   "ai_daily_quota": 120,
+   "ai_max_tokens": 1024,
+   "max_concurrent_ai": 1,
+   "is_builtin": true
+  },
+  {
+   "id": "kids_safe",
+   "name": "Kids & K-12 Safe",
+   "description": "Safe-filtered encyclopedias, K-12 education, science, languages, nature illustrations, and LibriVox. Blocks uncensored models, raw SQL, weapons/surgery, and admin.",
+   "allowed_categories": [
+    "reference",
+    "education",
+    "books",
+    "science",
+    "language",
+    "maps",
+    "media",
+    "general"
+   ],
+   "content_rating": "kids",
+   "db_access": "fts_search",
+   "allowed_agents": [
+    "science-researcher",
+    "media-curator",
+    "creative-media"
+   ],
+   "allowed_skills": [
+    "okv-encyclopedia",
+    "okv-education",
+    "okv-audio-library",
+    "okv-visual-archives"
+   ],
+   "model_track": "stock_only",
+   "allow_kiwix": true,
+   "allow_image_gen": false,
+   "allow_voice": true,
+   "allow_exports": false,
+   "mcp_scope": "none",
+   "allow_admin": false,
+   "allow_destructive": false,
+   "ai_daily_quota": 40,
+   "ai_max_tokens": 512,
+   "max_concurrent_ai": 1,
+   "is_builtin": true
+  },
+  {
+   "id": "field_medic_ops",
+   "name": "Field Medic & Emergency Ops",
+   "description": "Prioritizes medical, Hesperian, WHO, Field Manuals, topo maps, vector search, voice STT/TTS, and field/medical agents.",
+   "allowed_categories": [
+    "medical",
+    "survival",
+    "maps",
+    "reference",
+    "science",
+    "radio",
+    "general"
+   ],
+   "content_rating": "all",
+   "db_access": "vector_search",
+   "allowed_agents": [
+    "coordinator",
+    "village-health-worker",
+    "field-ops",
+    "energy-advisor"
+   ],
+   "allowed_skills": [
+    "*"
+   ],
+   "model_track": "stock_only",
+   "allow_kiwix": true,
+   "allow_image_gen": false,
+   "allow_voice": true,
+   "allow_exports": true,
+   "mcp_scope": "read_tools",
+   "allow_admin": false,
+   "allow_destructive": false,
+   "ai_daily_quota": 200,
+   "ai_max_tokens": 1536,
+   "max_concurrent_ai": 1,
+   "is_builtin": true
+  },
+  {
+   "id": "workshop_trades",
+   "name": "Workshop, Trades & Repair",
+   "description": "Trades, automotive/small engines, blacksmithing, electronics, 3D STLs/CAD, repair manuals, and workshop/energy agents.",
+   "allowed_categories": [
+    "survival",
+    "tech",
+    "software",
+    "science",
+    "maps",
+    "reference",
+    "3d",
+    "general"
+   ],
+   "content_rating": "all",
+   "db_access": "vector_search",
+   "allowed_agents": [
+    "coordinator",
+    "trades-workshop-master",
+    "energy-advisor",
+    "creative-media",
+    "sysadmin-linux"
+   ],
+   "allowed_skills": [
+    "*"
+   ],
+   "model_track": "stock_only",
+   "allow_kiwix": true,
+   "allow_image_gen": true,
+   "allow_voice": true,
+   "allow_exports": true,
+   "mcp_scope": "read_tools",
+   "allow_admin": false,
+   "allow_destructive": false,
+   "ai_daily_quota": 150,
+   "ai_max_tokens": 1024,
+   "max_concurrent_ai": 1,
+   "is_builtin": true
+  },
+  {
+   "id": "guest_readonly",
+   "name": "Guest (Read-Only Reference)",
+   "description": "Read-only search, Kiwix ZIM browsing, and approved reference packs. Blocks AI compute, voice, raw SQL, exports, MCP, and admin.",
+   "allowed_categories": [
+    "reference",
+    "maps",
+    "education",
+    "general"
+   ],
+   "content_rating": "family",
+   "db_access": "fts_search",
+   "allowed_agents": [],
+   "allowed_skills": [],
+   "model_track": "none",
+   "allow_kiwix": true,
+   "allow_image_gen": false,
+   "allow_voice": false,
+   "allow_exports": false,
+   "mcp_scope": "none",
+   "allow_admin": false,
+   "allow_destructive": false,
+   "ai_daily_quota": 0,
+   "ai_max_tokens": 0,
+   "max_concurrent_ai": 0,
+   "is_builtin": true
+  }
+ ],
+ "port_map": [
+  {
+   "service": "OKV HTTPS Gateway (Caddy)",
+   "port": 8443,
+   "bind": "0.0.0.0 (LAN)",
+   "auth": "RBAC + Local Root CA (enables phone mic)"
+  },
+  {
+   "service": "OKV HTTP App / Fallback",
+   "port": 8765,
+   "bind": "127.0.0.1 (or 0.0.0.0 --lan)",
+   "auth": "Strict login/pairing (optional Kiosk toggle)"
+  },
+  {
+   "service": "kiwix-serve (ZIM Library)",
+   "port": 8080,
+   "bind": "127.0.0.1 ONLY",
+   "auth": "Proxied via /kiwix/* under OKV RBAC"
+  },
+  {
+   "service": "llama-server (Local AI)",
+   "port": 8088,
+   "bind": "127.0.0.1 ONLY",
+   "auth": "Proxied via /api/ai/chat & /v1/* + Queue"
+  },
+  {
+   "service": "Scoped MCP HTTP Bridge",
+   "port": 8765,
+   "bind": "/api/mcp",
+   "auth": "Device Bearer token (read_tools / agent_tools)"
+  },
+  {
+   "service": "PMTiles Map Server",
+   "port": 8082,
+   "bind": "Optional LAN / Local",
+   "auth": "Static tile server"
+  }
+ ],
+ "bundled_tools": [
+  {
+   "id": "caddy-windows",
+   "name": "Caddy HTTPS Reverse Proxy (Windows)",
+   "purpose": "One-binary local Root CA + HTTPS :8443"
+  },
+  {
+   "id": "caddy-linux",
+   "name": "Caddy HTTPS Reverse Proxy (Linux)",
+   "purpose": "One-binary local Root CA + HTTPS :8443"
+  },
+  {
+   "id": "caddy-macos-arm64",
+   "name": "Caddy HTTPS Reverse Proxy (macOS ARM64)",
+   "purpose": "One-binary local Root CA + HTTPS :8443"
+  },
+  {
+   "id": "mkcert-windows",
+   "name": "mkcert Local CA Tool (Windows)",
+   "purpose": "Generates trusted local Root CA PEM certs"
+  },
+  {
+   "id": "mkcert-linux",
+   "name": "mkcert Local CA Tool (Linux)",
+   "purpose": "Generates trusted local Root CA PEM certs"
+  },
+  {
+   "id": "mkcert-macos-arm64",
+   "name": "mkcert Local CA Tool (macOS ARM64)",
+   "purpose": "Generates trusted local Root CA PEM certs"
+  }
+ ],
+ "cli_examples": [
+  "okv network setup --vault D:\\OfflineKnowledgeVault",
+  "okv network serve --vault D:\\OfflineKnowledgeVault",
+  "okv network pair --group kids --label \"Family iPad\" --vault D:\\OfflineKnowledgeVault",
+  "okv network users add alice --groups adults --vault D:\\OfflineKnowledgeVault",
+  "okv network devices --vault D:\\OfflineKnowledgeVault",
+  "okv network join-card --vault D:\\OfflineKnowledgeVault",
+  "okv network firewall --vault D:\\OfflineKnowledgeVault"
+ ],
+ "docs_path": "docs/lan-sharing.md"
+}

@@ -24,6 +24,7 @@ from . import (
 from .catalog import is_entry_downloadable, load_catalog, load_state, short_cadence
 from .database import _norm_format, _norm_license, compute_relations, extract_entry_links, extract_entry_tags
 from .gaps import evaluate_gaps
+from .lan_setup import network_schema_snapshot
 from .metrics import compute_metrics, load_history, load_metrics, update_history
 from .skills import list_model_profiles
 from .torrents import load_top_torrents
@@ -169,6 +170,7 @@ def build_static_site(
         vault_dir=local_vault_dir,
     )
     torrents_data = load_top_torrents(catalog_file.parent)
+    network_data = network_schema_snapshot(catalog_file.parent)
 
     bundle = {
         "version": __version__,
@@ -186,6 +188,7 @@ def build_static_site(
         "metrics_categories": metrics.get("categories", {}),
         "gaps": gaps_data,
         "torrents": torrents_data,
+        "network": network_data,
         "items": items,
     }
 
@@ -194,6 +197,13 @@ def build_static_site(
     (data_dir / "metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False), encoding="utf-8")
     (data_dir / "gaps.json").write_text(json.dumps(gaps_data, indent=1, ensure_ascii=False), encoding="utf-8")
     (data_dir / "torrents.json").write_text(json.dumps(torrents_data, indent=1, ensure_ascii=False), encoding="utf-8")
+    (data_dir / "network.json").write_text(json.dumps(network_data, indent=1, ensure_ascii=False), encoding="utf-8")
+
+    # Publish key markdown guides into site/docs/ for direct GitHub Pages reading
+    lan_doc_src = catalog_file.parent / "docs" / "lan-sharing.md"
+    if lan_doc_src.is_file():
+        (out_dir / "docs").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(lan_doc_src, out_dir / "docs" / "lan-sharing.md")
 
     # Write JS global bundle so file:// works seamlessly without CORS errors in every major browser
     js_payload = "window.OKV_STATIC_DATA = " + json.dumps(bundle, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ";\n"

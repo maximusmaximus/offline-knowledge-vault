@@ -110,7 +110,50 @@ gaps:
       - ia-k12-homeschool-literacy
     updated_at: '2026-12-22'
 
+  - id: gap-android-lan-qr-pairing
+    title: Android Companion APK QR Pairing & Scoped Bearer Token Storage
+    category: tools
+    status: open
+    priority: medium
+    summary: Host LAN server now issues scoped `okv_dev_...` Bearer tokens and QR pairing invites, while the native Android APK (`OKV-ANDROID.apk`) still needs an in-app QR/PIN pairing screen to store the server URL and token automatically.
+    workflow_impact: Android phones can already pair in any mobile browser today; native APK QR pairing makes field reconnection one-tap.
+    how_to_fill: "Add a pairing URL/PIN form in `android/` MainActivity saving `okv_dev_...` token to private SharedPreferences and attaching `Authorization: Bearer` headers."
+    catalog_ids:
+      - okv-android-apk
+    updated_at: '2026-12-24'
+
+  - id: gap-lan-file-drop-copyparty
+    title: Optional Lightweight LAN File-Drop & Photo Share Server (copyparty / FileBrowser)
+    category: tools
+    status: open
+    priority: low
+    summary: Users can share the knowledge catalog, Kiwix ZIMs, media, and AI agents over LAN securely today, but there is no optional drop-box server bundled yet for phones to upload family photos or field notes back onto the vault drive.
+    workflow_impact: Sharing works read/query-first over LAN; two-way photo/note collection still relies on Syncthing or USB copy.
+    how_to_fill: Add `copyparty` or `filebrowser` entries to `catalog.yaml` and wire an optional toggle inside the `#network` LAN wizard.
+    catalog_ids:
+      - syncthing-windows
+      - syncthing-linux
+    updated_at: '2026-12-24'
+
   # ==================== RECENTLY FILLED GAPS ====================
+  - id: gap-lan-multiuser-rbac
+    title: Offline LAN Sharing, Multi-User RBAC, Device Approval, Groups/Profiles, Caddy HTTPS & QR Join Cards
+    category: workflow
+    status: filled
+    priority: high
+    summary: Added zero-dependency offline LAN sharing security (`okv/lan_auth.py`, `okv/lan_setup.py`, `okv/lan_http.py`, `okv/qr.py`) with deny-by-default `scrypt` authentication on `--lan`, optional read-only kiosk toggle, 6 built-in groups & profiles (`admins`, `adults`, `kids`, `field_medic`, `workshop_ops`, `guests`), QR/PIN device pairing with pending approval queue, loopback-isolated Kiwix `/kiwix/*` & queued AI `/api/ai/chat` + `/v1/*` proxies, scoped HTTP MCP (`/api/mcp`), adaptive 8-step button-driven wizard, printable SVG/PNG/PDF Join Cards, bundled Caddy + mkcert entries, audit log, encrypted config backup, `#network` dashboard/Pages simulator, and `docs/lan-sharing.md`.
+    workflow_impact: Resolved — families, field teams, and workshops can now share any OKV drive safely over an air-gapped Wi-Fi router, Ethernet switch, or PC hotspot with full per-user/device/group control.
+    how_to_fill: Filled via `okv/lan_auth.py`, `okv/lan_setup.py`, `okv/lan_http.py`, `okv/qr.py`, `okv network`, `#network` Web UI tab, `site/data/network.json`, and `docs/lan-sharing.md`.
+    catalog_ids:
+      - caddy-windows
+      - caddy-linux
+      - caddy-macos-arm64
+      - caddy-macos-x64
+      - mkcert-windows
+      - mkcert-linux
+      - mkcert-macos-arm64
+    updated_at: '2026-12-24'
+
   - id: gap-adaptive-top-torrents
     title: Drive-Adaptive Top Open Torrents Registry, Budget Planner & Anti-Thrash Sync
     category: workflow

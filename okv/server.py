@@ -123,6 +123,27 @@ from .onboarding import (
     recommend_agent_setup,
 )
 from .site_builder import build_static_site
+from .lan_auth import (
+    AIConcurrencyLimiter,
+    LANAccessStore,
+    host_console_principal,
+    is_agent_allowed_for_principal,
+    is_entry_allowed_for_principal,
+    is_model_allowed_for_principal,
+)
+from .lan_http import (
+    authorize_request,
+    ensure_lan_store,
+    get_active_lan_config,
+    handle_lan_get,
+    handle_lan_post,
+    handle_mcp_http,
+    handle_openai_proxy,
+    proxy_kiwix_request,
+    render_lan_login_html,
+    sanitize_bootstrap_for_principal,
+)
+from .lan_setup import load_lan_config, primary_lan_ip
 
 
 def detect_browsers() -> list[dict[str, str]]:
@@ -221,12 +242,8 @@ def _pick_free_port(host: str, preferred: int) -> int:
 
 
 def _get_lan_ip() -> str | None:
-    try:
-        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
-            s.connect(("8.8.8.8", 80))
-            return s.getsockname()[0]
-    except Exception:
-        return None
+    """Air-gap-safe LAN IPv4 discovery (never probes 8.8.8.8)."""
+    return primary_lan_ip()
 
 
 class KiwixManager:
@@ -286,7 +303,8 @@ class KiwixManager:
                 self._stop_unlocked()
             lib = vault_dir / "library.xml"
             km = self._find_bin("kiwix-manage", vault_dir)
-            addr = "all" if lan else "127.0.0.1"
+            # Keep kiwix-serve strictly on loopback; LAN clients access it via OKV's RBAC `/kiwix/*` proxy.
+            addr = "127.0.0.1"
             if km:
                 newest_zim = max((z.stat().st_mtime for z in zims), default=0.0)
                 if not lib.exists() or lib.stat().st_size == 0 or lib.stat().st_mtime < newest_zim:
@@ -371,6 +389,12 @@ class OKVAppState:
             periodic_refresh_seconds=max(0.0, refresh_hrs * 3600.0),
         )
         self.pending_drive_alerts: list[dict[str, Any]] = []
+        lan_cfg = load_lan_config(self.vault_dir or self.root)
+        self.lan_auth = LANAccessStore(self.vault_dir or self.root)
+        self.ai_limiter = AIConcurrencyLimiter(
+            max_concurrent=int(lan_cfg.get("max_concurrent_ai", 1)),
+            max_queue=int(lan_cfg.get("max_ai_queue", 6)),
+        )
 
     def broadcast(self, event: dict[str, Any]) -> None:
         msg = f"data: {json.dumps(event, separators=(',', ':'))}\n\n"
@@ -654,14 +678,40 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
             path = parsed.path
             qs = self._query_params()
             try:
+                allowed, a_status, a_reason, principal, is_lb, cip = authorize_request(self, state, "GET", path)
+                if not allowed:
+                    if a_status == 401 and path in ("/", "/index.html"):
+                        store = ensure_lan_store(state)
+                        cfg = get_active_lan_config(state)
+                        self._send_bytes(
+                            render_lan_login_html({"kiosk_enabled": bool(cfg.get("kiosk_mode")), "has_admin": store.has_admin()}),
+                            "text/html; charset=utf-8",
+                        )
+                        return
+                    self._send_json({"error": a_reason}, a_status)
+                    return
+
+                if handle_lan_get(self, state, path, qs, principal, is_lb):
+                    return
+                if path == "/kiwix" or path.startswith("/kiwix/"):
+                    proxy_kiwix_request(self, state, self.path)
+                    return
+                if path == "/v1/models":
+                    handle_openai_proxy(self, state, "GET", path, {}, principal)
+                    return
+
                 if path == "/api/health":
-                    self._send_json({"ok": True, "version": __version__, "app_mode": True})
+                    self._send_json({"ok": True, "version": __version__, "app_mode": True, "lan_mode": bool(state.lan)})
                     return
                 if path == "/api/bootstrap":
-                    self._send_json(state.bootstrap_payload())
+                    self._send_json(sanitize_bootstrap_for_principal(state.bootstrap_payload(), principal, lan_mode=bool(state.lan)))
                     return
                 if path == "/api/search":
-                    self._send_json(state.run_search(qs))
+                    sres = state.run_search(qs)
+                    if principal and principal.get("kind") != "host_console":
+                        items = [it for it in (sres.get("items") or []) if is_entry_allowed_for_principal(it, principal)]
+                        sres = {**sres, "items": items, "total": len(items)}
+                    self._send_json(sres)
                     return
                 if path.startswith("/api/entry/"):
                     eid = urllib.parse.unquote(path[len("/api/entry/"):])
@@ -975,7 +1025,7 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     inc_aud = (qs.get("include_audio") or "1").lower() not in ("0", "false", "no")
                     live = (qs.get("live") or "true").lower() not in ("0", "false", "no")
                     auto_idx = (qs.get("auto_index") or "0").lower() in ("1", "true", "yes")
-                    self._send_json(vector_search_multimodal(
+                    vres = vector_search_multimodal(
                         q,
                         vault_dir=vp,
                         db_path=dbp,
@@ -988,7 +1038,12 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         include_audio=inc_aud,
                         live_kiwix_fallback=live,
                         auto_index=auto_idx,
-                    ))
+                    )
+                    if principal and principal.get("kind") != "host_console":
+                        vres["images"] = [x for x in (vres.get("images") or []) if is_entry_allowed_for_principal(x, principal)]
+                        vres["texts"] = [x for x in (vres.get("texts") or []) if is_entry_allowed_for_principal(x, principal)]
+                        vres["audio"] = [x for x in (vres.get("audio") or []) if is_entry_allowed_for_principal(x, principal)]
+                    self._send_json(vres)
                     return
                 if path.startswith("/api/voice/file/"):
                     if not state.vault_dir:
@@ -1209,7 +1264,19 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
             parsed = urllib.parse.urlparse(self.path)
             path = parsed.path
             try:
+                allowed, a_status, a_reason, principal, is_lb, cip = authorize_request(self, state, "POST", path)
+                if not allowed:
+                    self._send_json({"error": a_reason}, a_status)
+                    return
                 body = self._read_json()
+                if handle_lan_post(self, state, path, body, principal, is_lb, cip):
+                    return
+                if path == "/api/mcp":
+                    handle_mcp_http(self, state, body, principal)
+                    return
+                if path == "/v1/chat/completions":
+                    handle_openai_proxy(self, state, "POST", path, body, principal)
+                    return
                 if path == "/api/db/build":
                     vp = Path(body["vault_path"]) if body.get("vault_path") else None
                     stats = state.build_db(target_vault=vp)
@@ -1497,7 +1564,13 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                 if path == "/api/ai/tool":
                     tname = str(body.get("name") or "").strip()
                     targs = body.get("arguments") or {}
-                    prof = resolve_model_profile(body.get("model") or None) if body.get("model") else {"allow_sql": True}
+                    p_prof = (principal or {}).get("profile") or {}
+                    is_host = not principal or principal.get("kind") == "host_console"
+                    prof_sql = bool(resolve_model_profile(body.get("model") or None).get("allow_sql", True)) if body.get("model") else True
+                    allow_sql_eff = prof_sql and (is_host or str(p_prof.get("db_access") or "") == "readonly_sql")
+                    if tname == "query_vault_sql" and not allow_sql_eff:
+                        self._send_json({"error": "SQL queries require db_access='readonly_sql' for your profile"}, 403)
+                        return
                     res = state.ai.execute_tool(
                         tname,
                         targs,
@@ -1505,7 +1578,7 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         catalog_file=state.catalog_file,
                         status_file=state.status_file,
                         metrics_file=state.metrics_file,
-                        allow_sql=bool(prof.get("allow_sql", True)),
+                        allow_sql=allow_sql_eff,
                     )
                     self._send_json(res, status=200 if res.get("ok") else 400)
                     return
@@ -1514,23 +1587,41 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     if not prompt:
                         self._send_json({"error": "Prompt is required"}, 400)
                         return
+                    is_host = not principal or principal.get("kind") == "host_console"
+                    req_model = str(body.get("model") or "")
+                    if not is_host and req_model and not is_model_allowed_for_principal(req_model, principal):
+                        self._send_json({"error": "Requested model track is blocked for your access profile"}, 403)
+                        return
+                    if not is_host:
+                        ok_q, q_err = ensure_lan_store(state).check_and_consume_ai_quota(principal)
+                        if not ok_q:
+                            self._send_json({"error": q_err}, 429)
+                            return
                     kit_v = int(body["kit"]) if body.get("kit") not in (None, "", "auto", "all") else None
-                    reply = state.ai.chat(
-                        prompt,
-                        history=body.get("history"),
-                        model=body.get("model"),
-                        model_profile=body.get("model_profile"),
-                        kit=kit_v,
-                        pinned_skills=body.get("pinned_skills"),
-                        use_rag=bool(body.get("use_rag", True)),
-                        execute_tools=bool(body.get("execute_tools", True)),
-                        max_tokens=int(body["max_tokens"]) if body.get("max_tokens") else None,
-                        temperature=float(body["temperature"]) if body.get("temperature") is not None else None,
-                        db=state.db if state.db.exists() else None,
-                        catalog_file=state.catalog_file,
-                        status_file=state.status_file,
-                        metrics_file=state.metrics_file,
-                    )
+                    max_tok = int(body["max_tokens"]) if body.get("max_tokens") else None
+                    if not is_host:
+                        cap_tok = int(((principal or {}).get("profile") or {}).get("ai_max_tokens") or 1024)
+                        max_tok = min(max_tok or cap_tok, cap_tok)
+                    with state.ai_limiter.slot(timeout=45.0) as acquired:
+                        if not acquired:
+                            self._send_json({"error": "Local AI queue is full or disabled for LAN right now. Try again shortly."}, 503)
+                            return
+                        reply = state.ai.chat(
+                            prompt,
+                            history=body.get("history"),
+                            model=body.get("model"),
+                            model_profile=body.get("model_profile"),
+                            kit=kit_v,
+                            pinned_skills=body.get("pinned_skills"),
+                            use_rag=bool(body.get("use_rag", True)),
+                            execute_tools=bool(body.get("execute_tools", True)),
+                            max_tokens=max_tok,
+                            temperature=float(body["temperature"]) if body.get("temperature") is not None else None,
+                            db=state.db if state.db.exists() else None,
+                            catalog_file=state.catalog_file,
+                            status_file=state.status_file,
+                            metrics_file=state.metrics_file,
+                        )
                     self._send_json(reply)
                     return
                 if path == "/api/kiwix/start":
@@ -1660,17 +1751,24 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     if not prompt:
                         self._send_json({"error": "Prompt is required"}, 400)
                         return
-                    res = run_specialized_agent(
-                        state.vault_dir,
-                        aid,
-                        prompt,
-                        ai_harness=state.ai,
-                        db=state.db if state.db.exists() else None,
-                        catalog_file=state.catalog_file,
-                        status_file=state.status_file,
-                        metrics_file=state.metrics_file,
-                        kiwix_port=state.kiwix.port,
-                    )
+                    if principal and principal.get("kind") != "host_console" and not is_agent_allowed_for_principal(aid, principal):
+                        self._send_json({"error": f"Agent '{aid}' is not allowed for your access profile"}, 403)
+                        return
+                    with state.ai_limiter.slot(timeout=45.0) as acquired:
+                        if not acquired:
+                            self._send_json({"error": "Local AI queue is full or disabled for LAN right now."}, 503)
+                            return
+                        res = run_specialized_agent(
+                            state.vault_dir,
+                            aid,
+                            prompt,
+                            ai_harness=state.ai,
+                            db=state.db if state.db.exists() else None,
+                            catalog_file=state.catalog_file,
+                            status_file=state.status_file,
+                            metrics_file=state.metrics_file,
+                            kiwix_port=state.kiwix.port,
+                        )
                     self._send_json(res, status=200 if res.get("ok") else 400)
                     return
                 if path == "/api/agents/stop":

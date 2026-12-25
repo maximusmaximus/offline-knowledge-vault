@@ -433,6 +433,18 @@ Use this skill to discover top-seeded open torrents (Kiwix ZIMs, Academic Torren
 - Tools: `search_top_torrents(query="...", category="", max_gb=None)` and `plan_torrent_budget(capacity_gb=None, override_pct=None)`
 - Portable CLI: `python ai/hermes/okv_hermes_tools.py torrents-search --query "<query>"` and `python ai/hermes/okv_hermes_tools.py torrents-plan --drive-gb 8000`
 """,
+        "okv-lan-admin/SKILL.md": """---
+name: okv-lan-admin
+description: Inspect offline LAN sharing status, RFC1918 interfaces, users, groups, profiles, and pending/active device approvals.
+version: 2.0.0
+tags: [lan, local-network, users, devices, groups, rbac, caddy, https, qr]
+---
+# OKV Offline LAN Sharing & Device Access
+
+Inspect LAN sharing state and connected devices safely over offline Wi-Fi/Ethernet:
+- Tools: `get_lan_status()` and `list_lan_devices(status="")`
+- Portable CLI: `python ai/hermes/okv_hermes_tools.py lan-status`
+""",
     }
 
 
@@ -539,6 +551,8 @@ def main() -> int:
     p12.add_argument("--category", default="")
     p12.add_argument("--limit", type=int, default=15)
 
+    p14 = sub.add_parser("lan-status")
+
     p13 = sub.add_parser("torrents-plan")
     p13.add_argument("--drive-gb", type=float, default=None)
     p13.add_argument("--pct", type=float, default=None)
@@ -586,6 +600,12 @@ def main() -> int:
         res = search_top_torrents(args.query, root=APP_DIR if APP_DIR.exists() else None, category=args.category or None, limit=args.limit)
     elif args.cmd == "torrents-plan":
         res = plan_adaptive_torrents(vault_dir=vp, capacity_gb=args.drive_gb, override_pct=args.pct, root=APP_DIR if APP_DIR.exists() else None)
+    elif args.cmd == "lan-status":
+        from okv.lan_auth import LANAccessStore
+        from okv.lan_setup import discover_local_interfaces, load_lan_config, primary_lan_ip
+        st_l = LANAccessStore(vp)
+        devs = st_l.list_devices()
+        res = {"ok": True, "primary_ip": primary_lan_ip(), "interfaces": discover_local_interfaces(), "config": load_lan_config(vp), "devices": devs}
     elif args.cmd == "voice-stack":
         res = discover_voice_stack(vp)
     else:

@@ -973,6 +973,16 @@ MODULAR_SKILLS: list[dict[str, Any]] = [
         "software_ids": ["aria2-windows", "wikipedia-en-maxi", "osm-planet-pbf", "trex-field-manual-vault-full-torrent"],
         "instructions": "Query the scored 8-category open-licensed Top Torrents registry via `search_top_torrents(query, category, max_gb)` and compute drive-size adaptive payload budgets (0% metadata-only on <=16 GB up to 35% on 16 TB+ with 15-pt anti-thrash hysteresis) via `plan_torrent_budget(capacity_gb, override_pct)`.",
     },
+    {
+        "id": "okv-lan-admin",
+        "name": "Offline LAN Sharing, Users, Devices & RBAC Manager",
+        "domain": "core",
+        "default_enabled": True,
+        "recommended_tools": ["get_lan_status", "list_lan_devices", "search_vault"],
+        "triggers": ["lan", "local network", "wifi", "hotspot", "caddy", "https", "qr code", "users", "devices", "groups", "profiles", "rbac", "kiosk", "firewall"],
+        "software_ids": ["caddy-windows", "caddy-linux", "caddy-macos-arm64", "mkcert-windows"],
+        "instructions": "Inspect offline LAN sharing status, detected air-gapped RFC1918 interfaces, user/group/profile counts, and pending/active device registrations via `get_lan_status()` and `list_lan_devices(status)`. Recommend running `okv network setup` or the `#network` tab for creating users, QR pairing codes, Caddy local HTTPS (:8443), and reviewable firewall scripts.",
+    },
 ]
 
 SKILL_MAP: dict[str, dict[str, Any]] = {s["id"]: s for s in MODULAR_SKILLS}

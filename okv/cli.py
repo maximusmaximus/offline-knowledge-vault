@@ -1920,6 +1920,224 @@ def cmd_torrents(a: argparse.Namespace) -> None:
         print(f"Sync complete: downloaded={res['downloaded']} upgraded={res['upgraded']} pruned={res['pruned']} failed={res['failed']}")
 
 
+def cmd_network(a: argparse.Namespace) -> None:
+    """Offline LAN sharing, adaptive setup wizard, users/groups/profiles/devices, QR pairing, firewall & backup."""
+    from .lan_auth import LANAccessStore
+    from .lan_setup import (
+        build_lan_config,
+        discover_local_interfaces,
+        generate_caddyfile,
+        generate_firewall_scripts,
+        generate_join_card_assets,
+        generate_lan_launchers,
+        get_adaptive_lan_questions,
+        load_lan_config,
+        primary_lan_ip,
+        save_lan_config,
+    )
+    from .onboarding import inspect_host_system
+    from .qr import qr_ascii
+
+    vp = Path(a.vault).expanduser().resolve() if getattr(a, "vault", None) else find_root()
+    action = a.action
+
+    if action == "status":
+        store = LANAccessStore(vp)
+        cfg = load_lan_config(vp)
+        devs = store.list_devices()
+        users = store.list_users()
+        out = {
+            "vault": str(vp),
+            "primary_ip": primary_lan_ip(),
+            "interfaces": discover_local_interfaces(),
+            "has_admin": store.has_admin(),
+            "config": cfg,
+            "counts": {
+                "users": len(users),
+                "groups": len(store.list_groups()),
+                "profiles": len(store.list_profiles()),
+                "devices_active": sum(1 for d in devs if d["status"] == "active"),
+                "devices_pending": sum(1 for d in devs if d["status"] == "pending_approval"),
+                "devices_total": len(devs),
+            },
+        }
+        if a.json:
+            print(json.dumps(out, indent=2)); return
+        print(f"OKV LAN Sharing Status ({vp})")
+        print(f"  Primary LAN IP : {out['primary_ip'] or 'none detected'}")
+        print(f"  Access Mode    : {cfg['access_mode']} (kiosk={'ON' if cfg['kiosk_mode'] else 'OFF'})")
+        print(f"  TLS / Ports    : {cfg['tls_mode']} (HTTPS :{cfg['https_port']} / HTTP :{cfg['http_port']})")
+        print(f"  Admin Booted   : {'yes' if out['has_admin'] else 'NO — run `okv network setup` or create admin user'}")
+        print(f"  Identities     : {out['counts']['users']} user(s) · {out['counts']['groups']} group(s) · {out['counts']['devices_active']} active / {out['counts']['devices_pending']} pending device(s)")
+        return
+
+    if action == "setup":
+        hi = inspect_host_system(vp)
+        cfg = load_lan_config(vp)
+        if a.json:
+            print(json.dumps(get_adaptive_lan_questions(cfg, host_info=hi, vault_dir=vp), indent=2)); return
+        answers = dict(cfg)
+        if sys.stdin.isatty() and not getattr(a, "yes", False):
+            print("=== Offline Knowledge Vault — Adaptive LAN Setup Wizard ===")
+            for _round in range(8):
+                qdata = get_adaptive_lan_questions(answers, host_info=hi, vault_dir=vp)
+                step = qdata["steps"][_round]
+                print(f"\n[{step['step']}/8] {step['title']}\n    {step['subtitle']}")
+                opts = step["options"]
+                for idx, o in enumerate(opts, start=1):
+                    b = f" [{o['badge']}]" if o.get("badge") else ""
+                    print(f"  {idx}) {o['label']}{b} — {o['desc']}")
+                raw = input(f"Select ({'comma-list' if step['input'] == 'multi_buttons' else 'number'}, Enter=keep default): ").strip()
+                if raw:
+                    try:
+                        if step["input"] == "multi_buttons":
+                            picked = [opts[int(x.strip()) - 1]["value"] for x in raw.split(",") if x.strip()]
+                            if picked:
+                                answers[step["id"]] = picked
+                        else:
+                            answers[step["id"]] = opts[int(raw) - 1]["value"]
+                    except Exception:
+                        print("  (keeping default)")
+        final_cfg = build_lan_config(answers, host_info=hi)
+        cfg_p = save_lan_config(vp, final_cfg)
+        files = generate_lan_launchers(vp, final_cfg)
+        card = generate_join_card_assets(vp, final_cfg)
+        print(f"Saved LAN config: {cfg_p}")
+        print(f"Generated Caddyfile: {files['caddyfile']}")
+        print(f"Generated Launchers: {files['windows_launcher']} | {files['unix_launcher']}")
+        print(f"Generated Firewall : {files['firewall_windows']} | {files['firewall_linux']}")
+        print(f"Generated Join Card: {card['pdf_path']} | {card['svg_path']} | {card['png_path']}")
+        return
+
+    if action == "serve":
+        cfg = load_lan_config(vp)
+        from .server import serve_forever
+        serve_forever(root=find_root(), vault_dir=vp, port=int(a.port or cfg.get("http_port") or 8765), lan=True, open_browser=False)
+        return
+
+    if action == "groups":
+        grps = LANAccessStore(vp).list_groups()
+        if a.json:
+            print(json.dumps(grps, indent=2)); return
+        for g in grps:
+            print(f"  {g['id']:14s} -> profile={g['profile_id']:18s} users={g['user_count']} active_devices={g['device_count']} | {g['name']}")
+        return
+
+    if action == "profiles":
+        profs = LANAccessStore(vp).list_profiles()
+        if a.json:
+            print(json.dumps(profs, indent=2)); return
+        for p in profs:
+            print(f"  {p['id']:18s} rating={p['content_rating']:6s} db={p['db_access']:13s} ai={p['model_track']:20s} mcp={p['mcp_scope']:11s} kiwix={p['allow_kiwix']}")
+        return
+
+    if action == "users":
+        store = LANAccessStore(vp)
+        sub_act = (a.target or "list").lower()
+        if sub_act == "add":
+            if not a.username or not a.password:
+                raise SystemExit("Usage: okv network users add --username <name> --password <pw> [--groups adults] [--vault <dir>]")
+            grps = [x.strip() for x in (a.groups or "adults").split(",") if x.strip()]
+            u = store.create_user(a.username, a.password, display_name=a.label or a.username, groups=grps)
+            if a.json:
+                print(json.dumps(u, indent=2)); return
+            print(f"Created user '{u['username']}' groups={u['groups']}\n  One-time recovery code: {u['recovery_code']}")
+            return
+        users = store.list_users()
+        if a.json:
+            print(json.dumps(users, indent=2)); return
+        for u in users:
+            print(f"  {u['username']:16s} [{u['status']:9s}] groups={','.join(u['groups'])} profile={u['effective_profile_id']}")
+        return
+
+    if action == "devices":
+        store = LANAccessStore(vp)
+        if a.target and a.status:
+            d = store.set_device_status(a.target, a.status, rotate_token=bool(a.rotate_token))
+            if a.json:
+                print(json.dumps(d, indent=2)); return
+            print(f"Updated device {d['id']} ({d['name']}) -> {d['status']}")
+            if d.get("new_device_token"):
+                print(f"  New Bearer token: {d['new_device_token']}")
+            return
+        devs = store.list_devices()
+        if a.json:
+            print(json.dumps(devs, indent=2)); return
+        for d in devs:
+            print(f"  {d['id']:16s} [{d['status']:16s}] {d['name']:22s} group={d['group_id']:12s} ip={d['last_ip'] or '-'}")
+        return
+
+    if action == "pair":
+        store = LANAccessStore(vp)
+        cfg = load_lan_config(vp)
+        inv = store.create_invite(
+            label=a.label or "Household Device",
+            group_id=a.group or "adults",
+            auto_approve=bool(a.auto_approve),
+            ttl_minutes=int(a.ttl_minutes or 60),
+            max_uses=int(a.max_uses or 1),
+        )
+        ip = primary_lan_ip() or "192.168.1.50"
+        tls_on = str(cfg.get("tls_mode") or "caddy_8443") != "plain_http_only"
+        port = int(cfg.get("https_port") or 8443) if tls_on else int(cfg.get("http_port") or 8765)
+        url = f"{'https' if tls_on else 'http'}://{ip}:{port}/#network?pair={inv['code']}"
+        inv["join_url"] = url
+        if a.json:
+            print(json.dumps(inv, indent=2)); return
+        print(f"Invite created: PIN={inv['pin']} | Group={inv['group_id']} | Auto-Approve={inv['auto_approve']} | Expires={inv['expires_at']}")
+        print(f"URL: {url}\n")
+        print(qr_ascii(url))
+        return
+
+    if action == "audit":
+        evs = LANAccessStore(vp).list_audit(limit=int(a.limit or 50), event_filter=a.query or "")
+        if a.json:
+            print(json.dumps(evs, indent=2)); return
+        for e in evs:
+            print(f"  {e['ts']} [{e['outcome']:6s}] {e['event']:20s} user={e['actor_user'] or e['actor_device'] or '-'} ip={e['client_ip'] or '-'} {e['detail']}")
+        return
+
+    if action == "firewall":
+        fw = generate_firewall_scripts(load_lan_config(vp))
+        if a.json:
+            print(json.dumps(fw, indent=2)); return
+        print("=== Windows PowerShell ===\n" + fw["windows_ps1"])
+        print("=== Linux UFW ===\n" + fw["linux_ufw_sh"])
+        print("=== macOS ===\n" + fw["macos_notes"])
+        return
+
+    if action == "caddyfile":
+        txt = generate_caddyfile(load_lan_config(vp))
+        if a.json:
+            print(json.dumps({"caddyfile": txt}, indent=2)); return
+        print(txt)
+        return
+
+    if action == "join-card":
+        card = generate_join_card_assets(vp, load_lan_config(vp))
+        if a.json:
+            print(json.dumps(card, indent=2)); return
+        print(f"Join card written:\n  PDF: {card['pdf_path']}\n  SVG: {card['svg_path']}\n  PNG: {card['png_path']}")
+        return
+
+    if action == "export":
+        if not a.passphrase:
+            raise SystemExit("Supply --passphrase <6+ chars> for encrypted backup export")
+        env = LANAccessStore(vp).export_encrypted_backup(a.passphrase)
+        out_p = Path(a.out) if a.out else (vp / "lan" / "okv-access-backup.enc.json")
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(env, indent=2), encoding="utf-8")
+        print(f"Encrypted access backup saved -> {out_p}")
+        return
+
+    if action == "import":
+        if not a.target or not a.passphrase:
+            raise SystemExit("Usage: okv network import <backup.json> --passphrase <pw> --vault <dir>")
+        env = json.loads(Path(a.target).read_text(encoding="utf-8"))
+        res = LANAccessStore(vp).import_encrypted_backup(env, a.passphrase)
+        print(json.dumps(res, indent=2) if a.json else f"Imported access backup: {res}")
+
+
 def cmd_autostart(a: argparse.Namespace) -> None:
     exe = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" -m okv.cli'
     info = generate_autostart_files(exe)
@@ -2310,6 +2528,28 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-live", dest="no_live", action="store_true", help="skip live Academic Torrents fetch during `torrents refresh`")
     s.add_argument("--dry-run", dest="dry_run", action="store_true", help="preview adaptive download/upgrade/prune plan without downloading")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_torrents)
+
+    s = sub.add_parser("network", help="offline LAN sharing, adaptive setup wizard, users/groups/profiles/devices, QR pairing, firewall & backup")
+    s.add_argument("action", nargs="?", default="status", choices=["status", "setup", "serve", "users", "groups", "profiles", "devices", "pair", "audit", "firewall", "caddyfile", "join-card", "export", "import"])
+    s.add_argument("target", nargs="?", help="sub-action (`add` for users), device_id for devices, or backup path for import")
+    s.add_argument("--vault", help="target vault directory")
+    s.add_argument("--port", type=int, help="HTTP port for `network serve`")
+    s.add_argument("--username", help="username for `network users add`")
+    s.add_argument("--password", help="password/PIN for `network users add`")
+    s.add_argument("--groups", help="comma-separated group ids (e.g. adults,kids)")
+    s.add_argument("--group", default="adults", help="group id for `network pair`")
+    s.add_argument("--label", help="display name or invite/device label")
+    s.add_argument("--auto-approve", dest="auto_approve", action="store_true", help="invite auto-approves device instead of queueing")
+    s.add_argument("--ttl-minutes", dest="ttl_minutes", type=int, default=60)
+    s.add_argument("--max-uses", dest="max_uses", type=int, default=1)
+    s.add_argument("--status", choices=["pending_approval", "active", "paused", "revoked"])
+    s.add_argument("--rotate-token", dest="rotate_token", action="store_true")
+    s.add_argument("--passphrase", help="passphrase for encrypted access backup export/import")
+    s.add_argument("--out", help="output file path for `network export`")
+    s.add_argument("--query", "-q", help="event filter for `network audit`")
+    s.add_argument("--limit", type=int, default=50)
+    s.add_argument("--yes", "-y", action="store_true", help="non-interactive setup using safe defaults")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_network)
 
     return p
 

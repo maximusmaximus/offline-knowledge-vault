@@ -307,6 +307,27 @@ def openai_tool_schemas(*, allow_sql: bool = True) -> list[dict[str, Any]]:
         {
             "type": "function",
             "function": {
+                "name": "get_lan_status",
+                "description": "Inspect offline LAN sharing configuration, detected RFC1918 interfaces, user/group/profile counts, pending device approvals, and Caddy HTTPS status.",
+                "parameters": {"type": "object", "properties": {}},
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "list_lan_devices",
+                "description": "List paired, active, paused, revoked, and pending-approval LAN devices registered on the offline vault.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "status": {"type": "string", "description": "Optional filter: pending_approval, active, paused, revoked"},
+                    },
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
                 "name": "select_image_gen_model",
                 "description": "Select the best installed local GGUF image-generation model (FLUX.3 Image Klein, FLUX.2 Klein 4B, Z-Image-Turbo, Qwen-Image-2.1-Turbo) based on prompt intent and host RAM/VRAM.",
                 "parameters": {
@@ -1208,6 +1229,34 @@ class AIHarness:
                     override_pct=float(args["override_pct"]) if args.get("override_pct") not in (None, "") else None,
                     root=self.root,
                 )
+            elif name == "get_lan_status":
+                from .lan_auth import LANAccessStore
+                from .lan_setup import discover_local_interfaces, load_lan_config, primary_lan_ip
+                vp_l = self.vault_dir or self.root
+                st_l = LANAccessStore(vp_l)
+                devs = st_l.list_devices()
+                out = {
+                    "ok": True,
+                    "primary_ip": primary_lan_ip(),
+                    "interfaces": discover_local_interfaces(),
+                    "has_admin": st_l.has_admin(),
+                    "config": load_lan_config(vp_l),
+                    "counts": {
+                        "users": len(st_l.list_users()),
+                        "groups": len(st_l.list_groups()),
+                        "profiles": len(st_l.list_profiles()),
+                        "devices_active": sum(1 for d in devs if d["status"] == "active"),
+                        "devices_pending": sum(1 for d in devs if d["status"] == "pending_approval"),
+                    },
+                }
+            elif name == "list_lan_devices":
+                from .lan_auth import LANAccessStore
+                vp_l = self.vault_dir or self.root
+                devs = LANAccessStore(vp_l).list_devices()
+                filt = str(args.get("status") or "").strip()
+                if filt:
+                    devs = [d for d in devs if d["status"] == filt]
+                out = {"ok": True, "count": len(devs), "devices": devs}
             elif name == "select_image_gen_model":
                 sel = select_best_image_model(
                     str(args.get("prompt") or ""),
@@ -1836,6 +1885,11 @@ class AIHarness:
             sm = res.get("summary") or {}
             pol = res.get("policy") or {}
             return f"{pol.get('tier_label','?')} ({pol.get('torrent_pct',0)}%): {sm.get('selected_payload_count',0)} kept ({sm.get('planned_payload_human','0 B')})"
+        if t == "get_lan_status":
+            c = res.get("counts") or {}
+            return f"LAN IP={res.get('primary_ip') or 'none'}, {c.get('users', 0)} user(s), {c.get('devices_active', 0)} active / {c.get('devices_pending', 0)} pending device(s)"
+        if t == "list_lan_devices":
+            return f"{res.get('count', 0)} LAN device(s) listed"
         if t == "search_vault":
             return ", ".join(i["id"] for i in res.get("items", [])[:5]) or "0 matches"
         if t == "get_entry_details":

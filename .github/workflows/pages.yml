@@ -9,6 +9,7 @@ on:
       - "catalog.yaml"
       - "gaps.yaml"
       - "torrents.yaml"
+      - "docs/**"
       - "status/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

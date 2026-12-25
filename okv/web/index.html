@@ -43,6 +43,7 @@
       <button class="nav-tab" data-tab="wizard" role="tab">Drive Setup Wizard <span class="badge warn" id="tabBadgeWizard" style="display:none;">First Run</span></button>
       <button class="nav-tab" data-tab="onboarding" role="tab">Machine Setup <span class="badge warn" id="tabBadgeOnboard" style="display:none;"></span></button>
       <button class="nav-tab" data-tab="drives" role="tab">Drives &amp; Auto-Sync <span class="badge ok" id="tabBadgeTx" style="display:none;"></span><span class="badge" id="tabBadgeUpdates" style="display:none;">0</span></button>
+      <button class="nav-tab" data-tab="network" role="tab">Network &amp; Access <span class="badge" id="tabBadgeNetwork" style="display:none;">LAN</span></button>
       <button class="nav-tab" data-tab="ai" role="tab">Offline AI</button>
       <button class="nav-tab" data-tab="visual" role="tab">Agents, Skills &amp; Visual</button>
     </nav>
@@ -278,6 +279,206 @@ python scripts/okv.py serve --wizard</pre>
           <a class="btn btn-sm btn-ghost" href="https://github.com/maximusmaximus/offline-knowledge-vault/edit/main/gaps.yaml" target="_blank" rel="noopener" style="margin-left:auto;">Edit <code>gaps.yaml</code> on GitHub ↗</a>
         </div>
         <div class="ov-grid-2" id="ovGapsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3C: OFFLINE LAN SHARING, USERS, DEVICES & RBAC ==================== -->
+    <section id="view-network" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <div class="ov-eyebrow" style="margin-bottom:6px;">Air-Gapped Wi-Fi / Ethernet / Hotspot · Strict Auth · Groups &amp; Profiles · Caddy HTTPS</div>
+          <h2 style="margin:0 0 4px;">Network Sharing, Users &amp; Device Access</h2>
+          <p style="margin:0;color:var(--text-dim);">Share this vault safely across your local network with accounts, QR pairing approvals, child-safe/medic/trades profiles, Kiwix auth proxy, and AI concurrency queues.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="info-i-btn static" type="button" data-tech-info="lan_sharing" aria-label="Technical details for Offline LAN Sharing" title="Security model, port map, Caddy HTTPS &amp; RBAC rules">i</button>
+          <a id="lnkLanDocs" class="btn btn-sm" href="docs/lan-sharing.md" target="_blank" rel="noopener">LAN Sharing Guide ↗</a>
+          <button id="btnNetLockdown" class="btn btn-sm btn-danger" style="display:none;">Lock Down All Sessions</button>
+        </div>
+      </div>
+
+      <div id="netPagesBanner" class="card" style="display:none;margin-bottom:14px;border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.08);">
+        <strong>Interactive Guide &amp; Simulator Mode (GitHub Pages):</strong> Click through the <strong>Adaptive 8-Step Setup Wizard</strong> below to preview how options tighten dynamically, inspect built-in <strong>Groups &amp; Profiles</strong>, review the <strong>Port Map &amp; Caddyfile</strong>, and copy commands to launch on your own drive. Run <code>okv network setup</code> or open the local app to manage live users and devices.
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;" role="tablist" aria-label="Network &amp; Access sections">
+        <button class="btn btn-sm btn-primary net-subtab" data-net-sub="overview" type="button">Status &amp; Quick-Share</button>
+        <button class="btn btn-sm net-subtab" data-net-sub="wizard" type="button">Adaptive Setup Wizard</button>
+        <button class="btn btn-sm net-subtab" data-net-sub="users" type="button">Users</button>
+        <button class="btn btn-sm net-subtab" data-net-sub="devices" type="button">Devices &amp; QR Pairing</button>
+        <button class="btn btn-sm net-subtab" data-net-sub="groups" type="button">Groups &amp; Profiles Matrix</button>
+        <button class="btn btn-sm net-subtab" data-net-sub="audit" type="button">Audit Log &amp; Backup</button>
+      </div>
+
+      <!-- Sub-view 1: Status & Quick-Share -->
+      <div id="netPane-overview" class="net-pane">
+        <div id="netKpiBar" class="kpi-grid" style="margin-bottom:14px;"></div>
+        <div class="ov-grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 8px;font-size:15px;">Port Map &amp; Security Isolation</h3>
+            <p style="font-size:12.5px;color:var(--text-dim);margin:0 0 10px;"><code>kiwix-serve</code> and <code>llama-server</code> stay strictly on <code>127.0.0.1</code> and are exposed only through OKV's authenticated proxy routes.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Service</th><th>Port / Route</th><th>Bind</th><th>Auth</th></tr></thead>
+                <tbody id="netPortMapBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px;font-size:15px;">Quick-Join Card &amp; Bundled TLS Tools</h3>
+            <div id="netJoinPreview" style="margin-bottom:10px;font-size:12.5px;color:var(--text-dim);"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <button id="btnNetGenJoinCard" class="btn btn-sm btn-primary" style="display:none;">Generate QR Join Card</button>
+              <a id="lnkNetPdfCard" class="btn btn-sm" style="display:none;" href="/api/lan/join-card?format=pdf" target="_blank">PDF Card</a>
+              <a id="lnkNetSvgCard" class="btn btn-sm" style="display:none;" href="/api/lan/join-card?format=svg" target="_blank">SVG Card</a>
+              <a id="lnkNetRootCa" class="btn btn-sm" style="display:none;" href="/api/lan/root-ca" target="_blank">Root CA Cert</a>
+              <button id="btnNetCopyCli" class="btn btn-sm" type="button">Copy CLI Commands</button>
+            </div>
+            <div id="netQrBox" style="text-align:center;margin-bottom:10px;"></div>
+            <div id="netBundledTools" style="display:grid;gap:6px;font-size:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view 2: Adaptive 8-Step Button-Driven Setup Wizard -->
+      <div id="netPane-wizard" class="net-pane" style="display:none;">
+        <div id="netWizAlerts" style="margin-bottom:12px;"></div>
+        <div id="netWizSteps" style="display:grid;gap:12px;margin-bottom:14px;"></div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15px;">Live Generated Config Preview</h3>
+          <div class="ov-grid-2" style="margin-bottom:12px;">
+            <div>
+              <div style="font-size:12px;font-weight:700;margin-bottom:4px;">Caddyfile (Local HTTPS :8443 / :443)</div>
+              <pre id="netWizCaddyPre" style="margin:0;padding:10px;border-radius:8px;background:var(--bg-elev);font-size:11.5px;overflow:auto;max-height:200px;"></pre>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:700;margin-bottom:4px;">Reviewable Firewall Script</div>
+              <pre id="netWizFwPre" style="margin:0;padding:10px;border-radius:8px;background:var(--bg-elev);font-size:11.5px;overflow:auto;max-height:200px;"></pre>
+            </div>
+          </div>
+          <div id="netWizAdminBox" style="display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+            <input id="netWizAdminUser" class="input" placeholder="Initial Admin username (optional)" style="width:200px;">
+            <input id="netWizAdminPass" class="input" type="password" placeholder="Admin password (min 4 chars)" style="width:220px;">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnNetWizApply" class="btn btn-primary btn-sm" style="display:none;">Save Config, Launchers, Caddyfile &amp; QR Join Card</button>
+            <button id="btnNetWizCopyFw" class="btn btn-sm" type="button">Copy Firewall Commands</button>
+            <button id="btnNetWizCopyCaddy" class="btn btn-sm" type="button">Copy Caddyfile</button>
+          </div>
+          <div id="netWizResult" style="margin-top:10px;font-size:12.5px;"></div>
+        </div>
+      </div>
+
+      <!-- Sub-view 3: Users -->
+      <div id="netPane-users" class="net-pane" style="display:none;">
+        <div class="card" style="margin-bottom:12px;" id="netUserCreateCard">
+          <h3 style="margin:0 0 8px;font-size:15px;">Create User Account</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="netNewUser" class="input" placeholder="Username" style="width:150px;">
+            <input id="netNewDisp" class="input" placeholder="Display name" style="width:160px;">
+            <input id="netNewPass" class="input" type="password" placeholder="Password / PIN (4+)" style="width:160px;">
+            <select id="netNewGroup" class="select" style="width:170px;">
+              <option value="adults">adults</option>
+              <option value="kids">kids</option>
+              <option value="field_medic">field_medic</option>
+              <option value="workshop_ops">workshop_ops</option>
+              <option value="guests">guests</option>
+              <option value="admins">admins</option>
+            </select>
+            <button id="btnNetAddUser" class="btn btn-primary btn-sm" type="button">Add User</button>
+          </div>
+          <div id="netUserCreatedMsg" style="margin-top:8px;font-size:12.5px;"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15px;">Accounts</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Username</th><th>Display Name</th><th>Status</th><th>Groups</th><th>Effective Profile</th><th>Last Login</th><th>Action</th></tr></thead>
+              <tbody id="netUsersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view 4: Devices & QR Pairing -->
+      <div id="netPane-devices" class="net-pane" style="display:none;">
+        <div class="card" style="margin-bottom:12px;" id="netPairCreateCard">
+          <h3 style="margin:0 0 8px;font-size:15px;">Create Single-Use QR / PIN Invite</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="netInvLabel" class="input" placeholder="Label (e.g. Kitchen iPad)" style="width:200px;">
+            <select id="netInvGroup" class="select" style="width:150px;">
+              <option value="adults">adults</option>
+              <option value="kids">kids</option>
+              <option value="field_medic">field_medic</option>
+              <option value="workshop_ops">workshop_ops</option>
+              <option value="guests">guests</option>
+            </select>
+            <select id="netInvTtl" class="select" style="width:120px;">
+              <option value="15">15 min</option>
+              <option value="60" selected>1 hour</option>
+              <option value="1440">24 hours</option>
+            </select>
+            <button id="btnNetInvAuto" class="btn btn-sm" type="button" data-auto="0">Approval: Manual Queue</button>
+            <button id="btnNetCreateInv" class="btn btn-primary btn-sm" type="button">Generate QR Invite</button>
+          </div>
+          <div id="netInvOut" style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15px;">Pending &amp; Registered Devices</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Status</th><th>Device</th><th>Group</th><th>IP</th><th>Token</th><th>Requests</th><th>Last Seen</th><th>Actions</th></tr></thead>
+              <tbody id="netDevicesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view 5: Groups & Profiles Matrix -->
+      <div id="netPane-groups" class="net-pane" style="display:none;">
+        <div class="card" style="margin-bottom:12px;">
+          <h3 style="margin:0 0 8px;font-size:15px;">Groups &amp; Assigned Profiles</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Group</th><th>Profile</th><th>Description</th></tr></thead>
+              <tbody id="netGroupsBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15px;">Profiles Permission Matrix</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Profile</th><th>Rating</th><th>DB Scope</th><th>AI Track</th><th>Kiwix</th><th>Voice</th><th>Image Gen</th><th>Exports</th><th>MCP</th><th>Daily AI Quota</th></tr></thead>
+              <tbody id="netProfilesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view 6: Audit Log & Encrypted Backup -->
+      <div id="netPane-audit" class="net-pane" style="display:none;">
+        <div class="card" style="margin-bottom:12px;" id="netBackupCard">
+          <h3 style="margin:0 0 8px;font-size:15px;">Sessions &amp; Encrypted Access Backup</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="netBackupPass" class="input" type="password" placeholder="Backup passphrase (6+ chars)" style="width:240px;">
+            <button id="btnNetExportBackup" class="btn btn-sm btn-primary" type="button">Export Encrypted Backup</button>
+            <button id="btnNetRevokeSessions" class="btn btn-sm btn-danger" type="button">Revoke All Sessions</button>
+          </div>
+          <div id="netBackupMsg" style="margin-top:8px;font-size:12px;color:var(--text-dim);"></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:15px;">Security Audit Log</h3>
+            <button id="btnNetReloadAudit" class="btn btn-sm" type="button">↻ Refresh</button>
+          </div>
+          <div class="table-wrap" style="max-height:460px;overflow-y:auto;">
+            <table>
+              <thead><tr><th>Timestamp</th><th>Outcome</th><th>Event</th><th>Actor</th><th>IP</th><th>Detail</th></tr></thead>
+              <tbody id="netAuditBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 

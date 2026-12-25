@@ -126,9 +126,12 @@
   }
 
   async function apiPost(path, body = {}) {
+    const hdrs = { "Content-Type": "application/json" };
+    const csrf = (typeof sessionStorage !== "undefined" && sessionStorage.getItem("okv_csrf")) || (S.boot && S.boot.principal && S.boot.principal.csrf_token) || "";
+    if (csrf) hdrs["X-OKV-CSRF"] = csrf;
     const r = await fetch(path, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: hdrs,
       body: JSON.stringify(body),
     });
     const data = await r.json();
@@ -225,6 +228,7 @@
     renderOverview();
     refreshGapsData();
     refreshTorrentsData();
+    refreshNetworkData();
     renderSearchKpis();
     renderCategories();
     renderCadenceView();
@@ -445,9 +449,23 @@
     if (tab === "vectors") refreshVectorHub();
     if (tab === "gaps") refreshGapsData();
     if (tab === "torrents") refreshTorrentsData();
+    if (tab === "network") refreshNetworkData();
   }
 
   const TECH_INFO_CATALOG = {
+    lan_sharing: {
+      title: "Offline LAN Sharing, RBAC, Caddy HTTPS & Device Pairing",
+      summary: "Turns any OKV host PC into a secure, air-gapped household/team server with zero extra Python packages. Keeps `kiwix-serve` and `llama-server` private on 127.0.0.1 behind authenticated OKV proxy routes.",
+      bullets: [
+        "<strong>Default-Safe Security:</strong> Localhost (127.0.0.1) stays zero-login. Enabling <code>--lan</code> enforces deny-by-default <code>scrypt</code> authentication, SHA-256-hashed <code>HttpOnly; SameSite=Lax</code> cookies, CSRF protection, and Bearer device tokens.",
+        "<strong>Separate Persistent DB:</strong> Users, groups, profiles, devices, invites &amp; audit logs live in <code>&lt;vault&gt;/lan/okv-access.sqlite</code> — rebuilding <code>vault.db</code> never wipes accounts.",
+        "<strong>Optional Read-Only Kiosk:</strong> Off by default. When turned on in the wizard, unauthenticated guests can search + browse proxied Kiwix + approved reference packs only (AI, voice, SQL, exports &amp; admin stay blocked).",
+        "<strong>Local HTTPS via Caddy (:8443):</strong> Bundled single binary (`caddy-windows/linux/macos` + `mkcert`) terminates local TLS so phones unlock microphone (Whisper STT) and clipboard APIs without root/port-443 prompts.",
+        "<strong>Host-Console Lock:</strong> Destructive routes (drive clean, DB remove, installer, config, lockdown, backup import) stay locked to <code>127.0.0.1</code> even for Admins unless explicitly enabled.",
+      ],
+      codeLabel: "CLI commands for Offline LAN Sharing",
+      code: "python scripts/okv.py network setup --vault D:\\OfflineKnowledgeVault\npython scripts/okv.py network users add alice --groups adults --vault D:\\OfflineKnowledgeVault\npython scripts/okv.py network pair --group kids --label \"Family iPad\" --vault D:\\OfflineKnowledgeVault\npython scripts/okv.py network serve --vault D:\\OfflineKnowledgeVault",
+    },
     top_torrents: {
       title: "Drive-Adaptive Top Open Torrents Strategy",
       summary: "Automatically maintains scored open-licensed torrents across 8 categories (Kiwix, Academic Torrents, official Linux trackers, PirateFace GGUFs, OSM, Internet Archive) and caps payload usage by drive tier.",
@@ -1197,6 +1215,458 @@
         b.onclick = () => copyText(b.dataset.link || "", "Copied magnet link to clipboard!");
       });
     }
+  }
+
+  // ==================== OFFLINE LAN SHARING, USERS, DEVICES & RBAC ====================
+
+  const NET_DEFAULT_ANSWERS = {
+    topology: "existing_router",
+    access_mode: "strict_accounts",
+    enabled_groups: ["admins", "adults", "kids", "field_medic", "workshop_ops", "guests"],
+    kids_quiet_hours: "21:00-07:00",
+    guest_pass_ttl_hours: 24,
+    onboarding_mode: "qr_pending_approval",
+    tls_mode: "caddy_8443",
+    shared_services: ["kiwix_proxy", "vector_db", "ai_chat", "voice_stt_tts", "mcp_http", "apk_downloads"],
+    host_only_destructive: true,
+    compute_profile: "conservative",
+    startup_mode: "manual_launcher",
+    hostname: "okv.local",
+    http_port: 8765,
+    https_port: 8443,
+  };
+
+  function _clientEvalLanWizard(schema, answers) {
+    const baseSteps = (schema && schema.questions) || [];
+    const ans = Object.assign({}, NET_DEFAULT_ANSWERS, answers || {});
+    const warnings = [];
+    const recs = [];
+    if (ans.topology === "pc_hotspot") recs.push("PC Hotspot selected: turn on Windows Mobile Hotspot / Linux AP / macOS Internet Sharing and leave internet unplugged for true air-gap.");
+    if (ans.access_mode === "strict_plus_kiosk") recs.push("Read-Only Kiosk exposes Search + proxied Kiwix + approved reference packs only; AI, voice, SQL, exports & admin stay blocked.");
+    if (ans.tls_mode === "plain_http_only" && (ans.shared_services || []).includes("voice_stt_tts")) {
+      warnings.push("Plain HTTP blocks phone microphone access (Whisper STT) in mobile browsers. Switch Step 5 to Caddy HTTPS (:8443).");
+    }
+    if (ans.tls_mode === "caddy_443") warnings.push("Port 443 requires Administrator/root rights. Port 8443 works unprivileged on Windows, macOS & Linux.");
+    if (!ans.host_only_destructive) warnings.push("Remote Admin destructive routes unlocked — only use over HTTPS on a trusted private subnet.");
+    const steps = baseSteps.map((st) => {
+      const copy = Object.assign({}, st, { value: ans[st.id] !== undefined ? ans[st.id] : st.value });
+      if (st.id === "onboarding_mode" && ans.access_mode === "manual_only") {
+        copy.options = [{ value: "admin_issued_only", label: "Admin-Issued Accounts Only", badge: "Lockdown Active", desc: "Maximum Lockdown disables self-pairing; Admins issue accounts directly." }];
+        copy.value = "admin_issued_only";
+      }
+      if (st.id === "enabled_groups") {
+        const gs = ans.enabled_groups || [];
+        const f = [];
+        if (gs.includes("kids")) {
+          f.push({ id: "kids_quiet_hours", label: "Kids quiet hours", input: "single_buttons", value: ans.kids_quiet_hours || "21:00-07:00", options: [{ value: "21:00-07:00", label: "9 PM – 7 AM" }, { value: "20:00-06:30", label: "8 PM – 6:30 AM" }, { value: "none", label: "No quiet hours" }] });
+        }
+        if (gs.includes("guests")) {
+          f.push({ id: "guest_pass_ttl_hours", label: "Default guest pass duration", input: "single_buttons", value: Number(ans.guest_pass_ttl_hours || 24), options: [{ value: 4, label: "4 hours" }, { value: 24, label: "24 hours" }, { value: 168, label: "7 days" }] });
+        }
+        copy.follow_ups = f;
+      }
+      if (st.id === "shared_services") {
+        copy.follow_ups = [{ id: "host_only_destructive", label: "Destructive routes (clean, DB remove, installer, firewall, config)", input: "single_buttons", value: !!ans.host_only_destructive, options: [{ value: true, label: "Host Console (127.0.0.1) Only (Recommended)" }, { value: false, label: "Allow Admins Over HTTPS LAN" }] }];
+      }
+      return copy;
+    });
+    const httpsP = ans.tls_mode === "caddy_443" ? 443 : 8443;
+    const caddyHosts = httpsP === 443 ? `https://${ans.hostname || "okv.local"}, https://192.168.1.50` : `https://${ans.hostname || "okv.local"}:${httpsP}, https://192.168.1.50:${httpsP}`;
+    const caddy = `# OKV Caddy HTTPS Reverse Proxy\n{\n  local_certs\n  auto_https disable_redirects\n}\n${caddyHosts} {\n  tls internal\n  reverse_proxy 127.0.0.1:8765 {\n    header_up X-Forwarded-Proto https\n    header_up X-Forwarded-For {remote_host}\n    flush_interval -1\n  }\n}`;
+    const ports = ans.tls_mode === "plain_http_only" ? [8765] : [httpsP, 8765];
+    const fw = [
+      "# Windows PowerShell (Private network only)",
+      ...ports.map((p) => `New-NetFirewallRule -DisplayName "OKV LAN (${p})" -Direction Inbound -Action Allow -Protocol TCP -LocalPort ${p} -Profile Private`),
+      "",
+      "# Linux UFW (RFC1918 local subnets only)",
+      ...ports.map((p) => `sudo ufw allow from 192.168.0.0/16 to any port ${p} proto tcp`),
+    ].join("\n");
+    return { steps, warnings, recommendations: recs, caddyfile: caddy, firewall: fw, computed_config: ans };
+  }
+
+  function bindNetworkEventsOnce() {
+    if (S._netBound) return;
+    S._netBound = true;
+    document.querySelectorAll(".net-subtab").forEach((btn) => {
+      btn.onclick = () => {
+        const sub = btn.dataset.netSub;
+        document.querySelectorAll(".net-subtab").forEach((b) => b.classList.toggle("btn-primary", b.dataset.netSub === sub));
+        document.querySelectorAll(".net-pane").forEach((p) => { p.style.display = p.id === `netPane-${sub}` ? "block" : "none"; });
+        if (sub === "wizard") renderNetworkWizard();
+        if (sub === "audit" && S.appMode) refreshNetAudit();
+      };
+    });
+    if ($("btnNetCopyCli")) {
+      $("btnNetCopyCli").onclick = () => {
+        const lines = ((S.netSchema && S.netSchema.cli_examples) || [
+          "okv network setup --vault D:\\OfflineKnowledgeVault",
+          "okv network serve --vault D:\\OfflineKnowledgeVault",
+        ]).join("\n");
+        copyText(lines, "Copied LAN CLI commands!");
+      };
+    }
+    if ($("btnNetGenJoinCard")) {
+      $("btnNetGenJoinCard").onclick = async () => {
+        try {
+          const r = await apiGet("/api/lan/join-card");
+          if ($("netQrBox")) $("netQrBox").innerHTML = `<div style="display:inline-block;padding:10px;background:#fff;border-radius:10px;">${r.qr_svg || ""}</div><div style="font-size:11.5px;color:var(--text-dim);margin-top:6px;">${esc(r.join_url || "")}</div>`;
+          toast("QR Join Card generated (PDF/SVG/PNG saved under <vault>/lan/)!", "ok");
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnNetLockdown")) {
+      $("btnNetLockdown").onclick = async () => {
+        if (!confirm("Emergency Lockdown: revoke ALL sessions, pause active devices, and disable kiosk mode?")) return;
+        try {
+          const r = await apiPost("/api/lan/lockdown", {});
+          toast(r.message || "Lockdown complete!", "ok");
+          refreshNetworkData();
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnNetWizCopyFw")) {
+      $("btnNetWizCopyFw").onclick = () => copyText(($("netWizFwPre") && $("netWizFwPre").textContent) || "", "Copied firewall script!");
+    }
+    if ($("btnNetWizCopyCaddy")) {
+      $("btnNetWizCopyCaddy").onclick = () => copyText(($("netWizCaddyPre") && $("netWizCaddyPre").textContent) || "", "Copied Caddyfile!");
+    }
+    if ($("btnNetWizApply")) {
+      $("btnNetWizApply").onclick = async () => {
+        try {
+          const payload = { answers: S.netAnswers || NET_DEFAULT_ANSWERS };
+          const au = ($("netWizAdminUser") && $("netWizAdminUser").value.trim()) || "";
+          const ap = ($("netWizAdminPass") && $("netWizAdminPass").value) || "";
+          if (au && ap) { payload.admin_username = au; payload.admin_password = ap; }
+          const r = await apiPost("/api/lan/setup/apply", payload);
+          const rec = r.admin_created && r.admin_created.recovery_code ? `<div style="margin-top:6px;color:#fde68a;">Admin Recovery Code (save offline!): <code>${esc(r.admin_created.recovery_code)}</code></div>` : "";
+          if ($("netWizResult")) $("netWizResult").innerHTML = `<div class="badge ok">Saved!</div> Config: <code>${esc(r.config_path)}</code> · Launchers, Caddyfile, firewall scripts &amp; QR Join Card written!${rec}`;
+          toast("LAN sharing setup saved & launchers generated!", "ok");
+          refreshNetworkData();
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnNetAddUser")) {
+      $("btnNetAddUser").onclick = async () => {
+        if (!S.appMode) { toast("Start the local OKV app (`okv serve`) to create live users.", "err"); return; }
+        try {
+          const r = await apiPost("/api/lan/users", {
+            action: "create",
+            username: $("netNewUser").value.trim(),
+            display_name: $("netNewDisp").value.trim(),
+            password: $("netNewPass").value,
+            groups: [$("netNewGroup").value],
+          });
+          if ($("netUserCreatedMsg")) $("netUserCreatedMsg").innerHTML = `Created <strong>${esc(r.user.username)}</strong> · One-time recovery code: <code>${esc(r.user.recovery_code)}</code>`;
+          $("netNewUser").value = ""; $("netNewDisp").value = ""; $("netNewPass").value = "";
+          refreshNetIdentities();
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnNetInvAuto")) {
+      $("btnNetInvAuto").onclick = () => {
+        const b = $("btnNetInvAuto");
+        const next = b.dataset.auto === "1" ? "0" : "1";
+        b.dataset.auto = next;
+        b.textContent = next === "1" ? "Approval: Auto-Approve Invite" : "Approval: Manual Queue";
+        b.classList.toggle("btn-success", next === "1");
+      };
+    }
+    if ($("btnNetCreateInv")) {
+      $("btnNetCreateInv").onclick = async () => {
+        if (!S.appMode) { toast("Start the local OKV app (`okv serve`) to generate live pairing QR codes.", "err"); return; }
+        try {
+          const r = await apiPost("/api/lan/invites", {
+            label: $("netInvLabel").value.trim() || "Household Device",
+            group_id: $("netInvGroup").value,
+            ttl_minutes: Number($("netInvTtl").value || 60),
+            auto_approve: $("btnNetInvAuto").dataset.auto === "1",
+          });
+          const inv = r.invite;
+          if ($("netInvOut")) {
+            $("netInvOut").innerHTML = `
+              <div style="padding:8px;background:#fff;border-radius:10px;">${inv.qr_svg || ""}</div>
+              <div style="font-size:12.5px;">
+                <div><strong>Pairing PIN:</strong> <code style="font-size:18px;letter-spacing:2px;">${esc(inv.pin)}</code></div>
+                <div style="margin-top:4px;">Group: <span class="chip">${esc(inv.group_id)}</span> · Auto-approve: <strong>${inv.auto_approve ? "YES" : "NO (manual queue)"}</strong></div>
+                <div style="margin-top:4px;color:var(--text-dim);">Expires: ${esc(inv.expires_at)}</div>
+                <div style="margin-top:6px;"><button class="btn btn-sm" id="btnCopyInvUrl" type="button">Copy Join URL</button></div>
+              </div>`;
+            if ($("btnCopyInvUrl")) $("btnCopyInvUrl").onclick = () => copyText(inv.join_url || "", "Copied pairing URL!");
+          }
+          toast("QR pairing invite created!", "ok");
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnNetReloadAudit")) $("btnNetReloadAudit").onclick = refreshNetAudit;
+    if ($("btnNetRevokeSessions")) {
+      $("btnNetRevokeSessions").onclick = async () => {
+        if (!S.appMode) return;
+        try {
+          const r = await apiPost("/api/lan/sessions/revoke-all", {});
+          toast(`Revoked ${r.revoked_sessions} active session(s).`, "ok");
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+    if ($("btnNetExportBackup")) {
+      $("btnNetExportBackup").onclick = async () => {
+        if (!S.appMode) return;
+        try {
+          const pw = $("netBackupPass").value;
+          const r = await apiPost("/api/lan/backup/export", { passphrase: pw });
+          const blob = new Blob([JSON.stringify(r.backup, null, 2)], { type: "application/json" });
+          downloadBlob(blob, "okv-access-backup.enc.json");
+          if ($("netBackupMsg")) $("netBackupMsg").textContent = "Encrypted backup downloaded (remember your passphrase — it cannot be recovered).";
+          toast("Encrypted access backup downloaded!", "ok");
+        } catch (ex) { toast(ex.message, "err"); }
+      };
+    }
+  }
+
+  async function refreshNetworkData() {
+    bindNetworkEventsOnce();
+    if (!S.netAnswers) S.netAnswers = Object.assign({}, NET_DEFAULT_ANSWERS);
+    S.netSchema = (S.boot && S.boot.network) || null;
+    if (!S.netSchema && !S.appMode && window.location.protocol.startsWith("http")) {
+      try {
+        const r = await fetch("data/network.json");
+        if (r.ok) S.netSchema = await r.json();
+      } catch (_) {}
+    }
+    if (S.appMode) {
+      if ($("netPagesBanner")) $("netPagesBanner").style.display = "none";
+      ["btnNetLockdown", "btnNetGenJoinCard", "lnkNetPdfCard", "lnkNetSvgCard", "lnkNetRootCa", "btnNetWizApply", "netWizAdminBox"].forEach((id) => {
+        if ($(id)) $(id).style.display = id === "netWizAdminBox" ? "flex" : "inline-flex";
+      });
+      try {
+        const st = await apiGet("/api/lan/status");
+        S.netStatus = st;
+        if (st.config) S.netAnswers = Object.assign({}, NET_DEFAULT_ANSWERS, st.config);
+        if ($("tabBadgeNetwork")) {
+          const pend = (st.counts && st.counts.devices_pending) || 0;
+          $("tabBadgeNetwork").textContent = pend > 0 ? `${pend} pending` : "LAN";
+          $("tabBadgeNetwork").className = pend > 0 ? "badge warn" : "badge ok";
+          $("tabBadgeNetwork").style.display = "inline";
+        }
+        renderNetOverview(st);
+        await refreshNetIdentities();
+      } catch (ex) {
+        renderNetOverview(null);
+      }
+      if (!S.netSchema) {
+        try {
+          const [g, p, q] = await Promise.all([apiGet("/api/lan/groups"), apiGet("/api/lan/profiles"), apiGet("/api/lan/setup/questions")]);
+          S.netSchema = { groups: g.groups, profiles: p.profiles, questions: q.steps, port_map: [], bundled_tools: [], cli_examples: [] };
+        } catch (_) {}
+      }
+    } else {
+      if ($("netPagesBanner")) $("netPagesBanner").style.display = "block";
+      if ($("netUserCreateCard")) $("netUserCreateCard").style.display = "none";
+      if ($("netPairCreateCard")) $("netPairCreateCard").style.display = "none";
+      if ($("netBackupCard")) $("netBackupCard").style.display = "none";
+      renderNetOverview(null);
+    }
+    renderNetMatrix();
+    renderNetworkWizard();
+  }
+
+  function renderNetOverview(st) {
+    const schema = S.netSchema || {};
+    if ($("netKpiBar")) {
+      if (st) {
+        const c = st.counts || {};
+        const q = st.ai_queue || {};
+        $("netKpiBar").innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">LAN Mode / IP</div><div class="kpi-val" style="font-size:15px;">${esc(st.primary_ip || "Local Only")}</div><div class="kpi-sub">${st.lan_mode ? "LAN active (RBAC enforced)" : "Loopback safe default"}</div></div>
+          <div class="kpi-card"><div class="kpi-label">TLS &amp; Ports</div><div class="kpi-val" style="font-size:15px;">:${st.config.https_port || 8443} / :${st.config.http_port || 8765}</div><div class="kpi-sub">${esc(st.config.tls_mode || "caddy_8443")} · Kiosk ${st.config.kiosk_mode ? "ON" : "OFF"}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Users &amp; Groups</div><div class="kpi-val">${c.users || 0} / ${c.groups || 0}</div><div class="kpi-sub">${st.has_admin ? "Admin active" : "Create Admin in Wizard"}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Devices &amp; AI Queue</div><div class="kpi-val">${c.devices_active || 0} active · ${c.devices_pending || 0} pend</div><div class="kpi-sub">AI queue: ${q.active || 0}/${q.max_concurrent || 1} running (${q.queued || 0} waiting)</div></div>`;
+      } else {
+        $("netKpiBar").innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">Security Default</div><div class="kpi-val" style="font-size:15px;">Strict Auth</div><div class="kpi-sub">scrypt · HttpOnly cookie · CSRF · Bearer</div></div>
+          <div class="kpi-card"><div class="kpi-label">Local HTTPS</div><div class="kpi-val" style="font-size:15px;">Caddy :8443</div><div class="kpi-sub">Enables phone mic (Whisper STT)</div></div>
+          <div class="kpi-card"><div class="kpi-label">Built-In Groups</div><div class="kpi-val">${(schema.groups || []).length || 6}</div><div class="kpi-sub">Admins, Adults, Kids, Medic, Trades, Guests</div></div>
+          <div class="kpi-card"><div class="kpi-label">Setup Wizard</div><div class="kpi-val" style="font-size:15px;">8 Adaptive Steps</div><div class="kpi-sub">Interactive buttons adapt to every choice</div></div>`;
+      }
+    }
+    const pm = (schema.port_map && schema.port_map.length) ? schema.port_map : [
+      { service: "OKV HTTPS Gateway (Caddy)", port: 8443, bind: "0.0.0.0 (LAN)", auth: "RBAC + Local Root CA" },
+      { service: "OKV HTTP App / Fallback", port: 8765, bind: "127.0.0.1 / --lan", auth: "Strict login/pairing" },
+      { service: "kiwix-serve (ZIM Library)", port: 8080, bind: "127.0.0.1 ONLY", auth: "Proxied via /kiwix/*" },
+      { service: "llama-server (Local AI)", port: 8088, bind: "127.0.0.1 ONLY", auth: "Proxied via /api/ai/chat + Queue" },
+      { service: "Scoped HTTP MCP Bridge", port: 8765, bind: "/api/mcp", auth: "Bearer token scope" },
+    ];
+    if ($("netPortMapBody")) {
+      $("netPortMapBody").innerHTML = pm.map((r) => `<tr><td><strong>${esc(r.service)}</strong></td><td><code>${esc(String(r.port))}</code></td><td><code>${esc(r.bind)}</code></td><td>${esc(r.auth)}</td></tr>`).join("");
+    }
+    if ($("netJoinPreview")) {
+      $("netJoinPreview").innerHTML = st
+        ? `Host URL: <code>${esc((st.config.tls_mode === "plain_http_only" ? "http" : "https") + "://" + (st.primary_ip || "192.168.1.50") + ":" + (st.config.tls_mode === "plain_http_only" ? st.config.http_port : st.config.https_port))}</code>`
+        : "Run <code>okv network setup</code> on a connected host PC to generate QR Join Cards, Caddyfile &amp; reviewable firewall scripts.";
+    }
+    if ($("netBundledTools")) {
+      const tools = schema.bundled_tools || [];
+      $("netBundledTools").innerHTML = tools.map((t) => `<div style="padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-elev);"><strong>${esc(t.name)}</strong> <span class="chip">${esc(t.id)}</span><div style="color:var(--text-dim);">${esc(t.purpose)}</div></div>`).join("");
+    }
+  }
+
+  async function renderNetworkWizard() {
+    let ev = _clientEvalLanWizard(S.netSchema, S.netAnswers);
+    if (S.appMode) {
+      try {
+        const srv = await apiPost("/api/lan/setup/questions", S.netAnswers || {});
+        const cad = await apiGet("/api/lan/caddyfile");
+        const fw = await apiGet("/api/lan/firewall");
+        ev = { steps: srv.steps, warnings: srv.warnings || [], recommendations: srv.recommendations || [], caddyfile: cad.caddyfile || ev.caddyfile, firewall: (fw.windows_ps1 || "") + "\n" + (fw.linux_ufw_sh || "") };
+      } catch (_) {}
+    }
+    if ($("netWizAlerts")) {
+      const parts = [];
+      (ev.warnings || []).forEach((w) => parts.push(`<div class="card" style="padding:8px 12px;margin-bottom:6px;border-color:rgba(251,191,36,.5);color:#fde68a;font-size:12.5px;">⚠ ${esc(w)}</div>`));
+      (ev.recommendations || []).forEach((r) => parts.push(`<div class="card" style="padding:8px 12px;margin-bottom:6px;border-color:rgba(52,211,153,.4);color:#6ee7b7;font-size:12.5px;">✓ ${esc(r)}</div>`));
+      $("netWizAlerts").innerHTML = parts.join("");
+    }
+    if ($("netWizSteps")) {
+      $("netWizSteps").innerHTML = (ev.steps || []).map((st) => {
+        const isMulti = st.input === "multi_buttons";
+        const curVal = st.value;
+        const optHtml = (st.options || []).map((o) => {
+          const active = isMulti ? Array.isArray(curVal) && curVal.includes(o.value) : String(curVal) === String(o.value);
+          return `<button type="button" class="btn btn-sm net-wiz-opt ${active ? "btn-primary" : ""}" data-step-id="${esc(st.id)}" data-multi="${isMulti ? "1" : "0"}" data-locked="${o.locked ? "1" : "0"}" data-val="${esc(String(o.value))}" style="text-align:left;height:auto;padding:9px 11px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;">
+            <span><strong>${esc(o.label)}</strong>${o.badge ? ` <span class="chip" style="font-size:10px;">${esc(o.badge)}</span>` : ""}</span>
+            <small style="opacity:.82;font-weight:400;white-space:normal;">${esc(o.desc || "")}</small>
+          </button>`;
+        }).join("");
+        const followHtml = (st.follow_ups || []).map((fu) => {
+          if (!fu.options) return `<div style="margin-top:8px;font-size:12px;color:var(--text-dim);">↳ <strong>${esc(fu.label)}:</strong> <code>${esc(String(fu.value || ""))}</code> — ${esc(fu.info || "")}</div>`;
+          const fb = fu.options.map((fo) => {
+            const act = String(fu.value) === String(fo.value);
+            return `<button type="button" class="btn btn-sm net-wiz-fu ${act ? "btn-success" : ""}" data-fu-id="${esc(fu.id)}" data-fu-val="${esc(String(fo.value))}">${esc(fo.label)}</button>`;
+          }).join(" ");
+          return `<div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><strong>↳ ${esc(fu.label)}:</strong> ${fb}</div>`;
+        }).join("");
+        return `<div class="card">
+          <div style="font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.04em;">Step ${st.step} of 8</div>
+          <h4 style="margin:2px 0 3px;font-size:15px;">${esc(st.title)}</h4>
+          <p style="margin:0 0 10px;font-size:12.2px;color:var(--text-dim);">${esc(st.subtitle || "")}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;">${optHtml}</div>
+          ${followHtml}
+        </div>`;
+      }).join("");
+      $("netWizSteps").querySelectorAll(".net-wiz-opt").forEach((b) => {
+        b.onclick = () => {
+          const id = b.dataset.stepId;
+          const val = b.dataset.val;
+          if (b.dataset.locked === "1") return;
+          if (b.dataset.multi === "1") {
+            const cur = Array.isArray(S.netAnswers[id]) ? [...S.netAnswers[id]] : [];
+            const idx = cur.indexOf(val);
+            if (idx >= 0) cur.splice(idx, 1); else cur.push(val);
+            if (id === "enabled_groups" && !cur.includes("admins")) cur.unshift("admins");
+            S.netAnswers[id] = cur;
+          } else {
+            S.netAnswers[id] = val;
+          }
+          renderNetworkWizard();
+        };
+      });
+      $("netWizSteps").querySelectorAll(".net-wiz-fu").forEach((b) => {
+        b.onclick = () => {
+          const id = b.dataset.fuId;
+          let val = b.dataset.fuVal;
+          if (val === "true") val = true;
+          else if (val === "false") val = false;
+          else if (/^\d+$/.test(val)) val = Number(val);
+          S.netAnswers[id] = val;
+          renderNetworkWizard();
+        };
+      });
+    }
+    if ($("netWizCaddyPre")) $("netWizCaddyPre").textContent = ev.caddyfile || "";
+    if ($("netWizFwPre")) $("netWizFwPre").textContent = ev.firewall || "";
+  }
+
+  async function refreshNetIdentities() {
+    if (!S.appMode) return;
+    try {
+      const [uRes, dRes] = await Promise.all([apiGet("/api/lan/users"), apiGet("/api/lan/devices")]);
+      if ($("netUsersBody")) {
+        $("netUsersBody").innerHTML = (uRes.users || []).map((u) => `<tr>
+          <td><strong>${esc(u.username)}</strong></td>
+          <td>${esc(u.display_name)}</td>
+          <td><span class="badge ${u.status === "active" ? "ok" : "warn"}">${esc(u.status)}</span></td>
+          <td>${(u.groups || []).map((g) => `<span class="chip">${esc(g)}</span>`).join(" ")}</td>
+          <td><code>${esc(u.effective_profile_id)}</code></td>
+          <td>${esc(u.last_login || "—")}</td>
+          <td><button class="btn btn-sm net-user-toggle" data-uid="${esc(u.id)}" data-st="${u.status === "active" ? "suspended" : "active"}">${u.status === "active" ? "Suspend" : "Restore"}</button></td>
+        </tr>`).join("") || `<tr><td colspan="7" style="color:var(--text-muted);">No users created yet. Create an Admin account above or in the Setup Wizard.</td></tr>`;
+        $("netUsersBody").querySelectorAll(".net-user-toggle").forEach((b) => {
+          b.onclick = async () => {
+            try { await apiPost("/api/lan/users", { action: "update", user_id: b.dataset.uid, status: b.dataset.st }); refreshNetIdentities(); }
+            catch (ex) { toast(ex.message, "err"); }
+          };
+        });
+      }
+      if ($("netDevicesBody")) {
+        $("netDevicesBody").innerHTML = (dRes.devices || []).map((d) => `<tr>
+          <td><span class="badge ${d.status === "active" ? "ok" : (d.status === "pending_approval" ? "warn" : "")}">${esc(d.status)}</span></td>
+          <td><strong>${esc(d.name)}</strong><div style="font-size:11px;color:var(--text-dim);">${esc(d.device_type)} ${esc(d.os_name || "")}</div></td>
+          <td><span class="chip">${esc(d.group_id)}</span></td>
+          <td><code>${esc(d.last_ip || "—")}</code></td>
+          <td><code>${esc(d.token_prefix || "—")}…</code></td>
+          <td>${d.request_count || 0}</td>
+          <td>${esc(d.last_seen || "—")}</td>
+          <td style="display:flex;gap:4px;flex-wrap:wrap;">
+            ${d.status !== "active" ? `<button class="btn btn-sm btn-success net-dev-act" data-id="${esc(d.id)}" data-st="active">Approve</button>` : `<button class="btn btn-sm net-dev-act" data-id="${esc(d.id)}" data-st="paused">Pause</button>`}
+            <button class="btn btn-sm btn-danger net-dev-act" data-id="${esc(d.id)}" data-st="revoked">Revoke</button>
+          </td>
+        </tr>`).join("") || `<tr><td colspan="8" style="color:var(--text-muted);">No devices paired yet. Generate a QR invite above to onboard a phone, tablet, or laptop.</td></tr>`;
+        $("netDevicesBody").querySelectorAll(".net-dev-act").forEach((b) => {
+          b.onclick = async () => {
+            try { await apiPost("/api/lan/devices/status", { device_id: b.dataset.id, status: b.dataset.st }); refreshNetIdentities(); refreshNetworkData(); }
+            catch (ex) { toast(ex.message, "err"); }
+          };
+        });
+      }
+    } catch (_) {}
+  }
+
+  function renderNetMatrix() {
+    const schema = S.netSchema || {};
+    if ($("netGroupsBody")) {
+      $("netGroupsBody").innerHTML = (schema.groups || []).map((g) => `<tr><td><strong>${esc(g.name)}</strong> <span class="chip">${esc(g.id)}</span></td><td><code>${esc(g.profile_id)}</code></td><td>${esc(g.description || "")}</td></tr>`).join("");
+    }
+    if ($("netProfilesBody")) {
+      const yn = (v) => v ? `<span class="badge ok">YES</span>` : `<span class="badge">NO</span>`;
+      $("netProfilesBody").innerHTML = (schema.profiles || []).map((p) => `<tr>
+        <td><strong>${esc(p.name)}</strong><div style="font-size:11px;color:var(--text-dim);"><code>${esc(p.id)}</code></div></td>
+        <td><span class="chip">${esc(p.content_rating)}</span></td>
+        <td><code>${esc(p.db_access)}</code></td>
+        <td><code>${esc(p.model_track)}</code></td>
+        <td>${yn(p.allow_kiwix)}</td>
+        <td>${yn(p.allow_voice)}</td>
+        <td>${yn(p.allow_image_gen)}</td>
+        <td>${yn(p.allow_exports)}</td>
+        <td><code>${esc(p.mcp_scope)}</code></td>
+        <td>${p.ai_daily_quota || 0}/day</td>
+      </tr>`).join("");
+    }
+  }
+
+  async function refreshNetAudit() {
+    if (!S.appMode) return;
+    try {
+      const r = await apiGet("/api/lan/audit?limit=100");
+      if ($("netAuditBody")) {
+        $("netAuditBody").innerHTML = (r.events || []).map((e) => `<tr>
+          <td style="font-size:11.5px;"><code>${esc(e.ts)}</code></td>
+          <td><span class="badge ${e.outcome === "ok" ? "ok" : "warn"}">${esc(e.outcome)}</span></td>
+          <td><code>${esc(e.event)}</code></td>
+          <td>${esc(e.actor_user || e.actor_device || "—")}</td>
+          <td><code>${esc(e.client_ip || "—")}</code></td>
+          <td style="font-size:12px;">${esc(e.detail || "")}</td>
+        </tr>`).join("") || `<tr><td colspan="6" style="color:var(--text-muted);">No security events recorded yet.</td></tr>`;
+      }
+    } catch (_) {}
   }
 
   // -------------------- Filters & Search --------------------
