@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.920 GB** (1,920,149,934 bytes, decimal GB = 1.788 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.9 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.920 GB** (1,920,447,785 bytes, decimal GB = 1.789 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.6 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -24,7 +24,7 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 | `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikipedia-en-top-mini` | Wikipedia English - top ~50k articles, intro + infobox only (mini) | 296.9 MB | reference |
 | `wikivoyage-en-nopic` | Wikivoyage English (travel guide), no images | 278.9 MB | reference |
-| `kiwix-android-apk` | Kiwix for Android APK - universal (reads every ZIM on a phone/tablet) | 98.7 MB | software |
+| `kiwix-android-apk` | Kiwix for Android APK - universal (reads every ZIM on a phone/tablet) | 99.0 MB | software |
 | `organic-maps-apk` | Organic Maps Android APK (offline maps, search, routing) | 66.1 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
@@ -868,7 +868,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `libretexts-math` | LibreTexts Mathematics | 0.77 GB | education |
 | `libretexts-eng` | LibreTexts Engineering | 0.63 GB | education |
 | `libretexts-phys` | LibreTexts Physics | 0.52 GB | education |
-| `blender-open-movies` | Blender Studio Open Movies — Creative Commons 3D Films (ZIM) | 440.0 MB | education |
+| `blender-open-movies` | Blender Studio Open Movies — Creative Commons 3D Films (ZIM) | 441.5 MB | education |
 | `libretexts-k12` | LibreTexts K-12 | 0.34 GB | education |
 | `libretexts-stats` | LibreTexts Statistics — Open University Textbooks (Probability & Biostatistics, ZIM) | 216.0 MB | education |
 | `phet-en` | PhET interactive science & math simulations (English) | 0.11 GB | education |

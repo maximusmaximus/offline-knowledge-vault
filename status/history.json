@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-25T01:59:27+00:00",
+ "updated_at": "2026-12-25T13:54:54+00:00",
  "entries": {
   "3d-bosl2-openscad": [
    {
@@ -918,6 +918,13 @@
    {
     "version": "2026-09",
     "date": "2026-09-26",
+    "exact_date": true,
+    "size": 441450496,
+    "source": "history_exact"
+   },
+   {
+    "version": "2026-12",
+    "date": "2026-12-25",
     "exact_date": true,
     "size": 441450496,
     "source": "history_exact"
@@ -2789,6 +2796,13 @@
     "exact_date": true,
     "size": 422630482,
     "source": "live"
+   },
+   {
+    "version": "2026-12-25",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 422635740,
+    "source": "live"
    }
   ],
   "gimp-windows": [
@@ -4508,9 +4522,23 @@
     "exact_date": true,
     "size": 98735146,
     "source": "history_label"
+   },
+   {
+    "version": "4.1.0",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 99033851,
+    "source": "history_label"
    }
   ],
   "kiwix-apps": [
+   {
+    "version": "kiwix-desktop 2.5.1, kiwix-android 4.0.1",
+    "date": null,
+    "exact_date": false,
+    "size": null,
+    "source": "catalog_prev"
+   },
    {
     "version": "3.10.0",
     "date": "2024-04-26",
@@ -4580,6 +4608,13 @@
     "exact_date": true,
     "size": null,
     "source": "live"
+   },
+   {
+    "version": "4.1.0",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": null,
+    "source": "history_exact"
    }
   ],
   "kiwix-tools": [
@@ -5238,20 +5273,6 @@
   ],
   "llama-cpp-linux": [
    {
-    "version": "b13599",
-    "date": "2026-12-22",
-    "exact_date": true,
-    "size": 24794874,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13602",
-    "date": "2026-12-22",
-    "exact_date": true,
-    "size": 24795757,
-    "source": "catalog_prev"
-   },
-   {
     "version": "b13603",
     "date": "2026-12-22",
     "exact_date": true,
@@ -5656,23 +5677,23 @@
     "exact_date": true,
     "size": 24833127,
     "source": "history_exact"
+   },
+   {
+    "version": "b13709",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 24831732,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13710",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 24832713,
+    "source": "history_exact"
    }
   ],
   "llama-cpp-macos-arm64": [
-   {
-    "version": "b13599",
-    "date": "2026-12-22",
-    "exact_date": true,
-    "size": 17895314,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13602",
-    "date": "2026-12-22",
-    "exact_date": true,
-    "size": 17895180,
-    "source": "catalog_prev"
-   },
    {
     "version": "b13603",
     "date": "2026-12-22",
@@ -6078,6 +6099,20 @@
     "exact_date": true,
     "size": 17924231,
     "source": "history_exact"
+   },
+   {
+    "version": "b13709",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 17924193,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13710",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 17924224,
+    "source": "history_exact"
    }
   ],
   "llama-cpp-macos-x64": [
@@ -6293,20 +6328,6 @@
    }
   ],
   "llama-cpp-windows": [
-   {
-    "version": "b13599",
-    "date": "2026-12-22",
-    "exact_date": true,
-    "size": 27749560,
-    "source": "catalog_prev"
-   },
-   {
-    "version": "b13602",
-    "date": "2026-12-22",
-    "exact_date": true,
-    "size": 27750118,
-    "source": "catalog_prev"
-   },
    {
     "version": "b13603",
     "date": "2026-12-22",
@@ -6712,6 +6733,20 @@
     "exact_date": true,
     "size": 27791979,
     "source": "history_exact"
+   },
+   {
+    "version": "b13709",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 27791425,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "b13710",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 27791539,
+    "source": "history_exact"
    }
   ],
   "llm-gemma3-12b": [
@@ -6882,6 +6917,13 @@
     "exact_date": false,
     "size": 15080000000,
     "source": "catalog_seen"
+   },
+   {
+    "version": "2026-12-25 (84855a7747bf)",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 15079901152,
+    "source": "live"
    }
   ],
   "llm-pf-llama32-3b-uncensored-gguf": [
@@ -10833,6 +10875,20 @@
     "exact_date": true,
     "size": 140556437143,
     "source": "live"
+   },
+   {
+    "version": "20261225",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 140569829230,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "20261225 (v4.15.2)",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 140569829230,
+    "source": "live"
    }
   ],
   "protomaps-region-extract": [
@@ -11107,6 +11163,20 @@
     "date": "2026-12-24",
     "exact_date": true,
     "size": 140556437143,
+    "source": "live"
+   },
+   {
+    "version": "20261225",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 140569829230,
+    "source": "catalog_prev"
+   },
+   {
+    "version": "20261225 (v4.15.2)",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 140569829230,
     "source": "live"
    }
   ],
@@ -15494,6 +15564,13 @@
     "date": "2026-12-18",
     "exact_date": true,
     "size": 43912599404,
+    "source": "live"
+   },
+   {
+    "version": "2026-12-25",
+    "date": "2026-12-25",
+    "exact_date": true,
+    "size": 43965664024,
     "source": "live"
    }
   ],

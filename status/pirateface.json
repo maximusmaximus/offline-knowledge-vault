@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-25T01:59:36+00:00",
+  "fetched_at": "2026-12-25T13:55:01+00:00",
   "source": "live",
   "pirateface_url": "https://pirateface.co/models",
   "totals": {
-    "listed": 543308,
-    "trackerSeeds": 42471,
-    "trackerTorrents": 35535,
-    "dhtMore": 1336
+    "listed": 581766,
+    "trackerSeeds": 43560,
+    "trackerTorrents": 36367,
+    "dhtMore": 1334
   },
-  "last_tracker_scrape": "2026-12-25T01:55:42.892Z",
+  "last_tracker_scrape": "2026-12-25T13:50:45.719Z",
   "featured_repo_ids": [
     "meta-models/Muse-Glimmer-1.5-30B",
     "deepseek-ai/DeepSeek-V4.1-Flash-1214",
