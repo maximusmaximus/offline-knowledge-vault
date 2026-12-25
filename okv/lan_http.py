@@ -157,10 +157,9 @@ def authorize_request(
     cfg = get_active_lan_config(state)
     is_lb = _is_effective_loopback(handler)
     cip = _client_ip(handler)
-    require_auth = bool(state.lan) or bool(cfg.get("require_auth_localhost", False))
-
-    if not require_auth and is_lb:
-        return True, 200, "loopback_default", host_console_principal(), True, cip
+    # Physical host console stays accessible unless `require_auth_localhost` is explicitly set.
+    if is_lb and not bool(cfg.get("require_auth_localhost", False)):
+        return True, 200, "host_console", host_console_principal(), True, cip
 
     store = ensure_lan_store(state)
     principal: dict[str, Any] | None = None

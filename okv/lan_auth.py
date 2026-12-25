@@ -1423,9 +1423,10 @@ def evaluate_request_policy(
     In LAN mode (`--lan`), every non-public route is deny-by-default.
     """
     m = method.upper()
-    require_auth = lan_mode or bool(lan_config.get("require_auth_localhost", False))
-    if not require_auth and is_loopback:
-        return True, 200, "loopback_default"
+    # Physical host console (`is_loopback=True`, not forwarded by Caddy) stays open unless
+    # `require_auth_localhost` is explicitly enabled, so owners can always finish setup or lock down.
+    if is_loopback and not bool(lan_config.get("require_auth_localhost", False)):
+        return True, 200, "host_console"
 
     if m == "GET" and path in _PUBLIC_EXACT_GET:
         return True, 200, "public"
