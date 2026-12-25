@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.920 GB** (1,920,117,561 bytes, decimal GB = 1.788 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.9 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.920 GB** (1,920,149,934 bytes, decimal GB = 1.788 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.9 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -44,7 +44,7 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 
 Intro-only full Wikipedia plus every high-value medical, survival, repair & how-to collection, regional maps, Windows & Linux reader/map/AI runtimes, and Qwen 3.5 2B GGUF offline AI.
 
-**85 items, 50.7 GB** (catalog sizes; leave 10% headroom for updates).
+**87 items, 50.7 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -85,6 +85,8 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 | `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
 | `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
+| `caddy-windows` | Caddy HTTPS Reverse Proxy & Local CA — Windows (amd64 ZIP) | 18.4 MB | software |
+| `caddy-linux` | Caddy HTTPS Reverse Proxy & Local CA — Linux (amd64 TAR.GZ) | 18.0 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
 | `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.9 MB | software |
@@ -138,7 +140,7 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 
 Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open textbooks, practical Stack Exchange sites, field manuals, regional maps, cross-platform runtimes, and Qwen 3.5 4B + Gemma 4 E2B GGUF local AI models.
 
-**119 items, 224.4 GB** (catalog sizes; leave 10% headroom for updates).
+**125 items, 224.4 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -204,16 +206,22 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
 | `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
+| `caddy-windows` | Caddy HTTPS Reverse Proxy & Local CA — Windows (amd64 ZIP) | 18.4 MB | software |
+| `caddy-linux` | Caddy HTTPS Reverse Proxy & Local CA — Linux (amd64 TAR.GZ) | 18.0 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
 | `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.9 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
+| `caddy-macos-arm64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Apple Silicon TAR.GZ) | 17.2 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `whisper-cpp-windows` | whisper.cpp Offline Speech-to-Text Engine (Windows x64 ZIP) | 0.01 GB | software |
 | `whisper-cpp-linux` | whisper.cpp Offline Speech-to-Text Engine (Linux x64 tar.gz) | 0.01 GB | software |
 | `llama-cpp-macos-x64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64 | 12.9 MB | software |
 | `kiwix-tools-macos` | kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2) | 10.7 MB | software |
+| `mkcert-windows` | mkcert Zero-Config Local CA & TLS Cert Generator — Windows (amd64 EXE) | 4.9 MB | software |
+| `mkcert-linux` | mkcert Zero-Config Local CA & TLS Cert Generator — Linux (amd64) | 4.8 MB | software |
+| `mkcert-macos-arm64` | mkcert Zero-Config Local CA & TLS Cert Generator — macOS (Apple Silicon) | 5.2 MB | software |
 | `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `armypubs` | US Army publications (field manuals, ATPs, TMs - public release) | 7.70 GB | survival |
 | `ifixit` | iFixit repair guides (English) | 4.00 GB | survival |
@@ -266,7 +274,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 
 Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-planet vector basemap, continent-scale OSM data, and the full offline AI model suite.
 
-**189 items, 851.8 GB** (catalog sizes; leave 10% headroom for updates).
+**196 items, 851.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -378,10 +386,14 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
 | `sqlitebrowser-windows` | DB Browser for SQLite — Windows (x64 MSI) | 19.9 MB | software |
+| `caddy-windows` | Caddy HTTPS Reverse Proxy & Local CA — Windows (amd64 ZIP) | 18.4 MB | software |
+| `caddy-linux` | Caddy HTTPS Reverse Proxy & Local CA — Linux (amd64 TAR.GZ) | 18.0 MB | software |
+| `caddy-macos-x64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Intel amd64 TAR.GZ) | 18.5 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
 | `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.9 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
+| `caddy-macos-arm64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Apple Silicon TAR.GZ) | 17.2 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `keepassdx-android-apk` | KeePassDX Libre — Android Offline Password Vault APK | 16.4 MB | software |
@@ -396,6 +408,9 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `sumatrapdf-windows` | SumatraPDF Fast Offline PDF/EPUB/DjVu Reader — Windows (x64) | 11.1 MB | software |
 | `3d-gridfinity-openscad` | Gridfinity Extended — Parametric Modular Storage & Workshop Organizers | 0.01 GB | software |
 | `sdrplusplus-windows` | SDR++ Cross-Platform Software Defined Radio — Windows (x64 ZIP) | 8.5 MB | software |
+| `mkcert-windows` | mkcert Zero-Config Local CA & TLS Cert Generator — Windows (amd64 EXE) | 4.9 MB | software |
+| `mkcert-linux` | mkcert Zero-Config Local CA & TLS Cert Generator — Linux (amd64) | 4.8 MB | software |
+| `mkcert-macos-arm64` | mkcert Zero-Config Local CA & TLS Cert Generator — macOS (Apple Silicon) | 5.2 MB | software |
 | `multipar-windows` | MultiPar PAR2 Archive Repair & Bit-Rot Recovery — Windows | 2.9 MB | software |
 | `sdrplusplus-linux` | SDR++ Cross-Platform Software Defined Radio — Linux (Debian amd64 DEB) | 2.2 MB | software |
 | `7zip-windows` | 7-Zip Universal Archiver — Windows (x64 Installer) | 1.7 MB | software |
@@ -464,7 +479,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**297 items, 2727.8 GB** (catalog sizes; leave 10% headroom for updates).
+**304 items, 2727.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -671,10 +686,14 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
 | `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 20.7 MB | software |
 | `sqlitebrowser-windows` | DB Browser for SQLite — Windows (x64 MSI) | 19.9 MB | software |
+| `caddy-windows` | Caddy HTTPS Reverse Proxy & Local CA — Windows (amd64 ZIP) | 18.4 MB | software |
+| `caddy-linux` | Caddy HTTPS Reverse Proxy & Local CA — Linux (amd64 TAR.GZ) | 18.0 MB | software |
+| `caddy-macos-x64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Intel amd64 TAR.GZ) | 18.5 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
 | `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.9 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
+| `caddy-macos-arm64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Apple Silicon TAR.GZ) | 17.2 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
 | `keepassdx-android-apk` | KeePassDX Libre — Android Offline Password Vault APK | 16.4 MB | software |
@@ -689,6 +708,9 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `sumatrapdf-windows` | SumatraPDF Fast Offline PDF/EPUB/DjVu Reader — Windows (x64) | 11.1 MB | software |
 | `3d-gridfinity-openscad` | Gridfinity Extended — Parametric Modular Storage & Workshop Organizers | 0.01 GB | software |
 | `sdrplusplus-windows` | SDR++ Cross-Platform Software Defined Radio — Windows (x64 ZIP) | 8.5 MB | software |
+| `mkcert-windows` | mkcert Zero-Config Local CA & TLS Cert Generator — Windows (amd64 EXE) | 4.9 MB | software |
+| `mkcert-linux` | mkcert Zero-Config Local CA & TLS Cert Generator — Linux (amd64) | 4.8 MB | software |
+| `mkcert-macos-arm64` | mkcert Zero-Config Local CA & TLS Cert Generator — macOS (Apple Silicon) | 5.2 MB | software |
 | `multipar-windows` | MultiPar PAR2 Archive Repair & Bit-Rot Recovery — Windows | 2.9 MB | software |
 | `aria2-windows` | aria2c Multi-Protocol Downloader & BitTorrent Engine — Windows x64 | 2.5 MB | software |
 | `sdrplusplus-linux` | SDR++ Cross-Platform Software Defined Radio — Linux (Debian amd64 DEB) | 2.2 MB | software |
@@ -770,7 +792,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**364 items, 7063.2 GB** (catalog sizes; leave 10% headroom for updates).
+**371 items, 7063.3 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -1034,10 +1056,14 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 20.7 MB | software |
 | `ventoy-linux` | Ventoy Multi-Boot USB Creator — Linux | 20.3 MB | software |
 | `sqlitebrowser-windows` | DB Browser for SQLite — Windows (x64 MSI) | 19.9 MB | software |
+| `caddy-windows` | Caddy HTTPS Reverse Proxy & Local CA — Windows (amd64 ZIP) | 18.4 MB | software |
+| `caddy-linux` | Caddy HTTPS Reverse Proxy & Local CA — Linux (amd64 TAR.GZ) | 18.0 MB | software |
+| `caddy-macos-x64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Intel amd64 TAR.GZ) | 18.5 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
 | `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.9 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
+| `caddy-macos-arm64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Apple Silicon TAR.GZ) | 17.2 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
 | `ventoy-windows` | Ventoy Multi-Boot USB Creator — Windows | 16.6 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
@@ -1053,6 +1079,9 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `sumatrapdf-windows` | SumatraPDF Fast Offline PDF/EPUB/DjVu Reader — Windows (x64) | 11.1 MB | software |
 | `3d-gridfinity-openscad` | Gridfinity Extended — Parametric Modular Storage & Workshop Organizers | 0.01 GB | software |
 | `sdrplusplus-windows` | SDR++ Cross-Platform Software Defined Radio — Windows (x64 ZIP) | 8.5 MB | software |
+| `mkcert-windows` | mkcert Zero-Config Local CA & TLS Cert Generator — Windows (amd64 EXE) | 4.9 MB | software |
+| `mkcert-linux` | mkcert Zero-Config Local CA & TLS Cert Generator — Linux (amd64) | 4.8 MB | software |
+| `mkcert-macos-arm64` | mkcert Zero-Config Local CA & TLS Cert Generator — macOS (Apple Silicon) | 5.2 MB | software |
 | `multipar-windows` | MultiPar PAR2 Archive Repair & Bit-Rot Recovery — Windows | 2.9 MB | software |
 | `aria2-windows` | aria2c Multi-Protocol Downloader & BitTorrent Engine — Windows x64 | 2.5 MB | software |
 | `sdrplusplus-linux` | SDR++ Cross-Platform Software Defined Radio — Linux (Debian amd64 DEB) | 2.2 MB | software |

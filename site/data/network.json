@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T01:58:16+00:00",
+ "generated_at": "2026-12-25T01:59:28+00:00",
  "summary": "Share any Offline Knowledge Vault drive safely across an air-gapped Wi-Fi router, Ethernet switch, or PC hotspot with strict scrypt authentication, user groups, device approvals, QR join cards, Caddy local HTTPS (for phone mic/Whisper STT), Kiwix auth proxy, and AI concurrency queues.",
  "default_config": {
   "schema_version": 1,
@@ -43,7 +43,7 @@
   "ai_max_tokens_cap": 1024,
   "generate_firewall_script": true,
   "startup_mode": "manual_launcher",
-  "updated_at": "2026-12-25T01:58:16+00:00"
+  "updated_at": "2026-12-25T01:59:28+00:00"
  },
  "questions": [
   {
