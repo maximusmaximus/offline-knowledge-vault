@@ -517,6 +517,8 @@ def handle_lan_get(
     if path == "/api/lan/status":
         store = ensure_lan_store(state)
         cfg = get_active_lan_config(state)
+        ifaces = discover_local_interfaces()
+        prim_ip = next((i["ip"] for i in ifaces if not i["ip"].startswith("169.254.")), ifaces[0]["ip"] if ifaces else None)
         devs = store.list_devices()
         users = store.list_users()
         pending = sum(1 for d in devs if d["status"] == "pending_approval")
@@ -526,8 +528,8 @@ def handle_lan_get(
             "lan_mode": bool(state.lan),
             "is_loopback": is_loopback,
             "has_admin": store.has_admin(),
-            "primary_ip": primary_lan_ip(),
-            "interfaces": discover_local_interfaces(),
+            "primary_ip": prim_ip,
+            "interfaces": ifaces,
             "config": cfg,
             "counts": {
                 "users": len(users),

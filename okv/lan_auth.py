@@ -414,8 +414,16 @@ def _connect(vault_dir: Path) -> sqlite3.Connection:
     return conn
 
 
+_DB_INIT_LOCK = threading.Lock()
+
+
 def init_access_db(vault_dir: Path) -> Path:
     """Create schema and seed built-in Profiles & Groups idempotently."""
+    with _DB_INIT_LOCK:
+        return _init_access_db_unlocked(vault_dir)
+
+
+def _init_access_db_unlocked(vault_dir: Path) -> Path:
     conn = _connect(vault_dir)
     try:
         conn.executescript("""

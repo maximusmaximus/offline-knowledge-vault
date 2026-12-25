@@ -13,6 +13,8 @@ import re
 import socket
 import subprocess
 import sys
+import threading
+import time
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +22,8 @@ from .lan_auth import BUILTIN_GROUPS, BUILTIN_PROFILES
 from .qr import encode_qr_matrix, qr_png_bytes, qr_svg
 
 LAN_CONFIG_REL = Path("lan") / "lan-config.json"
+_IFACE_CACHE_LOCK = threading.Lock()
+_IFACE_CACHE: tuple[float, list[dict[str, Any]]] | None = None
 
 
 def _is_private_ipv4(ip: str) -> bool:
@@ -30,8 +34,14 @@ def _is_private_ipv4(ip: str) -> bool:
         return False
 
 
-def discover_local_interfaces() -> list[dict[str, Any]]:
-    """Enumerate local private IPv4 addresses completely offline (never probes 8.8.8.8)."""
+def discover_local_interfaces(*, max_age_seconds: float = 30.0) -> list[dict[str, Any]]:
+    """Enumerate local private IPv4 addresses completely offline (never probes 8.8.8.8 or slow mDNS hostname lookup)."""
+    global _IFACE_CACHE
+    now = time.monotonic()
+    with _IFACE_CACHE_LOCK:
+        if _IFACE_CACHE is not None and (now - _IFACE_CACHE[0]) < max_age_seconds:
+            return [dict(x) for x in _IFACE_CACHE[1]]
+
     found: dict[str, dict[str, Any]] = {}
 
     def add_ip(ip: str, label: str = "LAN Interface", source: str = "system") -> None:
@@ -47,15 +57,7 @@ def discover_local_interfaces() -> list[dict[str, Any]]:
             "source": source,
         }
 
-    # 1. Hostname resolution
-    try:
-        hn = socket.gethostname()
-        for info in socket.getaddrinfo(hn, None, family=socket.AF_INET):
-            add_ip(info[4][0], f"Interface ({hn})", "hostname")
-    except Exception:
-        pass
-
-    # 2. Non-routable RFC 5737 TEST-NET UDP route inspection (no packets leave host)
+    # 1. Non-routable RFC 5737 TEST-NET UDP route inspection (instant in-kernel; no packets leave host)
     for target in ("192.0.2.1", "10.255.255.1", "192.168.0.1"):
         try:
             with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
@@ -64,24 +66,25 @@ def discover_local_interfaces() -> list[dict[str, Any]]:
         except Exception:
             continue
 
-    # 3. OS-specific interface command fallback (works on isolated air-gapped routers)
-    try:
-        if sys.platform == "win32":
-            proc = subprocess.run(["ipconfig"], capture_output=True, text=True, timeout=4)
-            cur_iface = "Windows Adapter"
-            for line in (proc.stdout or "").splitlines():
-                if line.strip() and not line.startswith(" ") and line.rstrip().endswith(":"):
-                    cur_iface = line.strip().rstrip(":")[:48]
-                m = re.search(r"IPv4 Address[^:]*:\s*(\d+\.\d+\.\d+\.\d+)", line)
-                if m:
-                    add_ip(m.group(1), cur_iface, "ipconfig")
-        else:
-            cmd = ["ip", "-4", "addr", "show"] if sys.platform.startswith("linux") else ["ifconfig"]
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=4)
-            for m in re.finditer(r"inet\s+(\d+\.\d+\.\d+\.\d+)", proc.stdout or ""):
-                add_ip(m.group(1), "Network Interface", cmd[0])
-    except Exception:
-        pass
+    # 2. OS-specific interface command fallback (fast, works on isolated air-gapped routers)
+    if not found:
+        try:
+            if sys.platform == "win32":
+                proc = subprocess.run(["ipconfig"], capture_output=True, text=True, timeout=2)
+                cur_iface = "Windows Adapter"
+                for line in (proc.stdout or "").splitlines():
+                    if line.strip() and not line.startswith(" ") and line.rstrip().endswith(":"):
+                        cur_iface = line.strip().rstrip(":")[:48]
+                    m = re.search(r"IPv4 Address[^:]*:\s*(\d+\.\d+\.\d+\.\d+)", line)
+                    if m:
+                        add_ip(m.group(1), cur_iface, "ipconfig")
+            else:
+                cmd = ["ip", "-4", "addr", "show"] if sys.platform.startswith("linux") else ["ifconfig"]
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=2)
+                for m in re.finditer(r"inet\s+(\d+\.\d+\.\d+\.\d+)", proc.stdout or ""):
+                    add_ip(m.group(1), "Network Interface", cmd[0])
+        except Exception:
+            pass
 
     # Prefer non-link-local private LAN addresses first (192.168.* / 10.* / 172.16-31.*)
     ordered = sorted(
@@ -93,7 +96,9 @@ def discover_local_interfaces() -> list[dict[str, Any]]:
             x["ip"],
         ),
     )
-    return ordered
+    with _IFACE_CACHE_LOCK:
+        _IFACE_CACHE = (now, ordered)
+    return [dict(x) for x in ordered]
 
 
 def primary_lan_ip() -> str | None:
@@ -180,6 +185,7 @@ def get_adaptive_lan_questions(
     *,
     host_info: dict[str, Any] | None = None,
     vault_dir: Path | None = None,
+    probe_interfaces: bool = True,
 ) -> dict[str, Any]:
     """Return the adaptive 8-step button-driven LAN Setup Wizard.
 
@@ -192,7 +198,7 @@ def get_adaptive_lan_questions(
 
     hi = host_info or {}
     ram_gb = float(hi.get("ram_gb") or 16.0)
-    ifaces = discover_local_interfaces()
+    ifaces = discover_local_interfaces() if probe_interfaces else []
     detected_ip = ifaces[0]["ip"] if ifaces else "192.168.1.50"
     caddy_found = bool(_find_caddy_bin(vault_dir)) if vault_dir else False
 
@@ -668,7 +674,7 @@ def generate_join_card_assets(
 
 def network_schema_snapshot(root: Path | None = None) -> dict[str, Any]:
     """Static metadata published to GitHub Pages (`site/data/network.json`) for interactive simulator mode."""
-    q = get_adaptive_lan_questions(default_lan_config(), host_info={"ram_gb": 16.0})
+    q = get_adaptive_lan_questions(default_lan_config(), host_info={"ram_gb": 16.0}, probe_interfaces=False)
     return {
         "schema_version": 1,
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
