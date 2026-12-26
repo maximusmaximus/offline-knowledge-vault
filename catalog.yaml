@@ -1010,7 +1010,7 @@ entries:
   check:
     type: geofabrik
     region: north-america
-  snapshot_seen: '2026-12-23T21:21:27Z'
+  snapshot_seen: '2026-12-25T21:21:35Z'
   size_gb: 18.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1021,7 +1021,7 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-24'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
@@ -1029,6 +1029,7 @@ entries:
   - '2026-12-17T21:20:51Z'
   - '2026-12-19T21:20:56Z'
   - '2026-12-21T21:22:51Z'
+  - '2026-12-23T21:21:27Z'
 - id: geofabrik-us
   name: Geofabrik OSM extract - United States (PBF)
   category: maps
@@ -1038,7 +1039,7 @@ entries:
   check:
     type: geofabrik
     region: us
-  snapshot_seen: '2026-12-23T21:21:27Z'
+  snapshot_seen: '2026-12-25T21:21:35Z'
   size_gb: 11.5
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1046,7 +1047,7 @@ entries:
   license: ODbL 1.0
   tiers: []
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-24'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
@@ -1054,6 +1055,7 @@ entries:
   - '2026-12-17T21:20:51Z'
   - '2026-12-19T21:20:56Z'
   - '2026-12-21T21:22:51Z'
+  - '2026-12-23T21:21:27Z'
 - id: geofabrik-europe
   name: Geofabrik OSM extract - Europe (PBF)
   category: maps
@@ -1063,7 +1065,7 @@ entries:
   check:
     type: geofabrik
     region: europe
-  snapshot_seen: '2026-12-23T21:21:27Z'
+  snapshot_seen: '2026-12-25T21:21:35Z'
   size_gb: 33.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1072,7 +1074,7 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-24'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
@@ -1080,6 +1082,7 @@ entries:
   - '2026-12-17T21:20:51Z'
   - '2026-12-19T21:20:56Z'
   - '2026-12-21T21:22:51Z'
+  - '2026-12-23T21:21:27Z'
 - id: geofabrik-asia
   name: Geofabrik OSM extract - Asia (PBF)
   category: maps
@@ -1089,7 +1092,7 @@ entries:
   check:
     type: geofabrik
     region: asia
-  snapshot_seen: '2026-12-23T21:21:27Z'
+  snapshot_seen: '2026-12-25T21:21:35Z'
   size_gb: 15.4
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1098,7 +1101,7 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-24'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
@@ -1106,6 +1109,7 @@ entries:
   - '2026-12-17T21:20:51Z'
   - '2026-12-19T21:20:56Z'
   - '2026-12-21T21:22:51Z'
+  - '2026-12-23T21:21:27Z'
 - id: geofabrik-africa
   name: Geofabrik OSM extract - Africa (PBF)
   category: maps
@@ -1115,7 +1119,7 @@ entries:
   check:
     type: geofabrik
     region: africa
-  snapshot_seen: '2026-12-23T21:21:27Z'
+  snapshot_seen: '2026-12-25T21:21:35Z'
   size_gb: 7.4
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1124,7 +1128,7 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-24'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
@@ -1132,6 +1136,7 @@ entries:
   - '2026-12-17T21:20:51Z'
   - '2026-12-19T21:20:56Z'
   - '2026-12-21T21:22:51Z'
+  - '2026-12-23T21:21:27Z'
 - id: geofabrik-south-america
   name: Geofabrik OSM extract - South America (PBF)
   category: maps
@@ -1141,7 +1146,7 @@ entries:
   check:
     type: geofabrik
     region: south-america
-  snapshot_seen: '2026-12-23T21:21:27Z'
+  snapshot_seen: '2026-12-25T21:21:35Z'
   size_gb: 3.9
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1150,7 +1155,7 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-24'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
@@ -1158,6 +1163,7 @@ entries:
   - '2026-12-17T21:20:51Z'
   - '2026-12-19T21:20:56Z'
   - '2026-12-21T21:22:51Z'
+  - '2026-12-23T21:21:27Z'
 - id: geofabrik-australia-oceania
   name: Geofabrik OSM extract - Australia-Oceania (PBF)
   category: maps
@@ -1167,7 +1173,7 @@ entries:
   check:
     type: geofabrik
     region: australia-oceania
-  snapshot_seen: '2026-12-23T21:21:27Z'
+  snapshot_seen: '2026-12-25T21:21:35Z'
   size_gb: 1.5
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1176,7 +1182,7 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-24'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
@@ -1184,6 +1190,7 @@ entries:
   - '2026-12-17T21:20:51Z'
   - '2026-12-19T21:20:56Z'
   - '2026-12-21T21:22:51Z'
+  - '2026-12-23T21:21:27Z'
 - id: geofabrik-central-america
   name: Geofabrik OSM extract - Central America (PBF)
   category: maps
@@ -1193,7 +1200,7 @@ entries:
   check:
     type: geofabrik
     region: central-america
-  snapshot_seen: '2026-12-23T21:21:27Z'
+  snapshot_seen: '2026-12-25T21:21:35Z'
   size_gb: 0.76
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1202,7 +1209,7 @@ entries:
   tiers:
   - 8000
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-24'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
@@ -1210,6 +1217,7 @@ entries:
   - '2026-12-17T21:20:51Z'
   - '2026-12-19T21:20:56Z'
   - '2026-12-21T21:22:51Z'
+  - '2026-12-23T21:21:27Z'
 - id: geofabrik-california
   name: Geofabrik OSM extract - California (example US state) (PBF)
   category: maps
@@ -1219,7 +1227,7 @@ entries:
   check:
     type: geofabrik
     region: us/california
-  snapshot_seen: '2026-12-23T21:21:27Z'
+  snapshot_seen: '2026-12-25T21:21:35Z'
   size_gb: 1.2
   cadence: Daily ('normally updated every day'); each region has /updates/ replication diffs
   refresh: Monthly for an archive; pull the day before going offline. Use the region you live/travel in instead of the example.
@@ -1228,7 +1236,7 @@ entries:
   tiers:
   - 64
   cadence_source: https://download.geofabrik.de/
-  verified_on: '2026-12-24'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - daily build of 2026-12-07 (data to ~21:21 UTC)
   - '2026-12-12T21:21:21Z'
@@ -1236,15 +1244,16 @@ entries:
   - '2026-12-17T21:20:51Z'
   - '2026-12-19T21:20:56Z'
   - '2026-12-21T21:22:51Z'
+  - '2026-12-23T21:21:27Z'
 - id: protomaps-planet
   name: Protomaps basemap - whole planet vector tiles (PMTiles, z0-15)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261225.pmtiles
+  url: https://build.protomaps.com/20261226.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261225 (v4.15.2)
+  snapshot_seen: 20261226 (v4.15.2)
   size_gb: 130.9
   cadence: Daily builds; bucket retains every build from the past week plus the latest build of each patch version
   refresh: Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).
@@ -1255,11 +1264,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://docs.protomaps.com/basemaps/downloads
-  verified_on: '2026-12-25'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
-  - '20261222'
-  - 20261222 (v4.15.2)
-  - '20261219'
   - '20261223'
   - 20261223 (v4.15.2)
   - '20260720'
@@ -1269,15 +1275,18 @@ entries:
   - '20260722'
   - '20260811'
   - '20261225'
+  - 20261225 (v4.15.2)
+  - '20261221'
+  - '20261226'
 - id: protomaps-region-extract
   name: Protomaps regional extract (your area, via pmtiles extract)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261225.pmtiles
+  url: https://build.protomaps.com/20261226.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261225 (v4.15.2)
+  snapshot_seen: 20261226 (v4.15.2)
   size_gb: 5
   size_note: Depends on bbox/maxzoom; 5 GB is a planning placeholder for a US state to z15 (unverified estimate)
   cadence: Daily (source builds)
@@ -1287,11 +1296,8 @@ entries:
   tiers:
   - 64
   - 256
-  verified_on: '2026-12-25'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
-  - '20261222'
-  - 20261222 (v4.15.2)
-  - '20261219'
   - '20261223'
   - 20261223 (v4.15.2)
   - '20260720'
@@ -1301,6 +1307,9 @@ entries:
   - '20260722'
   - '20260811'
   - '20261225'
+  - 20261225 (v4.15.2)
+  - '20261221'
+  - '20261226'
 - id: mapterhorn-terrain
   name: Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12)
   category: maps
@@ -1408,7 +1417,7 @@ entries:
   check:
     type: http
     url: https://download.geonames.org/export/dump/allCountries.zip
-  snapshot_seen: '2026-12-25'
+  snapshot_seen: '2026-12-26'
   size_gb: 0.394
   cadence: Daily (files regenerated daily; daily modification files provided)
   refresh: Every 6-12 months
@@ -1420,9 +1429,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geonames.org/export/dump/readme.txt
-  verified_on: '2026-12-25'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
-  - '2026-12-13'
   - '2026-12-14'
   - '2026-12-15'
   - '2026-12-16'
@@ -1434,6 +1442,7 @@ entries:
   - '2026-12-22'
   - '2026-12-23'
   - '2026-12-24'
+  - '2026-12-25'
 - id: photon-planet
   name: Photon geocoder planet database (ready-to-run search index for OSM)
   category: maps
@@ -1486,7 +1495,7 @@ entries:
   check:
     type: github_release
     repo: organicmaps/organicmaps
-  snapshot_seen: 2026.12.23-1-android
+  snapshot_seen: 2026.12.26-2-android
   size_gb: 2
   size_note: Per region; planning placeholder
   cadence: 'Map data refreshed about twice a month, bound to app releases (App Store listing: ''refreshed twice a month'')'
@@ -1500,7 +1509,7 @@ entries:
   - 4000
   - 8000
   cadence_source: https://apps.apple.com/us/app/organic-maps-offline-maps-gps/id1567437057
-  verified_on: '2026-12-23'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - app 2026.12.02 (OSM data as of 2026-11-10 per App Store notes for prior release)
   - 2026.05.08-4-android
@@ -1512,6 +1521,7 @@ entries:
   - 2026.09.29-32-android
   - 2026.11.11-39-android
   - 2026.12.02-5-android
+  - 2026.12.23-1-android
 - id: comaps
   name: CoMaps app + offline regions (community fork of Organic Maps)
   category: maps
@@ -1563,8 +1573,8 @@ entries:
   check:
     type: http
     url: https://charts.noaa.gov/ENCs/All_ENCs.zip
-  snapshot_seen: '2026-12-23'
-  size_gb: 0.743
+  snapshot_seen: '2026-12-25'
+  size_gb: 0.738
   cadence: Continuously corrected; bundle regenerated daily (One Day / One Week / Ten Days update zips also offered)
   refresh: Before any voyage; not for navigation once outdated
   checksum: none
@@ -1575,7 +1585,7 @@ entries:
   - 4000
   - 8000
   cadence_source: https://charts.noaa.gov/ENCs/ENCs.shtml
-  verified_on: '2026-12-24'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - 2026-12-07 05:49
   - '2026-12-08'
@@ -1587,6 +1597,7 @@ entries:
   - '2026-12-19'
   - '2026-12-21'
   - '2026-12-22'
+  - '2026-12-23'
 - id: faa-vfr-charts
   name: FAA VFR sectional / terminal area charts (GeoTIFF)
   category: maps
@@ -2887,15 +2898,16 @@ entries:
   category: survival
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/videos/lrnselfreliance_en_all_2026-09.zim
+  url: https://download.kiwix.org/zim/videos/lrnselfreliance_en_all_2026-12.zim
   check:
     type: kiwix
     dir: videos
     prefix: lrnselfreliance_en_all
-  snapshot_seen: 2026-09
+  snapshot_seen: 2026-12
   size_gb: 3.7
   previous_snapshots_seen:
   - 2026-06
+  - 2026-09
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -2905,7 +2917,7 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-26'
 - id: based-cooking
   name: Based.Cooking (recipes)
   category: survival
@@ -4441,22 +4453,22 @@ entries:
   category: software
   publisher: Organic Maps
   format: apk
-  url: https://github.com/organicmaps/organicmaps/releases/download/2026.12.23-1-android/OrganicMaps-26122301-web-release.apk
+  url: https://github.com/organicmaps/organicmaps/releases/download/2026.12.26-2-android/OrganicMaps-26122602-web-release.apk
   check:
     type: github_release_asset
     repo: organicmaps/organicmaps
     asset_regex: ^OrganicMaps-\d+-web-release\.apk$
     checksum_regex: ^OrganicMaps-\d+-web-release\.apk\.sha256
-  snapshot_seen: 2026.12.23-1-android
+  snapshot_seen: 2026.12.26-2-android
   size_gb: 0.062
-  size_bytes: 66138937
+  size_bytes: 66138957
   cadence: About monthly app releases; map data about twice a month
   refresh: Before going offline; auto-resolves to the latest Android release APK on GitHub.
   checksum: OrganicMaps-...apk.sha256sum asset on the same release
   license: Apache-2.0 (app); data ODbL
   tiers:
   - 2
-  verified_on: '2026-12-23'
+  verified_on: '2026-12-26'
   previous_snapshots_seen:
   - 2026.12.02-5-android
   - 2026.05.08-4-android
@@ -4467,7 +4479,8 @@ entries:
   - 2026.08.27-18-android
   - 2026.09.29-32-android
   - 2026.11.11-39-android
-  sizes_rechecked_on: '2026-12-23'
+  - 2026.12.23-1-android
+  sizes_rechecked_on: '2026-12-26'
 - id: organic-maps-region-example
   name: Organic Maps region map - Sacramento, California (EXAMPLE - swap in your own region)
   category: maps
@@ -4565,15 +4578,15 @@ entries:
   category: software
   publisher: ggml-org
   format: zip
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13710/llama-b13710-bin-win-cpu-x64.zip
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13721/llama-b13721-bin-win-cpu-x64.zip
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-win-cpu-x64\.zip$
     include_prerelease: true
-  snapshot_seen: b13710
+  snapshot_seen: b13721
   size_gb: 0.026
-  size_bytes: 27791539
+  size_bytes: 27791359
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4585,36 +4598,36 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-25'
-  sizes_rechecked_on: '2026-12-25'
+  verified_on: '2026-12-26'
+  sizes_rechecked_on: '2026-12-26'
   notes: Zero-install portable Windows CPU inference runtime for every GGUF model. Auto-extracted into runtime/windows/llama.cpp.
   previous_snapshots_seen:
-  - b13689
-  - b13699
-  - b13700
-  - b13701
-  - b13702
-  - b13703
   - b13704
   - b13705
   - b13706
   - b13707
   - b13708
   - b13709
+  - b13710
+  - b13712
+  - b13713
+  - b13714
+  - b13717
+  - b13718
 - id: llama-cpp-linux
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13710/llama-b13710-bin-ubuntu-x64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13721/llama-b13721-bin-ubuntu-x64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-ubuntu-x64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13710
+  snapshot_seen: b13721
   size_gb: 0.023
-  size_bytes: 24832713
+  size_bytes: 24831642
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4626,22 +4639,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-25'
-  sizes_rechecked_on: '2026-12-25'
+  verified_on: '2026-12-26'
+  sizes_rechecked_on: '2026-12-26'
   notes: Portable Linux x64 CPU inference runtime for every GGUF model. Auto-extracted into runtime/linux/llama.cpp.
   previous_snapshots_seen:
-  - b13689
-  - b13699
-  - b13700
-  - b13701
-  - b13702
-  - b13703
   - b13704
   - b13705
   - b13706
   - b13707
   - b13708
   - b13709
+  - b13710
+  - b13712
+  - b13713
+  - b13714
+  - b13717
+  - b13718
 - id: kiwix-tools-macos
   name: kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2)
   category: software
@@ -4684,15 +4697,15 @@ entries:
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13710/llama-b13710-bin-macos-arm64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13721/llama-b13721-bin-macos-arm64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-macos-arm64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13710
+  snapshot_seen: b13721
   size_gb: 0.017
-  size_bytes: 17924224
+  size_bytes: 17924526
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4703,22 +4716,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-25'
-  sizes_rechecked_on: '2026-12-25'
+  verified_on: '2026-12-26'
+  sizes_rechecked_on: '2026-12-26'
   notes: Portable macOS arm64 inference runtime with Metal GPU acceleration for Apple Silicon (M1–M4). Auto-extracted into runtime/macos/llama.cpp-arm64.
   previous_snapshots_seen:
-  - b13689
-  - b13699
-  - b13700
-  - b13701
-  - b13702
-  - b13703
   - b13704
   - b13705
   - b13706
   - b13707
   - b13708
   - b13709
+  - b13710
+  - b13712
+  - b13713
+  - b13714
+  - b13717
+  - b13718
 - id: llama-cpp-macos-x64
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64
   category: software
@@ -6471,12 +6484,12 @@ entries:
 - id: genomics-education-videos
   name: NHS Genomics Education Programme — Video Library (ZIM)
   category: medical
-  url: https://download.kiwix.org/zim/videos/
+  url: https://download.kiwix.org/zim/videos/genomicseducation_en_all_2026-12.zim
   format: ZIM (Video)
-  size_bytes: 670000000
-  size_gb: 0.62
-  snapshot_seen: 2026-09
-  verified_on: '2026-12-13'
+  size_bytes: 670040064
+  size_gb: 0.624
+  snapshot_seen: 2026-12
+  verified_on: '2026-12-26'
   cadence: Periodic Kiwix builds
   refresh: Kiwix auto-tracked
   checksum: .sha256 + .meta4
@@ -6488,6 +6501,10 @@ entries:
     type: kiwix
     dir: videos
     prefix: genomicseducation_en_all
+  previous_snapshots_seen:
+  - 2026-09
+  - 2026-06
+  sizes_rechecked_on: '2026-12-26'
 - id: blender-open-movies
   name: Blender Studio Open Movies — Creative Commons 3D Films (ZIM)
   category: education
@@ -8895,12 +8912,12 @@ entries:
   category: software
   publisher: Parchive
   format: ZIP
-  url: https://github.com/Parchive/par2cmdline/releases/download/v2.0.0/par2cmdline-2.0.0-linux-amd64.zip
+  url: https://github.com/Parchive/par2cmdline/releases/download/v2.1.0/par2cmdline-2.1.0-linux-amd64.zip
   check:
     type: github_release_asset
     repo: Parchive/par2cmdline
     asset_regex: ^par2cmdline-[\d.]+-linux-amd64\.zip$
-  snapshot_seen: v2.0.0
+  snapshot_seen: v2.1.0
   size_gb: 0.001
   cadence: Periodic releases
   refresh: Auto-tracked
@@ -8910,9 +8927,18 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-26'
   notes: Command-line PAR2 bit-rot verification & archive reconstruction for Linux.
-  size_bytes: 1132937
+  size_bytes: 1176167
+  previous_snapshots_seen:
+  - v2.0.0
+  - v1.0.0
+  - v1.1.0
+  - v1.1.1
+  - v1.2.0
+  - v1.3.0
+  - v1.4.0
+  sizes_rechecked_on: '2026-12-26'
 - id: rufus-windows
   name: Rufus Bootable USB & OS Image Flasher — Windows (Portable EXE)
   category: software
@@ -10547,15 +10573,15 @@ entries:
   category: software
   publisher: LibreCAD
   format: EXE
-  url: https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-win64-msvc.exe
+  url: https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.7/LibreCAD-v2.2.1.7-win64-msvc.exe
   check:
     type: github_release_asset
     repo: LibreCAD/LibreCAD
     asset_regex: ^LibreCAD-v[\d.]+-win64-msvc\.exe$
     per_page: 10
-  snapshot_seen: v2.2.1.6
-  size_gb: 0.085
-  size_bytes: 84583257
+  snapshot_seen: v2.2.1.7
+  size_gb: 0.079
+  size_bytes: 84844784
   cadence: Periodic releases
   refresh: Auto-tracked
   checksum: GitHub Release SHA-256
@@ -10563,23 +10589,27 @@ entries:
   tiers:
   - 4000
   - 8000
-  verified_on: '2026-12-22'
+  verified_on: '2026-12-26'
   notes: Lightweight 100% offline 2D DXF/DWG drafting tool for house floor plans, timber framing blueprints, plumbing/electrical schematics, and
     shop fabrication drawings.
+  previous_snapshots_seen:
+  - v2.2.1.6
+  - v2.2.1.5
+  sizes_rechecked_on: '2026-12-26'
 - id: librecad-linux
   name: LibreCAD 2D CAD Drafting — Linux (x86_64 AppImage)
   category: software
   publisher: LibreCAD
   format: AppImage
-  url: https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-x86_64.AppImage
+  url: https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.7/LibreCAD-v2.2.1.7-x86_64.AppImage
   check:
     type: github_release_asset
     repo: LibreCAD/LibreCAD
     asset_regex: ^LibreCAD-v[\d.]+-x86_64\.AppImage$
     per_page: 10
-  snapshot_seen: v2.2.1.6
-  size_gb: 0.083
-  size_bytes: 82846008
+  snapshot_seen: v2.2.1.7
+  size_gb: 0.079
+  size_bytes: 84738360
   cadence: Periodic releases
   refresh: Auto-tracked
   checksum: GitHub Release SHA-256
@@ -10587,22 +10617,26 @@ entries:
   tiers:
   - 4000
   - 8000
-  verified_on: '2026-12-22'
+  verified_on: '2026-12-26'
   notes: Portable Linux AppImage of LibreCAD 2D DXF drafting software for blueprints, wiring diagrams, and mechanical shop drawings.
+  previous_snapshots_seen:
+  - v2.2.1.6
+  - v2.2.1.5
+  sizes_rechecked_on: '2026-12-26'
 - id: librecad-macos
   name: LibreCAD 2D CAD Drafting — macOS (Apple Silicon DMG)
   category: software
   publisher: LibreCAD
   format: DMG
-  url: https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-arm64.dmg
+  url: https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.7/LibreCAD-v2.2.1.7-arm64.dmg
   check:
     type: github_release_asset
     repo: LibreCAD/LibreCAD
     asset_regex: ^LibreCAD-v[\d.]+-arm64\.dmg$
     per_page: 10
-  snapshot_seen: v2.2.1.6
-  size_gb: 0.099
-  size_bytes: 98795332
+  snapshot_seen: v2.2.1.7
+  size_gb: 0.093
+  size_bytes: 99525139
   cadence: Periodic releases
   refresh: Auto-tracked
   checksum: GitHub Release SHA-256
@@ -10610,8 +10644,12 @@ entries:
   tiers:
   - 4000
   - 8000
-  verified_on: '2026-12-22'
+  verified_on: '2026-12-26'
   notes: Native Apple Silicon macOS bundle of LibreCAD 2D CAD drafting for offline architectural and shop drawings.
+  previous_snapshots_seen:
+  - v2.2.1.6
+  - v2.2.1.5
+  sizes_rechecked_on: '2026-12-26'
 - id: opencpn-windows
   name: OpenCPN Offline Marine Navigation & ENC Chartplotter — Windows (Installer)
   category: software
@@ -11177,4 +11215,4 @@ entries:
   - 8000
   notes: Lightweight static macOS Apple Silicon binary for creating locally trusted HTTPS Root CA and okv.local certificates offline.
   verified_on: '2026-12-24'
-last_auto_synced_on: '2026-12-25'
+last_auto_synced_on: '2026-12-26'

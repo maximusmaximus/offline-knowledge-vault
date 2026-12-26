@@ -1,14 +1,14 @@
 {
  "summary": {
-  "generated_at": "2026-12-25T13:54:54+00:00",
+  "generated_at": "2026-12-26T13:13:49+00:00",
   "total_entries": 449,
-  "live_ok": 386,
-  "live_error": 2,
+  "live_ok": 387,
+  "live_error": 1,
   "live_manual": 61,
   "observed_count": 290,
-  "observed_avg_days": 104.0,
+  "observed_avg_days": 103.4,
   "observed_median_days": 69.5,
-  "avg_age_days": 180.2,
+  "avg_age_days": 180.1,
   "cadence_distribution": {
    "Quarterly": 131,
    "FROZEN": 1,
@@ -43,17 +43,17 @@
    {
     "id": "llama-cpp-windows",
     "avg_update_days": 1.0,
-    "intervals": 3
+    "intervals": 4
    },
    {
     "id": "llama-cpp-linux",
     "avg_update_days": 1.0,
-    "intervals": 3
+    "intervals": 4
    },
    {
     "id": "llama-cpp-macos-arm64",
     "avg_update_days": 1.0,
-    "intervals": 3
+    "intervals": 4
    },
    {
     "id": "llama-cpp-macos-x64",
@@ -88,93 +88,93 @@
    {
     "id": "geonames",
     "avg_update_days": 1.3,
-    "intervals": 13
+    "intervals": 14
    }
   ],
   "due_soon": [
    {
     "id": "sdrplusplus-linux",
-    "cycle_pct": 149400.0,
-    "age_days": 1494,
+    "cycle_pct": 149500.0,
+    "age_days": 1495,
     "avg_update_days": 1.0,
     "next_expected_date": "2022-11-23"
    },
    {
     "id": "sdrplusplus-android-apk",
-    "cycle_pct": 149400.0,
-    "age_days": 1494,
+    "cycle_pct": 149500.0,
+    "age_days": 1495,
     "avg_update_days": 1.0,
     "next_expected_date": "2022-11-23"
    },
    {
     "id": "lowtech-magazine",
-    "cycle_pct": 24066.7,
-    "age_days": 722,
+    "cycle_pct": 24100.0,
+    "age_days": 723,
     "avg_update_days": 3.0,
     "next_expected_date": "2025-01-05"
    },
    {
     "id": "debian-mirror",
-    "cycle_pct": 1800.0,
-    "age_days": 18,
+    "cycle_pct": 1900.0,
+    "age_days": 19,
     "avg_update_days": 1.0,
     "next_expected_date": "2026-12-08"
    },
    {
     "id": "openscad-windows",
-    "cycle_pct": 1789.2,
-    "age_days": 2147,
+    "cycle_pct": 1790.0,
+    "age_days": 2148,
     "avg_update_days": 120.0,
     "next_expected_date": "2021-06-07"
    },
    {
     "id": "openscad-linux-appimage",
-    "cycle_pct": 1789.2,
-    "age_days": 2147,
+    "cycle_pct": 1790.0,
+    "age_days": 2148,
     "avg_update_days": 120.0,
     "next_expected_date": "2021-06-07"
    },
    {
     "id": "voa-learning-videos",
-    "cycle_pct": 1782.1,
-    "age_days": 695,
+    "cycle_pct": 1784.6,
+    "age_days": 696,
     "avg_update_days": 39.0,
     "next_expected_date": "2025-03-09"
    },
    {
     "id": "qgis-windows",
-    "cycle_pct": 1700.0,
-    "age_days": 34,
+    "cycle_pct": 1750.0,
+    "age_days": 35,
     "avg_update_days": 2.0,
     "next_expected_date": "2026-11-23"
    },
    {
     "id": "sdrplusplus-windows",
-    "cycle_pct": 1562.8,
-    "age_days": 1494,
+    "cycle_pct": 1563.8,
+    "age_days": 1495,
     "avg_update_days": 95.6,
     "next_expected_date": "2023-02-26"
    },
    {
+    "id": "llama-cpp-macos-x64",
+    "cycle_pct": 1500.0,
+    "age_days": 15,
+    "avg_update_days": 1.0,
+    "next_expected_date": "2026-12-12"
+   },
+   {
     "id": "mkcert-linux",
-    "cycle_pct": 1469.0,
-    "age_days": 1704,
+    "cycle_pct": 1469.8,
+    "age_days": 1705,
     "avg_update_days": 116.0,
     "next_expected_date": "2022-08-20"
    },
    {
     "id": "beready-uk",
-    "cycle_pct": 1400.0,
-    "age_days": 28,
+    "cycle_pct": 1450.0,
+    "age_days": 29,
     "avg_update_days": 2.0,
     "next_expected_date": "2026-11-29"
-   },
-   {
-    "id": "llama-cpp-macos-x64",
-    "cycle_pct": 1400.0,
-    "age_days": 14,
-    "avg_update_days": 1.0,
-    "next_expected_date": "2026-12-12"
    }
   ]
  },
@@ -186,7 +186,7 @@
    "observed_avg_days": 97.9,
    "observed_median_days": 91.0,
    "combined_avg_days": 92.2,
-   "avg_age_days": 78.0
+   "avg_age_days": 79.0
   },
   "language": {
    "title": "Dictionaries & language",
@@ -195,16 +195,16 @@
    "observed_avg_days": 79.0,
    "observed_median_days": 79.0,
    "combined_avg_days": 79.0,
-   "avg_age_days": 58.0
+   "avg_age_days": 59.0
   },
   "maps": {
    "title": "Maps & geodata",
    "total": 39,
    "observed_count": 31,
-   "observed_avg_days": 9.7,
+   "observed_avg_days": 9.6,
    "observed_median_days": 3.8,
    "combined_avg_days": 13.8,
-   "avg_age_days": 103.0
+   "avg_age_days": 103.6
   },
   "books": {
    "title": "Books & literature",
@@ -213,7 +213,7 @@
    "observed_avg_days": 144.6,
    "observed_median_days": 73.0,
    "combined_avg_days": 91.9,
-   "avg_age_days": 213.7
+   "avg_age_days": 214.7
   },
   "education": {
    "title": "Education",
@@ -222,25 +222,25 @@
    "observed_avg_days": 232.6,
    "observed_median_days": 183.0,
    "combined_avg_days": 195.5,
-   "avg_age_days": 309.5
+   "avg_age_days": 310.5
   },
   "medical": {
    "title": "Medical",
    "total": 19,
    "observed_count": 12,
-   "observed_avg_days": 177.6,
+   "observed_avg_days": 177.3,
    "observed_median_days": 167.0,
-   "combined_avg_days": 156.2,
-   "avg_age_days": 304.4
+   "combined_avg_days": 156.0,
+   "avg_age_days": 299.9
   },
   "survival": {
    "title": "Practical, survival & repair",
    "total": 43,
    "observed_count": 20,
-   "observed_avg_days": 155.1,
+   "observed_avg_days": 154.9,
    "observed_median_days": 96.0,
-   "combined_avg_days": 122.5,
-   "avg_age_days": 262.9
+   "combined_avg_days": 122.4,
+   "avg_age_days": 260.8
   },
   "tech": {
    "title": "Q&A, programming & sysadmin",
@@ -249,25 +249,25 @@
    "observed_avg_days": 156.4,
    "observed_median_days": 87.0,
    "combined_avg_days": 147.7,
-   "avg_age_days": 85.8
+   "avg_age_days": 86.8
   },
   "software": {
    "title": "Software you need offline",
    "total": 153,
    "observed_count": 92,
-   "observed_avg_days": 69.0,
+   "observed_avg_days": 67.3,
    "observed_median_days": 34.4,
-   "combined_avg_days": 72.5,
-   "avg_age_days": 204.6
+   "combined_avg_days": 71.4,
+   "avg_age_days": 203.8
   },
   "ai": {
    "title": "Offline AI & harnesses",
    "total": 43,
    "observed_count": 22,
-   "observed_avg_days": 89.3,
+   "observed_avg_days": 89.1,
    "observed_median_days": 33.5,
-   "combined_avg_days": 89.3,
-   "avg_age_days": 177.1
+   "combined_avg_days": 89.1,
+   "avg_age_days": 178.1
   },
   "science": {
    "title": "Science",
@@ -276,7 +276,7 @@
    "observed_avg_days": 85.7,
    "observed_median_days": 78.0,
    "combined_avg_days": 56.0,
-   "avg_age_days": 122.2
+   "avg_age_days": 123.2
   }
  },
  "entries": {
@@ -300,9 +300,9 @@
     "2026-09-08"
    ],
    "latest_date": "2026-09-08",
-   "age_days": 108,
+   "age_days": 109,
    "next_expected_date": "2027-03-21",
-   "cycle_pct": 55.7,
+   "cycle_pct": 56.2,
    "avg_label": "194 d (~6.4 mo) (obs, 1)"
   },
   "wikipedia-en-nopic": {
@@ -325,9 +325,9 @@
     "2026-06-26"
    ],
    "latest_date": "2026-06-26",
-   "age_days": 182,
+   "age_days": 183,
    "next_expected_date": "2026-09-24",
-   "cycle_pct": 202.2,
+   "cycle_pct": 203.3,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "wikipedia-en-mini": {
@@ -350,9 +350,9 @@
     "2026-09-17"
    ],
    "latest_date": "2026-09-17",
-   "age_days": 99,
+   "age_days": 100,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 108.8,
+   "cycle_pct": 109.9,
    "avg_label": "91 d (~3.0 mo) (obs, 1)"
   },
   "wikipedia-en-top1m-nopic": {
@@ -375,9 +375,9 @@
     "2026-11-23"
    ],
    "latest_date": "2026-11-23",
-   "age_days": 32,
+   "age_days": 33,
    "next_expected_date": "2027-06-16",
-   "cycle_pct": 15.6,
+   "cycle_pct": 16.1,
    "avg_label": "205 d (~6.7 mo) (obs, 1)"
   },
   "wikipedia-en-top-maxi": {
@@ -402,9 +402,9 @@
     "2026-12-18"
    ],
    "latest_date": "2026-12-18",
-   "age_days": 7,
+   "age_days": 8,
    "next_expected_date": "2027-03-20",
-   "cycle_pct": 7.6,
+   "cycle_pct": 8.6,
    "avg_label": "92 d (~3.0 mo) (obs, 2)"
   },
   "wikipedia-en-100": {
@@ -427,9 +427,9 @@
     "2026-08-21"
    ],
    "latest_date": "2026-08-21",
-   "age_days": 126,
+   "age_days": 127,
    "next_expected_date": "2026-09-25",
-   "cycle_pct": 360.0,
+   "cycle_pct": 362.9,
    "avg_label": "35 d (obs, 1)"
   },
   "wikipedia-en-medicine-maxi": {
@@ -452,9 +452,9 @@
     "2026-10-10"
    ],
    "latest_date": "2026-10-10",
-   "age_days": 76,
+   "age_days": 77,
    "next_expected_date": "2027-04-09",
-   "cycle_pct": 42.0,
+   "cycle_pct": 42.5,
    "avg_label": "181 d (~6.0 mo) (obs, 1)"
   },
   "wikipedia-en-history-maxi": {
@@ -477,9 +477,9 @@
     "2026-10-12"
    ],
    "latest_date": "2026-10-12",
-   "age_days": 74,
+   "age_days": 75,
    "next_expected_date": "2027-01-10",
-   "cycle_pct": 82.2,
+   "cycle_pct": 83.3,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "wikipedia-en-geography-maxi": {
@@ -502,9 +502,9 @@
     "2026-10-12"
    ],
    "latest_date": "2026-10-12",
-   "age_days": 74,
+   "age_days": 75,
    "next_expected_date": "2027-01-11",
-   "cycle_pct": 81.3,
+   "cycle_pct": 82.4,
    "avg_label": "91 d (~3.0 mo) (obs, 1)"
   },
   "wikipedia-en-physics-maxi": {
@@ -527,9 +527,9 @@
     "2026-10-14"
    ],
    "latest_date": "2026-10-14",
-   "age_days": 72,
+   "age_days": 73,
    "next_expected_date": "2027-01-12",
-   "cycle_pct": 80.0,
+   "cycle_pct": 81.1,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "wikipedia-en-chemistry-maxi": {
@@ -552,9 +552,9 @@
     "2026-10-15"
    ],
    "latest_date": "2026-10-15",
-   "age_days": 71,
+   "age_days": 72,
    "next_expected_date": "2027-01-14",
-   "cycle_pct": 78.0,
+   "cycle_pct": 79.1,
    "avg_label": "91 d (~3.0 mo) (obs, 1)"
   },
   "wikipedia-en-mathematics-maxi": {
@@ -579,9 +579,9 @@
     "2026-12-18"
    ],
    "latest_date": "2026-12-18",
-   "age_days": 7,
+   "age_days": 8,
    "next_expected_date": "2027-03-20",
-   "cycle_pct": 7.6,
+   "cycle_pct": 8.7,
    "avg_label": "92 d (~3.0 mo) (obs, 2)"
   },
   "wikipedia-en-computer-maxi": {
@@ -606,9 +606,9 @@
     "2026-12-18"
    ],
    "latest_date": "2026-12-18",
-   "age_days": 7,
+   "age_days": 8,
    "next_expected_date": "2027-03-20",
-   "cycle_pct": 7.6,
+   "cycle_pct": 8.6,
    "avg_label": "92 d (~3.0 mo) (obs, 2)"
   },
   "wikipedia-en-molcell-maxi": {
@@ -631,9 +631,9 @@
     "2026-10-14"
    ],
    "latest_date": "2026-10-14",
-   "age_days": 72,
+   "age_days": 73,
    "next_expected_date": "2027-04-15",
-   "cycle_pct": 39.3,
+   "cycle_pct": 39.9,
    "avg_label": "183 d (~6.0 mo) (obs, 1)"
   },
   "wikipedia-en-climate-change-maxi": {
@@ -656,9 +656,9 @@
     "2026-10-13"
    ],
    "latest_date": "2026-10-13",
-   "age_days": 73,
+   "age_days": 74,
    "next_expected_date": "2027-01-20",
-   "cycle_pct": 73.7,
+   "cycle_pct": 74.7,
    "avg_label": "99 d (~3.3 mo) (obs, 1)"
   },
   "wikipedia-en-astronomy-maxi": {
@@ -681,9 +681,9 @@
     "2026-11-23"
    ],
    "latest_date": "2026-11-23",
-   "age_days": 32,
+   "age_days": 33,
    "next_expected_date": "2027-02-22",
-   "cycle_pct": 35.2,
+   "cycle_pct": 36.3,
    "avg_label": "91 d (~3.0 mo) (obs, 1)"
   },
   "wikipedia-en-sociology-maxi": {
@@ -706,9 +706,9 @@
     "2026-10-15"
    ],
    "latest_date": "2026-10-15",
-   "age_days": 71,
+   "age_days": 72,
    "next_expected_date": "2027-01-14",
-   "cycle_pct": 78.0,
+   "cycle_pct": 79.1,
    "avg_label": "91 d (~3.0 mo) (obs, 1)"
   },
   "wikipedia-en-knots": {
@@ -731,9 +731,9 @@
     "2026-10-22"
    ],
    "latest_date": "2026-10-22",
-   "age_days": 64,
+   "age_days": 65,
    "next_expected_date": "2027-01-24",
-   "cycle_pct": 68.1,
+   "cycle_pct": 69.1,
    "avg_label": "94 d (~3.1 mo) (obs, 1)"
   },
   "wikipedia-es-nopic": {
@@ -756,9 +756,9 @@
     "2026-10-13"
    ],
    "latest_date": "2026-10-13",
-   "age_days": 73,
+   "age_days": 74,
    "next_expected_date": "2026-11-30",
-   "cycle_pct": 152.1,
+   "cycle_pct": 154.2,
    "avg_label": "48 d (obs, 1)"
   },
   "wikipedia-fr-nopic": {
@@ -781,9 +781,9 @@
     "2026-05-21"
    ],
    "latest_date": "2026-05-21",
-   "age_days": 218,
+   "age_days": 219,
    "next_expected_date": "2026-08-19",
-   "cycle_pct": 242.2,
+   "cycle_pct": 243.3,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "wikipedia-de-nopic": {
@@ -808,9 +808,9 @@
     "2026-12-18"
    ],
    "latest_date": "2026-12-18",
-   "age_days": 7,
+   "age_days": 8,
    "next_expected_date": "2027-06-02",
-   "cycle_pct": 4.2,
+   "cycle_pct": 4.8,
    "avg_label": "166 d (~5.5 mo) (obs, 2)"
   },
   "wikipedia-pt-nopic": {
@@ -833,9 +833,9 @@
     "2026-05-09"
    ],
    "latest_date": "2026-05-09",
-   "age_days": 230,
+   "age_days": 231,
    "next_expected_date": "2026-08-07",
-   "cycle_pct": 255.6,
+   "cycle_pct": 256.7,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "wikipedia-ru-nopic": {
@@ -858,9 +858,9 @@
     "2026-10-14"
    ],
    "latest_date": "2026-10-14",
-   "age_days": 72,
+   "age_days": 73,
    "next_expected_date": "2027-07-02",
-   "cycle_pct": 27.6,
+   "cycle_pct": 28.0,
    "avg_label": "261 d (~8.6 mo) (obs, 1)"
   },
   "wikipedia-zh-nopic": {
@@ -883,9 +883,9 @@
     "2026-07-30"
    ],
    "latest_date": "2026-07-30",
-   "age_days": 148,
+   "age_days": 149,
    "next_expected_date": "2026-10-09",
-   "cycle_pct": 208.5,
+   "cycle_pct": 209.9,
    "avg_label": "71 d (~2.3 mo) (obs, 1)"
   },
   "wikipedia-ar-nopic": {
@@ -908,9 +908,9 @@
     "2026-08-24"
    ],
    "latest_date": "2026-08-24",
-   "age_days": 123,
+   "age_days": 124,
    "next_expected_date": "2026-11-29",
-   "cycle_pct": 126.8,
+   "cycle_pct": 127.8,
    "avg_label": "97 d (~3.2 mo) (obs, 1)"
   },
   "wiktionary-en": {
@@ -933,9 +933,9 @@
     "2026-11-09"
    ],
    "latest_date": "2026-11-09",
-   "age_days": 46,
+   "age_days": 47,
    "next_expected_date": "2027-01-28",
-   "cycle_pct": 57.5,
+   "cycle_pct": 58.8,
    "avg_label": "80 d (~2.6 mo) (obs, 1)"
   },
   "wiktionary-en-simple": {
@@ -958,9 +958,9 @@
     "2026-10-16"
    ],
    "latest_date": "2026-10-16",
-   "age_days": 70,
+   "age_days": 71,
    "next_expected_date": "2027-01-02",
-   "cycle_pct": 89.7,
+   "cycle_pct": 91.0,
    "avg_label": "78 d (~2.6 mo) (obs, 1)"
   },
   "wikivoyage-en": {
@@ -985,9 +985,9 @@
     "2026-12-12"
    ],
    "latest_date": "2026-12-12",
-   "age_days": 13,
+   "age_days": 14,
    "next_expected_date": "2027-03-12",
-   "cycle_pct": 14.4,
+   "cycle_pct": 15.6,
    "avg_label": "90 d (~3.0 mo) (obs, 2)"
   },
   "wikibooks-en-nopic": {
@@ -1010,9 +1010,9 @@
     "2026-10-25"
    ],
    "latest_date": "2026-10-25",
-   "age_days": 61,
+   "age_days": 62,
    "next_expected_date": "2027-04-23",
-   "cycle_pct": 33.9,
+   "cycle_pct": 34.4,
    "avg_label": "180 d (~5.9 mo) (obs, 1)"
   },
   "wikibooks-en-maxi": {
@@ -1035,9 +1035,9 @@
     "2026-10-30"
    ],
    "latest_date": "2026-10-30",
-   "age_days": 56,
+   "age_days": 57,
    "next_expected_date": "2027-05-03",
-   "cycle_pct": 30.3,
+   "cycle_pct": 30.8,
    "avg_label": "185 d (~6.1 mo) (obs, 1)"
   },
   "wikiquote-en": {
@@ -1060,9 +1060,9 @@
     "2026-10-14"
    ],
    "latest_date": "2026-10-14",
-   "age_days": 72,
+   "age_days": 73,
    "next_expected_date": "2027-01-12",
-   "cycle_pct": 80.0,
+   "cycle_pct": 81.1,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "wikisource-en": {
@@ -1085,9 +1085,9 @@
     "2026-09-22"
    ],
    "latest_date": "2026-09-22",
-   "age_days": 94,
+   "age_days": 95,
    "next_expected_date": "2026-10-21",
-   "cycle_pct": 324.1,
+   "cycle_pct": 327.6,
    "avg_label": "29 d (obs, 1)"
   },
   "wikiversity-en": {
@@ -1110,9 +1110,9 @@
     "2026-11-02"
    ],
    "latest_date": "2026-11-02",
-   "age_days": 53,
+   "age_days": 54,
    "next_expected_date": "2027-05-01",
-   "cycle_pct": 29.4,
+   "cycle_pct": 30.0,
    "avg_label": "180 d (~5.9 mo) (obs, 1)"
   },
   "wikispecies": {
@@ -1135,9 +1135,9 @@
     "2026-10-12"
    ],
    "latest_date": "2026-10-12",
-   "age_days": 74,
+   "age_days": 75,
    "next_expected_date": "2027-01-15",
-   "cycle_pct": 77.9,
+   "cycle_pct": 78.9,
    "avg_label": "95 d (~3.1 mo) (obs, 1)"
   },
   "world-factbook": {
@@ -1157,7 +1157,7 @@
     "2026-02-06"
    ],
    "latest_date": "2026-02-06",
-   "age_days": 322,
+   "age_days": 323,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Frozen"
@@ -1184,9 +1184,9 @@
     "2026-12-18"
    ],
    "latest_date": "2026-12-18",
-   "age_days": 7,
+   "age_days": 8,
    "next_expected_date": "2027-03-24",
-   "cycle_pct": 7.3,
+   "cycle_pct": 8.4,
    "avg_label": "96 d (~3.1 mo) (obs, 2)"
   },
   "internet-encyclopedia-philosophy": {
@@ -1209,9 +1209,9 @@
     "2026-11-24"
    ],
    "latest_date": "2026-11-24",
-   "age_days": 31,
+   "age_days": 32,
    "next_expected_date": "2027-05-23",
-   "cycle_pct": 17.2,
+   "cycle_pct": 17.8,
    "avg_label": "180 d (~5.9 mo) (obs, 1)"
   },
   "openstreetmap-wiki": {
@@ -1234,9 +1234,9 @@
     "2026-10-18"
    ],
    "latest_date": "2026-10-18",
-   "age_days": 68,
+   "age_days": 69,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 75.6,
+   "cycle_pct": 76.7,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "enwiki-dump-articles": {
@@ -1259,9 +1259,9 @@
     "2026-12-03"
    ],
    "latest_date": "2026-12-03",
-   "age_days": 22,
+   "age_days": 23,
    "next_expected_date": "2026-12-05",
-   "cycle_pct": 1100.0,
+   "cycle_pct": 1150.0,
    "avg_label": "2.0 d (obs, 1)"
   },
   "mediawiki-content-current": {
@@ -1290,9 +1290,9 @@
     "2026-12-01"
    ],
    "latest_date": "2026-12-01",
-   "age_days": 24,
+   "age_days": 25,
    "next_expected_date": "2026-12-31",
-   "cycle_pct": 78.7,
+   "cycle_pct": 82.0,
    "avg_label": "30 d (obs, 4)"
   },
   "wikidata-json": {
@@ -1319,9 +1319,9 @@
     "2026-12-23"
    ],
    "latest_date": "2026-12-23",
-   "age_days": 2,
+   "age_days": 3,
    "next_expected_date": "2026-12-30",
-   "cycle_pct": 28.6,
+   "cycle_pct": 42.9,
    "avg_label": "7.0 d (obs, 3)"
   },
   "wikidata-truthy-nt": {
@@ -1348,9 +1348,9 @@
     "2026-12-25"
    ],
    "latest_date": "2026-12-25",
-   "age_days": 0,
+   "age_days": 1,
    "next_expected_date": "2027-01-01",
-   "cycle_pct": 0.0,
+   "cycle_pct": 14.3,
    "avg_label": "7.0 d (obs, 3)"
   },
   "osm-planet-pbf": {
@@ -1400,9 +1400,9 @@
     "2026-12-21"
    ],
    "latest_date": "2026-12-21",
-   "age_days": 4,
+   "age_days": 5,
    "next_expected_date": "2027-01-14",
-   "cycle_pct": 16.7,
+   "cycle_pct": 20.8,
    "avg_label": "24 d (obs, 21)"
   },
   "geofabrik-north-america": {
@@ -1415,8 +1415,8 @@
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     5,
     1,
@@ -1426,6 +1426,7 @@
     1,
     1,
     2,
+    1,
     1,
     1,
     1
@@ -1442,13 +1443,14 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 66.7,
-   "avg_label": "1.5 d (obs, 11)"
+   "avg_label": "1.5 d (obs, 12)"
   },
   "geofabrik-us": {
    "id": "geofabrik-us",
@@ -1460,8 +1462,8 @@
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     5,
     1,
@@ -1471,6 +1473,7 @@
     1,
     1,
     2,
+    1,
     1,
     1,
     1
@@ -1487,13 +1490,14 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 66.7,
-   "avg_label": "1.5 d (obs, 11)"
+   "avg_label": "1.5 d (obs, 12)"
   },
   "geofabrik-europe": {
    "id": "geofabrik-europe",
@@ -1505,8 +1509,8 @@
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     5,
     1,
@@ -1516,6 +1520,7 @@
     1,
     1,
     2,
+    1,
     1,
     1,
     1
@@ -1532,13 +1537,14 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 66.7,
-   "avg_label": "1.5 d (obs, 11)"
+   "avg_label": "1.5 d (obs, 12)"
   },
   "geofabrik-asia": {
    "id": "geofabrik-asia",
@@ -1550,8 +1556,8 @@
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     5,
     1,
@@ -1561,6 +1567,7 @@
     1,
     1,
     2,
+    1,
     1,
     1,
     1
@@ -1577,13 +1584,14 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 66.7,
-   "avg_label": "1.5 d (obs, 11)"
+   "avg_label": "1.5 d (obs, 12)"
   },
   "geofabrik-africa": {
    "id": "geofabrik-africa",
@@ -1595,8 +1603,8 @@
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     5,
     1,
@@ -1606,6 +1614,7 @@
     1,
     1,
     2,
+    1,
     1,
     1,
     1
@@ -1622,13 +1631,14 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 66.7,
-   "avg_label": "1.5 d (obs, 11)"
+   "avg_label": "1.5 d (obs, 12)"
   },
   "geofabrik-south-america": {
    "id": "geofabrik-south-america",
@@ -1640,8 +1650,8 @@
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     5,
     1,
@@ -1651,6 +1661,7 @@
     1,
     1,
     2,
+    1,
     1,
     1,
     1
@@ -1667,13 +1678,14 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 66.7,
-   "avg_label": "1.5 d (obs, 11)"
+   "avg_label": "1.5 d (obs, 12)"
   },
   "geofabrik-australia-oceania": {
    "id": "geofabrik-australia-oceania",
@@ -1685,8 +1697,8 @@
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     5,
     1,
@@ -1696,6 +1708,7 @@
     1,
     1,
     2,
+    1,
     1,
     1,
     1
@@ -1712,13 +1725,14 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 66.7,
-   "avg_label": "1.5 d (obs, 11)"
+   "avg_label": "1.5 d (obs, 12)"
   },
   "geofabrik-central-america": {
    "id": "geofabrik-central-america",
@@ -1730,8 +1744,8 @@
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     5,
     1,
@@ -1741,6 +1755,7 @@
     1,
     1,
     2,
+    1,
     1,
     1,
     1
@@ -1757,13 +1772,14 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 66.7,
-   "avg_label": "1.5 d (obs, 11)"
+   "avg_label": "1.5 d (obs, 12)"
   },
   "geofabrik-california": {
    "id": "geofabrik-california",
@@ -1775,8 +1791,8 @@
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     5,
     1,
@@ -1786,6 +1802,7 @@
     1,
     1,
     2,
+    1,
     1,
     1,
     1
@@ -1802,26 +1819,27 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 66.7,
-   "avg_label": "1.5 d (obs, 11)"
+   "avg_label": "1.5 d (obs, 12)"
   },
   "protomaps-planet": {
    "id": "protomaps-planet",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 8.9,
+   "avg_update_days": 8.6,
    "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 118,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 27,
-   "observed_intervals": 26,
+   "observed_snapshots": 28,
+   "observed_intervals": 27,
    "intervals_days": [
     1,
     1,
@@ -1840,7 +1858,6 @@
     1
    ],
    "snapshot_dates": [
-    "2026-12-11",
     "2026-12-12",
     "2026-12-13",
     "2026-12-14",
@@ -1854,26 +1871,27 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
    ],
-   "latest_date": "2026-12-25",
+   "latest_date": "2026-12-26",
    "age_days": 0,
-   "next_expected_date": "2027-01-03",
+   "next_expected_date": "2027-01-04",
    "cycle_pct": 0.0,
-   "avg_label": "8.9 d (obs, 26)"
+   "avg_label": "8.6 d (obs, 27)"
   },
   "protomaps-region-extract": {
    "id": "protomaps-region-extract",
    "category": "maps",
    "cadence_bucket": "Daily",
    "source": "observed",
-   "avg_update_days": 8.9,
+   "avg_update_days": 8.6,
    "median_update_days": 1.0,
    "min_interval_days": 1,
    "max_interval_days": 118,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 27,
-   "observed_intervals": 26,
+   "observed_snapshots": 28,
+   "observed_intervals": 27,
    "intervals_days": [
     1,
     1,
@@ -1892,7 +1910,6 @@
     1
    ],
    "snapshot_dates": [
-    "2026-12-11",
     "2026-12-12",
     "2026-12-13",
     "2026-12-14",
@@ -1906,13 +1923,14 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
    ],
-   "latest_date": "2026-12-25",
+   "latest_date": "2026-12-26",
    "age_days": 0,
-   "next_expected_date": "2027-01-03",
+   "next_expected_date": "2027-01-04",
    "cycle_pct": 0.0,
-   "avg_label": "8.9 d (obs, 26)"
+   "avg_label": "8.6 d (obs, 27)"
   },
   "mapterhorn-terrain": {
    "id": "mapterhorn-terrain",
@@ -1931,7 +1949,7 @@
     "2026-09-11"
    ],
    "latest_date": "2026-09-11",
-   "age_days": 105,
+   "age_days": 106,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -1953,7 +1971,7 @@
     "2022-05-14"
    ],
    "latest_date": "2022-05-14",
-   "age_days": 1686,
+   "age_days": 1687,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -1975,7 +1993,7 @@
     "2022-05-13"
    ],
    "latest_date": "2022-05-13",
-   "age_days": 1687,
+   "age_days": 1688,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -1997,7 +2015,7 @@
     "2026-12-07"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -2012,10 +2030,11 @@
    "min_interval_days": 1,
    "max_interval_days": 5,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 14,
-   "observed_intervals": 13,
+   "observed_snapshots": 15,
+   "observed_intervals": 14,
    "intervals_days": [
     5,
+    1,
     1,
     1,
     1,
@@ -2043,13 +2062,14 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
    ],
-   "latest_date": "2026-12-25",
+   "latest_date": "2026-12-26",
    "age_days": 0,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 0.0,
-   "avg_label": "1 d (obs, 13)"
+   "avg_label": "1 d (obs, 14)"
   },
   "photon-planet": {
    "id": "photon-planet",
@@ -2075,9 +2095,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-29",
-   "cycle_pct": 42.9,
+   "cycle_pct": 57.1,
    "avg_label": "7.0 d (obs, 3)"
   },
   "osm-routing-osrm-valhalla-graphhopper": {
@@ -2114,9 +2134,9 @@
     "2026-11-01"
    ],
    "latest_date": "2026-11-01",
-   "age_days": 54,
+   "age_days": 55,
    "next_expected_date": "2026-11-20",
-   "cycle_pct": 285.7,
+   "cycle_pct": 291.0,
    "avg_label": "19 d (obs, 8)"
   },
   "organic-maps": {
@@ -2124,13 +2144,13 @@
    "category": "maps",
    "cadence_bucket": "Biweekly",
    "source": "observed",
-   "avg_update_days": 21.2,
+   "avg_update_days": 19.7,
    "median_update_days": 21.0,
    "min_interval_days": 1,
    "max_interval_days": 42,
    "expected_interval_days": 14.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     4,
     19,
@@ -2142,7 +2162,8 @@
     42,
     1,
     21,
-    21
+    21,
+    3
    ],
    "snapshot_dates": [
     "2026-05-04",
@@ -2156,13 +2177,14 @@
     "2026-11-10",
     "2026-11-11",
     "2026-12-02",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-26"
    ],
-   "latest_date": "2026-12-23",
-   "age_days": 2,
-   "next_expected_date": "2027-01-13",
-   "cycle_pct": 9.4,
-   "avg_label": "21 d (obs, 11)"
+   "latest_date": "2026-12-26",
+   "age_days": 0,
+   "next_expected_date": "2027-01-15",
+   "cycle_pct": 0.0,
+   "avg_label": "20 d (obs, 12)"
   },
   "comaps": {
    "id": "comaps",
@@ -2181,9 +2203,9 @@
     "2026-11-07"
    ],
    "latest_date": "2026-11-07",
-   "age_days": 48,
+   "age_days": 49,
    "next_expected_date": "2026-11-14",
-   "cycle_pct": 685.7,
+   "cycle_pct": 700.0,
    "avg_label": "~7.0 d (est)"
   },
   "osmand-maps": {
@@ -2203,9 +2225,9 @@
     "2026-12-01"
    ],
    "latest_date": "2026-12-01",
-   "age_days": 24,
+   "age_days": 25,
    "next_expected_date": "2026-12-31",
-   "cycle_pct": 78.9,
+   "cycle_pct": 82.2,
    "avg_label": "~30 d (est)"
   },
   "noaa-enc": {
@@ -2218,8 +2240,8 @@
    "min_interval_days": 1,
    "max_interval_days": 4,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 12,
-   "observed_intervals": 11,
+   "observed_snapshots": 13,
+   "observed_intervals": 12,
    "intervals_days": [
     1,
     4,
@@ -2229,6 +2251,7 @@
     1,
     2,
     2,
+    1,
     1,
     1,
     1
@@ -2245,13 +2268,14 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 66.7,
-   "avg_label": "1.5 d (obs, 11)"
+   "avg_label": "1.5 d (obs, 12)"
   },
   "faa-vfr-charts": {
    "id": "faa-vfr-charts",
@@ -2293,9 +2317,9 @@
     "2025-11-26"
    ],
    "latest_date": "2025-11-26",
-   "age_days": 394,
+   "age_days": 395,
    "next_expected_date": "2027-08-16",
-   "cycle_pct": 62.7,
+   "cycle_pct": 62.9,
    "avg_label": "628 d (~20.7 mo) (obs, 1)"
   },
   "gutenberg-mul": {
@@ -2315,7 +2339,7 @@
     "2025-11-29"
    ],
    "latest_date": "2025-11-29",
-   "age_days": 391,
+   "age_days": 392,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -2357,9 +2381,9 @@
     "2026-11-09"
    ],
    "latest_date": "2026-11-09",
-   "age_days": 46,
+   "age_days": 47,
    "next_expected_date": "2027-03-09",
-   "cycle_pct": 38.3,
+   "cycle_pct": 39.2,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "gutenberg-catalog": {
@@ -2382,9 +2406,9 @@
     "2026-12-20"
    ],
    "latest_date": "2026-12-20",
-   "age_days": 5,
+   "age_days": 6,
    "next_expected_date": "2027-01-31",
-   "cycle_pct": 11.9,
+   "cycle_pct": 14.3,
    "avg_label": "42 d (obs, 1)"
   },
   "standard-ebooks": {
@@ -2443,9 +2467,9 @@
     "2026-12-01"
    ],
    "latest_date": "2026-12-01",
-   "age_days": 24,
+   "age_days": 25,
    "next_expected_date": "2026-12-31",
-   "cycle_pct": 78.9,
+   "cycle_pct": 82.2,
    "avg_label": "30 d (obs, 9)"
   },
   "arxiv-bulk": {
@@ -2488,9 +2512,9 @@
     "2026-09-22"
    ],
    "latest_date": "2026-09-22",
-   "age_days": 94,
+   "age_days": 95,
    "next_expected_date": "2027-01-20",
-   "cycle_pct": 78.3,
+   "cycle_pct": 79.2,
    "avg_label": "120 d (~3.9 mo) (obs, 1)"
   },
   "onemorelibrary": {
@@ -2510,9 +2534,9 @@
     "2026-11-16"
    ],
    "latest_date": "2026-11-16",
-   "age_days": 39,
+   "age_days": 40,
    "next_expected_date": "2027-02-15",
-   "cycle_pct": 42.7,
+   "cycle_pct": 43.8,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "mutopia": {
@@ -2535,9 +2559,9 @@
     "2026-11-02"
    ],
    "latest_date": "2026-11-02",
-   "age_days": 53,
+   "age_days": 54,
    "next_expected_date": "2027-01-14",
-   "cycle_pct": 72.6,
+   "cycle_pct": 74.0,
    "avg_label": "73 d (~2.4 mo) (obs, 1)"
   },
   "khan-academy-zim": {
@@ -2557,7 +2581,7 @@
     "2023-03-27"
    ],
    "latest_date": "2023-03-27",
-   "age_days": 1369,
+   "age_days": 1370,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -2588,9 +2612,9 @@
     "2026-07-13"
    ],
    "latest_date": "2026-07-13",
-   "age_days": 165,
+   "age_days": 166,
    "next_expected_date": "2026-08-26",
-   "cycle_pct": 379.3,
+   "cycle_pct": 381.6,
    "avg_label": "44 d (obs, 4)"
   },
   "crashcourse": {
@@ -2613,9 +2637,9 @@
     "2026-11-27"
    ],
    "latest_date": "2026-11-27",
-   "age_days": 28,
+   "age_days": 29,
    "next_expected_date": "2027-05-29",
-   "cycle_pct": 15.3,
+   "cycle_pct": 15.8,
    "avg_label": "183 d (~6.0 mo) (obs, 1)"
   },
   "ted-mul": {
@@ -2638,9 +2662,9 @@
     "2026-09-18"
    ],
    "latest_date": "2026-09-18",
-   "age_days": 98,
+   "age_days": 99,
    "next_expected_date": "2027-01-17",
-   "cycle_pct": 81.0,
+   "cycle_pct": 81.8,
    "avg_label": "121 d (~4.0 mo) (obs, 1)"
   },
   "phet-en": {
@@ -2663,9 +2687,9 @@
     "2026-11-23"
    ],
    "latest_date": "2026-11-23",
-   "age_days": 32,
+   "age_days": 33,
    "next_expected_date": "2027-02-21",
-   "cycle_pct": 35.6,
+   "cycle_pct": 36.7,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "libretexts-math": {
@@ -2688,9 +2712,9 @@
     "2026-01-16"
    ],
    "latest_date": "2026-01-16",
-   "age_days": 343,
+   "age_days": 344,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 94.0,
+   "cycle_pct": 94.2,
    "avg_label": "365 d (~12.0 mo) (obs, 1)"
   },
   "libretexts-phys": {
@@ -2713,9 +2737,9 @@
     "2026-01-16"
    ],
    "latest_date": "2026-01-16",
-   "age_days": 343,
+   "age_days": 344,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 94.0,
+   "cycle_pct": 94.2,
    "avg_label": "365 d (~12.0 mo) (obs, 1)"
   },
   "libretexts-chem": {
@@ -2735,9 +2759,9 @@
     "2025-01-17"
    ],
    "latest_date": "2025-01-17",
-   "age_days": 707,
+   "age_days": 708,
    "next_expected_date": "2025-04-18",
-   "cycle_pct": 774.8,
+   "cycle_pct": 775.9,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "libretexts-bio": {
@@ -2757,9 +2781,9 @@
     "2025-01-16"
    ],
    "latest_date": "2025-01-16",
-   "age_days": 708,
+   "age_days": 709,
    "next_expected_date": "2025-04-17",
-   "cycle_pct": 775.9,
+   "cycle_pct": 777.0,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "libretexts-med": {
@@ -2779,9 +2803,9 @@
     "2025-01-17"
    ],
    "latest_date": "2025-01-17",
-   "age_days": 707,
+   "age_days": 708,
    "next_expected_date": "2025-04-18",
-   "cycle_pct": 774.8,
+   "cycle_pct": 775.9,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "libretexts-eng": {
@@ -2801,9 +2825,9 @@
     "2025-01-16"
    ],
    "latest_date": "2025-01-16",
-   "age_days": 708,
+   "age_days": 709,
    "next_expected_date": "2025-04-17",
-   "cycle_pct": 775.9,
+   "cycle_pct": 777.0,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "libretexts-geo": {
@@ -2826,9 +2850,9 @@
     "2026-01-16"
    ],
    "latest_date": "2026-01-16",
-   "age_days": 343,
+   "age_days": 344,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 94.0,
+   "cycle_pct": 94.2,
    "avg_label": "365 d (~12.0 mo) (obs, 1)"
   },
   "libretexts-k12": {
@@ -2851,9 +2875,9 @@
     "2026-01-16"
    ],
    "latest_date": "2026-01-16",
-   "age_days": 343,
+   "age_days": 344,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 94.0,
+   "cycle_pct": 94.2,
    "avg_label": "365 d (~12.0 mo) (obs, 1)"
   },
   "libretexts-workforce": {
@@ -2876,9 +2900,9 @@
     "2026-01-16"
    ],
    "latest_date": "2026-01-16",
-   "age_days": 343,
+   "age_days": 344,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 94.0,
+   "cycle_pct": 94.2,
    "avg_label": "365 d (~12.0 mo) (obs, 1)"
   },
   "milne-open-textbooks": {
@@ -2901,9 +2925,9 @@
     "2026-11-16"
    ],
    "latest_date": "2026-11-16",
-   "age_days": 39,
+   "age_days": 40,
    "next_expected_date": "2027-02-17",
-   "cycle_pct": 41.9,
+   "cycle_pct": 43.0,
    "avg_label": "93 d (~3.1 mo) (obs, 1)"
   },
   "freecodecamp": {
@@ -2926,9 +2950,9 @@
     "2026-11-19"
    ],
    "latest_date": "2026-11-19",
-   "age_days": 36,
+   "age_days": 37,
    "next_expected_date": "2027-02-17",
-   "cycle_pct": 40.0,
+   "cycle_pct": 41.1,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "openstax": {
@@ -2971,9 +2995,9 @@
     "2025-11-13"
    ],
    "latest_date": "2025-11-13",
-   "age_days": 407,
+   "age_days": 408,
    "next_expected_date": "2027-04-15",
-   "cycle_pct": 78.6,
+   "cycle_pct": 78.8,
    "avg_label": "518 d (~17.0 mo) (obs, 1)"
   },
   "medlineplus": {
@@ -2996,9 +3020,9 @@
     "2025-01-04"
    ],
    "latest_date": "2025-01-04",
-   "age_days": 720,
+   "age_days": 721,
    "next_expected_date": "2025-04-04",
-   "cycle_pct": 800.0,
+   "cycle_pct": 801.1,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "cdc-travel": {
@@ -3021,9 +3045,9 @@
     "2024-11-14"
    ],
    "latest_date": "2024-11-14",
-   "age_days": 771,
+   "age_days": 772,
    "next_expected_date": "2025-02-15",
-   "cycle_pct": 829.0,
+   "cycle_pct": 830.1,
    "avg_label": "93 d (~3.1 mo) (obs, 1)"
   },
   "nhs-medicines": {
@@ -3046,9 +3070,9 @@
     "2026-09-18"
    ],
    "latest_date": "2026-09-18",
-   "age_days": 98,
+   "age_days": 99,
    "next_expected_date": "2027-06-23",
-   "cycle_pct": 35.3,
+   "cycle_pct": 35.6,
    "avg_label": "278 d (~9.1 mo) (obs, 1)"
   },
   "military-medicine": {
@@ -3071,9 +3095,9 @@
     "2026-10-31"
    ],
    "latest_date": "2026-10-31",
-   "age_days": 55,
+   "age_days": 56,
    "next_expected_date": "2027-04-29",
-   "cycle_pct": 30.6,
+   "cycle_pct": 31.1,
    "avg_label": "180 d (~5.9 mo) (obs, 1)"
   },
   "librepathology": {
@@ -3096,9 +3120,9 @@
     "2026-11-30"
    ],
    "latest_date": "2026-11-30",
-   "age_days": 25,
+   "age_days": 26,
    "next_expected_date": "2027-02-21",
-   "cycle_pct": 30.1,
+   "cycle_pct": 31.3,
    "avg_label": "83 d (~2.7 mo) (obs, 1)"
   },
   "quickguides-medicine": {
@@ -3121,9 +3145,9 @@
     "2026-11-30"
    ],
    "latest_date": "2026-11-30",
-   "age_days": 25,
+   "age_days": 26,
    "next_expected_date": "2027-05-03",
-   "cycle_pct": 16.2,
+   "cycle_pct": 16.9,
    "avg_label": "154 d (~5.1 mo) (obs, 1)"
   },
   "zimgit-medicine": {
@@ -3146,9 +3170,9 @@
     "2024-08-29"
    ],
    "latest_date": "2024-08-29",
-   "age_days": 848,
+   "age_days": 849,
    "next_expected_date": "2024-12-03",
-   "cycle_pct": 883.3,
+   "cycle_pct": 884.4,
    "avg_label": "96 d (~3.2 mo) (obs, 1)"
   },
   "zimgit-post-disaster": {
@@ -3171,9 +3195,9 @@
     "2024-05-25"
    ],
    "latest_date": "2024-05-25",
-   "age_days": 944,
+   "age_days": 945,
    "next_expected_date": "2025-05-04",
-   "cycle_pct": 274.4,
+   "cycle_pct": 274.7,
    "avg_label": "344 d (~11.3 mo) (obs, 1)"
   },
   "zimgit-water": {
@@ -3196,9 +3220,9 @@
     "2024-08-29"
    ],
    "latest_date": "2024-08-29",
-   "age_days": 848,
+   "age_days": 849,
    "next_expected_date": "2024-12-03",
-   "cycle_pct": 883.3,
+   "cycle_pct": 884.4,
    "avg_label": "96 d (~3.2 mo) (obs, 1)"
   },
   "zimgit-food-preparation": {
@@ -3221,9 +3245,9 @@
     "2025-04-11"
    ],
    "latest_date": "2025-04-11",
-   "age_days": 623,
+   "age_days": 624,
    "next_expected_date": "2025-11-22",
-   "cycle_pct": 276.9,
+   "cycle_pct": 277.3,
    "avg_label": "225 d (~7.4 mo) (obs, 1)"
   },
   "zimgit-knots": {
@@ -3246,9 +3270,9 @@
     "2024-08-29"
    ],
    "latest_date": "2024-08-29",
-   "age_days": 848,
+   "age_days": 849,
    "next_expected_date": "2024-12-03",
-   "cycle_pct": 883.3,
+   "cycle_pct": 884.4,
    "avg_label": "96 d (~3.2 mo) (obs, 1)"
   },
   "usda-2015": {
@@ -3268,9 +3292,9 @@
     "2025-04-11"
    ],
    "latest_date": "2025-04-11",
-   "age_days": 623,
+   "age_days": 624,
    "next_expected_date": "2025-07-11",
-   "cycle_pct": 682.7,
+   "cycle_pct": 683.8,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "ready-gov": {
@@ -3290,9 +3314,9 @@
     "2026-10-15"
    ],
    "latest_date": "2026-10-15",
-   "age_days": 71,
+   "age_days": 72,
    "next_expected_date": "2027-01-14",
-   "cycle_pct": 77.8,
+   "cycle_pct": 78.9,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "beready-uk": {
@@ -3315,9 +3339,9 @@
     "2026-11-27"
    ],
    "latest_date": "2026-11-27",
-   "age_days": 28,
+   "age_days": 29,
    "next_expected_date": "2026-11-29",
-   "cycle_pct": 1400.0,
+   "cycle_pct": 1450.0,
    "avg_label": "2.0 d (obs, 1)"
   },
   "armypubs": {
@@ -3340,9 +3364,9 @@
     "2024-12-06"
    ],
    "latest_date": "2024-12-06",
-   "age_days": 749,
+   "age_days": 750,
    "next_expected_date": "2025-06-07",
-   "cycle_pct": 409.3,
+   "cycle_pct": 409.8,
    "avg_label": "183 d (~6.0 mo) (obs, 1)"
   },
   "survivorlibrary": {
@@ -3365,9 +3389,9 @@
     "2026-09-18"
    ],
    "latest_date": "2026-09-18",
-   "age_days": 98,
+   "age_days": 99,
    "next_expected_date": "2027-06-26",
-   "cycle_pct": 34.9,
+   "cycle_pct": 35.2,
    "avg_label": "281 d (~9.2 mo) (obs, 1)"
   },
   "cd3wd": {
@@ -3390,9 +3414,9 @@
     "2026-11-07"
    ],
    "latest_date": "2026-11-07",
-   "age_days": 48,
+   "age_days": 49,
    "next_expected_date": "2027-11-02",
-   "cycle_pct": 13.3,
+   "cycle_pct": 13.6,
    "avg_label": "360 d (~11.8 mo) (obs, 1)"
   },
   "appropedia": {
@@ -3415,9 +3439,9 @@
     "2026-02-26"
    ],
    "latest_date": "2026-02-26",
-   "age_days": 302,
+   "age_days": 303,
    "next_expected_date": "2026-05-27",
-   "cycle_pct": 335.6,
+   "cycle_pct": 336.7,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "energypedia": {
@@ -3440,9 +3464,9 @@
     "2026-06-20"
    ],
    "latest_date": "2026-06-20",
-   "age_days": 188,
+   "age_days": 189,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 104.4,
+   "cycle_pct": 105.0,
    "avg_label": "180 d (~5.9 mo) (obs, 1)"
   },
   "ifixit": {
@@ -3467,9 +3491,9 @@
     "2026-12-14"
    ],
    "latest_date": "2026-12-14",
-   "age_days": 11,
+   "age_days": 12,
    "next_expected_date": "2027-09-08",
-   "cycle_pct": 4.1,
+   "cycle_pct": 4.5,
    "avg_label": "268 d (~8.8 mo) (obs, 2)"
   },
   "gardenology": {
@@ -3489,9 +3513,9 @@
     "2026-09-11"
    ],
    "latest_date": "2026-09-11",
-   "age_days": 105,
+   "age_days": 106,
    "next_expected_date": "2026-12-11",
-   "cycle_pct": 115.1,
+   "cycle_pct": 116.2,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "trueprepper": {
@@ -3511,9 +3535,9 @@
     "2026-05-27"
    ],
    "latest_date": "2026-05-27",
-   "age_days": 212,
+   "age_days": 213,
    "next_expected_date": "2026-08-26",
-   "cycle_pct": 232.3,
+   "cycle_pct": 233.4,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "lowtech-magazine": {
@@ -3536,9 +3560,9 @@
     "2025-01-02"
    ],
    "latest_date": "2025-01-02",
-   "age_days": 722,
+   "age_days": 723,
    "next_expected_date": "2025-01-05",
-   "cycle_pct": 24066.7,
+   "cycle_pct": 24100.0,
    "avg_label": "3.0 d (obs, 1)"
   },
   "lrnselfreliance": {
@@ -3546,25 +3570,27 @@
    "category": "survival",
    "cadence_bucket": "Quarterly",
    "source": "observed",
-   "avg_update_days": 93.0,
-   "median_update_days": 93.0,
-   "min_interval_days": 93,
+   "avg_update_days": 90.0,
+   "median_update_days": 90.0,
+   "min_interval_days": 87,
    "max_interval_days": 93,
    "expected_interval_days": 91.25,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    93
+    93,
+    87
    ],
    "snapshot_dates": [
     "2026-06-28",
-    "2026-09-29"
+    "2026-09-29",
+    "2026-12-25"
    ],
-   "latest_date": "2026-09-29",
-   "age_days": 87,
-   "next_expected_date": "2026-12-31",
-   "cycle_pct": 93.5,
-   "avg_label": "93 d (~3.1 mo) (obs, 1)"
+   "latest_date": "2026-12-25",
+   "age_days": 1,
+   "next_expected_date": "2027-03-25",
+   "cycle_pct": 1.1,
+   "avg_label": "90 d (~3.0 mo) (obs, 2)"
   },
   "based-cooking": {
    "id": "based-cooking",
@@ -3586,9 +3612,9 @@
     "2026-11-09"
    ],
    "latest_date": "2026-11-09",
-   "age_days": 46,
+   "age_days": 47,
    "next_expected_date": "2027-02-07",
-   "cycle_pct": 51.1,
+   "cycle_pct": 52.2,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "publicdomainrecipes": {
@@ -3611,9 +3637,9 @@
     "2026-11-02"
    ],
    "latest_date": "2026-11-02",
-   "age_days": 53,
+   "age_days": 54,
    "next_expected_date": "2027-01-14",
-   "cycle_pct": 72.6,
+   "cycle_pct": 74.0,
    "avg_label": "73 d (~2.4 mo) (obs, 1)"
   },
   "se-stackoverflow": {
@@ -3636,9 +3662,9 @@
     "2026-08-21"
    ],
    "latest_date": "2026-08-21",
-   "age_days": 126,
+   "age_days": 127,
    "next_expected_date": "2029-05-11",
-   "cycle_pct": 12.7,
+   "cycle_pct": 12.8,
    "avg_label": "994 d (~32.7 mo) (obs, 1)"
   },
   "se-superuser": {
@@ -3661,9 +3687,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-askubuntu": {
@@ -3686,9 +3712,9 @@
     "2026-10-22"
    ],
    "latest_date": "2026-10-22",
-   "age_days": 64,
+   "age_days": 65,
    "next_expected_date": "2027-02-17",
-   "cycle_pct": 54.2,
+   "cycle_pct": 55.1,
    "avg_label": "118 d (~3.9 mo) (obs, 1)"
   },
   "se-unix": {
@@ -3711,9 +3737,9 @@
     "2026-10-19"
    ],
    "latest_date": "2026-10-19",
-   "age_days": 67,
+   "age_days": 68,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 113.6,
+   "cycle_pct": 115.3,
    "avg_label": "59 d (obs, 1)"
   },
   "se-serverfault": {
@@ -3736,9 +3762,9 @@
     "2026-10-22"
    ],
    "latest_date": "2026-10-22",
-   "age_days": 64,
+   "age_days": 65,
    "next_expected_date": "2027-07-07",
-   "cycle_pct": 24.8,
+   "cycle_pct": 25.2,
    "avg_label": "258 d (~8.5 mo) (obs, 1)"
   },
   "se-electronics": {
@@ -3761,9 +3787,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-diy": {
@@ -3786,9 +3812,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-cooking": {
@@ -3811,9 +3837,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-gardening": {
@@ -3836,9 +3862,9 @@
     "2026-10-19"
    ],
    "latest_date": "2026-10-19",
-   "age_days": 67,
+   "age_days": 68,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 113.6,
+   "cycle_pct": 115.3,
    "avg_label": "59 d (obs, 1)"
   },
   "se-outdoors": {
@@ -3861,9 +3887,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-mechanics": {
@@ -3886,9 +3912,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-bicycles": {
@@ -3911,9 +3937,9 @@
     "2026-10-19"
    ],
    "latest_date": "2026-10-19",
-   "age_days": 67,
+   "age_days": 68,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 113.6,
+   "cycle_pct": 115.3,
    "avg_label": "59 d (obs, 1)"
   },
   "se-ham": {
@@ -3936,9 +3962,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-physics": {
@@ -3961,9 +3987,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-chemistry": {
@@ -3986,9 +4012,9 @@
     "2026-10-19"
    ],
    "latest_date": "2026-10-19",
-   "age_days": 67,
+   "age_days": 68,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 113.6,
+   "cycle_pct": 115.3,
    "avg_label": "59 d (obs, 1)"
   },
   "se-math": {
@@ -4011,9 +4037,9 @@
     "2026-08-21"
    ],
    "latest_date": "2026-08-21",
-   "age_days": 126,
+   "age_days": 127,
    "next_expected_date": "2027-03-05",
-   "cycle_pct": 64.3,
+   "cycle_pct": 64.8,
    "avg_label": "196 d (~6.4 mo) (obs, 1)"
   },
   "se-medicalsciences": {
@@ -4036,9 +4062,9 @@
     "2026-10-22"
    ],
    "latest_date": "2026-10-22",
-   "age_days": 64,
+   "age_days": 65,
    "next_expected_date": "2027-07-11",
-   "cycle_pct": 24.4,
+   "cycle_pct": 24.8,
    "avg_label": "262 d (~8.6 mo) (obs, 1)"
   },
   "se-sustainability": {
@@ -4061,9 +4087,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "stackexchange-data-dump": {
@@ -4102,9 +4128,9 @@
     "2026-10-11"
    ],
    "latest_date": "2026-10-11",
-   "age_days": 75,
+   "age_days": 76,
    "next_expected_date": "2026-12-22",
-   "cycle_pct": 104.5,
+   "cycle_pct": 105.8,
    "avg_label": "72 d (~2.4 mo) (obs, 9)"
   },
   "devdocs-python": {
@@ -4127,9 +4153,9 @@
     "2026-10-31"
    ],
    "latest_date": "2026-10-31",
-   "age_days": 55,
+   "age_days": 56,
    "next_expected_date": "2027-01-29",
-   "cycle_pct": 61.1,
+   "cycle_pct": 62.2,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "devdocs-bash": {
@@ -4152,9 +4178,9 @@
     "2026-10-05"
    ],
    "latest_date": "2026-10-05",
-   "age_days": 81,
+   "age_days": 82,
    "next_expected_date": "2027-04-07",
-   "cycle_pct": 44.0,
+   "cycle_pct": 44.6,
    "avg_label": "184 d (~6.1 mo) (obs, 1)"
   },
   "devdocs-c": {
@@ -4177,9 +4203,9 @@
     "2026-10-05"
    ],
    "latest_date": "2026-10-05",
-   "age_days": 81,
+   "age_days": 82,
    "next_expected_date": "2027-01-04",
-   "cycle_pct": 89.0,
+   "cycle_pct": 90.1,
    "avg_label": "91 d (~3.0 mo) (obs, 1)"
   },
   "devdocs-javascript": {
@@ -4202,9 +4228,9 @@
     "2026-10-01"
    ],
    "latest_date": "2026-10-01",
-   "age_days": 85,
+   "age_days": 86,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 97.7,
+   "cycle_pct": 98.9,
    "avg_label": "87 d (~2.9 mo) (obs, 1)"
   },
   "devdocs-html": {
@@ -4227,9 +4253,9 @@
     "2026-10-01"
    ],
    "latest_date": "2026-10-01",
-   "age_days": 85,
+   "age_days": 86,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 97.7,
+   "cycle_pct": 98.9,
    "avg_label": "87 d (~2.9 mo) (obs, 1)"
   },
   "devdocs-css": {
@@ -4252,9 +4278,9 @@
     "2026-10-01"
    ],
    "latest_date": "2026-10-01",
-   "age_days": 85,
+   "age_days": 86,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 97.7,
+   "cycle_pct": 98.9,
    "avg_label": "87 d (~2.9 mo) (obs, 1)"
   },
   "devdocs-git": {
@@ -4277,9 +4303,9 @@
     "2026-10-02"
    ],
    "latest_date": "2026-10-02",
-   "age_days": 84,
+   "age_days": 85,
    "next_expected_date": "2026-12-29",
-   "cycle_pct": 95.5,
+   "cycle_pct": 96.6,
    "avg_label": "88 d (~2.9 mo) (obs, 1)"
   },
   "devdocs-docker": {
@@ -4302,9 +4328,9 @@
     "2026-10-01"
    ],
    "latest_date": "2026-10-01",
-   "age_days": 85,
+   "age_days": 86,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 97.7,
+   "cycle_pct": 98.9,
    "avg_label": "87 d (~2.9 mo) (obs, 1)"
   },
   "devdocs-rust": {
@@ -4327,9 +4353,9 @@
     "2026-10-01"
    ],
    "latest_date": "2026-10-01",
-   "age_days": 85,
+   "age_days": 86,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 97.7,
+   "cycle_pct": 98.9,
    "avg_label": "87 d (~2.9 mo) (obs, 1)"
   },
   "devdocs-go": {
@@ -4352,9 +4378,9 @@
     "2026-10-02"
    ],
    "latest_date": "2026-10-02",
-   "age_days": 84,
+   "age_days": 85,
    "next_expected_date": "2026-12-29",
-   "cycle_pct": 95.5,
+   "cycle_pct": 96.6,
    "avg_label": "88 d (~2.9 mo) (obs, 1)"
   },
   "devdocs-man": {
@@ -4377,9 +4403,9 @@
     "2026-10-01"
    ],
    "latest_date": "2026-10-01",
-   "age_days": 85,
+   "age_days": 86,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 97.7,
+   "cycle_pct": 98.9,
    "avg_label": "87 d (~2.9 mo) (obs, 1)"
   },
   "devdocs-postgresql": {
@@ -4402,9 +4428,9 @@
     "2026-10-31"
    ],
    "latest_date": "2026-10-31",
-   "age_days": 55,
+   "age_days": 56,
    "next_expected_date": "2027-01-29",
-   "cycle_pct": 61.1,
+   "cycle_pct": 62.2,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "devdocs-sqlite": {
@@ -4427,9 +4453,9 @@
     "2026-10-01"
    ],
    "latest_date": "2026-10-01",
-   "age_days": 85,
+   "age_days": 86,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 97.7,
+   "cycle_pct": 98.9,
    "avg_label": "87 d (~2.9 mo) (obs, 1)"
   },
   "python-docs": {
@@ -4452,9 +4478,9 @@
     "2026-11-18"
    ],
    "latest_date": "2026-11-18",
-   "age_days": 37,
+   "age_days": 38,
    "next_expected_date": "2027-01-18",
-   "cycle_pct": 60.7,
+   "cycle_pct": 62.3,
    "avg_label": "61 d (~2.0 mo) (obs, 1)"
   },
   "mdn": {
@@ -4474,9 +4500,9 @@
     "2026-11-20"
    ],
    "latest_date": "2026-11-20",
-   "age_days": 35,
+   "age_days": 36,
    "next_expected_date": "2027-02-19",
-   "cycle_pct": 38.4,
+   "cycle_pct": 39.5,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "archwiki": {
@@ -4499,9 +4525,9 @@
     "2026-10-22"
    ],
    "latest_date": "2026-10-22",
-   "age_days": 64,
+   "age_days": 65,
    "next_expected_date": "2027-01-14",
-   "cycle_pct": 76.2,
+   "cycle_pct": 77.4,
    "avg_label": "84 d (~2.8 mo) (obs, 1)"
   },
   "gentoo-wiki": {
@@ -4524,7 +4550,7 @@
     "2026-07-03"
    ],
    "latest_date": "2026-07-03",
-   "age_days": 175,
+   "age_days": 176,
    "next_expected_date": "2031-10-16",
    "cycle_pct": 9.1,
    "avg_label": "1931 d (~63.5 mo) (obs, 1)"
@@ -4549,9 +4575,9 @@
     "2026-10-27"
    ],
    "latest_date": "2026-10-27",
-   "age_days": 59,
+   "age_days": 60,
    "next_expected_date": "2027-01-25",
-   "cycle_pct": 65.6,
+   "cycle_pct": 66.7,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "openwrt": {
@@ -4574,9 +4600,9 @@
     "2026-07-30"
    ],
    "latest_date": "2026-07-30",
-   "age_days": 148,
+   "age_days": 149,
    "next_expected_date": "2026-12-01",
-   "cycle_pct": 119.4,
+   "cycle_pct": 120.2,
    "avg_label": "124 d (~4.1 mo) (obs, 1)"
   },
   "cheatography": {
@@ -4599,9 +4625,9 @@
     "2025-07-02"
    ],
    "latest_date": "2025-07-02",
-   "age_days": 541,
+   "age_days": 542,
    "next_expected_date": "2026-01-10",
-   "cycle_pct": 281.8,
+   "cycle_pct": 282.3,
    "avg_label": "192 d (~6.3 mo) (obs, 1)"
   },
   "debian-mirror": {
@@ -4621,9 +4647,9 @@
     "2026-12-07"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": "2026-12-08",
-   "cycle_pct": 1800.0,
+   "cycle_pct": 1900.0,
    "avg_label": "~1 d (est)"
   },
   "debian-dvd-iso": {
@@ -4663,7 +4689,7 @@
     "2026-12-07"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -4685,7 +4711,7 @@
     "2026-12-07"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -4707,7 +4733,7 @@
     "2026-12-07"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -4729,7 +4755,7 @@
     "2026-12-07"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -4751,7 +4777,7 @@
     "2026-12-07"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -4773,7 +4799,7 @@
     "2026-12-07"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -4795,7 +4821,7 @@
     "2026-12-07"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -4856,9 +4882,9 @@
     "2026-09-28"
    ],
    "latest_date": "2026-09-28",
-   "age_days": 88,
+   "age_days": 89,
    "next_expected_date": "2026-12-29",
-   "cycle_pct": 95.8,
+   "cycle_pct": 96.8,
    "avg_label": "92 d (~3.0 mo) (obs, 9)"
   },
   "apod": {
@@ -4881,9 +4907,9 @@
     "2026-08-17"
    ],
    "latest_date": "2026-08-17",
-   "age_days": 130,
+   "age_days": 131,
    "next_expected_date": "2026-11-15",
-   "cycle_pct": 144.4,
+   "cycle_pct": 145.6,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "kiwix-tools": {
@@ -4906,9 +4932,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2027-10-13",
-   "cycle_pct": 1.0,
+   "cycle_pct": 1.4,
    "avg_label": "295 d (~9.7 mo) (obs, 1)"
   },
   "kiwix-apps": {
@@ -4949,9 +4975,9 @@
     "2026-12-25"
    ],
    "latest_date": "2026-12-25",
-   "age_days": 0,
+   "age_days": 1,
    "next_expected_date": "2027-04-01",
-   "cycle_pct": 0.0,
+   "cycle_pct": 1.0,
    "avg_label": "97 d (~3.2 mo) (obs, 10)"
   },
   "pmtiles-cli": {
@@ -5000,9 +5026,9 @@
     "2026-07-22"
    ],
    "latest_date": "2026-07-22",
-   "age_days": 156,
+   "age_days": 157,
    "next_expected_date": "2026-08-25",
-   "cycle_pct": 453.5,
+   "cycle_pct": 456.4,
    "avg_label": "34 d (obs, 14)"
   },
   "wikipedia-en-top-mini": {
@@ -5025,9 +5051,9 @@
     "2026-09-18"
    ],
    "latest_date": "2026-09-18",
-   "age_days": 98,
+   "age_days": 99,
    "next_expected_date": "2026-12-21",
-   "cycle_pct": 104.3,
+   "cycle_pct": 105.3,
    "avg_label": "94 d (~3.1 mo) (obs, 1)"
   },
   "wikipedia-en-medicine-mini": {
@@ -5050,9 +5076,9 @@
     "2026-10-12"
    ],
    "latest_date": "2026-10-12",
-   "age_days": 74,
+   "age_days": 75,
    "next_expected_date": "2027-04-14",
-   "cycle_pct": 40.2,
+   "cycle_pct": 40.8,
    "avg_label": "184 d (~6.1 mo) (obs, 1)"
   },
   "wikivoyage-en-nopic": {
@@ -5077,9 +5103,9 @@
     "2026-12-12"
    ],
    "latest_date": "2026-12-12",
-   "age_days": 13,
+   "age_days": 14,
    "next_expected_date": "2027-03-12",
-   "cycle_pct": 14.4,
+   "cycle_pct": 15.6,
    "avg_label": "90 d (~3.0 mo) (obs, 2)"
   },
   "scoutwiki-en": {
@@ -5099,9 +5125,9 @@
     "2026-10-02"
    ],
    "latest_date": "2026-10-02",
-   "age_days": 84,
+   "age_days": 85,
    "next_expected_date": "2027-01-01",
-   "cycle_pct": 92.1,
+   "cycle_pct": 93.2,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "restarters": {
@@ -5124,9 +5150,9 @@
     "2026-10-22"
    ],
    "latest_date": "2026-10-22",
-   "age_days": 64,
+   "age_days": 65,
    "next_expected_date": "2027-04-20",
-   "cycle_pct": 35.6,
+   "cycle_pct": 36.1,
    "avg_label": "180 d (~5.9 mo) (obs, 1)"
   },
   "kiwix-android-apk": {
@@ -5149,9 +5175,9 @@
     "2026-12-25"
    ],
    "latest_date": "2026-12-25",
-   "age_days": 0,
+   "age_days": 1,
    "next_expected_date": "2027-01-31",
-   "cycle_pct": 0.0,
+   "cycle_pct": 2.7,
    "avg_label": "37 d (obs, 1)"
   },
   "organic-maps-apk": {
@@ -5159,13 +5185,13 @@
    "category": "software",
    "cadence_bucket": "Monthly",
    "source": "observed",
-   "avg_update_days": 23.6,
-   "median_update_days": 22.0,
-   "min_interval_days": 4,
+   "avg_update_days": 22.3,
+   "median_update_days": 21.0,
+   "min_interval_days": 3,
    "max_interval_days": 43,
    "expected_interval_days": 30.4,
-   "observed_snapshots": 15,
-   "observed_intervals": 14,
+   "observed_snapshots": 16,
+   "observed_intervals": 15,
    "intervals_days": [
     23,
     21,
@@ -5180,10 +5206,10 @@
     33,
     43,
     21,
-    21
+    21,
+    3
    ],
    "snapshot_dates": [
-    "2026-01-26",
     "2026-02-18",
     "2026-03-11",
     "2026-04-07",
@@ -5197,13 +5223,14 @@
     "2026-09-29",
     "2026-11-11",
     "2026-12-02",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-26"
    ],
-   "latest_date": "2026-12-23",
-   "age_days": 2,
-   "next_expected_date": "2027-01-16",
-   "cycle_pct": 8.5,
-   "avg_label": "24 d (obs, 14)"
+   "latest_date": "2026-12-26",
+   "age_days": 0,
+   "next_expected_date": "2027-01-17",
+   "cycle_pct": 0.0,
+   "avg_label": "22 d (obs, 15)"
   },
   "organic-maps-region-example": {
    "id": "organic-maps-region-example",
@@ -5245,9 +5272,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "kiwix-tools-windows": {
@@ -5270,9 +5297,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2028-01-11",
-   "cycle_pct": 0.8,
+   "cycle_pct": 1.0,
    "avg_label": "385 d (~12.7 mo) (obs, 1)"
   },
   "pmtiles-cli-windows": {
@@ -5321,9 +5348,9 @@
     "2026-07-22"
    ],
    "latest_date": "2026-07-22",
-   "age_days": 156,
+   "age_days": 157,
    "next_expected_date": "2026-08-25",
-   "cycle_pct": 453.5,
+   "cycle_pct": 456.4,
    "avg_label": "34 d (obs, 14)"
   },
   "llama-cpp-windows": {
@@ -5336,9 +5363,10 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
+    1,
     1,
     1,
     1
@@ -5347,13 +5375,14 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
    ],
-   "latest_date": "2026-12-25",
+   "latest_date": "2026-12-26",
    "age_days": 0,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 0.0,
-   "avg_label": "1 d (obs, 3)"
+   "avg_label": "1 d (obs, 4)"
   },
   "llama-cpp-linux": {
    "id": "llama-cpp-linux",
@@ -5365,9 +5394,10 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
+    1,
     1,
     1,
     1
@@ -5376,13 +5406,14 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
    ],
-   "latest_date": "2026-12-25",
+   "latest_date": "2026-12-26",
    "age_days": 0,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 0.0,
-   "avg_label": "1 d (obs, 3)"
+   "avg_label": "1 d (obs, 4)"
   },
   "kiwix-tools-macos": {
    "id": "kiwix-tools-macos",
@@ -5404,9 +5435,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2027-10-13",
-   "cycle_pct": 1.0,
+   "cycle_pct": 1.4,
    "avg_label": "295 d (~9.7 mo) (obs, 1)"
   },
   "llama-cpp-macos-arm64": {
@@ -5419,9 +5450,10 @@
    "min_interval_days": 1,
    "max_interval_days": 1,
    "expected_interval_days": 1.0,
-   "observed_snapshots": 4,
-   "observed_intervals": 3,
+   "observed_snapshots": 5,
+   "observed_intervals": 4,
    "intervals_days": [
+    1,
     1,
     1,
     1
@@ -5430,13 +5462,14 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
    ],
-   "latest_date": "2026-12-25",
+   "latest_date": "2026-12-26",
    "age_days": 0,
-   "next_expected_date": "2026-12-26",
+   "next_expected_date": "2026-12-27",
    "cycle_pct": 0.0,
-   "avg_label": "1 d (obs, 3)"
+   "avg_label": "1 d (obs, 4)"
   },
   "llama-cpp-macos-x64": {
    "id": "llama-cpp-macos-x64",
@@ -5462,9 +5495,9 @@
     "2026-12-11"
    ],
    "latest_date": "2026-12-11",
-   "age_days": 14,
+   "age_days": 15,
    "next_expected_date": "2026-12-12",
-   "cycle_pct": 1400.0,
+   "cycle_pct": 1500.0,
    "avg_label": "1 d (obs, 3)"
   },
   "pmtiles-cli-macos-arm64": {
@@ -5513,9 +5546,9 @@
     "2026-07-22"
    ],
    "latest_date": "2026-07-22",
-   "age_days": 156,
+   "age_days": 157,
    "next_expected_date": "2026-08-25",
-   "cycle_pct": 453.5,
+   "cycle_pct": 456.4,
    "avg_label": "34 d (obs, 14)"
   },
   "pmtiles-cli-macos-x64": {
@@ -5564,9 +5597,9 @@
     "2026-07-22"
    ],
    "latest_date": "2026-07-22",
-   "age_days": 156,
+   "age_days": 157,
    "next_expected_date": "2026-08-25",
-   "cycle_pct": 453.5,
+   "cycle_pct": 456.4,
    "avg_label": "34 d (obs, 14)"
   },
   "llm-gemma3-270m-gguf": {
@@ -5586,7 +5619,7 @@
     "2025-08-15"
    ],
    "latest_date": "2025-08-15",
-   "age_days": 497,
+   "age_days": 498,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5608,7 +5641,7 @@
     "2024-10-31"
    ],
    "latest_date": "2024-10-31",
-   "age_days": 785,
+   "age_days": 786,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5630,7 +5663,7 @@
     "2026-03-02"
    ],
    "latest_date": "2026-03-02",
-   "age_days": 298,
+   "age_days": 299,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5652,7 +5685,7 @@
     "2026-03-02"
    ],
    "latest_date": "2026-03-02",
-   "age_days": 298,
+   "age_days": 299,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5674,7 +5707,7 @@
     "2026-03-02"
    ],
    "latest_date": "2026-03-02",
-   "age_days": 298,
+   "age_days": 299,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5696,7 +5729,7 @@
     "2026-07-17"
    ],
    "latest_date": "2026-07-17",
-   "age_days": 161,
+   "age_days": 162,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5718,7 +5751,7 @@
     "2026-07-17"
    ],
    "latest_date": "2026-07-17",
-   "age_days": 161,
+   "age_days": 162,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5740,7 +5773,7 @@
     "2026-03-02"
    ],
    "latest_date": "2026-03-02",
-   "age_days": 298,
+   "age_days": 299,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5762,7 +5795,7 @@
     "2026-07-17"
    ],
    "latest_date": "2026-07-17",
-   "age_days": 161,
+   "age_days": 162,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5784,7 +5817,7 @@
     "2025-12-19"
    ],
    "latest_date": "2025-12-19",
-   "age_days": 371,
+   "age_days": 372,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5806,7 +5839,7 @@
     "2026-07-17"
    ],
    "latest_date": "2026-07-17",
-   "age_days": 161,
+   "age_days": 162,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5828,7 +5861,7 @@
     "2026-03-05"
    ],
    "latest_date": "2026-03-05",
-   "age_days": 295,
+   "age_days": 296,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -5873,9 +5906,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "omaps-ca-lancaster": {
@@ -5918,9 +5951,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "omaps-ca-chico": {
@@ -5963,9 +5996,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "omaps-ca-la-north": {
@@ -6008,9 +6041,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "omaps-ca-la": {
@@ -6053,9 +6086,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "omaps-ca-redding": {
@@ -6098,9 +6131,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "omaps-ca-fresno": {
@@ -6143,9 +6176,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "omaps-ca-stockton": {
@@ -6188,9 +6221,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "omaps-ca-san-diego": {
@@ -6233,9 +6266,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "omaps-ca-bay-palo-alto": {
@@ -6278,9 +6311,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "omaps-ca-santa-cruz": {
@@ -6323,9 +6356,9 @@
     "2026-12-22"
    ],
    "latest_date": "2026-12-22",
-   "age_days": 3,
+   "age_days": 4,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 78.9,
+   "cycle_pct": 105.3,
    "avg_label": "3.8 d (obs, 11)"
   },
   "trex-field-manual-vault-zim": {
@@ -6348,9 +6381,9 @@
     "2026-12-03"
    ],
    "latest_date": "2026-12-03",
-   "age_days": 22,
+   "age_days": 23,
    "next_expected_date": "2026-12-21",
-   "cycle_pct": 122.2,
+   "cycle_pct": 127.8,
    "avg_label": "18 d (obs, 1)"
   },
   "trex-field-manual-vault-md": {
@@ -6370,9 +6403,9 @@
     "2026-11-18"
    ],
    "latest_date": "2026-11-18",
-   "age_days": 37,
+   "age_days": 38,
    "next_expected_date": "2027-03-18",
-   "cycle_pct": 30.8,
+   "cycle_pct": 31.7,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "trex-field-manual-vault-citations": {
@@ -6392,9 +6425,9 @@
     "2026-11-18"
    ],
    "latest_date": "2026-11-18",
-   "age_days": 37,
+   "age_days": 38,
    "next_expected_date": "2027-03-18",
-   "cycle_pct": 30.8,
+   "cycle_pct": 31.7,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "trex-field-manual-vault-full-torrent": {
@@ -6414,9 +6447,9 @@
     "2026-11-18"
    ],
    "latest_date": "2026-11-18",
-   "age_days": 37,
+   "age_days": 38,
    "next_expected_date": "2027-03-18",
-   "cycle_pct": 30.8,
+   "cycle_pct": 31.7,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "llm-pf-qwen4-35b-a3b-gguf": {
@@ -6439,9 +6472,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-12-09",
-   "age_days": 16,
+   "age_days": 17,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 266.7,
+   "cycle_pct": 283.3,
    "avg_label": "6.0 d (obs, 1)"
   },
   "llm-pf-inkling2-mini-gguf": {
@@ -6464,9 +6497,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-11-23",
-   "age_days": 32,
+   "age_days": 33,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 145.5,
+   "cycle_pct": 150.0,
    "avg_label": "22 d (obs, 1)"
   },
   "llm-pf-qwen38-27b-gguf": {
@@ -6489,9 +6522,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-11-12",
-   "age_days": 43,
+   "age_days": 44,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 130.3,
+   "cycle_pct": 133.3,
    "avg_label": "33 d (obs, 1)"
   },
   "llm-pf-muse-glimmer-30b-gguf": {
@@ -6514,9 +6547,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-08-10",
-   "age_days": 137,
+   "age_days": 138,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 107.9,
+   "cycle_pct": 108.7,
    "avg_label": "127 d (~4.2 mo) (obs, 1)"
   },
   "llm-pf-minicpm-o-45-gguf": {
@@ -6539,9 +6572,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-11-09",
-   "age_days": 46,
+   "age_days": 47,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 127.8,
+   "cycle_pct": 130.6,
    "avg_label": "36 d (obs, 1)"
   },
   "llm-pf-inkling2-mini-uncensored-gguf": {
@@ -6568,9 +6601,9 @@
     "2026-12-25"
    ],
    "latest_date": "2026-12-25",
-   "age_days": 0,
+   "age_days": 1,
    "next_expected_date": "2026-12-30",
-   "cycle_pct": 0.0,
+   "cycle_pct": 20.0,
    "avg_label": "5.0 d (obs, 3)"
   },
   "llm-pf-ornith15-35b-abliterated-gguf": {
@@ -6593,9 +6626,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-08-30",
-   "age_days": 117,
+   "age_days": 118,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 109.3,
+   "cycle_pct": 110.3,
    "avg_label": "107 d (~3.5 mo) (obs, 1)"
   },
   "llm-pf-gemma4-26b-abliterated-gguf": {
@@ -6618,9 +6651,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-04-11",
-   "age_days": 258,
+   "age_days": 259,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 104.0,
+   "cycle_pct": 104.4,
    "avg_label": "248 d (~8.2 mo) (obs, 1)"
   },
   "llm-pf-gemma4-12b-heretic-abliterated-gguf": {
@@ -6643,9 +6676,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-07-03",
-   "age_days": 175,
+   "age_days": 176,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 106.1,
+   "cycle_pct": 106.7,
    "avg_label": "165 d (~5.4 mo) (obs, 1)"
   },
   "llm-pf-llama32-3b-uncensored-gguf": {
@@ -6668,9 +6701,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-08-05",
-   "age_days": 142,
+   "age_days": 143,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 107.6,
+   "cycle_pct": 108.3,
    "avg_label": "132 d (~4.3 mo) (obs, 1)"
   },
   "llm-qwen3-vl-4b-gguf": {
@@ -6693,9 +6726,9 @@
     "2026-12-15"
    ],
    "latest_date": "2025-11-01",
-   "age_days": 419,
+   "age_days": 420,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 102.4,
+   "cycle_pct": 102.7,
    "avg_label": "409 d (~13.5 mo) (obs, 1)"
   },
   "llm-qwen3-4b-2507-gguf": {
@@ -6718,9 +6751,9 @@
     "2026-12-15"
    ],
    "latest_date": "2025-08-20",
-   "age_days": 492,
+   "age_days": 493,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 102.1,
+   "cycle_pct": 102.3,
    "avg_label": "482 d (~15.9 mo) (obs, 1)"
   },
   "img-flux3-klein-gguf": {
@@ -6743,9 +6776,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-11-14",
-   "age_days": 41,
+   "age_days": 42,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 132.3,
+   "cycle_pct": 135.5,
    "avg_label": "31 d (obs, 1)"
   },
   "img-flux2-klein-4b-gguf": {
@@ -6768,9 +6801,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-10-29",
-   "age_days": 57,
+   "age_days": 58,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 121.3,
+   "cycle_pct": 123.4,
    "avg_label": "47 d (obs, 1)"
   },
   "img-z-image-turbo-gguf": {
@@ -6793,9 +6826,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-10-29",
-   "age_days": 57,
+   "age_days": 58,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 121.3,
+   "cycle_pct": 123.4,
    "avg_label": "47 d (obs, 1)"
   },
   "img-qwen-image-21-turbo-gguf": {
@@ -6818,9 +6851,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-11-11",
-   "age_days": 44,
+   "age_days": 45,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 129.4,
+   "cycle_pct": 132.4,
    "avg_label": "34 d (obs, 1)"
   },
   "img-siglip2-vision-onnx": {
@@ -6843,9 +6876,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 225.0,
+   "cycle_pct": 237.5,
    "avg_label": "8.0 d (obs, 1)"
   },
   "img-siglip2-text-onnx": {
@@ -6868,9 +6901,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 225.0,
+   "cycle_pct": 237.5,
    "avg_label": "8.0 d (obs, 1)"
   },
   "img-siglip2-tokenizer-json": {
@@ -6893,9 +6926,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-12-07",
-   "age_days": 18,
+   "age_days": 19,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 225.0,
+   "cycle_pct": 237.5,
    "avg_label": "8.0 d (obs, 1)"
   },
   "hermes-agent-src": {
@@ -6930,9 +6963,9 @@
     "2026-12-24"
    ],
    "latest_date": "2026-12-24",
-   "age_days": 1,
+   "age_days": 2,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 52.6,
+   "cycle_pct": 105.3,
    "avg_label": "1.9 d (obs, 7)"
   },
   "sd-cpp-windows-vulkan": {
@@ -6975,9 +7008,9 @@
     "2026-12-24"
    ],
    "latest_date": "2026-12-24",
-   "age_days": 1,
+   "age_days": 2,
    "next_expected_date": "2026-12-25",
-   "cycle_pct": 100.0,
+   "cycle_pct": 200.0,
    "avg_label": "1 d (obs, 11)"
   },
   "sd-cpp-windows-cpu": {
@@ -7020,9 +7053,9 @@
     "2026-12-24"
    ],
    "latest_date": "2026-12-24",
-   "age_days": 1,
+   "age_days": 2,
    "next_expected_date": "2026-12-25",
-   "cycle_pct": 100.0,
+   "cycle_pct": 200.0,
    "avg_label": "1 d (obs, 11)"
   },
   "sd-cpp-windows-cuda12": {
@@ -7065,9 +7098,9 @@
     "2026-12-24"
    ],
    "latest_date": "2026-12-24",
-   "age_days": 1,
+   "age_days": 2,
    "next_expected_date": "2026-12-25",
-   "cycle_pct": 100.0,
+   "cycle_pct": 200.0,
    "avg_label": "1 d (obs, 11)"
   },
   "sd-cpp-linux-vulkan": {
@@ -7110,9 +7143,9 @@
     "2026-12-24"
    ],
    "latest_date": "2026-12-24",
-   "age_days": 1,
+   "age_days": 2,
    "next_expected_date": "2026-12-25",
-   "cycle_pct": 100.0,
+   "cycle_pct": 200.0,
    "avg_label": "1 d (obs, 11)"
   },
   "sd-cpp-macos-arm64": {
@@ -7155,9 +7188,9 @@
     "2026-12-24"
    ],
    "latest_date": "2026-12-24",
-   "age_days": 1,
+   "age_days": 2,
    "next_expected_date": "2026-12-25",
-   "cycle_pct": 100.0,
+   "cycle_pct": 200.0,
    "avg_label": "1 d (obs, 11)"
   },
   "flux2-vae-safetensors": {
@@ -7180,9 +7213,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-10-28",
-   "age_days": 58,
+   "age_days": 59,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 120.8,
+   "cycle_pct": 122.9,
    "avg_label": "48 d (obs, 1)"
   },
   "z-image-vae-safetensors": {
@@ -7205,9 +7238,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-09-23",
-   "age_days": 93,
+   "age_days": 94,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 112.0,
+   "cycle_pct": 113.3,
    "avg_label": "83 d (~2.7 mo) (obs, 1)"
   },
   "qwen-image-vae-safetensors": {
@@ -7230,9 +7263,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-09-23",
-   "age_days": 93,
+   "age_days": 94,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 112.0,
+   "cycle_pct": 113.3,
    "avg_label": "83 d (~2.7 mo) (obs, 1)"
   },
   "qwen3-vl-4b-mmproj": {
@@ -7255,9 +7288,9 @@
     "2026-12-15"
    ],
    "latest_date": "2025-11-01",
-   "age_days": 419,
+   "age_days": 420,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 102.4,
+   "cycle_pct": 102.7,
    "avg_label": "409 d (~13.5 mo) (obs, 1)"
   },
   "minicpm-o-45-vision-mmproj": {
@@ -7280,9 +7313,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-11-09",
-   "age_days": 46,
+   "age_days": 47,
    "next_expected_date": "2026-12-15",
-   "cycle_pct": 127.8,
+   "cycle_pct": 130.6,
    "avg_label": "36 d (obs, 1)"
   },
   "aria2-windows": {
@@ -7331,9 +7364,9 @@
     "2023-11-15"
    ],
    "latest_date": "2023-11-15",
-   "age_days": 1136,
+   "age_days": 1137,
    "next_expected_date": "2024-05-22",
-   "cycle_pct": 601.7,
+   "cycle_pct": 602.2,
    "avg_label": "189 d (~6.2 mo) (obs, 14)"
   },
   "ventoy-windows": {
@@ -7376,9 +7409,9 @@
     "2026-12-04"
    ],
    "latest_date": "2026-12-04",
-   "age_days": 21,
+   "age_days": 22,
    "next_expected_date": "2027-02-01",
-   "cycle_pct": 35.7,
+   "cycle_pct": 37.4,
    "avg_label": "59 d (obs, 11)"
   },
   "ventoy-linux": {
@@ -7421,9 +7454,9 @@
     "2026-12-04"
    ],
    "latest_date": "2026-12-04",
-   "age_days": 21,
+   "age_days": 22,
    "next_expected_date": "2027-02-01",
-   "cycle_pct": 35.7,
+   "cycle_pct": 37.4,
    "avg_label": "59 d (obs, 11)"
   },
   "ubuntu-2404-desktop-iso": {
@@ -7443,7 +7476,7 @@
     "2026-02-10"
    ],
    "latest_date": "2026-02-10",
-   "age_days": 318,
+   "age_days": 319,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -7465,7 +7498,7 @@
     "2026-09-09"
    ],
    "latest_date": "2026-09-09",
-   "age_days": 107,
+   "age_days": 108,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -7490,9 +7523,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-12-15",
-   "age_days": 10,
+   "age_days": 11,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 83.3,
+   "cycle_pct": 91.7,
    "avg_label": "12 d (obs, 1)"
   },
   "wikispecies-maxi": {
@@ -7515,9 +7548,9 @@
     "2026-10-12"
    ],
    "latest_date": "2026-10-12",
-   "age_days": 74,
+   "age_days": 75,
    "next_expected_date": "2027-01-15",
-   "cycle_pct": 77.9,
+   "cycle_pct": 78.9,
    "avg_label": "95 d (~3.1 mo) (obs, 1)"
   },
   "borden-institute-medical": {
@@ -7537,9 +7570,9 @@
     "2026-12-03"
    ],
    "latest_date": "2026-12-03",
-   "age_days": 22,
+   "age_days": 23,
    "next_expected_date": "2027-04-02",
-   "cycle_pct": 18.3,
+   "cycle_pct": 19.2,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "skin-of-color-society": {
@@ -7562,9 +7595,9 @@
     "2026-11-25"
    ],
    "latest_date": "2026-11-25",
-   "age_days": 30,
+   "age_days": 31,
    "next_expected_date": "2027-05-25",
-   "cycle_pct": 16.6,
+   "cycle_pct": 17.1,
    "avg_label": "181 d (~6.0 mo) (obs, 1)"
   },
   "voa-learning-videos": {
@@ -7587,9 +7620,9 @@
     "2025-01-29"
    ],
    "latest_date": "2025-01-29",
-   "age_days": 695,
+   "age_days": 696,
    "next_expected_date": "2025-03-09",
-   "cycle_pct": 1782.1,
+   "cycle_pct": 1784.6,
    "avg_label": "39 d (obs, 1)"
   },
   "oer4schools-videos": {
@@ -7612,9 +7645,9 @@
     "2026-10-12"
    ],
    "latest_date": "2026-10-12",
-   "age_days": 74,
+   "age_days": 75,
    "next_expected_date": "2027-10-17",
-   "cycle_pct": 20.0,
+   "cycle_pct": 20.3,
    "avg_label": "370 d (~12.2 mo) (obs, 1)"
   },
   "genomics-education-videos": {
@@ -7622,25 +7655,27 @@
    "category": "medical",
    "cadence_bucket": "Periodic",
    "source": "observed",
-   "avg_update_days": 93.0,
-   "median_update_days": 93.0,
-   "min_interval_days": 93,
+   "avg_update_days": 90.0,
+   "median_update_days": 90.0,
+   "min_interval_days": 87,
    "max_interval_days": 93,
    "expected_interval_days": 120.0,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    93
+    93,
+    87
    ],
    "snapshot_dates": [
     "2026-06-28",
-    "2026-09-29"
+    "2026-09-29",
+    "2026-12-25"
    ],
-   "latest_date": "2026-09-29",
-   "age_days": 87,
-   "next_expected_date": "2026-12-31",
-   "cycle_pct": 93.5,
-   "avg_label": "93 d (~3.1 mo) (obs, 1)"
+   "latest_date": "2026-12-25",
+   "age_days": 1,
+   "next_expected_date": "2027-03-25",
+   "cycle_pct": 1.1,
+   "avg_label": "90 d (~3.0 mo) (obs, 2)"
   },
   "blender-open-movies": {
    "id": "blender-open-movies",
@@ -7664,9 +7699,9 @@
     "2026-12-25"
    ],
    "latest_date": "2026-12-25",
-   "age_days": 0,
+   "age_days": 1,
    "next_expected_date": "2027-03-25",
-   "cycle_pct": 0.0,
+   "cycle_pct": 1.1,
    "avg_label": "90 d (~3.0 mo) (obs, 2)"
   },
   "se-engineering": {
@@ -7689,9 +7724,9 @@
     "2026-10-19"
    ],
    "latest_date": "2026-10-19",
-   "age_days": 67,
+   "age_days": 68,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 113.6,
+   "cycle_pct": 115.3,
    "avg_label": "59 d (obs, 1)"
   },
   "se-biology": {
@@ -7714,9 +7749,9 @@
     "2026-10-19"
    ],
    "latest_date": "2026-10-19",
-   "age_days": 67,
+   "age_days": 68,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 113.6,
+   "cycle_pct": 115.3,
    "avg_label": "59 d (obs, 1)"
   },
   "se-astronomy": {
@@ -7739,9 +7774,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-earthscience": {
@@ -7764,9 +7799,9 @@
     "2026-10-19"
    ],
    "latest_date": "2026-10-19",
-   "age_days": 67,
+   "age_days": 68,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 113.6,
+   "cycle_pct": 115.3,
    "avg_label": "59 d (obs, 1)"
   },
   "se-aviation": {
@@ -7789,9 +7824,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-space": {
@@ -7814,9 +7849,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-security": {
@@ -7839,9 +7874,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-woodworking": {
@@ -7864,9 +7899,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "se-gis": {
@@ -7889,9 +7924,9 @@
     "2026-10-19"
    ],
    "latest_date": "2026-10-19",
-   "age_days": 67,
+   "age_days": 68,
    "next_expected_date": "2026-12-17",
-   "cycle_pct": 113.6,
+   "cycle_pct": 115.3,
    "avg_label": "59 d (obs, 1)"
   },
   "se-robotics": {
@@ -7914,9 +7949,9 @@
     "2026-10-20"
    ],
    "latest_date": "2026-10-20",
-   "age_days": 66,
+   "age_days": 67,
    "next_expected_date": "2026-12-19",
-   "cycle_pct": 110.0,
+   "cycle_pct": 111.7,
    "avg_label": "60 d (~2.0 mo) (obs, 1)"
   },
   "who-essential-medicines": {
@@ -7936,7 +7971,7 @@
     "2025-09-18"
    ],
    "latest_date": "2025-09-18",
-   "age_days": 463,
+   "age_days": 464,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -7958,7 +7993,7 @@
     "2025-09-19"
    ],
    "latest_date": "2025-09-19",
-   "age_days": 462,
+   "age_days": 463,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -8185,9 +8220,9 @@
     "2026-10-27"
    ],
    "latest_date": "2026-10-27",
-   "age_days": 59,
+   "age_days": 60,
    "next_expected_date": "2026-12-10",
-   "cycle_pct": 132.6,
+   "cycle_pct": 134.8,
    "avg_label": "44 d (obs, 2)"
   },
   "haos-rpi5-64": {
@@ -8214,9 +8249,9 @@
     "2026-11-06"
    ],
    "latest_date": "2026-11-06",
-   "age_days": 49,
+   "age_days": 50,
    "next_expected_date": "2026-12-09",
-   "cycle_pct": 148.5,
+   "cycle_pct": 151.5,
    "avg_label": "33 d (obs, 3)"
   },
   "haos-rpi4-64": {
@@ -8243,9 +8278,9 @@
     "2026-11-06"
    ],
    "latest_date": "2026-11-06",
-   "age_days": 49,
+   "age_days": 50,
    "next_expected_date": "2026-12-09",
-   "cycle_pct": 148.5,
+   "cycle_pct": 151.5,
    "avg_label": "33 d (obs, 3)"
   },
   "haos-ova-qcow2": {
@@ -8270,9 +8305,9 @@
     "2026-10-27"
    ],
    "latest_date": "2026-10-27",
-   "age_days": 59,
+   "age_days": 60,
    "next_expected_date": "2026-12-10",
-   "cycle_pct": 132.6,
+   "cycle_pct": 134.8,
    "avg_label": "44 d (obs, 2)"
   },
   "home-assistant-core": {
@@ -8299,9 +8334,9 @@
     "2026-12-19"
    ],
    "latest_date": "2026-12-19",
-   "age_days": 6,
+   "age_days": 7,
    "next_expected_date": "2026-12-25",
-   "cycle_pct": 105.3,
+   "cycle_pct": 122.8,
    "avg_label": "5.7 d (obs, 3)"
   },
   "home-assistant-android-minimal": {
@@ -8328,9 +8363,9 @@
     "2026-12-15"
    ],
    "latest_date": "2026-12-15",
-   "age_days": 10,
+   "age_days": 11,
    "next_expected_date": "2027-01-19",
-   "cycle_pct": 28.3,
+   "cycle_pct": 31.2,
    "avg_label": "35 d (obs, 3)"
   },
   "ubuntu-2604-desktop-iso": {
@@ -8350,7 +8385,7 @@
     "2026-08-26"
    ],
    "latest_date": "2026-08-26",
-   "age_days": 121,
+   "age_days": 122,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -8372,7 +8407,7 @@
     "2026-08-26"
    ],
    "latest_date": "2026-08-26",
-   "age_days": 121,
+   "age_days": 122,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -8394,7 +8429,7 @@
     "2026-08-26"
    ],
    "latest_date": "2026-08-26",
-   "age_days": 121,
+   "age_days": 122,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -8416,7 +8451,7 @@
     "2026-08-26"
    ],
    "latest_date": "2026-08-26",
-   "age_days": 121,
+   "age_days": 122,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -8438,7 +8473,7 @@
     "2026-01-08"
    ],
    "latest_date": "2026-01-08",
-   "age_days": 351,
+   "age_days": 352,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -8460,7 +8495,7 @@
     "2026-11-21"
    ],
    "latest_date": "2026-11-21",
-   "age_days": 34,
+   "age_days": 35,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -8482,9 +8517,9 @@
     "2025-02-02"
    ],
    "latest_date": "2025-02-02",
-   "age_days": 691,
+   "age_days": 692,
    "next_expected_date": "2025-06-02",
-   "cycle_pct": 575.8,
+   "cycle_pct": 576.7,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "tinycore-coreplus-iso": {
@@ -8504,9 +8539,9 @@
     "2025-09-29"
    ],
    "latest_date": "2025-09-29",
-   "age_days": 452,
+   "age_days": 453,
    "next_expected_date": "2026-01-27",
-   "cycle_pct": 376.7,
+   "cycle_pct": 377.5,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "archlinux-iso": {
@@ -8526,9 +8561,9 @@
     "2026-12-01"
    ],
    "latest_date": "2026-12-01",
-   "age_days": 24,
+   "age_days": 25,
    "next_expected_date": "2026-12-31",
-   "cycle_pct": 78.9,
+   "cycle_pct": 82.2,
    "avg_label": "~30 d (est)"
   },
   "tails-iso": {
@@ -8551,9 +8586,9 @@
     "2026-12-17"
    ],
    "latest_date": "2026-12-17",
-   "age_days": 8,
+   "age_days": 9,
    "next_expected_date": "2026-12-26",
-   "cycle_pct": 88.9,
+   "cycle_pct": 100.0,
    "avg_label": "9.0 d (obs, 1)"
   },
   "systemrescue-iso": {
@@ -8576,9 +8611,9 @@
     "2026-12-19"
    ],
    "latest_date": "2026-12-19",
-   "age_days": 6,
+   "age_days": 7,
    "next_expected_date": "2027-01-30",
-   "cycle_pct": 14.3,
+   "cycle_pct": 16.7,
    "avg_label": "42 d (obs, 1)"
   },
   "mxlinux-xfce-iso": {
@@ -8638,9 +8673,9 @@
     "2026-11-11"
    ],
    "latest_date": "2026-11-11",
-   "age_days": 44,
+   "age_days": 45,
    "next_expected_date": "2026-12-11",
-   "cycle_pct": 144.7,
+   "cycle_pct": 148.0,
    "avg_label": "~30 d (est)"
   },
   "libreoffice-macos-arm64": {
@@ -8660,9 +8695,9 @@
     "2026-11-28"
    ],
    "latest_date": "2026-11-28",
-   "age_days": 27,
+   "age_days": 28,
    "next_expected_date": "2026-12-28",
-   "cycle_pct": 88.8,
+   "cycle_pct": 92.1,
    "avg_label": "~30 d (est)"
   },
   "calibre-windows": {
@@ -8685,9 +8720,9 @@
     "2026-12-18"
    ],
    "latest_date": "2026-12-18",
-   "age_days": 7,
+   "age_days": 8,
    "next_expected_date": "2027-01-01",
-   "cycle_pct": 50.0,
+   "cycle_pct": 57.1,
    "avg_label": "14 d (obs, 1)"
   },
   "calibre-linux": {
@@ -8710,9 +8745,9 @@
     "2026-12-18"
    ],
    "latest_date": "2026-12-18",
-   "age_days": 7,
+   "age_days": 8,
    "next_expected_date": "2027-01-01",
-   "cycle_pct": 50.0,
+   "cycle_pct": 57.1,
    "avg_label": "14 d (obs, 1)"
   },
   "calibre-macos": {
@@ -8735,9 +8770,9 @@
     "2026-12-18"
    ],
    "latest_date": "2026-12-18",
-   "age_days": 7,
+   "age_days": 8,
    "next_expected_date": "2027-01-01",
-   "cycle_pct": 50.0,
+   "cycle_pct": 57.1,
    "avg_label": "14 d (obs, 1)"
   },
   "sumatrapdf-windows": {
@@ -8757,9 +8792,9 @@
     "2026-04-06"
    ],
    "latest_date": "2026-04-06",
-   "age_days": 263,
+   "age_days": 264,
    "next_expected_date": "2026-08-04",
-   "cycle_pct": 219.2,
+   "cycle_pct": 220.0,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "joplin-windows": {
@@ -8792,9 +8827,9 @@
     "2026-12-20"
    ],
    "latest_date": "2026-12-20",
-   "age_days": 5,
+   "age_days": 6,
    "next_expected_date": "2027-01-09",
-   "cycle_pct": 24.6,
+   "cycle_pct": 29.6,
    "avg_label": "20 d (obs, 6)"
   },
   "joplin-linux-appimage": {
@@ -8827,9 +8862,9 @@
     "2026-12-20"
    ],
    "latest_date": "2026-12-20",
-   "age_days": 5,
+   "age_days": 6,
    "next_expected_date": "2027-01-09",
-   "cycle_pct": 24.6,
+   "cycle_pct": 29.6,
    "avg_label": "20 d (obs, 6)"
   },
   "joplin-macos-arm64": {
@@ -8862,9 +8897,9 @@
     "2026-12-20"
    ],
    "latest_date": "2026-12-20",
-   "age_days": 5,
+   "age_days": 6,
    "next_expected_date": "2027-01-09",
-   "cycle_pct": 24.6,
+   "cycle_pct": 29.6,
    "avg_label": "20 d (obs, 6)"
   },
   "firefox-esr-windows": {
@@ -8884,9 +8919,9 @@
     "2026-12-08"
    ],
    "latest_date": "2026-12-08",
-   "age_days": 17,
+   "age_days": 18,
    "next_expected_date": "2027-01-07",
-   "cycle_pct": 55.9,
+   "cycle_pct": 59.2,
    "avg_label": "~30 d (est)"
   },
   "thunderbird-windows": {
@@ -8906,9 +8941,9 @@
     "2026-12-08"
    ],
    "latest_date": "2026-12-08",
-   "age_days": 17,
+   "age_days": 18,
    "next_expected_date": "2027-01-07",
-   "cycle_pct": 55.9,
+   "cycle_pct": 59.2,
    "avg_label": "~30 d (est)"
   },
   "librera-android-apk": {
@@ -8957,9 +8992,9 @@
     "2026-12-16"
    ],
    "latest_date": "2026-12-16",
-   "age_days": 9,
+   "age_days": 10,
    "next_expected_date": "2026-12-20",
-   "cycle_pct": 214.3,
+   "cycle_pct": 238.1,
    "avg_label": "4.2 d (obs, 14)"
   },
   "keepassxc-windows": {
@@ -8979,9 +9014,9 @@
     "2026-10-21"
    ],
    "latest_date": "2026-10-21",
-   "age_days": 65,
+   "age_days": 66,
    "next_expected_date": "2027-02-18",
-   "cycle_pct": 54.2,
+   "cycle_pct": 55.0,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "keepassxc-linux-appimage": {
@@ -9026,9 +9061,9 @@
     "2026-10-21"
    ],
    "latest_date": "2026-10-21",
-   "age_days": 65,
+   "age_days": 66,
    "next_expected_date": "2027-03-10",
-   "cycle_pct": 46.6,
+   "cycle_pct": 47.3,
    "avg_label": "140 d (~4.6 mo) (obs, 12)"
   },
   "keepassxc-macos-arm64": {
@@ -9073,9 +9108,9 @@
     "2026-10-21"
    ],
    "latest_date": "2026-10-21",
-   "age_days": 65,
+   "age_days": 66,
    "next_expected_date": "2027-03-10",
-   "cycle_pct": 46.6,
+   "cycle_pct": 47.3,
    "avg_label": "140 d (~4.6 mo) (obs, 12)"
   },
   "keepassdx-android-apk": {
@@ -9118,9 +9153,9 @@
     "2026-12-24"
    ],
    "latest_date": "2026-12-24",
-   "age_days": 1,
+   "age_days": 2,
    "next_expected_date": "2027-01-04",
-   "cycle_pct": 9.4,
+   "cycle_pct": 18.9,
    "avg_label": "11 d (obs, 11)"
   },
   "veracrypt-windows": {
@@ -9157,9 +9192,9 @@
     "2026-11-02"
    ],
    "latest_date": "2026-11-02",
-   "age_days": 53,
+   "age_days": 54,
    "next_expected_date": "2027-06-04",
-   "cycle_pct": 24.7,
+   "cycle_pct": 25.2,
    "avg_label": "214 d (~7.1 mo) (obs, 8)"
   },
   "veracrypt-linux-appimage": {
@@ -9186,9 +9221,9 @@
     "2026-11-02"
    ],
    "latest_date": "2026-11-02",
-   "age_days": 53,
+   "age_days": 54,
    "next_expected_date": "2027-04-24",
-   "cycle_pct": 30.6,
+   "cycle_pct": 31.2,
    "avg_label": "173 d (~5.7 mo) (obs, 3)"
   },
   "gpg4win-windows": {
@@ -9208,9 +9243,9 @@
     "2026-11-20"
    ],
    "latest_date": "2026-11-20",
-   "age_days": 35,
+   "age_days": 36,
    "next_expected_date": "2027-03-20",
-   "cycle_pct": 29.2,
+   "cycle_pct": 30.0,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "syncthing-windows": {
@@ -9239,9 +9274,9 @@
     "2026-12-08"
    ],
    "latest_date": "2026-12-08",
-   "age_days": 17,
+   "age_days": 18,
    "next_expected_date": "2027-01-08",
-   "cycle_pct": 54.5,
+   "cycle_pct": 57.7,
    "avg_label": "31 d (obs, 4)"
   },
   "syncthing-linux": {
@@ -9270,9 +9305,9 @@
     "2026-12-08"
    ],
    "latest_date": "2026-12-08",
-   "age_days": 17,
+   "age_days": 18,
    "next_expected_date": "2027-01-08",
-   "cycle_pct": 54.5,
+   "cycle_pct": 57.7,
    "avg_label": "31 d (obs, 4)"
   },
   "meshtastic-android-apk": {
@@ -9305,9 +9340,9 @@
     "2026-11-27"
    ],
    "latest_date": "2026-11-27",
-   "age_days": 28,
+   "age_days": 29,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 94.9,
+   "cycle_pct": 98.3,
    "avg_label": "30 d (obs, 6)"
   },
   "briar-android-apk": {
@@ -9327,9 +9362,9 @@
     "2026-10-30"
    ],
    "latest_date": "2026-10-30",
-   "age_days": 56,
+   "age_days": 57,
    "next_expected_date": "2027-02-27",
-   "cycle_pct": 46.7,
+   "cycle_pct": 47.5,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "fdroid-android-apk": {
@@ -9349,9 +9384,9 @@
     "2026-11-06"
    ],
    "latest_date": "2026-11-06",
-   "age_days": 49,
+   "age_days": 50,
    "next_expected_date": "2027-03-06",
-   "cycle_pct": 40.8,
+   "cycle_pct": 41.7,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "freecad-windows": {
@@ -9371,9 +9406,9 @@
     "2026-12-03"
    ],
    "latest_date": "2026-12-03",
-   "age_days": 22,
+   "age_days": 23,
    "next_expected_date": "2027-04-02",
-   "cycle_pct": 18.3,
+   "cycle_pct": 19.2,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "freecad-linux-appimage": {
@@ -9393,9 +9428,9 @@
     "2026-12-03"
    ],
    "latest_date": "2026-12-03",
-   "age_days": 22,
+   "age_days": 23,
    "next_expected_date": "2027-04-02",
-   "cycle_pct": 18.3,
+   "cycle_pct": 19.2,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "freecad-macos-arm64": {
@@ -9415,9 +9450,9 @@
     "2026-12-03"
    ],
    "latest_date": "2026-12-03",
-   "age_days": 22,
+   "age_days": 23,
    "next_expected_date": "2027-04-02",
-   "cycle_pct": 18.3,
+   "cycle_pct": 19.2,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "kicad-windows": {
@@ -9437,9 +9472,9 @@
     "2026-12-12"
    ],
    "latest_date": "2026-12-12",
-   "age_days": 13,
+   "age_days": 14,
    "next_expected_date": "2027-01-11",
-   "cycle_pct": 42.8,
+   "cycle_pct": 46.1,
    "avg_label": "~30 d (est)"
   },
   "qgis-windows": {
@@ -9462,9 +9497,9 @@
     "2026-11-23"
    ],
    "latest_date": "2026-11-21",
-   "age_days": 34,
+   "age_days": 35,
    "next_expected_date": "2026-11-23",
-   "cycle_pct": 1700.0,
+   "cycle_pct": 1750.0,
    "avg_label": "2.0 d (obs, 1)"
   },
   "openscad-windows": {
@@ -9484,9 +9519,9 @@
     "2021-02-07"
    ],
    "latest_date": "2021-02-07",
-   "age_days": 2147,
+   "age_days": 2148,
    "next_expected_date": "2021-06-07",
-   "cycle_pct": 1789.2,
+   "cycle_pct": 1790.0,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "openscad-linux-appimage": {
@@ -9506,9 +9541,9 @@
     "2021-02-07"
    ],
    "latest_date": "2021-02-07",
-   "age_days": 2147,
+   "age_days": 2148,
    "next_expected_date": "2021-06-07",
-   "cycle_pct": 1789.2,
+   "cycle_pct": 1790.0,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "sdrplusplus-windows": {
@@ -9539,9 +9574,9 @@
     "2022-11-22"
    ],
    "latest_date": "2022-11-22",
-   "age_days": 1494,
+   "age_days": 1495,
    "next_expected_date": "2023-02-26",
-   "cycle_pct": 1562.8,
+   "cycle_pct": 1563.8,
    "avg_label": "96 d (~3.1 mo) (obs, 5)"
   },
   "sdrplusplus-linux": {
@@ -9561,9 +9596,9 @@
     "2022-11-22"
    ],
    "latest_date": "2022-11-22",
-   "age_days": 1494,
+   "age_days": 1495,
    "next_expected_date": "2022-11-23",
-   "cycle_pct": 149400.0,
+   "cycle_pct": 149500.0,
    "avg_label": "~1 d (est)"
   },
   "sdrplusplus-android-apk": {
@@ -9583,9 +9618,9 @@
     "2022-11-22"
    ],
    "latest_date": "2022-11-22",
-   "age_days": 1494,
+   "age_days": 1495,
    "next_expected_date": "2022-11-23",
-   "cycle_pct": 149400.0,
+   "cycle_pct": 149500.0,
    "avg_label": "~1 d (est)"
   },
   "chirp-radio-reference": {
@@ -9625,9 +9660,9 @@
     "2026-09-21"
    ],
    "latest_date": "2026-09-21",
-   "age_days": 95,
+   "age_days": 96,
    "next_expected_date": "2027-01-19",
-   "cycle_pct": 79.2,
+   "cycle_pct": 80.0,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "vlc-android-apk": {
@@ -9647,9 +9682,9 @@
     "2026-10-14"
    ],
    "latest_date": "2026-10-14",
-   "age_days": 72,
+   "age_days": 73,
    "next_expected_date": "2027-02-11",
-   "cycle_pct": 60.0,
+   "cycle_pct": 60.8,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "ffmpeg-windows": {
@@ -9666,11 +9701,11 @@
    "observed_intervals": 0,
    "intervals_days": [],
    "snapshot_dates": [
-    "2026-12-24"
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-25",
+   "next_expected_date": "2026-12-26",
    "cycle_pct": 100.0,
    "avg_label": "~1 d (est)"
   },
@@ -9688,11 +9723,11 @@
    "observed_intervals": 0,
    "intervals_days": [],
    "snapshot_dates": [
-    "2026-12-24"
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
-   "next_expected_date": "2026-12-25",
+   "next_expected_date": "2026-12-26",
    "cycle_pct": 100.0,
    "avg_label": "~1 d (est)"
   },
@@ -9713,9 +9748,9 @@
     "2026-11-03"
    ],
    "latest_date": "2026-11-03",
-   "age_days": 52,
+   "age_days": 53,
    "next_expected_date": "2027-03-03",
-   "cycle_pct": 43.3,
+   "cycle_pct": 44.2,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "inkscape-windows": {
@@ -9755,9 +9790,9 @@
     "2026-12-08"
    ],
    "latest_date": "2026-12-08",
-   "age_days": 17,
+   "age_days": 18,
    "next_expected_date": "2027-03-09",
-   "cycle_pct": 18.6,
+   "cycle_pct": 19.7,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "blender-linux": {
@@ -9777,9 +9812,9 @@
     "2026-12-08"
    ],
    "latest_date": "2026-12-08",
-   "age_days": 17,
+   "age_days": 18,
    "next_expected_date": "2027-03-09",
-   "cycle_pct": 18.6,
+   "cycle_pct": 19.7,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "blender-macos-arm64": {
@@ -9799,9 +9834,9 @@
     "2026-12-08"
    ],
    "latest_date": "2026-12-08",
-   "age_days": 17,
+   "age_days": 18,
    "next_expected_date": "2027-03-09",
-   "cycle_pct": 18.6,
+   "cycle_pct": 19.7,
    "avg_label": "~91 d (~3.0 mo) (est)"
   },
   "audacity-windows": {
@@ -9826,9 +9861,9 @@
     "2026-11-02"
    ],
    "latest_date": "2026-11-02",
-   "age_days": 53,
+   "age_days": 54,
    "next_expected_date": "2026-12-02",
-   "cycle_pct": 176.7,
+   "cycle_pct": 180.0,
    "avg_label": "30 d (obs, 2)"
   },
   "audacity-linux-appimage": {
@@ -9853,9 +9888,9 @@
     "2026-11-02"
    ],
    "latest_date": "2026-11-02",
-   "age_days": 53,
+   "age_days": 54,
    "next_expected_date": "2026-12-02",
-   "cycle_pct": 176.7,
+   "cycle_pct": 180.0,
    "avg_label": "30 d (obs, 2)"
   },
   "audacity-macos": {
@@ -9898,9 +9933,9 @@
     "2026-11-02"
    ],
    "latest_date": "2026-11-02",
-   "age_days": 53,
+   "age_days": 54,
    "next_expected_date": "2027-01-04",
-   "cycle_pct": 84.5,
+   "cycle_pct": 86.1,
    "avg_label": "63 d (~2.1 mo) (obs, 11)"
   },
   "handbrake-windows": {
@@ -9950,9 +9985,9 @@
     "2026-12-20"
    ],
    "latest_date": "2026-12-20",
-   "age_days": 5,
+   "age_days": 6,
    "next_expected_date": "2027-03-05",
-   "cycle_pct": 6.7,
+   "cycle_pct": 8.0,
    "avg_label": "75 d (~2.5 mo) (obs, 15)"
   },
   "obs-studio-windows": {
@@ -9985,9 +10020,9 @@
     "2026-11-22"
    ],
    "latest_date": "2026-11-22",
-   "age_days": 33,
+   "age_days": 34,
    "next_expected_date": "2026-12-13",
-   "cycle_pct": 159.4,
+   "cycle_pct": 164.3,
    "avg_label": "21 d (obs, 6)"
   },
   "obs-studio-macos": {
@@ -10020,9 +10055,9 @@
     "2026-11-22"
    ],
    "latest_date": "2026-11-22",
-   "age_days": 33,
+   "age_days": 34,
    "next_expected_date": "2026-12-13",
-   "cycle_pct": 159.4,
+   "cycle_pct": 164.3,
    "avg_label": "21 d (obs, 6)"
   },
   "kdenlive-windows": {
@@ -10042,9 +10077,9 @@
     "2026-11-06"
    ],
    "latest_date": "2026-11-06",
-   "age_days": 49,
+   "age_days": 50,
    "next_expected_date": "2026-12-06",
-   "cycle_pct": 161.2,
+   "cycle_pct": 164.5,
    "avg_label": "~30 d (est)"
   },
   "kdenlive-linux-appimage": {
@@ -10064,9 +10099,9 @@
     "2026-11-06"
    ],
    "latest_date": "2026-11-06",
-   "age_days": 49,
+   "age_days": 50,
    "next_expected_date": "2026-12-06",
-   "cycle_pct": 161.2,
+   "cycle_pct": 164.5,
    "avg_label": "~30 d (est)"
   },
   "7zip-windows": {
@@ -10115,9 +10150,9 @@
     "2026-11-07"
    ],
    "latest_date": "2026-11-07",
-   "age_days": 48,
+   "age_days": 49,
    "next_expected_date": "2027-01-21",
-   "cycle_pct": 63.7,
+   "cycle_pct": 65.0,
    "avg_label": "75 d (~2.5 mo) (obs, 14)"
   },
   "7zip-linux": {
@@ -10166,9 +10201,9 @@
     "2026-11-07"
    ],
    "latest_date": "2026-11-07",
-   "age_days": 48,
+   "age_days": 49,
    "next_expected_date": "2027-01-21",
-   "cycle_pct": 63.7,
+   "cycle_pct": 65.0,
    "avg_label": "75 d (~2.5 mo) (obs, 14)"
   },
   "git-windows": {
@@ -10203,9 +10238,9 @@
     "2026-11-30"
    ],
    "latest_date": "2026-11-30",
-   "age_days": 25,
+   "age_days": 26,
    "next_expected_date": "2026-12-16",
-   "cycle_pct": 157.2,
+   "cycle_pct": 163.5,
    "avg_label": "16 d (obs, 7)"
   },
   "python-windows": {
@@ -10225,9 +10260,9 @@
     "2026-10-21"
    ],
    "latest_date": "2026-10-21",
-   "age_days": 65,
+   "age_days": 66,
    "next_expected_date": "2027-02-18",
-   "cycle_pct": 54.2,
+   "cycle_pct": 55.0,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "vscodium-windows": {
@@ -10274,9 +10309,9 @@
     "2026-10-28"
    ],
    "latest_date": "2026-10-28",
-   "age_days": 58,
+   "age_days": 59,
    "next_expected_date": "2026-11-17",
-   "cycle_pct": 292.9,
+   "cycle_pct": 298.0,
    "avg_label": "20 d (obs, 13)"
   },
   "vscodium-linux": {
@@ -10303,9 +10338,9 @@
     "2026-10-28"
    ],
    "latest_date": "2026-10-28",
-   "age_days": 58,
+   "age_days": 59,
    "next_expected_date": "2026-11-13",
-   "cycle_pct": 355.8,
+   "cycle_pct": 362.0,
    "avg_label": "16 d (obs, 3)"
   },
   "sqlitebrowser-windows": {
@@ -10328,9 +10363,9 @@
     "2024-10-16"
    ],
    "latest_date": "2024-10-16",
-   "age_days": 800,
+   "age_days": 801,
    "next_expected_date": "2025-01-09",
-   "cycle_pct": 941.2,
+   "cycle_pct": 942.4,
    "avg_label": "85 d (~2.8 mo) (obs, 1)"
   },
   "multipar-windows": {
@@ -10379,9 +10414,9 @@
     "2026-03-01"
    ],
    "latest_date": "2026-03-01",
-   "age_days": 299,
+   "age_days": 300,
    "next_expected_date": "2026-06-15",
-   "cycle_pct": 282.1,
+   "cycle_pct": 283.0,
    "avg_label": "106 d (~3.5 mo) (obs, 14)"
   },
   "par2cmdline-linux": {
@@ -10389,20 +10424,21 @@
    "category": "software",
    "cadence_bucket": "Periodic",
    "source": "observed",
-   "avg_update_days": 95.0,
-   "median_update_days": 69.5,
+   "avg_update_days": 86.3,
+   "median_update_days": 66.0,
    "min_interval_days": 10,
    "max_interval_days": 272,
    "expected_interval_days": 120.0,
-   "observed_snapshots": 7,
-   "observed_intervals": 6,
+   "observed_snapshots": 8,
+   "observed_intervals": 7,
    "intervals_days": [
     272,
     10,
     124,
     66,
     25,
-    73
+    73,
+    34
    ],
    "snapshot_dates": [
     "2025-04-30",
@@ -10411,13 +10447,14 @@
     "2026-06-10",
     "2026-08-15",
     "2026-09-09",
-    "2026-11-21"
+    "2026-11-21",
+    "2026-12-25"
    ],
-   "latest_date": "2026-11-21",
-   "age_days": 34,
-   "next_expected_date": "2027-02-24",
-   "cycle_pct": 35.8,
-   "avg_label": "95 d (~3.1 mo) (obs, 6)"
+   "latest_date": "2026-12-25",
+   "age_days": 1,
+   "next_expected_date": "2027-03-21",
+   "cycle_pct": 1.2,
+   "avg_label": "86 d (~2.8 mo) (obs, 7)"
   },
   "rufus-windows": {
    "id": "rufus-windows",
@@ -10465,9 +10502,9 @@
     "2026-11-17"
    ],
    "latest_date": "2026-11-17",
-   "age_days": 38,
+   "age_days": 39,
    "next_expected_date": "2027-02-11",
-   "cycle_pct": 44.0,
+   "cycle_pct": 45.1,
    "avg_label": "86 d (~2.8 mo) (obs, 14)"
   },
   "testdisk-windows": {
@@ -10487,9 +10524,9 @@
     "2024-02-02"
    ],
    "latest_date": "2024-02-02",
-   "age_days": 1057,
+   "age_days": 1058,
    "next_expected_date": "2024-06-01",
-   "cycle_pct": 880.8,
+   "cycle_pct": 881.7,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "wireshark-windows": {
@@ -10512,9 +10549,9 @@
     "2026-12-16"
    ],
    "latest_date": "2026-12-16",
-   "age_days": 9,
+   "age_days": 10,
    "next_expected_date": "2026-12-30",
-   "cycle_pct": 64.3,
+   "cycle_pct": 71.4,
    "avg_label": "14 d (obs, 1)"
   },
   "termux-android-apk": {
@@ -10541,9 +10578,9 @@
     "2025-05-22"
    ],
    "latest_date": "2025-05-22",
-   "age_days": 582,
+   "age_days": 583,
    "next_expected_date": "2026-07-06",
-   "cycle_pct": 141.8,
+   "cycle_pct": 142.1,
    "avg_label": "410 d (~13.5 mo) (obs, 3)"
   },
   "orcaslicer-windows": {
@@ -10576,9 +10613,9 @@
     "2026-12-14"
    ],
    "latest_date": "2026-12-14",
-   "age_days": 11,
+   "age_days": 12,
    "next_expected_date": "2027-01-11",
-   "cycle_pct": 39.0,
+   "cycle_pct": 42.6,
    "avg_label": "28 d (obs, 6)"
   },
   "orcaslicer-linux-appimage": {
@@ -10615,9 +10652,9 @@
     "2026-12-14"
    ],
    "latest_date": "2026-12-14",
-   "age_days": 11,
+   "age_days": 12,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 33.1,
+   "cycle_pct": 36.1,
    "avg_label": "33 d (obs, 8)"
   },
   "orcaslicer-macos": {
@@ -10654,9 +10691,9 @@
     "2026-12-14"
    ],
    "latest_date": "2026-12-14",
-   "age_days": 11,
+   "age_days": 12,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 33.1,
+   "cycle_pct": 36.1,
    "avg_label": "33 d (obs, 8)"
   },
   "prusaslicer-windows": {
@@ -10685,9 +10722,9 @@
     "2026-12-10"
    ],
    "latest_date": "2026-12-10",
-   "age_days": 15,
+   "age_days": 16,
    "next_expected_date": "2027-03-20",
-   "cycle_pct": 15.1,
+   "cycle_pct": 16.1,
    "avg_label": "100 d (~3.3 mo) (obs, 4)"
   },
   "prusaslicer-macos": {
@@ -10716,9 +10753,9 @@
     "2026-12-10"
    ],
    "latest_date": "2026-12-10",
-   "age_days": 15,
+   "age_days": 16,
    "next_expected_date": "2027-03-20",
-   "cycle_pct": 15.1,
+   "cycle_pct": 16.1,
    "avg_label": "100 d (~3.3 mo) (obs, 4)"
   },
   "3d-thingi10k-stl": {
@@ -10738,9 +10775,9 @@
     "2026-08-12"
    ],
    "latest_date": "2026-08-12",
-   "age_days": 135,
+   "age_days": 136,
    "next_expected_date": "2026-12-10",
-   "cycle_pct": 112.5,
+   "cycle_pct": 113.3,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "3d-thingi10k-renderings": {
@@ -10760,9 +10797,9 @@
     "2026-08-12"
    ],
    "latest_date": "2026-08-12",
-   "age_days": 135,
+   "age_days": 136,
    "next_expected_date": "2026-12-10",
-   "cycle_pct": 112.5,
+   "cycle_pct": 113.3,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "3d-bosl2-openscad": {
@@ -10803,9 +10840,9 @@
     "2026-12-20"
    ],
    "latest_date": "2026-12-20",
-   "age_days": 5,
+   "age_days": 6,
    "next_expected_date": "2026-12-28",
-   "cycle_pct": 59.5,
+   "cycle_pct": 71.4,
    "avg_label": "8.4 d (obs, 10)"
   },
   "3d-gridfinity-openscad": {
@@ -10965,7 +11002,7 @@
     "2026-12-14"
    ],
    "latest_date": "2026-12-14",
-   "age_days": 11,
+   "age_days": 12,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -11014,9 +11051,9 @@
     "2026-12-02"
    ],
    "latest_date": "2026-12-02",
-   "age_days": 23,
+   "age_days": 24,
    "next_expected_date": "2026-12-07",
-   "cycle_pct": 442.3,
+   "cycle_pct": 461.5,
    "avg_label": "5.2 d (obs, 13)"
   },
   "maid-ai-apk": {
@@ -11055,9 +11092,9 @@
     "2026-03-10"
    ],
    "latest_date": "2026-03-10",
-   "age_days": 290,
+   "age_days": 291,
    "next_expected_date": "2026-05-17",
-   "cycle_pct": 426.5,
+   "cycle_pct": 427.9,
    "avg_label": "68 d (~2.2 mo) (obs, 9)"
   },
   "libretexts-human": {
@@ -11080,9 +11117,9 @@
     "2026-07-30"
    ],
    "latest_date": "2026-07-30",
-   "age_days": 148,
+   "age_days": 149,
    "next_expected_date": "2028-02-09",
-   "cycle_pct": 26.5,
+   "cycle_pct": 26.7,
    "avg_label": "559 d (~18.4 mo) (obs, 1)"
   },
   "libretexts-socialsci": {
@@ -11102,9 +11139,9 @@
     "2025-01-17"
    ],
    "latest_date": "2025-01-17",
-   "age_days": 707,
+   "age_days": 708,
    "next_expected_date": "2025-05-17",
-   "cycle_pct": 589.2,
+   "cycle_pct": 590.0,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "libretexts-biz": {
@@ -11127,9 +11164,9 @@
     "2026-01-16"
    ],
    "latest_date": "2026-01-16",
-   "age_days": 343,
+   "age_days": 344,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 94.0,
+   "cycle_pct": 94.2,
    "avg_label": "365 d (~12.0 mo) (obs, 1)"
   },
   "libretexts-stats": {
@@ -11152,9 +11189,9 @@
     "2026-01-16"
    ],
    "latest_date": "2026-01-16",
-   "age_days": 343,
+   "age_days": 344,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 94.0,
+   "cycle_pct": 94.2,
    "avg_label": "365 d (~12.0 mo) (obs, 1)"
   },
   "open-textbook-library": {
@@ -11174,9 +11211,9 @@
     "2026-11-30"
    ],
    "latest_date": "2026-11-30",
-   "age_days": 25,
+   "age_days": 26,
    "next_expected_date": "2026-12-30",
-   "cycle_pct": 82.2,
+   "cycle_pct": 85.5,
    "avg_label": "~30 d (est)"
   },
   "onemorelibrary-mul": {
@@ -11196,9 +11233,9 @@
     "2026-11-23"
    ],
    "latest_date": "2026-11-23",
-   "age_days": 32,
+   "age_days": 33,
    "next_expected_date": "2026-12-23",
-   "cycle_pct": 105.3,
+   "cycle_pct": 108.6,
    "avg_label": "~30 d (est)"
   },
   "african-storybook": {
@@ -11221,9 +11258,9 @@
     "2025-01-11"
    ],
    "latest_date": "2025-01-11",
-   "age_days": 713,
+   "age_days": 714,
    "next_expected_date": "2025-04-11",
-   "cycle_pct": 792.2,
+   "cycle_pct": 793.3,
    "avg_label": "90 d (~3.0 mo) (obs, 1)"
   },
   "prunelle-interactive-books": {
@@ -11243,9 +11280,9 @@
     "2025-02-14"
    ],
    "latest_date": "2025-02-14",
-   "age_days": 679,
+   "age_days": 680,
    "next_expected_date": "2025-06-14",
-   "cycle_pct": 565.8,
+   "cycle_pct": 566.7,
    "avg_label": "~120 d (~3.9 mo) (est)"
   },
   "columbia-stacks-math": {
@@ -11268,9 +11305,9 @@
     "2025-06-16"
    ],
    "latest_date": "2025-06-16",
-   "age_days": 557,
+   "age_days": 558,
    "next_expected_date": "2025-12-14",
-   "cycle_pct": 307.7,
+   "cycle_pct": 308.3,
    "avg_label": "181 d (~6.0 mo) (obs, 1)"
   },
   "planetmath": {
@@ -11293,9 +11330,9 @@
     "2026-11-22"
    ],
    "latest_date": "2026-11-22",
-   "age_days": 33,
+   "age_days": 34,
    "next_expected_date": "2027-01-27",
-   "cycle_pct": 50.0,
+   "cycle_pct": 51.5,
    "avg_label": "66 d (~2.2 mo) (obs, 1)"
   },
   "ia-folkscanomy-electronics": {
@@ -11476,9 +11513,9 @@
     "2026-11-20"
    ],
    "latest_date": "2026-11-20",
-   "age_days": 35,
+   "age_days": 36,
    "next_expected_date": "2026-12-08",
-   "cycle_pct": 200.0,
+   "cycle_pct": 205.7,
    "avg_label": "18 d (obs, 10)"
   },
   "whisper-cpp-linux": {
@@ -11515,9 +11552,9 @@
     "2026-11-20"
    ],
    "latest_date": "2026-11-20",
-   "age_days": 35,
+   "age_days": 36,
    "next_expected_date": "2026-12-10",
-   "cycle_pct": 178.6,
+   "cycle_pct": 183.7,
    "avg_label": "20 d (obs, 8)"
   },
   "piper-tts-windows": {
@@ -11537,7 +11574,7 @@
     "2023-11-14"
    ],
    "latest_date": "2023-11-14",
-   "age_days": 1137,
+   "age_days": 1138,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -11559,7 +11596,7 @@
     "2023-11-14"
    ],
    "latest_date": "2023-11-14",
-   "age_days": 1137,
+   "age_days": 1138,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -11581,7 +11618,7 @@
     "2023-11-14"
    ],
    "latest_date": "2023-11-14",
-   "age_days": 1137,
+   "age_days": 1138,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -11603,7 +11640,7 @@
     "2024-10-29"
    ],
    "latest_date": "2024-10-29",
-   "age_days": 787,
+   "age_days": 788,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -11625,7 +11662,7 @@
     "2024-10-29"
    ],
    "latest_date": "2024-10-29",
-   "age_days": 787,
+   "age_days": 788,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"
@@ -11635,75 +11672,81 @@
    "category": "ai",
    "cadence_bucket": "Stable voice release",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
-   "min_interval_days": 3,
+   "avg_update_days": 2.0,
+   "median_update_days": 2.0,
+   "min_interval_days": 1,
    "max_interval_days": 3,
    "expected_interval_days": null,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    3
+    3,
+    1
    ],
    "snapshot_dates": [
     "2026-12-21",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 33.3,
-   "avg_label": "3.0 d (obs, 1)"
+   "cycle_pct": 50.0,
+   "avg_label": "2.0 d (obs, 2)"
   },
   "tts-piper-en-ryan-high": {
    "id": "tts-piper-en-ryan-high",
    "category": "ai",
    "cadence_bucket": "Stable voice release",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
-   "min_interval_days": 3,
+   "avg_update_days": 2.0,
+   "median_update_days": 2.0,
+   "min_interval_days": 1,
    "max_interval_days": 3,
    "expected_interval_days": null,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    3
+    3,
+    1
    ],
    "snapshot_dates": [
     "2026-12-21",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 33.3,
-   "avg_label": "3.0 d (obs, 1)"
+   "cycle_pct": 50.0,
+   "avg_label": "2.0 d (obs, 2)"
   },
   "tts-piper-en-lessac-high": {
    "id": "tts-piper-en-lessac-high",
    "category": "ai",
    "cadence_bucket": "Stable voice release",
    "source": "observed",
-   "avg_update_days": 3.0,
-   "median_update_days": 3.0,
-   "min_interval_days": 3,
+   "avg_update_days": 2.0,
+   "median_update_days": 2.0,
+   "min_interval_days": 1,
    "max_interval_days": 3,
    "expected_interval_days": null,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    3
+    3,
+    1
    ],
    "snapshot_dates": [
     "2026-12-21",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
-   "latest_date": "2026-12-24",
+   "latest_date": "2026-12-25",
    "age_days": 1,
    "next_expected_date": "2026-12-27",
-   "cycle_pct": 33.3,
-   "avg_label": "3.0 d (obs, 1)"
+   "cycle_pct": 50.0,
+   "avg_label": "2.0 d (obs, 2)"
   },
   "audio-classical-pd": {
    "id": "audio-classical-pd",
@@ -11990,75 +12033,81 @@
    "category": "software",
    "cadence_bucket": "Periodic",
    "source": "observed",
-   "avg_update_days": 168.0,
-   "median_update_days": 168.0,
-   "min_interval_days": 168,
+   "avg_update_days": 118.5,
+   "median_update_days": 118.5,
+   "min_interval_days": 69,
    "max_interval_days": 168,
    "expected_interval_days": 120.0,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    168
+    168,
+    69
    ],
    "snapshot_dates": [
     "2026-05-02",
-    "2026-10-17"
+    "2026-10-17",
+    "2026-12-25"
    ],
-   "latest_date": "2026-10-17",
-   "age_days": 69,
-   "next_expected_date": "2027-04-03",
-   "cycle_pct": 41.1,
-   "avg_label": "168 d (~5.5 mo) (obs, 1)"
+   "latest_date": "2026-12-25",
+   "age_days": 1,
+   "next_expected_date": "2027-04-22",
+   "cycle_pct": 0.8,
+   "avg_label": "118 d (~3.9 mo) (obs, 2)"
   },
   "librecad-linux": {
    "id": "librecad-linux",
    "category": "software",
    "cadence_bucket": "Periodic",
    "source": "observed",
-   "avg_update_days": 168.0,
-   "median_update_days": 168.0,
-   "min_interval_days": 168,
+   "avg_update_days": 118.5,
+   "median_update_days": 118.5,
+   "min_interval_days": 69,
    "max_interval_days": 168,
    "expected_interval_days": 120.0,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    168
+    168,
+    69
    ],
    "snapshot_dates": [
     "2026-05-02",
-    "2026-10-17"
+    "2026-10-17",
+    "2026-12-25"
    ],
-   "latest_date": "2026-10-17",
-   "age_days": 69,
-   "next_expected_date": "2027-04-03",
-   "cycle_pct": 41.1,
-   "avg_label": "168 d (~5.5 mo) (obs, 1)"
+   "latest_date": "2026-12-25",
+   "age_days": 1,
+   "next_expected_date": "2027-04-22",
+   "cycle_pct": 0.8,
+   "avg_label": "118 d (~3.9 mo) (obs, 2)"
   },
   "librecad-macos": {
    "id": "librecad-macos",
    "category": "software",
    "cadence_bucket": "Periodic",
    "source": "observed",
-   "avg_update_days": 168.0,
-   "median_update_days": 168.0,
-   "min_interval_days": 168,
+   "avg_update_days": 118.5,
+   "median_update_days": 118.5,
+   "min_interval_days": 69,
    "max_interval_days": 168,
    "expected_interval_days": 120.0,
-   "observed_snapshots": 2,
-   "observed_intervals": 1,
+   "observed_snapshots": 3,
+   "observed_intervals": 2,
    "intervals_days": [
-    168
+    168,
+    69
    ],
    "snapshot_dates": [
     "2026-05-02",
-    "2026-10-17"
+    "2026-10-17",
+    "2026-12-25"
    ],
-   "latest_date": "2026-10-17",
-   "age_days": 69,
-   "next_expected_date": "2027-04-03",
-   "cycle_pct": 41.1,
-   "avg_label": "168 d (~5.5 mo) (obs, 1)"
+   "latest_date": "2026-12-25",
+   "age_days": 1,
+   "next_expected_date": "2027-04-22",
+   "cycle_pct": 0.8,
+   "avg_label": "118 d (~3.9 mo) (obs, 2)"
   },
   "opencpn-windows": {
    "id": "opencpn-windows",
@@ -12086,9 +12135,9 @@
     "2026-09-28"
    ],
    "latest_date": "2026-09-28",
-   "age_days": 88,
+   "age_days": 89,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 80.0,
+   "cycle_pct": 80.9,
    "avg_label": "110 d (~3.6 mo) (obs, 4)"
   },
   "opencpn-macos": {
@@ -12117,9 +12166,9 @@
     "2026-09-28"
    ],
    "latest_date": "2026-09-28",
-   "age_days": 88,
+   "age_days": 89,
    "next_expected_date": "2027-01-16",
-   "cycle_pct": 80.0,
+   "cycle_pct": 80.9,
    "avg_label": "110 d (~3.6 mo) (obs, 4)"
   },
   "ia-blacksmith-welding-machining": {
@@ -12360,9 +12409,9 @@
     "2026-11-05"
    ],
    "latest_date": "2026-11-05",
-   "age_days": 50,
+   "age_days": 51,
    "next_expected_date": "2027-01-01",
-   "cycle_pct": 88.3,
+   "cycle_pct": 90.1,
    "avg_label": "57 d (obs, 10)"
   },
   "caddy-linux": {
@@ -12403,9 +12452,9 @@
     "2026-11-05"
    ],
    "latest_date": "2026-11-05",
-   "age_days": 50,
+   "age_days": 51,
    "next_expected_date": "2027-01-01",
-   "cycle_pct": 88.3,
+   "cycle_pct": 90.1,
    "avg_label": "57 d (obs, 10)"
   },
   "caddy-macos-arm64": {
@@ -12446,9 +12495,9 @@
     "2026-11-05"
    ],
    "latest_date": "2026-11-05",
-   "age_days": 50,
+   "age_days": 51,
    "next_expected_date": "2027-01-01",
-   "cycle_pct": 88.3,
+   "cycle_pct": 90.1,
    "avg_label": "57 d (obs, 10)"
   },
   "caddy-macos-x64": {
@@ -12489,9 +12538,9 @@
     "2026-11-05"
    ],
    "latest_date": "2026-11-05",
-   "age_days": 50,
+   "age_days": 51,
    "next_expected_date": "2027-01-01",
-   "cycle_pct": 88.3,
+   "cycle_pct": 90.1,
    "avg_label": "57 d (obs, 10)"
   },
   "mkcert-windows": {
@@ -12530,9 +12579,9 @@
     "2022-04-26"
    ],
    "latest_date": "2022-04-26",
-   "age_days": 1704,
+   "age_days": 1705,
    "next_expected_date": "2022-09-23",
-   "cycle_pct": 1134.5,
+   "cycle_pct": 1135.2,
    "avg_label": "150 d (~4.9 mo) (obs, 9)"
   },
   "mkcert-linux": {
@@ -12577,9 +12626,9 @@
     "2022-04-26"
    ],
    "latest_date": "2022-04-26",
-   "age_days": 1704,
+   "age_days": 1705,
    "next_expected_date": "2022-08-20",
-   "cycle_pct": 1469.0,
+   "cycle_pct": 1469.8,
    "avg_label": "116 d (~3.8 mo) (obs, 12)"
   },
   "mkcert-macos-arm64": {
@@ -12599,7 +12648,7 @@
     "2022-04-26"
    ],
    "latest_date": "2022-04-26",
-   "age_days": 1704,
+   "age_days": 1705,
    "next_expected_date": null,
    "cycle_pct": null,
    "avg_label": "Irregular"

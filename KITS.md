@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.920 GB** (1,920,447,785 bytes, decimal GB = 1.789 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.6 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.920 GB** (1,920,446,554 bytes, decimal GB = 1.789 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.6 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -416,7 +416,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `7zip-windows` | 7-Zip Universal Archiver — Windows (x64 Installer) | 1.7 MB | software |
 | `rufus-windows` | Rufus Bootable USB & OS Image Flasher — Windows (Portable EXE) | 2.0 MB | software |
 | `7zip-linux` | 7-Zip Universal Archiver — Linux (x64 TAR.XZ) | 1.6 MB | software |
-| `par2cmdline-linux` | par2cmdline PAR2 Integrity & Repair CLI — Linux (amd64 ZIP) | 1.1 MB | software |
+| `par2cmdline-linux` | par2cmdline PAR2 Integrity & Repair CLI — Linux (amd64 ZIP) | 1.2 MB | software |
 | `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `armypubs` | US Army publications (field manuals, ATPs, TMs - public release) | 7.70 GB | survival |
 | `ifixit` | iFixit repair guides (English) | 4.00 GB | survival |
@@ -642,16 +642,16 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `librera-android-apk` | Librera Reader FOSS — Android Universal APK (PDF/EPUB/DjVu) | 128.5 MB | software |
 | `hermes-agent-src` | Hermes Agent (NousResearch/hermes-agent · Autonomous Agent Framework) | 117.0 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
-| `librecad-macos` | LibreCAD 2D CAD Drafting — macOS (Apple Silicon DMG) | 98.8 MB | software |
 | `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
+| `librecad-macos` | LibreCAD 2D CAD Drafting — macOS (Apple Silicon DMG) | 99.5 MB | software |
 | `wireshark-windows` | Wireshark Network Protocol Analyzer — Windows (x64 Installer) | 98.6 MB | software |
 | `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `audacity-macos` | Audacity Multi-Track Audio Editor — macOS (Universal DMG) | 92.0 MB | software |
-| `librecad-windows` | LibreCAD 2D Architectural & Mechanical CAD Drafting — Windows (x64 Installer) | 84.6 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
 | `thunderbird-windows` | Mozilla Thunderbird Offline Email & Calendar — Windows (x64) | 90.0 MB | software |
-| `librecad-linux` | LibreCAD 2D CAD Drafting — Linux (x86_64 AppImage) | 82.8 MB | software |
 | `opencpn-macos` | OpenCPN Offline Marine Navigation & ENC Chartplotter — macOS (Universal PKG) | 83.2 MB | software |
+| `librecad-windows` | LibreCAD 2D Architectural & Mechanical CAD Drafting — Windows (x64 Installer) | 84.8 MB | software |
+| `librecad-linux` | LibreCAD 2D CAD Drafting — Linux (x86_64 AppImage) | 84.7 MB | software |
 | `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 78.2 MB | software |
 | `git-windows` | Git for Windows (64-bit Installer + Git Bash) | 75.2 MB | software |
 | `audacity-linux-appimage` | Audacity Multi-Track Audio Editor — Linux (x86_64 AppImage) | 73.7 MB | software |
@@ -717,7 +717,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `7zip-windows` | 7-Zip Universal Archiver — Windows (x64 Installer) | 1.7 MB | software |
 | `rufus-windows` | Rufus Bootable USB & OS Image Flasher — Windows (Portable EXE) | 2.0 MB | software |
 | `7zip-linux` | 7-Zip Universal Archiver — Linux (x64 TAR.XZ) | 1.6 MB | software |
-| `par2cmdline-linux` | par2cmdline PAR2 Integrity & Repair CLI — Linux (amd64 ZIP) | 1.1 MB | software |
+| `par2cmdline-linux` | par2cmdline PAR2 Integrity & Repair CLI — Linux (amd64 ZIP) | 1.2 MB | software |
 | `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `survivorlibrary` | Survivor Library (pre-industrial how-to books) | 205.00 GB | survival |
 | `trex-field-manual-vault-full-torrent` | T.REX ARMS Field Manual Vault — Full Archive Torrent (66 GB PDFs + 41 GB EPUBs + MD + PAR2) | 111.74 GB | survival |
@@ -1010,16 +1010,16 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `inkscape-windows` | Inkscape Vector Graphics Editor — Windows (Reference Link) | 0.12 GB | software |
 | `hermes-agent-src` | Hermes Agent (NousResearch/hermes-agent · Autonomous Agent Framework) | 117.0 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
-| `librecad-macos` | LibreCAD 2D CAD Drafting — macOS (Apple Silicon DMG) | 98.8 MB | software |
 | `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
+| `librecad-macos` | LibreCAD 2D CAD Drafting — macOS (Apple Silicon DMG) | 99.5 MB | software |
 | `wireshark-windows` | Wireshark Network Protocol Analyzer — Windows (x64 Installer) | 98.6 MB | software |
 | `prusaslicer-windows` | PrusaSlicer 3D Printer Slicer — Windows (x64 Setup) | 96.7 MB | software |
 | `audacity-macos` | Audacity Multi-Track Audio Editor — macOS (Universal DMG) | 92.0 MB | software |
-| `librecad-windows` | LibreCAD 2D Architectural & Mechanical CAD Drafting — Windows (x64 Installer) | 84.6 MB | software |
 | `firefox-esr-windows` | Mozilla Firefox ESR (Extended Support) — Windows (x64) | 90.2 MB | software |
 | `thunderbird-windows` | Mozilla Thunderbird Offline Email & Calendar — Windows (x64) | 90.0 MB | software |
-| `librecad-linux` | LibreCAD 2D CAD Drafting — Linux (x86_64 AppImage) | 82.8 MB | software |
 | `opencpn-macos` | OpenCPN Offline Marine Navigation & ENC Chartplotter — macOS (Universal PKG) | 83.2 MB | software |
+| `librecad-windows` | LibreCAD 2D Architectural & Mechanical CAD Drafting — Windows (x64 Installer) | 84.8 MB | software |
+| `librecad-linux` | LibreCAD 2D CAD Drafting — Linux (x86_64 AppImage) | 84.7 MB | software |
 | `home-assistant-android-minimal` | Home Assistant Companion — Android FOSS Minimal APK | 78.2 MB | software |
 | `git-windows` | Git for Windows (64-bit Installer + Git Bash) | 75.2 MB | software |
 | `audacity-linux-appimage` | Audacity Multi-Track Audio Editor — Linux (x86_64 AppImage) | 73.7 MB | software |
@@ -1088,7 +1088,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `7zip-windows` | 7-Zip Universal Archiver — Windows (x64 Installer) | 1.7 MB | software |
 | `rufus-windows` | Rufus Bootable USB & OS Image Flasher — Windows (Portable EXE) | 2.0 MB | software |
 | `7zip-linux` | 7-Zip Universal Archiver — Linux (x64 TAR.XZ) | 1.6 MB | software |
-| `par2cmdline-linux` | par2cmdline PAR2 Integrity & Repair CLI — Linux (amd64 ZIP) | 1.1 MB | software |
+| `par2cmdline-linux` | par2cmdline PAR2 Integrity & Repair CLI — Linux (amd64 ZIP) | 1.2 MB | software |
 | `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `survivorlibrary` | Survivor Library (pre-industrial how-to books) | 205.00 GB | survival |
 | `trex-field-manual-vault-full-torrent` | T.REX ARMS Field Manual Vault — Full Archive Torrent (66 GB PDFs + 41 GB EPUBs + MD + PAR2) | 111.74 GB | survival |
