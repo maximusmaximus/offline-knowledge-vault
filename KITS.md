@@ -8,13 +8,13 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.920 GB** (1,920,446,554 bytes, decimal GB = 1.789 GiB). A 2 GB drive (2.0 GB decimal) keeps **79.6 MB (4.0%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.922 GB** (1,921,666,357 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.3 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
 | `llm-gemma3-270m-gguf` | Gemma 3 270M Instruct (GGUF Q4_K_M) — Ultra-Compact 2 GB Kit AI | 253.1 MB | ai |
 | `wiktionary-en-simple` | Simple English Wiktionary | 31.1 MB | language |
-| `organic-maps-region-example` | Organic Maps region map - Sacramento, California (EXAMPLE - swap in your own region) | 73.5 MB | maps |
+| `organic-maps-region-example` | Organic Maps region map - Sacramento, California (EXAMPLE - swap in your own region) | 74.7 MB | maps |
 | `cdc-travel` | CDC Travelers' Health (wwwnc.cdc.gov) | 178.2 MB | medical |
 | `wikipedia-en-medicine-mini` | Wikipedia English - Medicine subset (WikiProject Medicine), intro + infobox only (mini) | 174.4 MB | medical |
 | `zimgit-medicine` | Medicine survival collection (zimgit) | 69.8 MB | medical |
@@ -140,7 +140,7 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 
 Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open textbooks, practical Stack Exchange sites, field manuals, regional maps, cross-platform runtimes, and Qwen 3.5 4B + Gemma 4 E2B GGUF local AI models.
 
-**125 items, 224.4 GB** (catalog sizes; leave 10% headroom for updates).
+**125 items, 226.4 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
 | `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
 | `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
-| `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
+| `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 121.00 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
 | `world-factbook` | CIA World Factbook - final edition (discontinued 4 Feb 2026) | 0.38 GB | reference |
@@ -274,7 +274,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 
 Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-planet vector basemap, continent-scale OSM data, and the full offline AI model suite.
 
-**196 items, 851.8 GB** (catalog sizes; leave 10% headroom for updates).
+**196 items, 853.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -341,7 +341,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
 | `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
 | `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
-| `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
+| `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 121.00 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
 | `world-factbook` | CIA World Factbook - final edition (discontinued 4 Feb 2026) | 0.38 GB | reference |
@@ -358,7 +358,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `tinycore-coreplus-iso` | Tiny Core Linux CorePlus ISO (Ultra-Tiny RAM-Bootable Linux) | 287.3 MB | software |
 | `ffmpeg-windows` | FFmpeg Static GPL Builds — Windows (x64 ZIP) | 206.2 MB | software |
-| `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 202.1 MB | software |
+| `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 204.0 MB | software |
 | `librera-android-apk` | Librera Reader FOSS — Android Universal APK (PDF/EPUB/DjVu) | 128.5 MB | software |
 | `termux-android-apk` | Termux Linux Terminal Environment — Android Universal APK | 117.8 MB | software |
 | `maid-ai-apk` | Maid AI Android APK (Compact llama.cpp + Hexagon NPU Local GGUF Chat) | 93.3 MB | software |
@@ -479,7 +479,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**304 items, 2727.8 GB** (catalog sizes; leave 10% headroom for updates).
+**304 items, 2729.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -576,7 +576,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `nhs-medicines` | NHS A-Z of medicines | 15.3 MB | medical |
 | `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
 | `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
-| `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
+| `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 121.00 GB | reference |
 | `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.40 GB | reference |
 | `enwiki-dump-articles` | English Wikipedia raw XML dump (pages-articles-multistream, current revisions) | 27.13 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
@@ -617,7 +617,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `blender-windows` | Blender 5.3 3D Creation Suite — Windows (x64 MSI) | 383.6 MB | software |
 | `libreoffice-windows` | LibreOffice Full Office Suite — Windows (x64 MSI) | 376.3 MB | software |
 | `joplin-windows` | Joplin Offline Markdown Note-Taking — Windows (Setup EXE) | 368.9 MB | software |
-| `orcaslicer-macos` | OrcaSlicer 3D Printer Slicer — macOS (Universal DMG) | 359.7 MB | software |
+| `orcaslicer-macos` | OrcaSlicer 3D Printer Slicer — macOS (Universal DMG) | 367.4 MB | software |
 | `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 342.2 MB | software |
 | `flux2-vae-safetensors` | FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated) | 336.2 MB | software |
 | `z-image-vae-safetensors` | Z-Image-Turbo / FLUX.1 Shared VAE (ae.safetensors · Ungated) | 335.3 MB | software |
@@ -631,8 +631,8 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `joplin-macos-arm64` | Joplin Offline Markdown Note-Taking — macOS (Apple Silicon DMG) | 212.1 MB | software |
 | `joplin-linux-appimage` | Joplin Offline Markdown Note-Taking — Linux (AppImage) | 207.4 MB | software |
 | `ffmpeg-windows` | FFmpeg Static GPL Builds — Windows (x64 ZIP) | 206.2 MB | software |
-| `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 202.1 MB | software |
-| `orcaslicer-linux-appimage` | OrcaSlicer 3D Printer Slicer — Linux (x86_64 AppImage) | 201.2 MB | software |
+| `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 204.0 MB | software |
+| `orcaslicer-linux-appimage` | OrcaSlicer 3D Printer Slicer — Linux (x86_64 AppImage) | 202.3 MB | software |
 | `vscodium-linux` | VSCodium Telemetry-Free Code Editor — Linux (x86_64 AppImage) | 194.7 MB | software |
 | `obs-studio-windows` | OBS Studio Screen Recording & Capture — Windows (x64 Installer) | 193.8 MB | software |
 | `gimp-windows` | GIMP 3.2 GNU Image Manipulation Program — Windows (x64) | 185.8 MB | software |
@@ -660,20 +660,19 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `sdrplusplus-android-apk` | SDR++ Software Defined Radio — Android APK (USB-OTG RTL-SDR) | 63.8 MB | software |
 | `home-assistant-core` | Home Assistant Core — Source & Release Tracker | 0.05 GB | software |
 | `keepassxc-linux-appimage` | KeePassXC Offline Password Manager — Linux (x86_64 AppImage) | 52.1 MB | software |
+| `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 50.0 MB | software |
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
-| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 48.9 MB | software |
 | `vlc-android-apk` | VLC Media Player — Android (arm64-v8a APK) | 49.6 MB | software |
 | `audacity-windows` | Audacity Multi-Track Audio Editor — Windows (x64 MSI) | 49.8 MB | software |
-| `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 48.8 MB | software |
 | `keepassxc-macos-arm64` | KeePassXC Offline Password Manager — macOS (Apple Silicon DMG) | 47.3 MB | software |
 | `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 46.3 MB | software |
 | `gpg4win-windows` | Gpg4win (GnuPG + Kleopatra OpenPGP) — Windows | 44.8 MB | software |
 | `veracrypt-windows` | VeraCrypt Disk & Container Encryption — Windows (Setup EXE) | 44.5 MB | software |
 | `meshtastic-android-apk` | Meshtastic Off-Grid LoRa Mesh Messenger — Android FOSS APK | 41.8 MB | software |
 | `opencpn-windows` | OpenCPN Offline Marine Navigation & ENC Chartplotter — Windows (Installer) | 39.4 MB | software |
+| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 40.6 MB | software |
 | `openscad-linux-appimage` | OpenSCAD Scriptable Solid 3D CAD — Linux (x86_64 AppImage) | 40.8 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
-| `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 33.0 MB | software |
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
 | `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
@@ -683,8 +682,9 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
 | `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
+| `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 24.0 MB | software |
+| `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 21.1 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
-| `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 20.7 MB | software |
 | `sqlitebrowser-windows` | DB Browser for SQLite — Windows (x64 MSI) | 19.9 MB | software |
 | `caddy-windows` | Caddy HTTPS Reverse Proxy & Local CA — Windows (amd64 ZIP) | 18.4 MB | software |
 | `caddy-linux` | Caddy HTTPS Reverse Proxy & Local CA — Linux (amd64 TAR.GZ) | 18.0 MB | software |
@@ -792,7 +792,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**371 items, 7063.3 GB** (catalog sizes; leave 10% headroom for updates).
+**371 items, 7065.3 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -918,7 +918,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
 | `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikimedia-commons-visual-pack` | Wikimedia Commons Featured, Quality & Scientific Pictures Pack (Offline Image Search) | 180.00 GB | reference |
-| `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 119.00 GB | reference |
+| `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 121.00 GB | reference |
 | `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.40 GB | reference |
 | `enwiki-dump-articles` | English Wikipedia raw XML dump (pages-articles-multistream, current revisions) | 27.13 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
@@ -973,16 +973,16 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `haos-generic-x86-64` | Home Assistant OS — Generic x86-64 Bare-Metal Image | 0.50 GB | software |
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
 | `haos-ova-qcow2` | Home Assistant OS — Virtual Machine Image (KVM / Proxmox QCOW2) | 508.5 MB | software |
+| `sd-cpp-windows-cuda12` | stable-diffusion.cpp — Windows x64 NVIDIA CUDA 12 | 469.1 MB | software |
 | `freecad-windows` | FreeCAD Parametric 3D CAD Modeler — Windows (x64 Installer) | 451.8 MB | software |
 | `qwen3-vl-4b-mmproj` | Qwen 3 VL 4B Vision Projector (mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf) | 454.0 MB | software |
-| `sd-cpp-windows-cuda12` | stable-diffusion.cpp — Windows x64 NVIDIA CUDA 12 | 450.3 MB | software |
 | `calibre-macos` | Calibre eBook Library & Converter — macOS (Universal DMG) | 419.1 MB | software |
 | `blender-linux` | Blender 5.3 3D Creation Suite — Linux (x64 TAR.XZ) | 405.9 MB | software |
 | `blender-windows` | Blender 5.3 3D Creation Suite — Windows (x64 MSI) | 383.6 MB | software |
 | `libreoffice-windows` | LibreOffice Full Office Suite — Windows (x64 MSI) | 376.3 MB | software |
 | `joplin-windows` | Joplin Offline Markdown Note-Taking — Windows (Setup EXE) | 368.9 MB | software |
+| `orcaslicer-macos` | OrcaSlicer 3D Printer Slicer — macOS (Universal DMG) | 367.4 MB | software |
 | `blender-macos-arm64` | Blender 5.3 3D Creation Suite — macOS (Apple Silicon DMG) | 359.9 MB | software |
-| `orcaslicer-macos` | OrcaSlicer 3D Printer Slicer — macOS (Universal DMG) | 359.7 MB | software |
 | `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 342.2 MB | software |
 | `flux2-vae-safetensors` | FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated) | 336.2 MB | software |
 | `z-image-vae-safetensors` | Z-Image-Turbo / FLUX.1 Shared VAE (ae.safetensors · Ungated) | 335.3 MB | software |
@@ -998,8 +998,8 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `obs-studio-macos` | OBS Studio Screen Recording & Capture — macOS (Apple Silicon DMG) | 209.6 MB | software |
 | `joplin-linux-appimage` | Joplin Offline Markdown Note-Taking — Linux (AppImage) | 207.4 MB | software |
 | `ffmpeg-windows` | FFmpeg Static GPL Builds — Windows (x64 ZIP) | 206.2 MB | software |
-| `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 202.1 MB | software |
-| `orcaslicer-linux-appimage` | OrcaSlicer 3D Printer Slicer — Linux (x86_64 AppImage) | 201.2 MB | software |
+| `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 204.0 MB | software |
+| `orcaslicer-linux-appimage` | OrcaSlicer 3D Printer Slicer — Linux (x86_64 AppImage) | 202.3 MB | software |
 | `vscodium-linux` | VSCodium Telemetry-Free Code Editor — Linux (x86_64 AppImage) | 194.7 MB | software |
 | `obs-studio-windows` | OBS Studio Screen Recording & Capture — Windows (x64 Installer) | 193.8 MB | software |
 | `gimp-windows` | GIMP 3.2 GNU Image Manipulation Program — Windows (x64) | 185.8 MB | software |
@@ -1028,20 +1028,19 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `sdrplusplus-android-apk` | SDR++ Software Defined Radio — Android APK (USB-OTG RTL-SDR) | 63.8 MB | software |
 | `home-assistant-core` | Home Assistant Core — Source & Release Tracker | 0.05 GB | software |
 | `keepassxc-linux-appimage` | KeePassXC Offline Password Manager — Linux (x86_64 AppImage) | 52.1 MB | software |
+| `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 50.0 MB | software |
 | `briar-android-apk` | Briar Peer-to-Peer Bluetooth/Wi-Fi/Tor Messenger — Android APK | 50.7 MB | software |
-| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 48.9 MB | software |
 | `vlc-android-apk` | VLC Media Player — Android (arm64-v8a APK) | 49.6 MB | software |
 | `audacity-windows` | Audacity Multi-Track Audio Editor — Windows (x64 MSI) | 49.8 MB | software |
-| `sd-cpp-macos-arm64` | stable-diffusion.cpp — macOS Apple Silicon (Metal arm64) | 48.8 MB | software |
 | `keepassxc-macos-arm64` | KeePassXC Offline Password Manager — macOS (Apple Silicon DMG) | 47.3 MB | software |
 | `vlc-windows` | VLC Media Player — Windows (64-bit Installer) | 46.3 MB | software |
 | `gpg4win-windows` | Gpg4win (GnuPG + Kleopatra OpenPGP) — Windows | 44.8 MB | software |
 | `veracrypt-windows` | VeraCrypt Disk & Container Encryption — Windows (Setup EXE) | 44.5 MB | software |
 | `meshtastic-android-apk` | Meshtastic Off-Grid LoRa Mesh Messenger — Android FOSS APK | 41.8 MB | software |
 | `opencpn-windows` | OpenCPN Offline Marine Navigation & ENC Chartplotter — Windows (Installer) | 39.4 MB | software |
+| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 40.6 MB | software |
 | `openscad-linux-appimage` | OpenSCAD Scriptable Solid 3D CAD — Linux (x86_64 AppImage) | 40.8 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
-| `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 33.0 MB | software |
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
 | `3d-bosl2-openscad` | BOSL2 OpenSCAD Parametric Mechanical Parts Library (Gears, Threads, Fasteners) | 0.03 GB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
@@ -1051,9 +1050,10 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
 | `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
 | `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
+| `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 24.0 MB | software |
+| `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 21.1 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
 | `chirp-radio-reference` | CHIRP Amateur/GMRS Radio Programming Tool (Reference Link) | 0.02 GB | software |
-| `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 20.7 MB | software |
 | `ventoy-linux` | Ventoy Multi-Boot USB Creator — Linux | 20.3 MB | software |
 | `sqlitebrowser-windows` | DB Browser for SQLite — Windows (x64 MSI) | 19.9 MB | software |
 | `caddy-windows` | Caddy HTTPS Reverse Proxy & Local CA — Windows (amd64 ZIP) | 18.4 MB | software |
