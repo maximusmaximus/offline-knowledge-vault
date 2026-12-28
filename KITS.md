@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.922 GB** (1,921,666,357 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.3 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.922 GB** (1,921,720,915 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.3 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -28,7 +28,7 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 | `organic-maps-apk` | Organic Maps Android APK (offline maps, search, routing) | 66.1 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.9 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `zimgit-food-preparation` | Food preparation & preservation collection (zimgit) | 97.7 MB | survival |
@@ -84,7 +84,7 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 | `llama-cpp-windows` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Windows x64 CPU | 27.8 MB | software |
 | `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
 | `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.9 MB | software |
 | `caddy-windows` | Caddy HTTPS Reverse Proxy & Local CA — Windows (amd64 ZIP) | 18.4 MB | software |
 | `caddy-linux` | Caddy HTTPS Reverse Proxy & Local CA — Linux (amd64 TAR.GZ) | 18.0 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
@@ -205,7 +205,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
 | `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
 | `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.9 MB | software |
 | `caddy-windows` | Caddy HTTPS Reverse Proxy & Local CA — Windows (amd64 ZIP) | 18.4 MB | software |
 | `caddy-linux` | Caddy HTTPS Reverse Proxy & Local CA — Linux (amd64 TAR.GZ) | 18.0 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
@@ -274,7 +274,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 
 Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-planet vector basemap, continent-scale OSM data, and the full offline AI model suite.
 
-**196 items, 853.8 GB** (catalog sizes; leave 10% headroom for updates).
+**196 items, 853.9 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -319,7 +319,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `wiktionary-en` | Wiktionary English (dictionary + thesaurus, all languages defined in English) | 14.00 GB | language |
 | `argos-translate` | Argos Translate offline translation models (~100 language pairs) | 1.00 GB | language |
 | `wiktionary-en-simple` | Simple English Wiktionary | 0.03 GB | language |
-| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 130.90 GB | maps |
+| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 131.00 GB | maps |
 | `geofabrik-north-america` | Geofabrik OSM extract - North America (PBF) | 18.20 GB | maps |
 | `organic-maps` | Organic Maps app + offline regions (phone/desktop) | 2.00 GB | maps |
 | `osmand-maps` | OsmAnd app + offline maps (.obf), contour lines, Wikipedia/Wikivoyage plugins | 1.00 GB | maps |
@@ -383,7 +383,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
 | `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
 | `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.9 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
 | `sqlitebrowser-windows` | DB Browser for SQLite — Windows (x64 MSI) | 19.9 MB | software |
 | `caddy-windows` | Caddy HTTPS Reverse Proxy & Local CA — Windows (amd64 ZIP) | 18.4 MB | software |
@@ -479,7 +479,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**304 items, 2729.8 GB** (catalog sizes; leave 10% headroom for updates).
+**304 items, 2729.9 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -551,7 +551,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `argos-translate` | Argos Translate offline translation models (~100 language pairs) | 1.00 GB | language |
 | `wiktionary-en-simple` | Simple English Wiktionary | 0.03 GB | language |
 | `mapterhorn-terrain` | Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12) | 355.58 GB | maps |
-| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 130.90 GB | maps |
+| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 131.00 GB | maps |
 | `osm-planet-pbf` | OpenStreetMap full planet (PBF) | 96.21 GB | maps |
 | `photon-planet` | Photon geocoder planet database (ready-to-run search index for OSM) | 59.30 GB | maps |
 | `geofabrik-north-america` | Geofabrik OSM extract - North America (PBF) | 18.20 GB | maps |
@@ -670,7 +670,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `veracrypt-windows` | VeraCrypt Disk & Container Encryption — Windows (Setup EXE) | 44.5 MB | software |
 | `meshtastic-android-apk` | Meshtastic Off-Grid LoRa Mesh Messenger — Android FOSS APK | 41.8 MB | software |
 | `opencpn-windows` | OpenCPN Offline Marine Navigation & ENC Chartplotter — Windows (Installer) | 39.4 MB | software |
-| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 40.6 MB | software |
+| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 40.7 MB | software |
 | `openscad-linux-appimage` | OpenSCAD Scriptable Solid 3D CAD — Linux (x86_64 AppImage) | 40.8 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
@@ -681,7 +681,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
 | `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
 | `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.9 MB | software |
 | `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 24.0 MB | software |
 | `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 21.1 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
@@ -792,7 +792,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**371 items, 7065.3 GB** (catalog sizes; leave 10% headroom for updates).
+**371 items, 7065.4 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -879,7 +879,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `wiktionary-en-simple` | Simple English Wiktionary | 0.03 GB | language |
 | `mapterhorn-terrain` | Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12) | 355.58 GB | maps |
 | `usgs-topo-quads` | USGS US Topo & Historical Topographic Quadrangle Maps (GeoPDF / GeoTIFF) | 250.00 GB | maps |
-| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 130.90 GB | maps |
+| `protomaps-planet` | Protomaps basemap - whole planet vector tiles (PMTiles, z0-15) | 131.00 GB | maps |
 | `osm-planet-pbf` | OpenStreetMap full planet (PBF) | 96.21 GB | maps |
 | `photon-planet` | Photon geocoder planet database (ready-to-run search index for OSM) | 59.30 GB | maps |
 | `geofabrik-europe` | Geofabrik OSM extract - Europe (PBF) | 33.20 GB | maps |
@@ -1038,7 +1038,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `veracrypt-windows` | VeraCrypt Disk & Container Encryption — Windows (Setup EXE) | 44.5 MB | software |
 | `meshtastic-android-apk` | Meshtastic Off-Grid LoRa Mesh Messenger — Android FOSS APK | 41.8 MB | software |
 | `opencpn-windows` | OpenCPN Offline Marine Navigation & ENC Chartplotter — Windows (Installer) | 39.4 MB | software |
-| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 40.6 MB | software |
+| `sd-cpp-linux-vulkan` | stable-diffusion.cpp — Linux x86_64 Vulkan | 40.7 MB | software |
 | `openscad-linux-appimage` | OpenSCAD Scriptable Solid 3D CAD — Linux (x86_64 AppImage) | 40.8 MB | software |
 | `kiwix-tools` | kiwix-tools (kiwix-serve, kiwix-manage) Linux static build | 35.6 MB | software |
 | `python-windows` | Python 3.14 Offline Installer — Windows (amd64) | 33.5 MB | software |
@@ -1049,7 +1049,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `piper-tts-windows` | Piper Neural Text-to-Speech Engine (Windows x64 ZIP) | 0.03 GB | software |
 | `piper-tts-linux` | Piper Neural Text-to-Speech Engine (Linux x86_64 tar.gz) | 0.03 GB | software |
 | `piper-tts-macos-arm64` | Piper Neural Text-to-Speech Engine (macOS Apple Silicon tar.gz) | 0.03 GB | software |
-| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.8 MB | software |
+| `llama-cpp-linux` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU | 24.9 MB | software |
 | `sd-cpp-windows-vulkan` | stable-diffusion.cpp — Windows x64 Vulkan (Intel/AMD/NVIDIA GPU) | 24.0 MB | software |
 | `sd-cpp-windows-cpu` | stable-diffusion.cpp — Windows x64 CPU Fallback | 21.1 MB | software |
 | `openscad-windows` | OpenSCAD Scriptable Solid 3D CAD — Windows (x64 Installer) | 21.9 MB | software |
