@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.922 GB** (1,921,720,915 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.3 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.922 GB** (1,921,738,844 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.3 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -89,7 +89,7 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 | `caddy-linux` | Caddy HTTPS Reverse Proxy & Local CA — Linux (amd64 TAR.GZ) | 18.0 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
-| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.9 MB | software |
+| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 18.0 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
 | `pmtiles-cli-macos-arm64` | pmtiles CLI (go-pmtiles) macOS Apple Silicon (arm64) - extract/serve/verify PMTiles | 16.0 MB | software |
@@ -210,7 +210,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `caddy-linux` | Caddy HTTPS Reverse Proxy & Local CA — Linux (amd64 TAR.GZ) | 18.0 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
-| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.9 MB | software |
+| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 18.0 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `caddy-macos-arm64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Apple Silicon TAR.GZ) | 17.2 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
@@ -391,7 +391,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `caddy-macos-x64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Intel amd64 TAR.GZ) | 18.5 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
-| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.9 MB | software |
+| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 18.0 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `caddy-macos-arm64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Apple Silicon TAR.GZ) | 17.2 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
@@ -691,7 +691,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `caddy-macos-x64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Intel amd64 TAR.GZ) | 18.5 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
-| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.9 MB | software |
+| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 18.0 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `caddy-macos-arm64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Apple Silicon TAR.GZ) | 17.2 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |
@@ -1061,7 +1061,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `caddy-macos-x64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Intel amd64 TAR.GZ) | 18.5 MB | software |
 | `kiwix-tools-windows` | kiwix-tools (kiwix-serve, kiwix-manage) Windows x86_64 | 18.4 MB | software |
 | `pmtiles-cli-windows` | pmtiles CLI (go-pmtiles) Windows x86_64 - extract/serve/verify PMTiles | 17.8 MB | software |
-| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 17.9 MB | software |
+| `llama-cpp-macos-arm64` | llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Apple Silicon (Metal) | 18.0 MB | software |
 | `pmtiles-cli-macos-x64` | pmtiles CLI (go-pmtiles) macOS Intel (x86_64) - extract/serve/verify PMTiles | 18.1 MB | software |
 | `caddy-macos-arm64` | Caddy HTTPS Reverse Proxy & Local CA — macOS (Apple Silicon TAR.GZ) | 17.2 MB | software |
 | `pmtiles-cli` | pmtiles CLI (go-pmtiles) Linux x86_64 - extract/serve/verify PMTiles | 17.4 MB | software |

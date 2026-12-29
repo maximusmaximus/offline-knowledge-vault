@@ -1260,10 +1260,10 @@ entries:
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261228.pmtiles
+  url: https://build.protomaps.com/20261229.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261228 (v4.15.2)
+  snapshot_seen: 20261229 (v4.15.2)
   size_gb: 131.0
   cadence: Daily builds; bucket retains every build from the past week plus the latest build of each patch version
   refresh: Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).
@@ -1274,12 +1274,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://docs.protomaps.com/basemaps/downloads
-  verified_on: '2026-12-28'
+  verified_on: '2026-12-29'
   previous_snapshots_seen:
-  - '20260811'
-  - '20261225'
-  - 20261225 (v4.15.2)
-  - '20261221'
   - '20261226'
   - 20261226 (v4.15.2)
   - '20261222'
@@ -1288,15 +1284,19 @@ entries:
   - '20260720'
   - '20261223'
   - '20261228'
+  - 20261228 (v4.15.2)
+  - '20260722'
+  - '20261224'
+  - '20261229'
 - id: protomaps-region-extract
   name: Protomaps regional extract (your area, via pmtiles extract)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261228.pmtiles
+  url: https://build.protomaps.com/20261229.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261228 (v4.15.2)
+  snapshot_seen: 20261229 (v4.15.2)
   size_gb: 5
   size_note: Depends on bbox/maxzoom; 5 GB is a planning placeholder for a US state to z15 (unverified estimate)
   cadence: Daily (source builds)
@@ -1306,12 +1306,8 @@ entries:
   tiers:
   - 64
   - 256
-  verified_on: '2026-12-28'
+  verified_on: '2026-12-29'
   previous_snapshots_seen:
-  - '20260811'
-  - '20261225'
-  - 20261225 (v4.15.2)
-  - '20261221'
   - '20261226'
   - 20261226 (v4.15.2)
   - '20261222'
@@ -1320,6 +1316,10 @@ entries:
   - '20260720'
   - '20261223'
   - '20261228'
+  - 20261228 (v4.15.2)
+  - '20260722'
+  - '20261224'
+  - '20261229'
 - id: mapterhorn-terrain
   name: Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12)
   category: maps
@@ -1427,7 +1427,7 @@ entries:
   check:
     type: http
     url: https://download.geonames.org/export/dump/allCountries.zip
-  snapshot_seen: '2026-12-28'
+  snapshot_seen: '2026-12-29'
   size_gb: 0.394
   cadence: Daily (files regenerated daily; daily modification files provided)
   refresh: Every 6-12 months
@@ -1439,9 +1439,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geonames.org/export/dump/readme.txt
-  verified_on: '2026-12-28'
+  verified_on: '2026-12-29'
   previous_snapshots_seen:
-  - '2026-12-16'
   - '2026-12-17'
   - '2026-12-18'
   - '2026-12-19'
@@ -1453,6 +1452,7 @@ entries:
   - '2026-12-25'
   - '2026-12-26'
   - '2026-12-27'
+  - '2026-12-28'
 - id: photon-planet
   name: Photon geocoder planet database (ready-to-run search index for OSM)
   category: maps
@@ -1583,8 +1583,8 @@ entries:
   check:
     type: http
     url: https://charts.noaa.gov/ENCs/All_ENCs.zip
-  snapshot_seen: '2026-12-28'
-  size_gb: 0.737
+  snapshot_seen: '2026-12-29'
+  size_gb: 0.736
   cadence: Continuously corrected; bundle regenerated daily (One Day / One Week / Ten Days update zips also offered)
   refresh: Before any voyage; not for navigation once outdated
   checksum: none
@@ -1595,9 +1595,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://charts.noaa.gov/ENCs/ENCs.shtml
-  verified_on: '2026-12-28'
+  verified_on: '2026-12-29'
   previous_snapshots_seen:
-  - 2026-12-07 05:49
   - '2026-12-08'
   - '2026-12-12'
   - '2026-12-14'
@@ -1609,6 +1608,7 @@ entries:
   - '2026-12-22'
   - '2026-12-23'
   - '2026-12-25'
+  - '2026-12-28'
 - id: faa-vfr-charts
   name: FAA VFR sectional / terminal area charts (GeoTIFF)
   category: maps
@@ -4602,15 +4602,15 @@ entries:
   category: software
   publisher: ggml-org
   format: zip
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13759/llama-b13759-bin-win-cpu-x64.zip
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-win-cpu-x64.zip
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-win-cpu-x64\.zip$
     include_prerelease: true
-  snapshot_seen: b13759
+  snapshot_seen: b13801
   size_gb: 0.026
-  size_bytes: 27809255
+  size_bytes: 27821329
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4622,36 +4622,36 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-28'
-  sizes_rechecked_on: '2026-12-28'
+  verified_on: '2026-12-29'
+  sizes_rechecked_on: '2026-12-29'
   notes: Zero-install portable Windows CPU inference runtime for every GGUF model. Auto-extracted into runtime/windows/llama.cpp.
   previous_snapshots_seen:
-  - b13728
-  - b13729
-  - b13731
-  - b13744
-  - b13745
-  - b13747
-  - b13748
-  - b13749
-  - b13751
-  - b13753
   - b13755
   - b13758
+  - b13759
+  - b13762
+  - b13773
+  - b13774
+  - b13791
+  - b13792
+  - b13793
+  - b13797
+  - b13799
+  - b13800
 - id: llama-cpp-linux
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13759/llama-b13759-bin-ubuntu-x64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-ubuntu-x64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-ubuntu-x64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13759
+  snapshot_seen: b13801
   size_gb: 0.023
-  size_bytes: 24869709
+  size_bytes: 24875564
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4663,22 +4663,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-28'
-  sizes_rechecked_on: '2026-12-28'
+  verified_on: '2026-12-29'
+  sizes_rechecked_on: '2026-12-29'
   notes: Portable Linux x64 CPU inference runtime for every GGUF model. Auto-extracted into runtime/linux/llama.cpp.
   previous_snapshots_seen:
-  - b13728
-  - b13729
-  - b13731
-  - b13744
-  - b13745
-  - b13747
-  - b13748
-  - b13749
-  - b13751
-  - b13753
   - b13755
   - b13758
+  - b13759
+  - b13762
+  - b13773
+  - b13774
+  - b13791
+  - b13792
+  - b13793
+  - b13797
+  - b13799
+  - b13800
 - id: kiwix-tools-macos
   name: kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2)
   category: software
@@ -4721,15 +4721,15 @@ entries:
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13759/llama-b13759-bin-macos-arm64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-macos-arm64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-macos-arm64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13759
+  snapshot_seen: b13801
   size_gb: 0.017
-  size_bytes: 17935166
+  size_bytes: 17971464
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4740,22 +4740,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-28'
-  sizes_rechecked_on: '2026-12-28'
+  verified_on: '2026-12-29'
+  sizes_rechecked_on: '2026-12-29'
   notes: Portable macOS arm64 inference runtime with Metal GPU acceleration for Apple Silicon (M1–M4). Auto-extracted into runtime/macos/llama.cpp-arm64.
   previous_snapshots_seen:
-  - b13728
-  - b13729
-  - b13731
-  - b13745
-  - b13747
-  - b13748
-  - b13749
-  - b13751
-  - b13753
-  - b13754
   - b13755
   - b13758
+  - b13759
+  - b13773
+  - b13774
+  - b13791
+  - b13792
+  - b13793
+  - b13795
+  - b13797
+  - b13799
+  - b13800
 - id: llama-cpp-macos-x64
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64
   category: software
@@ -7183,7 +7183,7 @@ entries:
   check:
     type: github_release
     repo: home-assistant/core
-  snapshot_seen: 2026.12.3
+  snapshot_seen: 2026.12.4
   size_gb: 0.05
   cadence: Monthly releases
   refresh: Auto-tracked
@@ -7192,12 +7192,13 @@ entries:
   tiers:
   - 4000
   - 8000
-  verified_on: '2026-12-20'
+  verified_on: '2026-12-29'
   notes: Open-source Python home automation engine (3,000+ local integrations, zero cloud required).
   previous_snapshots_seen:
   - 2026.12.2
   - 2026.12.0
   - 2026.12.1
+  - 2026.12.3
 - id: home-assistant-android-minimal
   name: Home Assistant Companion — Android FOSS Minimal APK
   category: software
@@ -10120,7 +10121,7 @@ entries:
     type: huggingface
     repo: rhasspy/piper-voices
     file: en/en_US/amy/medium/en_US-amy-medium.onnx
-  snapshot_seen: 2026-12-24 (6f75de497640)
+  snapshot_seen: 2026-12-28 (b35e8d70c72a)
   size_bytes: 63221984
   size_gb: 0.059
   cadence: Stable voice release
@@ -10134,10 +10135,11 @@ entries:
   - 4000
   - 8000
   notes: Clear, fast English female neural TTS voice for Piper (pair with en_US-amy-medium.onnx.json).
-  verified_on: '2026-12-25'
+  verified_on: '2026-12-29'
   previous_snapshots_seen:
   - main
-  sizes_rechecked_on: '2026-12-25'
+  - 2026-12-24 (6f75de497640)
+  sizes_rechecked_on: '2026-12-29'
 - id: tts-piper-en-ryan-high
   name: Piper Offline Voice — en_US Ryan High (ONNX 121 MB)
   category: ai
@@ -10148,7 +10150,7 @@ entries:
     type: huggingface
     repo: rhasspy/piper-voices
     file: en/en_US/ryan/high/en_US-ryan-high.onnx
-  snapshot_seen: 2026-12-24 (6f75de497640)
+  snapshot_seen: 2026-12-28 (b35e8d70c72a)
   size_bytes: 120786792
   size_gb: 0.112
   cadence: Stable voice release
@@ -10161,10 +10163,11 @@ entries:
   - 4000
   - 8000
   notes: Studio-quality English male neural TTS voice for offline spoken OKV agent responses and eBook read-aloud.
-  verified_on: '2026-12-25'
+  verified_on: '2026-12-29'
   previous_snapshots_seen:
   - main
-  sizes_rechecked_on: '2026-12-25'
+  - 2026-12-24 (6f75de497640)
+  sizes_rechecked_on: '2026-12-29'
 - id: tts-piper-en-lessac-high
   name: Piper Offline Voice — en_US Lessac High (ONNX 114 MB)
   category: ai
@@ -10175,7 +10178,7 @@ entries:
     type: huggingface
     repo: rhasspy/piper-voices
     file: en/en_US/lessac/high/en_US-lessac-high.onnx
-  snapshot_seen: 2026-12-24 (6f75de497640)
+  snapshot_seen: 2026-12-28 (b35e8d70c72a)
   size_bytes: 113895201
   size_gb: 0.106
   cadence: Stable voice release
@@ -10188,10 +10191,11 @@ entries:
   - 4000
   - 8000
   notes: Natural studio-quality English female neural TTS voice for Piper offline speech synthesis.
-  verified_on: '2026-12-25'
+  verified_on: '2026-12-29'
   previous_snapshots_seen:
   - main
-  sizes_rechecked_on: '2026-12-25'
+  - 2026-12-24 (6f75de497640)
+  sizes_rechecked_on: '2026-12-29'
 - id: audio-classical-pd
   name: Public-Domain Classical & Orchestral Music Archive (Musopen + IA PD Classical)
   category: books
@@ -11254,4 +11258,4 @@ entries:
   - 8000
   notes: Lightweight static macOS Apple Silicon binary for creating locally trusted HTTPS Root CA and okv.local certificates offline.
   verified_on: '2026-12-24'
-last_auto_synced_on: '2026-12-28'
+last_auto_synced_on: '2026-12-29'
