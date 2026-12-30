@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.922 GB** (1,921,738,844 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.3 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.922 GB** (1,921,580,055 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.4 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -33,7 +33,7 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 | `okv-android-apk` | Offline Knowledge Vault Android Companion APK (USB-C Auto-Detect, SQLite FTS5 & LAN Hotspot) | 0.5 MB | software |
 | `zimgit-food-preparation` | Food preparation & preservation collection (zimgit) | 97.7 MB | survival |
 | `zimgit-knots` | Knots collection (zimgit) | 27.9 MB | survival |
-| `scoutwiki-en` | ScoutWiki English (scouting, camping & outdoor skills) | 25.3 MB | survival |
+| `scoutwiki-en` | ScoutWiki English (scouting, camping & outdoor skills) | 25.2 MB | survival |
 | `zimgit-water` | Water treatment collection (zimgit) | 21.5 MB | survival |
 | `usda-2015` | USDA Complete Guide to Home Canning (2015) | 20.4 MB | survival |
 | `restarters` | Restarters repair wiki (community electronics repair) | 17.0 MB | survival |
@@ -479,7 +479,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**304 items, 2729.9 GB** (catalog sizes; leave 10% headroom for updates).
+**304 items, 2730.1 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -577,7 +577,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `who-essential-medicines` | WHO Model List of Essential Medicines (23rd List, Adult PDF) | 0.9 MB | medical |
 | `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 121.00 GB | reference |
-| `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.40 GB | reference |
+| `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.60 GB | reference |
 | `enwiki-dump-articles` | English Wikipedia raw XML dump (pages-articles-multistream, current revisions) | 27.13 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
@@ -633,8 +633,8 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `ffmpeg-windows` | FFmpeg Static GPL Builds — Windows (x64 ZIP) | 206.2 MB | software |
 | `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 204.0 MB | software |
 | `orcaslicer-linux-appimage` | OrcaSlicer 3D Printer Slicer — Linux (x86_64 AppImage) | 202.3 MB | software |
+| `obs-studio-windows` | OBS Studio Screen Recording & Capture — Windows (x64 Installer) | 194.2 MB | software |
 | `vscodium-linux` | VSCodium Telemetry-Free Code Editor — Linux (x86_64 AppImage) | 194.7 MB | software |
-| `obs-studio-windows` | OBS Studio Screen Recording & Capture — Windows (x64 Installer) | 193.8 MB | software |
 | `gimp-windows` | GIMP 3.2 GNU Image Manipulation Program — Windows (x64) | 185.8 MB | software |
 | `vscodium-windows` | VSCodium Telemetry-Free Code Editor — Windows (x64 MSI) | 186.1 MB | software |
 | `prusaslicer-macos` | PrusaSlicer 3D Printer Slicer — macOS (Universal DMG) | 153.9 MB | software |
@@ -792,7 +792,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**371 items, 7065.4 GB** (catalog sizes; leave 10% headroom for updates).
+**371 items, 7065.6 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -919,7 +919,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `who-essential-medicines-children` | WHO Model List of Essential Medicines for Children (9th List, Pediatric PDF) | 0.6 MB | medical |
 | `wikimedia-commons-visual-pack` | Wikimedia Commons Featured, Quality & Scientific Pictures Pack (Offline Image Search) | 180.00 GB | reference |
 | `wikipedia-en-maxi` | Wikipedia English - full, with images (maxi) | 121.00 GB | reference |
-| `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.40 GB | reference |
+| `wikidata-json` | Wikidata full entity dump (JSON, bz2) | 97.60 GB | reference |
 | `enwiki-dump-articles` | English Wikipedia raw XML dump (pages-articles-multistream, current revisions) | 27.13 GB | reference |
 | `wikivoyage-en` | Wikivoyage English (travel guide) | 1.00 GB | reference |
 | `wikiquote-en` | Wikiquote English | 0.93 GB | reference |
@@ -995,13 +995,13 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `calibre-linux` | Calibre eBook Library & Converter — Linux (x86_64 TXZ) | 249.7 MB | software |
 | `kdenlive-linux-appimage` | Kdenlive Non-Linear Video Editor — Linux (x86_64 AppImage) | 214.3 MB | software |
 | `joplin-macos-arm64` | Joplin Offline Markdown Note-Taking — macOS (Apple Silicon DMG) | 212.1 MB | software |
-| `obs-studio-macos` | OBS Studio Screen Recording & Capture — macOS (Apple Silicon DMG) | 209.6 MB | software |
+| `obs-studio-macos` | OBS Studio Screen Recording & Capture — macOS (Apple Silicon DMG) | 209.7 MB | software |
 | `joplin-linux-appimage` | Joplin Offline Markdown Note-Taking — Linux (AppImage) | 207.4 MB | software |
 | `ffmpeg-windows` | FFmpeg Static GPL Builds — Windows (x64 ZIP) | 206.2 MB | software |
 | `orcaslicer-windows` | OrcaSlicer 3D Printer Slicer — Windows (x64 Portable ZIP) | 204.0 MB | software |
 | `orcaslicer-linux-appimage` | OrcaSlicer 3D Printer Slicer — Linux (x86_64 AppImage) | 202.3 MB | software |
+| `obs-studio-windows` | OBS Studio Screen Recording & Capture — Windows (x64 Installer) | 194.2 MB | software |
 | `vscodium-linux` | VSCodium Telemetry-Free Code Editor — Linux (x86_64 AppImage) | 194.7 MB | software |
-| `obs-studio-windows` | OBS Studio Screen Recording & Capture — Windows (x64 Installer) | 193.8 MB | software |
 | `gimp-windows` | GIMP 3.2 GNU Image Manipulation Program — Windows (x64) | 185.8 MB | software |
 | `vscodium-windows` | VSCodium Telemetry-Free Code Editor — Windows (x64 MSI) | 186.1 MB | software |
 | `prusaslicer-macos` | PrusaSlicer 3D Printer Slicer — macOS (Universal DMG) | 153.9 MB | software |
