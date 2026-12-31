@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.922 GB** (1,921,580,055 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.4 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.922 GB** (1,921,642,930 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.4 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -44,7 +44,7 @@ The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine
 
 Intro-only full Wikipedia plus every high-value medical, survival, repair & how-to collection, regional maps, Windows & Linux reader/map/AI runtimes, and Qwen 3.5 2B GGUF offline AI.
 
-**87 items, 50.7 GB** (catalog sizes; leave 10% headroom for updates).
+**87 items, 50.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 | `osmand-maps` | OsmAnd app + offline maps (.obf), contour lines, Wikipedia/Wikivoyage plugins | 1.00 GB | maps |
 | `natural-earth-vector` | Natural Earth vector (all scales, all themes) | 0.59 GB | maps |
 | `natural-earth-quickstart` | Natural Earth quick start kit (incl. raster shaded relief) | 0.22 GB | maps |
-| `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.10 GB | medical |
+| `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.20 GB | medical |
 | `medlineplus` | MedlinePlus (US NLM consumer health) | 1.80 GB | medical |
 | `wikipedia-en-medicine-maxi` | Wikipedia English - Medicine subset (WikiProject Medicine), with images | 1.70 GB | medical |
 | `hesperian-health-guides` | Hesperian Health Guides (HealthWiki — Where There Is No Doctor, Midwives, Dentist & Environmental Health) | 0.35 GB | medical |
@@ -140,7 +140,7 @@ Intro-only full Wikipedia plus every high-value medical, survival, repair & how-
 
 Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open textbooks, practical Stack Exchange sites, field manuals, regional maps, cross-platform runtimes, and Qwen 3.5 4B + Gemma 4 E2B GGUF local AI models.
 
-**125 items, 226.4 GB** (catalog sizes; leave 10% headroom for updates).
+**125 items, 226.5 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -177,7 +177,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 | `openstreetmap-wiki` | OpenStreetMap Wiki (mapping/tagging docs) | 0.50 GB | maps |
 | `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.39 GB | maps |
 | `natural-earth-quickstart` | Natural Earth quick start kit (incl. raster shaded relief) | 0.22 GB | maps |
-| `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.10 GB | medical |
+| `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.20 GB | medical |
 | `medlineplus` | MedlinePlus (US NLM consumer health) | 1.80 GB | medical |
 | `wikipedia-en-medicine-maxi` | Wikipedia English - Medicine subset (WikiProject Medicine), with images | 1.70 GB | medical |
 | `libretexts-med` | LibreTexts Medicine | 1.10 GB | medical |
@@ -274,7 +274,7 @@ Full English Wikipedia with images, Wiktionary, Wikimedia sister projects, open 
 
 Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-planet vector basemap, continent-scale OSM data, and the full offline AI model suite.
 
-**196 items, 853.9 GB** (catalog sizes; leave 10% headroom for updates).
+**196 items, 854.1 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -328,7 +328,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `openstreetmap-wiki` | OpenStreetMap Wiki (mapping/tagging docs) | 0.50 GB | maps |
 | `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.39 GB | maps |
 | `natural-earth-quickstart` | Natural Earth quick start kit (incl. raster shaded relief) | 0.22 GB | maps |
-| `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.10 GB | medical |
+| `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.20 GB | medical |
 | `medlineplus` | MedlinePlus (US NLM consumer health) | 1.80 GB | medical |
 | `wikipedia-en-medicine-maxi` | Wikipedia English - Medicine subset (WikiProject Medicine), with images | 1.70 GB | medical |
 | `libretexts-med` | LibreTexts Medicine | 1.10 GB | medical |
@@ -352,9 +352,9 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 | `columbia-stacks-math` | Columbia Stacks Project — Graduate Algebraic Geometry Reference (ZIM) | 154.1 MB | science |
 | `planetmath` | PlanetMath — Collaborative Open Mathematics Encyclopedia (ZIM) | 22.0 MB | science |
 | `debian-dvd-iso` | Debian install ISO (netinst + DVD-1) | 4.00 GB | software |
-| `haos-generic-x86-64` | Home Assistant OS — Generic x86-64 Bare-Metal Image | 0.50 GB | software |
+| `haos-generic-x86-64` | Home Assistant OS — Generic x86-64 Bare-Metal Image | 0.53 GB | software |
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
-| `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 342.2 MB | software |
+| `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 345.7 MB | software |
 | `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `tinycore-coreplus-iso` | Tiny Core Linux CorePlus ISO (Ultra-Tiny RAM-Bootable Linux) | 287.3 MB | software |
 | `ffmpeg-windows` | FFmpeg Static GPL Builds — Windows (x64 ZIP) | 206.2 MB | software |
@@ -479,7 +479,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**304 items, 2730.1 GB** (catalog sizes; leave 10% headroom for updates).
+**304 items, 2730.3 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -563,7 +563,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `geonames` | GeoNames gazetteer (allCountries + cities + alternate names) | 0.39 GB | maps |
 | `natural-earth-quickstart` | Natural Earth quick start kit (incl. raster shaded relief) | 0.22 GB | maps |
 | `borden-institute-medical` | Borden Institute — U.S. Army Emergency Trauma, Surgery & Clinical Textbooks (ZIM) | 5.70 GB | medical |
-| `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.10 GB | medical |
+| `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.20 GB | medical |
 | `medlineplus` | MedlinePlus (US NLM consumer health) | 1.80 GB | medical |
 | `wikipedia-en-medicine-maxi` | Wikipedia English - Medicine subset (WikiProject Medicine), with images | 1.70 GB | medical |
 | `libretexts-med` | LibreTexts Medicine | 1.10 GB | medical |
@@ -608,9 +608,9 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `freecad-linux-appimage` | FreeCAD Parametric 3D CAD Modeler — Linux (x86_64 AppImage) | 0.71 GB | software |
 | `qgis-windows` | QGIS Geographic Information System — Windows (x64 MSI) | 0.59 GB | software |
 | `freecad-macos-arm64` | FreeCAD Parametric 3D CAD Modeler — macOS (Apple Silicon DMG) | 0.56 GB | software |
-| `haos-generic-x86-64` | Home Assistant OS — Generic x86-64 Bare-Metal Image | 0.50 GB | software |
+| `haos-generic-x86-64` | Home Assistant OS — Generic x86-64 Bare-Metal Image | 0.53 GB | software |
+| `haos-ova-qcow2` | Home Assistant OS — Virtual Machine Image (KVM / Proxmox QCOW2) | 0.50 GB | software |
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
-| `haos-ova-qcow2` | Home Assistant OS — Virtual Machine Image (KVM / Proxmox QCOW2) | 508.5 MB | software |
 | `freecad-windows` | FreeCAD Parametric 3D CAD Modeler — Windows (x64 Installer) | 451.8 MB | software |
 | `qwen3-vl-4b-mmproj` | Qwen 3 VL 4B Vision Projector (mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf) | 454.0 MB | software |
 | `calibre-macos` | Calibre eBook Library & Converter — macOS (Universal DMG) | 419.1 MB | software |
@@ -618,10 +618,10 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `libreoffice-windows` | LibreOffice Full Office Suite — Windows (x64 MSI) | 376.3 MB | software |
 | `joplin-windows` | Joplin Offline Markdown Note-Taking — Windows (Setup EXE) | 368.9 MB | software |
 | `orcaslicer-macos` | OrcaSlicer 3D Printer Slicer — macOS (Universal DMG) | 367.4 MB | software |
-| `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 342.2 MB | software |
+| `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 345.7 MB | software |
+| `haos-rpi4-64` | Home Assistant OS — Raspberry Pi 4 (64-bit) Image | 335.5 MB | software |
 | `flux2-vae-safetensors` | FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated) | 336.2 MB | software |
 | `z-image-vae-safetensors` | Z-Image-Turbo / FLUX.1 Shared VAE (ae.safetensors · Ungated) | 335.3 MB | software |
-| `haos-rpi4-64` | Home Assistant OS — Raspberry Pi 4 (64-bit) Image | 332.1 MB | software |
 | `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `libreoffice-macos-arm64` | LibreOffice Full Office Suite — macOS (Apple Silicon DMG) | 300.7 MB | software |
 | `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 296.9 MB | software |
@@ -792,7 +792,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**371 items, 7065.6 GB** (catalog sizes; leave 10% headroom for updates).
+**371 items, 7065.8 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -902,7 +902,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `faa-vfr-charts` | FAA VFR sectional / terminal area charts (GeoTIFF) | app-managed / varies | maps |
 | `pubmed-central-oa` | PubMed Central (PMC) Open Access Biomedical Full-Text Bulk (S3 / FTP) | 450.00 GB | medical |
 | `borden-institute-medical` | Borden Institute — U.S. Army Emergency Trauma, Surgery & Clinical Textbooks (ZIM) | 5.70 GB | medical |
-| `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.10 GB | medical |
+| `wikimed-mdwiki` | WikiMed / MDWiki medical encyclopedia (offline medical reference) | 2.20 GB | medical |
 | `medlineplus` | MedlinePlus (US NLM consumer health) | 1.80 GB | medical |
 | `wikipedia-en-medicine-maxi` | Wikipedia English - Medicine subset (WikiProject Medicine), with images | 1.70 GB | medical |
 | `skin-of-color-society` | Skin of Color Society — Clinical Dermatology Visual Reference (ZIM) | 1.31 GB | medical |
@@ -970,9 +970,9 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `freecad-linux-appimage` | FreeCAD Parametric 3D CAD Modeler — Linux (x86_64 AppImage) | 0.71 GB | software |
 | `qgis-windows` | QGIS Geographic Information System — Windows (x64 MSI) | 0.59 GB | software |
 | `freecad-macos-arm64` | FreeCAD Parametric 3D CAD Modeler — macOS (Apple Silicon DMG) | 0.56 GB | software |
-| `haos-generic-x86-64` | Home Assistant OS — Generic x86-64 Bare-Metal Image | 0.50 GB | software |
+| `haos-generic-x86-64` | Home Assistant OS — Generic x86-64 Bare-Metal Image | 0.53 GB | software |
+| `haos-ova-qcow2` | Home Assistant OS — Virtual Machine Image (KVM / Proxmox QCOW2) | 0.50 GB | software |
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
-| `haos-ova-qcow2` | Home Assistant OS — Virtual Machine Image (KVM / Proxmox QCOW2) | 508.5 MB | software |
 | `sd-cpp-windows-cuda12` | stable-diffusion.cpp — Windows x64 NVIDIA CUDA 12 | 469.1 MB | software |
 | `freecad-windows` | FreeCAD Parametric 3D CAD Modeler — Windows (x64 Installer) | 451.8 MB | software |
 | `qwen3-vl-4b-mmproj` | Qwen 3 VL 4B Vision Projector (mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf) | 454.0 MB | software |
@@ -983,10 +983,10 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `joplin-windows` | Joplin Offline Markdown Note-Taking — Windows (Setup EXE) | 368.9 MB | software |
 | `orcaslicer-macos` | OrcaSlicer 3D Printer Slicer — macOS (Universal DMG) | 367.4 MB | software |
 | `blender-macos-arm64` | Blender 5.3 3D Creation Suite — macOS (Apple Silicon DMG) | 359.9 MB | software |
-| `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 342.2 MB | software |
+| `haos-rpi5-64` | Home Assistant OS — Raspberry Pi 5 (64-bit) Image | 345.7 MB | software |
+| `haos-rpi4-64` | Home Assistant OS — Raspberry Pi 4 (64-bit) Image | 335.5 MB | software |
 | `flux2-vae-safetensors` | FLUX.2 / FLUX.3 Shared VAE (flux2-vae.safetensors · Ungated) | 336.2 MB | software |
 | `z-image-vae-safetensors` | Z-Image-Turbo / FLUX.1 Shared VAE (ae.safetensors · Ungated) | 335.3 MB | software |
-| `haos-rpi4-64` | Home Assistant OS — Raspberry Pi 4 (64-bit) Image | 332.1 MB | software |
 | `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `libreoffice-macos-arm64` | LibreOffice Full Office Suite — macOS (Apple Silicon DMG) | 300.7 MB | software |
 | `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 296.9 MB | software |

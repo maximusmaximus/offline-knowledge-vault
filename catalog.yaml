@@ -1270,10 +1270,10 @@ entries:
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261230.pmtiles
+  url: https://build.protomaps.com/20261231.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261230 (v4.15.2)
+  snapshot_seen: 20261231 (v4.15.2)
   size_gb: 131.0
   cadence: Daily builds; bucket retains every build from the past week plus the latest build of each patch version
   refresh: Every 3-6 months; or extract just your region with `pmtiles extract` (each zoom level ~doubles size).
@@ -1284,12 +1284,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://docs.protomaps.com/basemaps/downloads
-  verified_on: '2026-12-30'
+  verified_on: '2026-12-31'
   previous_snapshots_seen:
-  - 20261227 (v4.15.2)
-  - '20260720'
-  - '20261223'
-  - '20261228'
   - 20261228 (v4.15.2)
   - '20260722'
   - '20261224'
@@ -1298,15 +1294,19 @@ entries:
   - '20260811'
   - '20261225'
   - '20261230'
+  - 20261230 (v4.15.2)
+  - '20261226'
+  - '20261227'
+  - '20261231'
 - id: protomaps-region-extract
   name: Protomaps regional extract (your area, via pmtiles extract)
   category: maps
   publisher: Protomaps
   format: pmtiles
-  url: https://build.protomaps.com/20261230.pmtiles
+  url: https://build.protomaps.com/20261231.pmtiles
   check:
     type: protomaps
-  snapshot_seen: 20261230 (v4.15.2)
+  snapshot_seen: 20261231 (v4.15.2)
   size_gb: 5
   size_note: Depends on bbox/maxzoom; 5 GB is a planning placeholder for a US state to z15 (unverified estimate)
   cadence: Daily (source builds)
@@ -1316,12 +1316,8 @@ entries:
   tiers:
   - 64
   - 256
-  verified_on: '2026-12-30'
+  verified_on: '2026-12-31'
   previous_snapshots_seen:
-  - 20261227 (v4.15.2)
-  - '20260720'
-  - '20261223'
-  - '20261228'
   - 20261228 (v4.15.2)
   - '20260722'
   - '20261224'
@@ -1330,6 +1326,10 @@ entries:
   - '20260811'
   - '20261225'
   - '20261230'
+  - 20261230 (v4.15.2)
+  - '20261226'
+  - '20261227'
+  - '20261231'
 - id: mapterhorn-terrain
   name: Mapterhorn global terrain (Terrarium RGB elevation tiles, PMTiles, planet z0-12)
   category: maps
@@ -1437,7 +1437,7 @@ entries:
   check:
     type: http
     url: https://download.geonames.org/export/dump/allCountries.zip
-  snapshot_seen: '2026-12-30'
+  snapshot_seen: '2026-12-31'
   size_gb: 0.394
   cadence: Daily (files regenerated daily; daily modification files provided)
   refresh: Every 6-12 months
@@ -1449,9 +1449,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://download.geonames.org/export/dump/readme.txt
-  verified_on: '2026-12-30'
+  verified_on: '2026-12-31'
   previous_snapshots_seen:
-  - '2026-12-18'
   - '2026-12-19'
   - '2026-12-20'
   - '2026-12-21'
@@ -1463,6 +1462,7 @@ entries:
   - '2026-12-27'
   - '2026-12-28'
   - '2026-12-29'
+  - '2026-12-30'
 - id: photon-planet
   name: Photon geocoder planet database (ready-to-run search index for OSM)
   category: maps
@@ -1594,7 +1594,7 @@ entries:
   check:
     type: http
     url: https://charts.noaa.gov/ENCs/All_ENCs.zip
-  snapshot_seen: '2026-12-30'
+  snapshot_seen: '2026-12-31'
   size_gb: 0.736
   cadence: Continuously corrected; bundle regenerated daily (One Day / One Week / Ten Days update zips also offered)
   refresh: Before any voyage; not for navigation once outdated
@@ -1606,9 +1606,8 @@ entries:
   - 4000
   - 8000
   cadence_source: https://charts.noaa.gov/ENCs/ENCs.shtml
-  verified_on: '2026-12-30'
+  verified_on: '2026-12-31'
   previous_snapshots_seen:
-  - '2026-12-12'
   - '2026-12-14'
   - '2026-12-15'
   - '2026-12-16'
@@ -1620,6 +1619,7 @@ entries:
   - '2026-12-25'
   - '2026-12-28'
   - '2026-12-29'
+  - '2026-12-30'
 - id: faa-vfr-charts
   name: FAA VFR sectional / terminal area charts (GeoTIFF)
   category: maps
@@ -2303,15 +2303,16 @@ entries:
   category: medical
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/other/mdwiki_en_all_maxi_2025-11.zim
+  url: https://download.kiwix.org/zim/other/mdwiki_en_all_maxi_2026-12.zim
   check:
     type: kiwix
     dir: other
     prefix: mdwiki_en_all_maxi
-  snapshot_seen: 2025-11
-  size_gb: 2.1
+  snapshot_seen: 2026-12
+  size_gb: 2.2
   previous_snapshots_seen:
   - 2024-06
+  - 2025-11
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -2323,7 +2324,7 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-31'
 - id: medlineplus
   name: MedlinePlus (US NLM consumer health)
   category: medical
@@ -3551,15 +3552,16 @@ entries:
   category: tech
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/devdocs/devdocs_en_javascript_2026-10.zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_javascript_2026-12.zim
   check:
     type: kiwix
     dir: devdocs
     prefix: devdocs_en_javascript
-  snapshot_seen: 2026-10
+  snapshot_seen: 2026-12
   size_gb: 0.002
   previous_snapshots_seen:
   - 2026-07
+  - 2026-10
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -3571,21 +3573,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-31'
 - id: devdocs-html
   name: DevDocs - html
   category: tech
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/devdocs/devdocs_en_html_2026-10.zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_html_2026-12.zim
   check:
     type: kiwix
     dir: devdocs
     prefix: devdocs_en_html
-  snapshot_seen: 2026-10
+  snapshot_seen: 2026-12
   size_gb: 0.002
   previous_snapshots_seen:
   - 2026-07
+  - 2026-10
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -3597,21 +3600,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-31'
 - id: devdocs-css
   name: DevDocs - css
   category: tech
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/devdocs/devdocs_en_css_2026-10.zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_css_2026-12.zim
   check:
     type: kiwix
     dir: devdocs
     prefix: devdocs_en_css
-  snapshot_seen: 2026-10
+  snapshot_seen: 2026-12
   size_gb: 0.003
   previous_snapshots_seen:
   - 2026-07
+  - 2026-10
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -3623,7 +3627,7 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-31'
 - id: devdocs-git
   name: DevDocs - git
   category: tech
@@ -3655,15 +3659,16 @@ entries:
   category: tech
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/devdocs/devdocs_en_docker_2026-10.zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_docker_2026-12.zim
   check:
     type: kiwix
     dir: devdocs
     prefix: devdocs_en_docker
-  snapshot_seen: 2026-10
+  snapshot_seen: 2026-12
   size_gb: 0.002
   previous_snapshots_seen:
   - 2026-07
+  - 2026-10
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -3675,21 +3680,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-31'
 - id: devdocs-rust
   name: DevDocs - rust
   category: tech
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/devdocs/devdocs_en_rust_2026-10.zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_rust_2026-12.zim
   check:
     type: kiwix
     dir: devdocs
     prefix: devdocs_en_rust
-  snapshot_seen: 2026-10
+  snapshot_seen: 2026-12
   size_gb: 0.006
   previous_snapshots_seen:
   - 2026-07
+  - 2026-10
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -3701,7 +3707,7 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-31'
 - id: devdocs-go
   name: DevDocs - go
   category: tech
@@ -3733,15 +3739,16 @@ entries:
   category: tech
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/devdocs/devdocs_en_man_2026-10.zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_man_2026-12.zim
   check:
     type: kiwix
     dir: devdocs
     prefix: devdocs_en_man
-  snapshot_seen: 2026-10
+  snapshot_seen: 2026-12
   size_gb: 0.027
   previous_snapshots_seen:
   - 2026-07
+  - 2026-10
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -3753,7 +3760,7 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-31'
 - id: devdocs-postgresql
   name: DevDocs - postgresql
   category: tech
@@ -3785,15 +3792,16 @@ entries:
   category: tech
   publisher: Kiwix/openZIM
   format: zim
-  url: https://download.kiwix.org/zim/devdocs/devdocs_en_sqlite_2026-10.zim
+  url: https://download.kiwix.org/zim/devdocs/devdocs_en_sqlite_2026-12.zim
   check:
     type: kiwix
     dir: devdocs
     prefix: devdocs_en_sqlite
-  snapshot_seen: 2026-10
+  snapshot_seen: 2026-12
   size_gb: 0.003
   previous_snapshots_seen:
   - 2026-07
+  - 2026-10
   cadence: Nominally quarterly (openZIM made quarterly the default for all Zimfarm recipes in Nov 2025); slow or very large recipes can lag to
     6+ months
   refresh: Pull each new release you see; at minimum every 6 months, and always in the final pre-offline sync
@@ -3805,7 +3813,7 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-07'
+  verified_on: '2026-12-31'
 - id: python-docs
   name: docs.python.org (full official Python docs)
   category: tech
@@ -4614,15 +4622,15 @@ entries:
   category: software
   publisher: ggml-org
   format: zip
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13815/llama-b13815-bin-win-cpu-x64.zip
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13863/llama-b13863-bin-win-cpu-x64.zip
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-win-cpu-x64\.zip$
     include_prerelease: true
-  snapshot_seen: b13815
+  snapshot_seen: b13863
   size_gb: 0.026
-  size_bytes: 27823951
+  size_bytes: 27841785
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4634,36 +4642,36 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-30'
-  sizes_rechecked_on: '2026-12-30'
+  verified_on: '2026-12-31'
+  sizes_rechecked_on: '2026-12-31'
   notes: Zero-install portable Windows CPU inference runtime for every GGUF model. Auto-extracted into runtime/windows/llama.cpp.
   previous_snapshots_seen:
-  - b13799
-  - b13800
-  - b13801
-  - b13802
-  - b13804
-  - b13805
-  - b13806
-  - b13808
-  - b13809
-  - b13810
   - b13812
   - b13813
+  - b13815
+  - b13850
+  - b13851
+  - b13852
+  - b13853
+  - b13854
+  - b13855
+  - b13856
+  - b13857
+  - b13858
 - id: llama-cpp-linux
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — Linux x64 CPU
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13815/llama-b13815-bin-ubuntu-x64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13863/llama-b13863-bin-ubuntu-x64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-ubuntu-x64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13815
+  snapshot_seen: b13863
   size_gb: 0.023
-  size_bytes: 24880840
+  size_bytes: 24925881
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4675,22 +4683,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-30'
-  sizes_rechecked_on: '2026-12-30'
+  verified_on: '2026-12-31'
+  sizes_rechecked_on: '2026-12-31'
   notes: Portable Linux x64 CPU inference runtime for every GGUF model. Auto-extracted into runtime/linux/llama.cpp.
   previous_snapshots_seen:
-  - b13799
-  - b13800
-  - b13801
-  - b13802
-  - b13804
-  - b13805
-  - b13806
-  - b13808
-  - b13809
-  - b13810
   - b13812
   - b13813
+  - b13815
+  - b13850
+  - b13851
+  - b13852
+  - b13853
+  - b13854
+  - b13855
+  - b13856
+  - b13857
+  - b13858
 - id: kiwix-tools-macos
   name: kiwix-tools (kiwix-serve, kiwix-manage) macOS x86_64 (Intel + Rosetta 2)
   category: software
@@ -4733,15 +4741,15 @@ entries:
   category: software
   publisher: ggml-org
   format: tar.gz
-  url: https://github.com/ggml-org/llama.cpp/releases/download/b13815/llama-b13815-bin-macos-arm64.tar.gz
+  url: https://github.com/ggml-org/llama.cpp/releases/download/b13863/llama-b13863-bin-macos-arm64.tar.gz
   check:
     type: github_release_asset
     repo: ggml-org/llama.cpp
     asset_regex: ^llama-b\d+-bin-macos-arm64\.tar\.gz$
     include_prerelease: true
-  snapshot_seen: b13815
+  snapshot_seen: b13863
   size_gb: 0.017
-  size_bytes: 17971710
+  size_bytes: 17992135
   cadence: Continuous / daily CI builds on GitHub
   refresh: Auto-updated to latest build by CI; sync before going offline.
   checksum: SHA-256 recorded by okv on download
@@ -4752,22 +4760,22 @@ entries:
   - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-30'
-  sizes_rechecked_on: '2026-12-30'
+  verified_on: '2026-12-31'
+  sizes_rechecked_on: '2026-12-31'
   notes: Portable macOS arm64 inference runtime with Metal GPU acceleration for Apple Silicon (M1–M4). Auto-extracted into runtime/macos/llama.cpp-arm64.
   previous_snapshots_seen:
-  - b13799
-  - b13800
-  - b13801
-  - b13802
-  - b13804
-  - b13805
-  - b13806
-  - b13808
-  - b13809
-  - b13810
   - b13812
   - b13813
+  - b13815
+  - b13850
+  - b13851
+  - b13852
+  - b13853
+  - b13854
+  - b13855
+  - b13856
+  - b13857
+  - b13858
 - id: llama-cpp-macos-x64
   name: llama.cpp Offline AI Runtime (llama-server & llama-cli) — macOS Intel x64
   category: software
@@ -7097,95 +7105,113 @@ entries:
   category: software
   publisher: Home Assistant
   format: IMG.XZ
-  url: https://github.com/home-assistant/operating-system/releases/download/18.4/haos_generic-x86-64-18.4.img.xz
+  url: https://github.com/home-assistant/operating-system/releases/download/19.0/haos_generic-x86-64-19.0.img.xz
   check:
     type: github_release_asset
     repo: home-assistant/operating-system
     asset_regex: haos_generic-x86-64-[\d.]+\.img\.xz$
     per_page: 10
-  snapshot_seen: '18.4'
+  snapshot_seen: '19.0'
+  size_gb: 0.528
+  cadence: Monthly releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / release checksums
+  license: Apache-2.0
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-31'
+  notes: Official 100% local smart-home appliance OS for mini-PCs, Intel NUCs & x86-64 servers (Zigbee, Z-Wave, Matter, ESPHome, solar/Modbus).
+  size_bytes: 567070544
+  previous_snapshots_seen:
+  - '18.4'
+  - '18.3'
+  sizes_rechecked_on: '2026-12-31'
+- id: haos-rpi5-64
+  name: Home Assistant OS — Raspberry Pi 5 (64-bit) Image
+  category: software
+  publisher: Home Assistant
+  format: IMG.XZ
+  url: https://github.com/home-assistant/operating-system/releases/download/19.0/haos_rpi5-64-19.0.img.xz
+  check:
+    type: github_release_asset
+    repo: home-assistant/operating-system
+    asset_regex: haos_rpi5-64-[\d.]+\.img\.xz$
+    per_page: 10
+  snapshot_seen: '19.0'
+  size_gb: 0.322
+  cadence: Monthly releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / release checksums
+  license: Apache-2.0
+  tiers:
+  - 1000
+  - 4000
+  - 8000
+  verified_on: '2026-12-31'
+  notes: Official Home Assistant OS image for Raspberry Pi 5 (low-power 12V off-grid smart-home & telemetry controller).
+  size_bytes: 345749332
+  previous_snapshots_seen:
+  - '18.5'
+  - '18.3'
+  - '18.4'
+  sizes_rechecked_on: '2026-12-31'
+- id: haos-rpi4-64
+  name: Home Assistant OS — Raspberry Pi 4 (64-bit) Image
+  category: software
+  publisher: Home Assistant
+  format: IMG.XZ
+  url: https://github.com/home-assistant/operating-system/releases/download/19.0/haos_rpi4-64-19.0.img.xz
+  check:
+    type: github_release_asset
+    repo: home-assistant/operating-system
+    asset_regex: haos_rpi4-64-[\d.]+\.img\.xz$
+    per_page: 10
+  snapshot_seen: '19.0'
+  size_gb: 0.312
+  cadence: Monthly releases
+  refresh: Auto-tracked
+  checksum: Upstream SHA-256 / release checksums
+  license: Apache-2.0
+  tiers:
+  - 4000
+  - 8000
+  verified_on: '2026-12-31'
+  notes: Official Home Assistant OS image for Raspberry Pi 4 (64-bit).
+  size_bytes: 335483228
+  previous_snapshots_seen:
+  - '18.5'
+  - '18.3'
+  - '18.4'
+  sizes_rechecked_on: '2026-12-31'
+- id: haos-ova-qcow2
+  name: Home Assistant OS — Virtual Machine Image (KVM / Proxmox QCOW2)
+  category: software
+  publisher: Home Assistant
+  format: QCOW2.XZ
+  url: https://github.com/home-assistant/operating-system/releases/download/19.0/haos_ova-19.0.qcow2.xz
+  check:
+    type: github_release_asset
+    repo: home-assistant/operating-system
+    asset_regex: haos_ova-[\d.]+\.qcow2\.xz$
+    per_page: 10
+  snapshot_seen: '19.0'
   size_gb: 0.502
   cadence: Monthly releases
   refresh: Auto-tracked
   checksum: Upstream SHA-256 / release checksums
   license: Apache-2.0
   tiers:
-  - 1000
   - 4000
   - 8000
-  verified_on: '2026-12-13'
-  notes: Official 100% local smart-home appliance OS for mini-PCs, Intel NUCs & x86-64 servers (Zigbee, Z-Wave, Matter, ESPHome, solar/Modbus).
-  size_bytes: 538830908
-- id: haos-rpi5-64
-  name: Home Assistant OS — Raspberry Pi 5 (64-bit) Image
-  category: software
-  publisher: Home Assistant
-  format: IMG.XZ
-  url: https://github.com/home-assistant/operating-system/releases/download/18.5/haos_rpi5-64-18.5.img.xz
-  check:
-    type: github_release_asset
-    repo: home-assistant/operating-system
-    asset_regex: haos_rpi5-64-[\d.]+\.img\.xz$
-    per_page: 10
-  snapshot_seen: '18.5'
-  size_gb: 0.319
-  cadence: Monthly releases
-  refresh: Auto-tracked
-  checksum: Upstream SHA-256 / release checksums
-  license: Apache-2.0
-  tiers:
-  - 1000
-  - 4000
-  - 8000
-  verified_on: '2026-12-13'
-  notes: Official Home Assistant OS image for Raspberry Pi 5 (low-power 12V off-grid smart-home & telemetry controller).
-  size_bytes: 342243184
-- id: haos-rpi4-64
-  name: Home Assistant OS — Raspberry Pi 4 (64-bit) Image
-  category: software
-  publisher: Home Assistant
-  format: IMG.XZ
-  url: https://github.com/home-assistant/operating-system/releases/download/18.5/haos_rpi4-64-18.5.img.xz
-  check:
-    type: github_release_asset
-    repo: home-assistant/operating-system
-    asset_regex: haos_rpi4-64-[\d.]+\.img\.xz$
-    per_page: 10
-  snapshot_seen: '18.5'
-  size_gb: 0.309
-  cadence: Monthly releases
-  refresh: Auto-tracked
-  checksum: Upstream SHA-256 / release checksums
-  license: Apache-2.0
-  tiers:
-  - 4000
-  - 8000
-  verified_on: '2026-12-13'
-  notes: Official Home Assistant OS image for Raspberry Pi 4 (64-bit).
-  size_bytes: 332066384
-- id: haos-ova-qcow2
-  name: Home Assistant OS — Virtual Machine Image (KVM / Proxmox QCOW2)
-  category: software
-  publisher: Home Assistant
-  format: QCOW2.XZ
-  url: https://github.com/home-assistant/operating-system/releases/download/18.4/haos_ova-18.4.qcow2.xz
-  check:
-    type: github_release_asset
-    repo: home-assistant/operating-system
-    asset_regex: haos_ova-[\d.]+\.qcow2\.xz$
-    per_page: 10
-  snapshot_seen: '18.4'
-  size_gb: 0.474
-  cadence: Monthly releases
-  refresh: Auto-tracked
-  checksum: Upstream SHA-256 / release checksums
-  license: Apache-2.0
-  tiers:
-  - 4000
-  - 8000
-  verified_on: '2026-12-13'
+  verified_on: '2026-12-31'
   notes: Prebuilt KVM / Proxmox / QEMU Home Assistant OS disk image for offline virtualized homelabs.
-  size_bytes: 508539728
+  size_bytes: 538832036
+  previous_snapshots_seen:
+  - '18.4'
+  - '18.3'
+  sizes_rechecked_on: '2026-12-31'
 - id: home-assistant-core
   name: Home Assistant Core — Source & Release Tracker
   category: software
@@ -10174,7 +10200,7 @@ entries:
     type: huggingface
     repo: rhasspy/piper-voices
     file: en/en_US/amy/medium/en_US-amy-medium.onnx
-  snapshot_seen: 2026-12-28 (b35e8d70c72a)
+  snapshot_seen: 2026-12-31 (8d2c956a41f5)
   size_bytes: 63221984
   size_gb: 0.059
   cadence: Stable voice release
@@ -10188,11 +10214,12 @@ entries:
   - 4000
   - 8000
   notes: Clear, fast English female neural TTS voice for Piper (pair with en_US-amy-medium.onnx.json).
-  verified_on: '2026-12-29'
+  verified_on: '2026-12-31'
   previous_snapshots_seen:
   - main
   - 2026-12-24 (6f75de497640)
-  sizes_rechecked_on: '2026-12-29'
+  - 2026-12-28 (b35e8d70c72a)
+  sizes_rechecked_on: '2026-12-31'
 - id: tts-piper-en-ryan-high
   name: Piper Offline Voice — en_US Ryan High (ONNX 121 MB)
   category: ai
@@ -10203,7 +10230,7 @@ entries:
     type: huggingface
     repo: rhasspy/piper-voices
     file: en/en_US/ryan/high/en_US-ryan-high.onnx
-  snapshot_seen: 2026-12-28 (b35e8d70c72a)
+  snapshot_seen: 2026-12-31 (8d2c956a41f5)
   size_bytes: 120786792
   size_gb: 0.112
   cadence: Stable voice release
@@ -10216,11 +10243,12 @@ entries:
   - 4000
   - 8000
   notes: Studio-quality English male neural TTS voice for offline spoken OKV agent responses and eBook read-aloud.
-  verified_on: '2026-12-29'
+  verified_on: '2026-12-31'
   previous_snapshots_seen:
   - main
   - 2026-12-24 (6f75de497640)
-  sizes_rechecked_on: '2026-12-29'
+  - 2026-12-28 (b35e8d70c72a)
+  sizes_rechecked_on: '2026-12-31'
 - id: tts-piper-en-lessac-high
   name: Piper Offline Voice — en_US Lessac High (ONNX 114 MB)
   category: ai
@@ -10231,7 +10259,7 @@ entries:
     type: huggingface
     repo: rhasspy/piper-voices
     file: en/en_US/lessac/high/en_US-lessac-high.onnx
-  snapshot_seen: 2026-12-28 (b35e8d70c72a)
+  snapshot_seen: 2026-12-31 (8d2c956a41f5)
   size_bytes: 113895201
   size_gb: 0.106
   cadence: Stable voice release
@@ -10244,11 +10272,12 @@ entries:
   - 4000
   - 8000
   notes: Natural studio-quality English female neural TTS voice for Piper offline speech synthesis.
-  verified_on: '2026-12-29'
+  verified_on: '2026-12-31'
   previous_snapshots_seen:
   - main
   - 2026-12-24 (6f75de497640)
-  sizes_rechecked_on: '2026-12-29'
+  - 2026-12-28 (b35e8d70c72a)
+  sizes_rechecked_on: '2026-12-31'
 - id: audio-classical-pd
   name: Public-Domain Classical & Orchestral Music Archive (Musopen + IA PD Classical)
   category: books
@@ -11311,4 +11340,4 @@ entries:
   - 8000
   notes: Lightweight static macOS Apple Silicon binary for creating locally trusted HTTPS Root CA and okv.local certificates offline.
   verified_on: '2026-12-24'
-last_auto_synced_on: '2026-12-30'
+last_auto_synced_on: '2026-12-31'
