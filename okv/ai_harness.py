@@ -47,7 +47,7 @@ from .image_search import generate_offline_image, search_offline_images, select_
 from .media_sync import search_audio_library
 from .metrics import load_metrics
 from .pirateface import get_pirateface_models
-from .vector_db import index_vault_vectors, vector_search_multimodal
+from .vector_db import default_vector_db_path, index_vault_vectors, vector_search_multimodal
 from .resilience_sync import search_resilience_guides
 from .voice import discover_voice_stack, speak_offline_text, transcribe_offline_audio
 from .skills import (
@@ -1171,7 +1171,7 @@ class AIHarness:
                 res = search_offline_images(
                     q,
                     vault_dir=self.vault_dir,
-                    db_path=(db.db_path if (has_db and db is not None) else None),
+                    db_path=default_vector_db_path(self.vault_dir),
                     kiwix_url=self.kiwix_base_url,
                     source=args.get("source") or None,
                     book=args.get("book") or None,
@@ -1183,7 +1183,7 @@ class AIHarness:
                 out = vector_search_multimodal(
                     q,
                     vault_dir=self.vault_dir,
-                    db_path=(db.db_path if (has_db and db is not None) else None),
+                    db_path=default_vector_db_path(self.vault_dir),
                     catalog_file=cf,
                     kiwix_url=self.kiwix_base_url,
                     source=args.get("source") or None,
@@ -1198,10 +1198,10 @@ class AIHarness:
                 else:
                     out = index_vault_vectors(
                         self.vault_dir,
-                        db_path=(db.db_path if (has_db and db is not None) else None),
+                        db_path=default_vector_db_path(self.vault_dir),
                         catalog_file=cf,
-                        max_images=max(100, min(100000, int(args.get("max_images") or 25000))),
-                        max_texts=max(100, min(100000, int(args.get("max_texts") or 40000))),
+                        max_images=max(100, min(250000, int(args.get("max_images") or 50000))),
+                        max_texts=max(100, min(250000, int(args.get("max_texts") or 80000))),
                     )
             elif name == "get_vault_gaps":
                 from .gaps import evaluate_gaps

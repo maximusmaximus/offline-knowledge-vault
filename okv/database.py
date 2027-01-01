@@ -563,6 +563,7 @@ def build_database(
     metrics_file: Path | None = None,
     vault_dirs: list[Path] | None = None,
     index_local_docs: bool = True,
+    max_local_docs: int = 100000,
 ) -> dict[str, Any]:
     """Build or atomically rebuild the SQLite FTS5 vault database."""
     entries = load_catalog(catalog_file)
@@ -806,7 +807,7 @@ def build_database(
                         fp = Path(dirpath) / fn
                         if fp.suffix.lower() not in indexable or fp.name.startswith("."):
                             continue
-                        if doc_count >= 5000:
+                        if doc_count >= max(1, int(max_local_docs)):
                             break
                         try:
                             rel = fp.relative_to(vp).as_posix()
@@ -889,6 +890,50 @@ def build_database(
             )
             skill_count += 1
 
+        # Summarize multi-file state manifests (.okv-bulk/media/3d/ia-state.json) without crawling 400k+ files
+        synced_asset_count = 0
+        synced_asset_bytes = 0
+        synced_collections: dict[str, dict[str, int]] = {}
+        state_filenames = (
+            ".okv-bulk-state.json",
+            ".okv-media-state.json",
+            ".okv-3d-state.json",
+            ".okv-ia-state.json",
+        )
+        state_skip = {".git", "__pycache__", "node_modules", "runtime", "app", "site", "lan"}
+        for vdir in (vault_dirs or []):
+            vp = Path(vdir).expanduser().resolve()
+            if not vp.exists():
+                continue
+            for dirpath, dirnames, filenames in os.walk(vp):
+                # Limit recursion depth to 4 levels so exFAT walks finish in milliseconds
+                rel_depth = len(Path(dirpath).relative_to(vp).parts)
+                if rel_depth >= 4:
+                    dirnames[:] = []
+                else:
+                    dirnames[:] = [d for d in dirnames if d not in state_skip and not d.startswith(".")]
+                for sf in filenames:
+                    if sf not in state_filenames:
+                        continue
+                    sfp = Path(dirpath) / sf
+                    try:
+                        sdata = json.loads(sfp.read_text(encoding="utf-8"))
+                    except Exception:
+                        continue
+                    if not isinstance(sdata, dict):
+                        continue
+                    col_key = sfp.parent.relative_to(vp).as_posix()
+                    n_ok = 0
+                    b_ok = 0
+                    for rec in sdata.values():
+                        if isinstance(rec, dict) and (rec.get("file") or rec.get("rel_path") or rec.get("path")):
+                            n_ok += 1
+                            b_ok += int(rec.get("size_bytes") or 0)
+                    if n_ok > 0:
+                        synced_asset_count += n_ok
+                        synced_asset_bytes += b_ok
+                        synced_collections[col_key] = {"items": n_ok, "bytes": b_ok}
+
         meta_items = {
             "schema_version": str(SCHEMA_VERSION),
             "built_at": built_at,
@@ -901,11 +946,52 @@ def build_database(
             "history_count": str(hist_count),
             "local_file_count": str(local_count),
             "local_doc_count": str(doc_count),
+            "synced_asset_count": str(synced_asset_count),
+            "synced_asset_bytes": str(synced_asset_bytes),
+            "synced_collections_json": json.dumps(synced_collections),
             "skill_count": str(skill_count),
             "metrics_summary_json": json.dumps(metrics.get("summary", {})),
             "metrics_categories_json": json.dumps(metrics.get("categories", {})),
         }
         conn.executemany("INSERT OR REPLACE INTO meta (key, value) VALUES (?,?)", list(meta_items.items()))
+
+    # Belt-and-suspenders: carry over any legacy vector/image tables if present inside `db_path`
+    # (new vaults store vectors persistently in `vault_vectors.sqlite`, separate from `vault.db`).
+    if db_path.exists():
+        legacy_tables = (
+            "vault_images",
+            "vault_images_fts",
+            "vault_images_vec",
+            "vault_text_vec",
+            "vault_text_vec_fts",
+            "vault_vector_meta",
+        )
+        try:
+            probe_c = sqlite3.connect(str(db_path))
+            existing_t = {
+                str(r[0])
+                for r in probe_c.execute("SELECT name FROM sqlite_master WHERE type IN ('table')")
+            }
+            probe_c.close()
+            to_copy = [t for t in legacy_tables if t in existing_t]
+            if to_copy:
+                from .image_search import IMAGE_INDEX_SCHEMA
+                from .vector_db import VECTOR_SCHEMA
+                conn.executescript(IMAGE_INDEX_SCHEMA)
+                conn.executescript(VECTOR_SCHEMA)
+                conn.execute("ATTACH DATABASE ? AS _old_vec_db", (str(db_path),))
+                try:
+                    with conn:
+                        for t in to_copy:
+                            cols = [str(r[1]) for r in conn.execute(f"PRAGMA _old_vec_db.table_info({t})").fetchall()]
+                            if not cols:
+                                continue
+                            col_csv = ", ".join(cols)
+                            conn.execute(f"INSERT OR REPLACE INTO main.{t} ({col_csv}) SELECT {col_csv} FROM _old_vec_db.{t}")
+                finally:
+                    conn.execute("DETACH DATABASE _old_vec_db")
+        except Exception:
+            pass
 
     conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
     conn.execute("PRAGMA journal_mode=DELETE")
@@ -922,6 +1008,8 @@ def build_database(
         "history": hist_count,
         "local_files": local_count,
         "local_docs": doc_count,
+        "synced_assets": synced_asset_count,
+        "synced_asset_bytes": synced_asset_bytes,
         "skills": skill_count,
     }
 

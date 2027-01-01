@@ -926,6 +926,12 @@ def sync_bulk_collection(
         budget_bytes=cap_bytes, min_free_floor=min_floor,
         max_items=lim, dry_run=dry_run, verify=verify, on_log=_log,
     )
+    if not dry_run and int(res.get("downloaded") or 0) > 0:
+        try:
+            from .vector_db import maybe_auto_reindex_vectors
+            maybe_auto_reindex_vectors(vp, catalog_file=catalog_file, on_log=_log)
+        except Exception:
+            pass
     return {
         "ok": True,
         "id": spec["id"],

@@ -2209,8 +2209,20 @@ class TransferManager:
                         continue
 
                     ver = str(r["latest"])
+                    split_parts = [p for p in (r.get("split_parts") or []) if isinstance(p, dict) and p.get("url") and p.get("path")]
+                    all_shards_exist = True
+                    if len(split_parts) > 1:
+                        shard_dir = local_path.parent if local_path is not None else (dest / e["category"])
+                        all_shards_exist = all((shard_dir / Path(str(sp["path"])).name).is_file() for sp in split_parts)
                     sha_changed = bool(r.get("sha256") and have_v.get("sha256") and str(r["sha256"]).lower() != str(have_v["sha256"]).lower())
-                    if have_v.get("version") == ver and str(have_v.get("verify") or "").upper() != "FAILED" and not sha_changed and local_exists and local_path is not None:
+                    if (
+                        have_v.get("version") == ver
+                        and str(have_v.get("verify") or "").upper() != "FAILED"
+                        and not sha_changed
+                        and local_exists
+                        and local_path is not None
+                        and all_shards_exist
+                    ):
                         sz = int(r.get("size") or have_v.get("size_bytes") or local_path.stat().st_size or entry_bytes(e) or 0)
                         completed_bytes_base += sz
                         with self._lock:
@@ -2503,6 +2515,91 @@ class TransferManager:
                         with self._lock:
                             self._log(job, f"[extract] {eid} -> {rec['extracted_to']}")
 
+                    # Multi-shard GGUF atomic sibling fetch (e.g. -00001-of-00002.gguf + -00002-of-00002.gguf)
+                    if len(split_parts) > 1 and rec.get("verify") != "FAILED":
+                        shard_records: list[dict[str, Any]] = [{
+                            "file": out_file.relative_to(dest).as_posix(),
+                            "size_bytes": actual_sz,
+                            "sha256": rec.get("sha256"),
+                            "verify": rec.get("verify"),
+                        }]
+                        shard_failed = False
+                        for sp in split_parts:
+                            sp_name = Path(str(sp["path"])).name
+                            if sp_name == out_file.name:
+                                continue
+                            sp_out = out_file.parent / sp_name
+                            sp_exp = int(sp.get("size") or 0) or None
+                            sp_sha = str(sp.get("sha256") or "").lower()
+                            if sp_out.is_file() and (not sp_exp or sp_out.stat().st_size == sp_exp):
+                                sp_sz = sp_out.stat().st_size
+                                sp_ver = "existing"
+                                if verify and len(sp_sha) == 64:
+                                    got_sp = file_hash(sp_out, "sha256", cancel_evt)
+                                    sp_ver = "ok" if got_sp == sp_sha else "FAILED"
+                                if sp_ver != "FAILED":
+                                    shard_records.append({
+                                        "file": sp_out.relative_to(dest).as_posix(),
+                                        "size_bytes": sp_sz,
+                                        "sha256": sp_sha or None,
+                                        "verify": sp_ver,
+                                    })
+                                    continue
+                                sp_out.unlink(missing_ok=True)
+                            with self._lock:
+                                job["phase"] = f"downloading shard {sp_name}"
+                                it_rec["message"] = f"Fetching sibling shard {sp_name} ({human_bytes(sp_exp)})..."
+                                self._log(job, f"[shard] {eid} -> {sp_name} ({human_bytes(sp_exp)})")
+                            self._emit("transfer_progress", job)
+                            try:
+                                sp_sz = stream_download_resumable(
+                                    str(sp["url"]),
+                                    sp_out,
+                                    expected_size=sp_exp,
+                                    cancel_evt=cancel_evt,
+                                    mirror_tracker=self.mirror_tracker,
+                                    min_speed_bps=min_speed_bps,
+                                    on_event=_on_dl_event,
+                                )
+                                sp_ver = "skipped"
+                                got_sp_h = None
+                                if verify:
+                                    if len(sp_sha) == 64:
+                                        got_sp_h = file_hash(sp_out, "sha256", cancel_evt)
+                                        if got_sp_h != sp_sha:
+                                            sp_out.unlink(missing_ok=True)
+                                            raise RuntimeError(f"Shard SHA-256 mismatch ({got_sp_h[:12]} != {sp_sha[:12]})")
+                                        sp_ver = "ok"
+                                    else:
+                                        got_sp_h = file_hash(sp_out, "sha256", cancel_evt)
+                                        sp_ver = "recorded"
+                                shard_records.append({
+                                    "file": sp_out.relative_to(dest).as_posix(),
+                                    "size_bytes": sp_sz,
+                                    "sha256": got_sp_h or (sp_sha or None),
+                                    "verify": sp_ver,
+                                })
+                                completed_bytes_base += sp_sz
+                                session_wire_base += sp_sz
+                            except InterruptedError:
+                                raise
+                            except Exception as sp_ex:
+                                shard_failed = True
+                                rec["verify"] = "FAILED"
+                                with self._lock:
+                                    it_rec["status"] = "error"
+                                    it_rec["message"] = f"Incomplete split GGUF ({sp_name} failed: {str(sp_ex)[:120]})"
+                                    job["failed_items"] += 1
+                                    job["completed_items"] += 1
+                                    self._log(job, f"[error] {eid} sibling shard {sp_name} failed: {sp_ex}")
+                                self._emit("transfer_progress", job)
+                                break
+                        if shard_failed:
+                            continue
+                        rec["split_parts"] = shard_records
+                        rec["total_size_bytes"] = sum(int(x.get("size_bytes") or 0) for x in shard_records)
+                        actual_sz = int(rec["total_size_bytes"])
+
                     # Prune old superseded snapshot, replaced AI model(s) & stale .part files after verified update
                     old_rel = have_v.get("file")
                     if prune and rec.get("verify") != "FAILED":
@@ -2617,6 +2714,15 @@ class TransferManager:
                 )
                 dinfo = path_disk_info(dest)
                 register_known_vault(dest, drive_serial=dinfo.get("drive_serial", ""), label=dinfo.get("drive_label", ""))
+                if job["downloaded_items"] > 0:
+                    try:
+                        from .vector_db import maybe_auto_reindex_vectors
+                        def _vlog(msg: str) -> None:
+                            with self._lock:
+                                self._log(job, msg)
+                        maybe_auto_reindex_vectors(dest, on_log=_vlog)
+                    except Exception:
+                        pass
 
             with self._lock:
                 job["status"] = "completed"

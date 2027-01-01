@@ -1333,10 +1333,13 @@ def cmd_doctor(a: argparse.Namespace) -> None:
 def cmd_onboard(a: argparse.Namespace) -> None:
     p = _paths(a)
     vp = Path(a.vault).expanduser().resolve() if a.vault else None
-    insp = inspect_dependencies(p["root"], vp)
-    rec = recommend_agent_setup(vp, host=insp["host"])
-
     raw_install = [x.strip() for chunk in (a.install or []) for x in chunk.split(",") if x.strip()]
+    if "auto" in raw_install or a.launch or not raw_install:
+        insp = inspect_dependencies(p["root"], vp)
+        rec = recommend_agent_setup(vp, host=insp["host"])
+    else:
+        insp = {"host": {}, "dependencies": []}
+        rec = {}
     if "auto" in raw_install:
         auto_ids = [d["id"] for d in insp["dependencies"] if d.get("default_selected")]
         raw_install = [x for x in raw_install if x != "auto"] + auto_ids
@@ -1672,13 +1675,13 @@ def cmd_voice(a: argparse.Namespace) -> None:
 
 
 def cmd_vector_index(a: argparse.Namespace) -> None:
-    from .vector_db import index_vault_vectors
+    from .vector_db import default_vector_db_path, index_vault_vectors
 
     p = _paths(a)
     vp = Path(a.vault).expanduser() if a.vault else None
     if not vp or not vp.exists():
         sys.exit("--vault must point to an existing vault directory.")
-    dbp = Path(a.db).expanduser() if getattr(a, "db", None) else (vp / DEFAULT_DB_NAME)
+    dbp = Path(a.db).expanduser() if getattr(a, "db", None) else default_vector_db_path(vp)
     topics = None
     kiwix_url = None
     if a.seed_kiwix:
@@ -1696,6 +1699,7 @@ def cmd_vector_index(a: argparse.Namespace) -> None:
         seed_zim_topics=topics,
         max_images=a.max_images,
         max_texts=a.max_texts,
+        incremental=bool(getattr(a, "incremental", False)),
     )
     if a.json:
         print(json.dumps(res, indent=2, ensure_ascii=False))
@@ -1709,11 +1713,11 @@ def cmd_vector_index(a: argparse.Namespace) -> None:
 
 
 def cmd_vector_search(a: argparse.Namespace) -> None:
-    from .vector_db import vector_db_status, vector_search_multimodal
+    from .vector_db import default_vector_db_path, vector_db_status, vector_search_multimodal
 
     p = _paths(a)
     vp = Path(a.vault).expanduser() if a.vault else None
-    dbp = Path(a.db).expanduser() if getattr(a, "db", None) else ((vp / DEFAULT_DB_NAME) if vp else None)
+    dbp = Path(a.db).expanduser() if getattr(a, "db", None) else default_vector_db_path(vp)
     if a.status or not (a.query or "").strip():
         st = vector_db_status(vp, db_path=dbp)
         if a.json:
@@ -1918,6 +1922,37 @@ def cmd_torrents(a: argparse.Namespace) -> None:
         print(f"Dry-run complete: would download {sm['download_count']}, upgrade {sm['upgrade_count']}, prune {sm['prune_count']} ({sm['download_human']}).")
     else:
         print(f"Sync complete: downloaded={res['downloaded']} upgraded={res['upgraded']} pruned={res['pruned']} failed={res['failed']}")
+
+
+def cmd_parity(a: argparse.Namespace) -> None:
+    from .parity import generate_vault_parity, parity_status, repair_vault_parity, verify_vault_parity
+
+    vp = Path(a.vault).expanduser().resolve() if a.vault else None
+    if not vp or not vp.exists():
+        sys.exit("--vault must point to an existing vault directory.")
+    if a.action == "status":
+        res = parity_status(vp)
+    elif a.action == "generate":
+        res = generate_vault_parity(
+            vp,
+            targets=a.target or "critical",
+            redundancy=a.redundancy,
+            max_total_gb=a.max_gb,
+            overwrite=bool(a.overwrite),
+            on_log=(None if a.json else (lambda m: print(m, flush=True))),
+        )
+    elif a.action == "verify":
+        res = verify_vault_parity(vp)
+    elif a.action == "repair":
+        res = repair_vault_parity(vp)
+    else:
+        sys.exit(f"Unknown parity action: {a.action}")
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    print(f"Parity ({a.action}): {json.dumps({k: v for k, v in res.items() if k != 'items' and k != 'results'}, ensure_ascii=False)}")
+    if not res.get("ok"):
+        sys.exit(1)
 
 
 def cmd_network(a: argparse.Namespace) -> None:
@@ -2475,10 +2510,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--model", help="optional Whisper model hint")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_voice)
 
-    s = sub.add_parser("vector-index", help="index ALL vault images, texts & audio into the zero-dependency offline vector DB"); add_db_opt(s)
+    s = sub.add_parser("vector-index", help="index ALL vault images, texts & audio into the persistent zero-dependency vector DB (`vault_vectors.sqlite`)"); add_db_opt(s)
     s.add_argument("--vault", required=True, help="vault directory to vector-index")
-    s.add_argument("--max-images", type=int, default=25000, help="max images to vector-index (default: 25000)")
-    s.add_argument("--max-texts", type=int, default=40000, help="max text/audio documents to vector-index (default: 40000)")
+    s.add_argument("--max-images", type=int, default=100000, help="max images to vector-index (default: 100000)")
+    s.add_argument("--max-texts", type=int, default=150000, help="max text/audio documents to vector-index (default: 150000)")
+    s.add_argument("--incremental", action="store_true", help="upsert changed/new vectors without wiping existing rows")
     s.add_argument("--seed-kiwix", action="store_true", help="also harvest & vector-index representative illustrations from running kiwix-serve")
     s.add_argument("--topics", help="comma-separated Kiwix seed topics when --seed-kiwix is used")
     s.add_argument("--kiwix-port", type=int, default=8080)
@@ -2528,6 +2564,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-live", dest="no_live", action="store_true", help="skip live Academic Torrents fetch during `torrents refresh`")
     s.add_argument("--dry-run", dest="dry_run", action="store_true", help="preview adaptive download/upgrade/prune plan without downloading")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_torrents)
+
+    s = sub.add_parser("parity", help="generate, verify & repair bit-rot FEC parity sidecars (native par2 or zero-dep GF(2^8) Reed-Solomon)")
+    s.add_argument("action", nargs="?", default="status", choices=["status", "generate", "verify", "repair"])
+    s.add_argument("target", nargs="?", help="file/dir path or 'critical' (default: critical)")
+    s.add_argument("--vault", required=True, help="target vault directory")
+    s.add_argument("--redundancy", type=float, default=0.05, help="parity overhead fraction (default: 0.05 = 5%%)")
+    s.add_argument("--max-gb", dest="max_gb", type=float, default=120.0, help="max cumulative source GB for 'critical' selection")
+    s.add_argument("--overwrite", action="store_true", help="rebuild existing parity sidecars")
+    s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_parity)
 
     s = sub.add_parser("network", help="offline LAN sharing, adaptive setup wizard, users/groups/profiles/devices, QR pairing, firewall & backup")
     s.add_argument("action", nargs="?", default="status", choices=["status", "setup", "serve", "users", "groups", "profiles", "devices", "pair", "audit", "firewall", "caddyfile", "join-card", "export", "import"])

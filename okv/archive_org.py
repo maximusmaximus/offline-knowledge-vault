@@ -379,6 +379,13 @@ def sync_archive_collection(
             results.append({"identifier": ident, "title": title, "status": "error", "error": str(ex)[:180]})
             _log(f"[error] {ident}: {ex}")
 
+    if not dry_run and downloaded > 0:
+        try:
+            from .vector_db import maybe_auto_reindex_vectors
+            maybe_auto_reindex_vectors(vp, catalog_file=catalog_file, on_log=_log)
+        except Exception:
+            pass
+
     return {
         "ok": failed == 0,
         "id": entry_id,

@@ -16,6 +16,7 @@ UA = f"offline-knowledge-vault/{__version__} (+{REPO_URL})"
 STATE_FILE = ".okv-state.json"
 MANIFEST_FILE = ".okv-manifest.json"
 DEFAULT_DB_NAME = "vault.db"
+DEFAULT_VECTOR_DB_NAME = "vault_vectors.sqlite"
 
 TIERS = [2, 64, 256, 1000, 4000, 8000]
 KIT_ALIASES = {

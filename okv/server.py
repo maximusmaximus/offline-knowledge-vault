@@ -928,6 +928,7 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                         self._send_json(pf)
                     return
                 if path == "/api/images/search":
+                    from .vector_db import default_vector_db_path
                     q = qs.get("q") or ""
                     src = qs.get("source") or None
                     bk = qs.get("book") or None
@@ -936,7 +937,7 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     self._send_json(search_offline_images(
                         q,
                         vault_dir=state.vault_dir,
-                        db_path=state.db_path if state.db_path else None,
+                        db_path=default_vector_db_path(state.vault_dir),
                         kiwix_url=f"http://127.0.0.1:{state.kiwix.port}",
                         source=src,
                         book=bk,
@@ -971,10 +972,10 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     self._send_bytes(target.read_bytes(), ctype or "image/png")
                     return
                 if path == "/api/vectors/status":
-                    from .vector_db import vector_db_status
+                    from .vector_db import default_vector_db_path, vector_db_status
                     vp_q = qs.get("vault") or None
                     vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
-                    dbp = (vp / DEFAULT_DB_NAME) if (vp_q and vp) else (state.db_path if state.db_path else None)
+                    dbp = default_vector_db_path(vp)
                     self._send_json(vector_db_status(vp, db_path=dbp))
                     return
                 if path == "/api/gaps":
@@ -1013,10 +1014,10 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     ))
                     return
                 if path == "/api/vectors/search":
-                    from .vector_db import vector_search_multimodal
+                    from .vector_db import default_vector_db_path, vector_search_multimodal
                     vp_q = qs.get("vault") or None
                     vp = Path(vp_q).expanduser().resolve() if vp_q else state.vault_dir
-                    dbp = (vp / DEFAULT_DB_NAME) if (vp_q and vp) else (state.db_path if state.db_path else None)
+                    dbp = default_vector_db_path(vp)
                     q = qs.get("q") or ""
                     src = qs.get("source") or None
                     lim_img = int(qs.get("limit_images") or qs.get("limit") or 12)
@@ -1644,12 +1645,13 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     self._send_json({"ok": True, **pf})
                     return
                 if path == "/api/images/index":
+                    from .vector_db import default_vector_db_path
                     if not state.vault_dir:
                         self._send_json({"error": "No active vault directory mounted"}, 400)
                         return
                     res = index_vault_images(
                         state.vault_dir,
-                        db_path=state.db_path,
+                        db_path=default_vector_db_path(state.vault_dir),
                         kiwix_url=f"http://127.0.0.1:{state.kiwix.port}" if body.get("include_kiwix", True) else None,
                         seed_zim_topics=body.get("topics") or None,
                     )
@@ -1992,20 +1994,21 @@ def make_handler(state: OKVAppState) -> type[BaseHTTPRequestHandler]:
                     ))
                     return
                 if path == "/api/vectors/index":
-                    from .vector_db import index_vault_vectors
+                    from .vector_db import default_vector_db_path, index_vault_vectors
                     vp = Path(body["vault_path"]).expanduser().resolve() if body.get("vault_path") else state.vault_dir
                     if not vp or not vp.exists():
                         self._send_json({"error": "No active vault directory mounted"}, 400)
                         return
-                    dbp = (vp / DEFAULT_DB_NAME) if body.get("vault_path") else state.db_path
+                    dbp = default_vector_db_path(vp)
                     res = index_vault_vectors(
                         vp,
                         db_path=dbp,
                         catalog_file=state.catalog_file,
                         kiwix_url=f"http://127.0.0.1:{state.kiwix.port}" if body.get("include_kiwix", False) else None,
                         seed_zim_topics=body.get("topics") or None,
-                        max_images=int(body.get("max_images") or 25000),
-                        max_texts=int(body.get("max_texts") or 40000),
+                        max_images=int(body.get("max_images") or 50000),
+                        max_texts=int(body.get("max_texts") or 80000),
+                        incremental=bool(body.get("incremental", False)),
                     )
                     self._send_json(res)
                     return

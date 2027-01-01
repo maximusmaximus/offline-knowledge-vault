@@ -463,6 +463,11 @@ def resolve_pirateface_entry(c: dict[str, Any]) -> dict[str, Any]:
     }
     if hf.get("sha256"):
         out["sha256"] = hf["sha256"]
+    if hf.get("is_split"):
+        out["is_split"] = True
+        out["total_split_size"] = int(hf.get("total_split_size") or hf["size"])
+    if hf.get("split_parts"):
+        out["split_parts"] = hf["split_parts"]
     if seeders is not None:
         out["seeders"] = seeders
     if magnet:

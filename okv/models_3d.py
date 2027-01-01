@@ -909,6 +909,13 @@ def sync_3d_collection(
     else:
         return {"ok": False, "error": f"Unsupported 3D provider: {provider}"}
 
+    if not dry_run and int(res.get("downloaded") or 0) > 0:
+        try:
+            from .vector_db import maybe_auto_reindex_vectors
+            maybe_auto_reindex_vectors(vp, catalog_file=catalog_file, on_log=_log)
+        except Exception:
+            pass
+
     return {
         "ok": True,
         "id": spec["id"],

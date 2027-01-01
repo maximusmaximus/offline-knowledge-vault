@@ -53,7 +53,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-from . import DEFAULT_DB_NAME, find_root, human_bytes
+from . import DEFAULT_DB_NAME, DEFAULT_VECTOR_DB_NAME, find_root, human_bytes
 from .catalog import load_catalog
 from .image_search import (
     IMAGE_EXTS,
@@ -476,8 +476,79 @@ def cosine_similarity(a: array.array, b: array.array) -> float:
 
 # Lightweight in-process cache for decoded vectors keyed by (db_path, table, mtime_ns, count)
 _VEC_CACHE: dict[tuple[str, str], tuple[int, int, list[tuple[str, array.array]]]] = {}
-# Lightweight 60s TTL cache for voice/siglip2 filesystem probes (avoids repeated exFAT rglob per search)
+_NUMPY_CACHE: dict[tuple[str, str], tuple[int, int, list[str], Any]] = {}
 _STACK_PROBE_CACHE: dict[str, tuple[float, dict[str, Any], dict[str, Any]]] = {}
+_AUTO_REINDEX_LAST: dict[str, float] = {}
+_LEGACY_MIGRATED_DBS: set[str] = set()
+_PURE_PYTHON_SCAN_THRESHOLD = 25000
+
+
+def default_vector_db_path(vault_dir: Path | None, db_path: Path | None = None) -> Path | None:
+    """Return the persistent vector/image DB path (`vault_vectors.sqlite`), preserving explicit overrides."""
+    if db_path is not None:
+        return Path(db_path)
+    if vault_dir is None:
+        return None
+    vp = Path(vault_dir).expanduser().resolve()
+    vec_db = vp / DEFAULT_VECTOR_DB_NAME
+    _migrate_legacy_vectors_if_needed(vp, vec_db)
+    return vec_db
+
+
+def _migrate_legacy_vectors_if_needed(vp: Path, vec_db: Path) -> None:
+    """One-time copy of legacy vector/image tables from `vault.db` into persistent `vault_vectors.sqlite`."""
+    key = str(vec_db)
+    if key in _LEGACY_MIGRATED_DBS or vec_db.exists():
+        _LEGACY_MIGRATED_DBS.add(key)
+        return
+    legacy_db = vp / DEFAULT_DB_NAME
+    if not legacy_db.exists():
+        _LEGACY_MIGRATED_DBS.add(key)
+        return
+    legacy_tables = (
+        "vault_images",
+        "vault_images_fts",
+        "vault_images_vec",
+        "vault_text_vec",
+        "vault_text_vec_fts",
+        "vault_vector_meta",
+    )
+    try:
+        old = sqlite3.connect(str(legacy_db), timeout=5.0)
+        present = {str(r[0]) for r in old.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        to_copy = [t for t in legacy_tables if t in present]
+        has_rows = False
+        if "vault_images_vec" in present:
+            has_rows = has_rows or int(old.execute("SELECT COUNT(*) FROM vault_images_vec").fetchone()[0]) > 0
+        if "vault_text_vec" in present:
+            has_rows = has_rows or int(old.execute("SELECT COUNT(*) FROM vault_text_vec").fetchone()[0]) > 0
+        old.close()
+        if not to_copy or not has_rows:
+            _LEGACY_MIGRATED_DBS.add(key)
+            return
+        with contextlib.closing(_connect_db(vec_db)) as dst:
+            dst.execute("ATTACH DATABASE ? AS _legacy_vdb", (str(legacy_db),))
+            try:
+                with dst:
+                    for t in to_copy:
+                        cols = [str(r[1]) for r in dst.execute(f"PRAGMA _legacy_vdb.table_info({t})").fetchall()]
+                        if not cols:
+                            continue
+                        col_csv = ", ".join(cols)
+                        dst.execute(f"INSERT OR REPLACE INTO main.{t} ({col_csv}) SELECT {col_csv} FROM _legacy_vdb.{t}")
+            finally:
+                dst.execute("DETACH DATABASE _legacy_vdb")
+    except Exception:
+        pass
+    _LEGACY_MIGRATED_DBS.add(key)
+
+
+def _try_import_numpy() -> Any | None:
+    try:
+        import numpy as np  # type: ignore
+        return np
+    except Exception:
+        return None
 
 
 def _probe_siglip_and_voice(vp: Path | None) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -623,6 +694,102 @@ def upsert_image_vector(
             )
 
 
+def _score_vectors_for_table(
+    conn: sqlite3.Connection,
+    db_path: Path,
+    table: str,
+    fts_table: str,
+    id_col: str,
+    q: str,
+    qv: array.array,
+    *,
+    where_clause: str = "",
+    min_score: float = 0.08,
+    top_k: int = 80,
+) -> tuple[list[tuple[float, str]], dict[str, int]]:
+    """Fast hybrid candidate scoring supporting 400k+ vectors with zero hard deps.
+
+    Uses:
+      1) Optional `numpy` BLAS matrix-vector dot product if installed.
+      2) Pure-Python full sparse-query cosine scan when count <= 25,000.
+      3) FTS5 candidate pre-filtering (top 4,000) + exact cosine rerank when count > 25,000 and no `numpy`.
+    """
+    extra = f" AND {where_clause}" if where_clause else ""
+    try:
+        mtime_ns = db_path.stat().st_mtime_ns
+    except OSError:
+        mtime_ns = 0
+    cnt = int(conn.execute(f"SELECT COUNT(*) FROM {table} WHERE model_id = ?{extra}", (VECTOR_MODEL_ID,)).fetchone()[0])
+    if cnt == 0:
+        return [], {}
+
+    # Always compute FTS5 lexical ranks first (fast O(log N))
+    fts_ranks: dict[str, int] = {}
+    fq = _fts_safe_query(q)
+    if fq:
+        weights = (
+            "3.0, 2.0, 2.0, 1.5, 2.0, 0.5"
+            if fts_table == "vault_images_fts"
+            else "3.0, 2.0, 2.0, 1.2, 0.8"
+        )
+        fts_lim = max(top_k, 4000) if cnt > _PURE_PYTHON_SCAN_THRESHOLD else max(top_k, 60)
+        try:
+            frows = conn.execute(
+                f"SELECT {id_col} FROM {fts_table} WHERE {fts_table} MATCH ? ORDER BY bm25({fts_table}, {weights}) ASC LIMIT ?",
+                (fq, fts_lim),
+            ).fetchall()
+            for rank, r in enumerate(frows, 1):
+                fts_ranks[str(r[0])] = rank
+        except sqlite3.OperationalError:
+            pass
+
+    np = _try_import_numpy()
+    if np is not None:
+        ckey = (str(db_path.resolve()), f"{table}:{VECTOR_MODEL_ID}:{where_clause}")
+        ncached = _NUMPY_CACHE.get(ckey)
+        if ncached and ncached[0] == mtime_ns and ncached[1] == cnt:
+            ids, mat = ncached[2], ncached[3]
+        else:
+            rows = conn.execute(
+                f"SELECT {id_col}, vector_blob FROM {table} WHERE model_id = ?{extra}",
+                (VECTOR_MODEL_ID,),
+            ).fetchall()
+            ids = [str(r[0]) for r in rows if r[1]]
+            raw_blobs = b"".join(bytes(r[1]) for r in rows if r[1])
+            if ids and raw_blobs:
+                dim = len(qv)
+                mat = np.frombuffer(raw_blobs, dtype=np.float32).reshape(len(ids), dim)
+            else:
+                mat = None
+            _NUMPY_CACHE[ckey] = (mtime_ns, cnt, ids, mat)
+        if ids and mat is not None:
+            qarr = np.asarray(qv, dtype=np.float32)
+            scores = mat @ qarr
+            mask = np.flatnonzero(scores >= min_score)
+            if mask.size > 0:
+                if mask.size > top_k:
+                    top_idx = mask[np.argpartition(-scores[mask], top_k)[:top_k]]
+                else:
+                    top_idx = mask
+                scored_np = sorted(((float(scores[i]), ids[int(i)]) for i in top_idx), key=lambda x: x[0], reverse=True)
+                return scored_np[:top_k], fts_ranks
+            return [], fts_ranks
+
+    # Pure-Python fallback: full scan for <=25k, FTS5 pre-filter + rerank for >25k (keeps queries <100 ms)
+    if cnt > _PURE_PYTHON_SCAN_THRESHOLD and fts_ranks:
+        cand = list(fts_ranks.keys())[:4000]
+        ph = ",".join("?" for _ in cand)
+        rows = conn.execute(
+            f"SELECT {id_col}, vector_blob FROM {table} WHERE model_id = ? AND {id_col} IN ({ph}){extra}",
+            [VECTOR_MODEL_ID, *cand],
+        ).fetchall()
+        vecs = [(str(r[0]), unpack_vector(r[1])) for r in rows if r[1]]
+        return _score_vectors_fast(qv, vecs, min_score=min_score)[:top_k], fts_ranks
+
+    vecs = _load_cached_vectors(conn, db_path, table, id_col, where_clause=where_clause)
+    return _score_vectors_fast(qv, vecs, min_score=min_score)[:top_k], fts_ranks
+
+
 def search_image_vectors(
     query: str,
     db_path: Path,
@@ -642,34 +809,16 @@ def search_image_vectors(
 
     qv = encode_dense_vector(q, title=q)
     with contextlib.closing(_connect_db(db_path)) as conn:
-        vecs = _load_cached_vectors(conn, db_path, "vault_images_vec", "image_id")
-        if not vecs:
+        top_vec, fts_ranks = _score_vectors_for_table(
+            conn, db_path, "vault_images_vec", "vault_images_fts", "image_id",
+            q, qv, min_score=min_score, top_k=max(lim * 5, 60),
+        )
+        if not top_vec and not fts_ranks:
             return []
-
-        # 1. Dense vector cosine scoring
-        scored_vec = _score_vectors_fast(qv, vecs, min_score=min_score)
-        top_vec = scored_vec[: max(lim * 5, 60)]
         vec_scores = {iid: sc for sc, iid in top_vec}
 
-        # 2. FTS5 BM25 scoring for exact lexical precision boost
-        fts_ranks: dict[str, int] = {}
-        fq = _fts_safe_query(q)
-        if fq:
-            try:
-                frows = conn.execute(
-                    """SELECT image_id FROM vault_images_fts
-                       WHERE vault_images_fts MATCH ?
-                       ORDER BY bm25(vault_images_fts, 3.0, 2.0, 2.0, 1.5, 2.0, 0.5) ASC
-                       LIMIT ?""",
-                    (fq, max(lim * 4, 48)),
-                ).fetchall()
-                for rank, r in enumerate(frows, 1):
-                    fts_ranks[str(r[0])] = rank
-            except sqlite3.OperationalError:
-                pass
-
         # 3. Hybrid Reciprocal Rank Fusion + cosine score
-        cand_ids = list(dict.fromkeys([iid for _, iid in top_vec] + list(fts_ranks.keys())))
+        cand_ids = list(dict.fromkeys([iid for _, iid in top_vec] + list(fts_ranks.keys())[: max(lim * 4, 48)]))
         if not cand_ids:
             return []
 
@@ -726,31 +875,15 @@ def search_text_vectors(
     elif exclude_source_kinds == ["audio"] and not source_kinds:
         where_clause = "source_kind != 'audio'"
     with contextlib.closing(_connect_db(db_path)) as conn:
-        vecs = _load_cached_vectors(conn, db_path, "vault_text_vec", "doc_id", where_clause=where_clause)
-        if not vecs:
+        top_vec, fts_ranks = _score_vectors_for_table(
+            conn, db_path, "vault_text_vec", "vault_text_vec_fts", "doc_id",
+            q, qv, where_clause=where_clause, min_score=min_score, top_k=max(lim * 6, 80),
+        )
+        if not top_vec and not fts_ranks:
             return []
-
-        scored_vec = _score_vectors_fast(qv, vecs, min_score=min_score)
-        top_vec = scored_vec[: max(lim * 6, 80)]
         vec_scores = {did: sc for sc, did in top_vec}
 
-        fts_ranks: dict[str, int] = {}
-        fq = _fts_safe_query(q)
-        if fq:
-            try:
-                frows = conn.execute(
-                    """SELECT doc_id FROM vault_text_vec_fts
-                       WHERE vault_text_vec_fts MATCH ?
-                       ORDER BY bm25(vault_text_vec_fts, 3.0, 2.0, 2.0, 1.2, 0.8) ASC
-                       LIMIT ?""",
-                    (fq, max(lim * 5, 60)),
-                ).fetchall()
-                for rank, r in enumerate(frows, 1):
-                    fts_ranks[str(r[0])] = rank
-            except sqlite3.OperationalError:
-                pass
-
-        cand_ids = list(dict.fromkeys([did for _, did in top_vec] + list(fts_ranks.keys())))
+        cand_ids = list(dict.fromkeys([did for _, did in top_vec] + list(fts_ranks.keys())[: max(lim * 5, 60)]))
         if not cand_ids:
             return []
 
@@ -1194,28 +1327,45 @@ def _collect_all_text_records(
                 "size_human": "",
             })
 
-    # 6. Local Vault Docs already indexed in `vault.db` (`local_docs` table)
+    # 6. Local Vault Docs already indexed in `vault.db` (`local_documents`, falling back to legacy `local_docs`)
     try:
-        has_ld = conn.execute(
-            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='local_docs'"
-        ).fetchone()
-        if has_ld:
-            for r in conn.execute("SELECT rel_path, doc_type, size_bytes, excerpt FROM local_docs LIMIT 4000"):
-                rp = str(r["rel_path"] or "")
-                if not rp:
+        doc_conns: list[tuple[sqlite3.Connection, bool]] = []
+        vdb_main = vault_dir / DEFAULT_DB_NAME
+        if vdb_main.exists():
+            try:
+                mc = sqlite3.connect(f"file:{vdb_main}?mode=ro", uri=True, timeout=5.0)
+                mc.row_factory = sqlite3.Row
+                doc_conns.append((mc, True))
+            except Exception:
+                pass
+        doc_conns.append((conn, False))
+        loaded_ld = False
+        for dc, should_close in doc_conns:
+            try:
+                tbls = {str(r[0]) for r in dc.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+                tname = "local_documents" if "local_documents" in tbls else ("local_docs" if "local_docs" in tbls else "")
+                if not tname or loaded_ld:
                     continue
-                _add({
-                    "doc_id": _make_id("ldoc", rp),
-                    "source_kind": "local_doc",
-                    "collection": Path(rp).parts[0] if Path(rp).parts else "local",
-                    "title": _human_title_from_filename(Path(rp).name),
-                    "snippet": re.sub(r"\s+", " ", str(r["excerpt"] or ""))[:420],
-                    "rel_path": rp,
-                    "url": "",
-                    "tags": f"local document {r['doc_type'] or ''} {' '.join(Path(rp).parts[:-1])}",
-                    "license": "Local Vault File",
-                    "size_human": human_bytes(int(r["size_bytes"] or 0)) if r["size_bytes"] else "",
-                })
+                for r in dc.execute(f"SELECT rel_path, doc_type, size_bytes, excerpt FROM {tname} LIMIT 25000"):
+                    rp = str(r["rel_path"] or "")
+                    if not rp:
+                        continue
+                    _add({
+                        "doc_id": _make_id("ldoc", rp),
+                        "source_kind": "local_doc",
+                        "collection": Path(rp).parts[0] if Path(rp).parts else "local",
+                        "title": _human_title_from_filename(Path(rp).name),
+                        "snippet": re.sub(r"\s+", " ", str(r["excerpt"] or ""))[:420],
+                        "rel_path": rp,
+                        "url": "",
+                        "tags": f"local document {r['doc_type'] or ''} {' '.join(Path(rp).parts[:-1])}",
+                        "license": "Local Vault File",
+                        "size_human": human_bytes(int(r["size_bytes"] or 0)) if r["size_bytes"] else "",
+                    })
+                loaded_ld = True
+            finally:
+                if should_close:
+                    dc.close()
     except Exception:
         pass
 
@@ -1398,11 +1548,12 @@ def index_vault_vectors(
     catalog_file: Path | None = None,
     kiwix_url: str | None = None,
     seed_zim_topics: list[str] | None = None,
-    max_images: int = 25000,
-    max_texts: int = 40000,
+    max_images: int = 50000,
+    max_texts: int = 80000,
     extract_epub_images: bool = True,
+    incremental: bool = False,
 ) -> dict[str, Any]:
-    """Index ALL vault images AND paired text/audio knowledge into SQLite dense vectors (`vault.db`).
+    """Index ALL vault images AND paired text/audio knowledge into persistent `vault_vectors.sqlite`.
 
     Zero external Python dependencies; populates:
       - `vault_images` + `vault_images_fts` + `vault_images_vec`
@@ -1411,7 +1562,8 @@ def index_vault_vectors(
     """
     t0 = time.perf_counter()
     vp = Path(vault_dir).expanduser().resolve()
-    target_db = Path(db_path) if db_path else (vp / DEFAULT_DB_NAME)
+    target_db = default_vector_db_path(vp, db_path)
+    assert target_db is not None
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
     epub_extract_info = {"books_scanned": 0, "images_extracted": 0}
@@ -1667,16 +1819,33 @@ def index_vault_vectors(
             ))
 
         with conn:
-            conn.execute("DELETE FROM vault_text_vec")
-            conn.execute("DELETE FROM vault_text_vec_fts")
+            if not incremental:
+                conn.execute("DELETE FROM vault_text_vec")
+                conn.execute("DELETE FROM vault_text_vec_fts")
             if t_rows:
                 conn.executemany(
                     """INSERT INTO vault_text_vec (
                            doc_id, source_kind, collection, title, snippet, rel_path, url,
                            tags, license, size_human, model_id, dim, vector_blob, indexed_at
-                       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                       ON CONFLICT(doc_id) DO UPDATE SET
+                           source_kind=excluded.source_kind,
+                           collection=excluded.collection,
+                           title=excluded.title,
+                           snippet=excluded.snippet,
+                           rel_path=excluded.rel_path,
+                           url=excluded.url,
+                           tags=excluded.tags,
+                           license=excluded.license,
+                           size_human=excluded.size_human,
+                           model_id=excluded.model_id,
+                           dim=excluded.dim,
+                           vector_blob=excluded.vector_blob,
+                           indexed_at=excluded.indexed_at""",
                     t_rows,
                 )
+                if incremental:
+                    conn.executemany("DELETE FROM vault_text_vec_fts WHERE doc_id = ?", [(r[0],) for r in t_fts_rows])
                 conn.executemany(
                     """INSERT INTO vault_text_vec_fts (doc_id, title, snippet, tags, collection, rel_path)
                        VALUES (?, ?, ?, ?, ?, ?)""",
@@ -1713,6 +1882,7 @@ def index_vault_vectors(
 
     # Clear vector & probe caches so next search reloads fresh vectors immediately
     _VEC_CACHE.clear()
+    _NUMPY_CACHE.clear()
     _STACK_PROBE_CACHE.clear()
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
     return {
@@ -1736,10 +1906,49 @@ def index_vault_vectors(
     }
 
 
+def maybe_auto_reindex_vectors(
+    vault_dir: Path | None,
+    *,
+    catalog_file: Path | None = None,
+    min_interval_sec: float = 30.0,
+    on_log: Any = None,
+) -> dict[str, Any] | None:
+    """Non-fatal incremental post-sync vector refresh (opt out via `OKV_DISABLE_AUTO_REINDEX=1`)."""
+    if os.environ.get("OKV_DISABLE_AUTO_REINDEX", "").strip() in ("1", "true", "yes"):
+        return None
+    if not vault_dir:
+        return None
+    vp = Path(vault_dir).expanduser().resolve()
+    if not vp.exists():
+        return None
+    now_m = time.monotonic()
+    last_m = _AUTO_REINDEX_LAST.get(str(vp), 0.0)
+    if min_interval_sec > 0 and last_m and (now_m - last_m) < min_interval_sec:
+        return None
+    _AUTO_REINDEX_LAST[str(vp)] = now_m
+    try:
+        res = index_vault_vectors(
+            vp,
+            catalog_file=catalog_file,
+            extract_epub_images=False,
+            incremental=True,
+        )
+        if on_log:
+            on_log(
+                f"[vectors] auto-refreshed {res.get('total_images', 0):,} images + "
+                f"{res.get('text_vectors', 0):,} texts/audio in {Path(res['db_path']).name} ({res.get('elapsed_ms', 0)} ms)"
+            )
+        return res
+    except Exception as ex:
+        if on_log:
+            on_log(f"[vectors] auto-reindex skipped ({ex})")
+        return None
+
+
 def vector_db_status(vault_dir: Path | None, *, db_path: Path | None = None) -> dict[str, Any]:
     """Report vector database counts, SigLIP2 status, and offline Voice (TTS/STT) readiness."""
     vp = Path(vault_dir).expanduser().resolve() if vault_dir else None
-    target_db = Path(db_path) if db_path else ((vp / DEFAULT_DB_NAME) if vp else None)
+    target_db = default_vector_db_path(vp, db_path)
 
     counts = {
         "total_images": 0,
@@ -1888,7 +2097,7 @@ def vector_search_multimodal(
     t0 = time.perf_counter()
     q = (query or "").strip()
     vp = Path(vault_dir).expanduser().resolve() if vault_dir else None
-    target_db = Path(db_path) if db_path else ((vp / DEFAULT_DB_NAME) if vp else None)
+    target_db = default_vector_db_path(vp, db_path)
 
     st = vector_db_status(vp, db_path=target_db)
     if auto_index and vp and st.get("needs_index"):

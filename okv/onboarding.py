@@ -237,11 +237,20 @@ def _try_offline_extract_runtime(vault_dir: Path, kind: str, os_key: str, arch: 
     return None
 
 
-_NON_ZIM_DIRS = {"runtime", "software", "ai", "app", "site", "data", "scripts", "status", ".git", "__pycache__"}
+_NON_ZIM_DIRS = {
+    "runtime", "software", "ai", "app", "site", "data", "scripts", "status",
+    "media", "parity", "lan", "maps", ".git", "__pycache__",
+}
+_NON_ZIM_SUBDIRS = {
+    "archive-org", "pubmed-central-oa", "arxiv-stem-subset", "usgs-topo-quads",
+    "copernicus-dem-30", "pypi-github-dev-vault", "openalex-snapshot",
+    "debian-amd64-subset", "video", "3d-models", "polyhaven-visuals", "audio",
+    "hesperian-health-guides", "openstax", "kolibri", "argos-models",
+}
 
 
 def _fast_list_zims(vault_dir: Path | None) -> list[Path]:
-    """Quickly find `.zim` files on the vault without crawling tens of thousands of software/STL/skill files."""
+    """Quickly find `.zim` files on the vault without crawling tens of thousands of software/STL/skill/media files."""
     if not vault_dir or not vault_dir.exists():
         return []
     found: list[Path] = []
@@ -250,9 +259,18 @@ def _fast_list_zims(vault_dir: Path | None) -> list[Path]:
             if entry.is_file() and entry.suffix.lower() == ".zim":
                 found.append(entry)
             elif entry.is_dir() and entry.name.lower() not in _NON_ZIM_DIRS and not entry.name.startswith("."):
-                for sub in entry.rglob("*.zim"):
-                    if sub.is_file():
-                        found.append(sub)
+                for dirpath, dirnames, filenames in os.walk(entry):
+                    depth = len(Path(dirpath).relative_to(entry).parts)
+                    if depth >= 3:
+                        dirnames[:] = []
+                    else:
+                        dirnames[:] = [
+                            d for d in dirnames
+                            if d.lower() not in _NON_ZIM_DIRS and d.lower() not in _NON_ZIM_SUBDIRS and not d.startswith(".")
+                        ]
+                    for fn in filenames:
+                        if fn.lower().endswith(".zim"):
+                            found.append(Path(dirpath) / fn)
     except OSError:
         pass
     found.sort()
@@ -793,6 +811,36 @@ def inspect_dependencies(
         fix_hint="" if aria_path else "Optional: install aria2c or curl for faster multi-connection updates.",
     )
 
+    # 10b. Optional Offline SigLIP2 ONNX Neural Vision Wheels (from local PyPI vault)
+    wheels_dir = (vp / "tech" / "pypi-dev-vault" / "wheels") if vault_exists else None
+    has_wheels_dir = bool(wheels_dir and wheels_dir.is_dir())
+    s2_mods = {m: (importlib.util.find_spec(m) is not None) for m in ("onnxruntime", "numpy", "PIL")}
+    s2_missing = [pkg for mod, pkg in (("onnxruntime", "onnxruntime"), ("numpy", "numpy"), ("PIL", "pillow")) if not s2_mods[mod]]
+    if not s2_missing:
+        add_dep(
+            "siglip2_wheels", "SigLIP2 Neural Vision Wheels (onnxruntime / numpy / pillow)", "ai",
+            "ok",
+            "Installed — full pixel-level SigLIP2 ONNX visual search & numpy fast vector scoring active.",
+            installable=False,
+        )
+    elif has_wheels_dir:
+        add_dep(
+            "siglip2_wheels", "SigLIP2 Neural Vision Wheels (onnxruntime / numpy / pillow)", "ai",
+            "missing",
+            f"Missing {', '.join(s2_missing)} (pure-Python okv-dense-256 works now; offline wheels staged in tech/pypi-dev-vault/wheels).",
+            installable=True, default_select=False,
+            path=str(wheels_dir),
+            fix_hint=f"Run `okv onboard --vault \"{vp}\" --install siglip2_wheels` to install offline from tech/pypi-dev-vault/wheels.",
+        )
+    else:
+        add_dep(
+            "siglip2_wheels", "SigLIP2 Neural Vision Wheels (onnxruntime / numpy / pillow)", "ai",
+            "warning",
+            f"Optional: missing {', '.join(s2_missing)} for pixel-level SigLIP2 ONNX embeddings (pure-Python vectors work offline without them).",
+            installable=False,
+            fix_hint="Sync `pypi-github-dev-vault` to enable fully offline wheel installation.",
+        )
+
     # 11. OS Login Auto-Update Watcher (optional host integration)
     exe_cmd = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" -m okv.cli'
     autostart_info = generate_autostart_files(exe_cmd, root_dir=root)
@@ -1220,6 +1268,37 @@ def install_selected_dependencies(
                         exit_code=127,
                         stderr=f"Missing sd-cli in {vp / 'runtime' / host['os_key']}",
                         fix_hint=f"When online, run `okv download --ids {pkg_id} --dest \"{vp}\"` to enable offline FLUX/Z-Image/Qwen-Image generation.",
+                    )
+
+            elif did == "siglip2_wheels":
+                wheels_dir = (vp / "tech" / "pypi-dev-vault" / "wheels") if (vp and vp.exists()) else None
+                pkgs = ["onnxruntime", "numpy", "pillow"]
+                if not wheels_dir or not wheels_dir.is_dir():
+                    record(
+                        did, "SigLIP2 ONNX Wheels", "error",
+                        "Local wheelhouse tech/pypi-dev-vault/wheels not found on vault.",
+                        exit_code=2,
+                        fix_hint="Sync `pypi-github-dev-vault` onto this drive first.",
+                    )
+                    continue
+                cmd = [sys.executable, "-m", "pip", "install", "--no-index", "--find-links", str(wheels_dir), *pkgs]
+                if dry_run:
+                    record(did, "SigLIP2 ONNX Wheels", "dry_run", f"Would install {', '.join(pkgs)} offline from {wheels_dir}.", command=" ".join(cmd))
+                    continue
+                missing_now = [pkg for mod, pkg in (("onnxruntime", "onnxruntime"), ("numpy", "numpy"), ("PIL", "pillow")) if importlib.util.find_spec(mod) is None]
+                if not missing_now:
+                    record(did, "SigLIP2 ONNX Wheels", "skipped", "onnxruntime, numpy, and pillow are already installed.", command=" ".join(cmd))
+                    continue
+                cmd_m = [sys.executable, "-m", "pip", "install", "--no-index", "--find-links", str(wheels_dir), *missing_now]
+                proc = subprocess.run(cmd_m, capture_output=True, text=True, timeout=180)
+                if proc.returncode == 0:
+                    record(did, "SigLIP2 ONNX Wheels", "installed", f"Installed {', '.join(missing_now)} offline from local PyPI wheelhouse.", command=" ".join(cmd_m), stdout=proc.stdout, stderr=proc.stderr)
+                else:
+                    record(
+                        did, "SigLIP2 ONNX Wheels", "error",
+                        f"Offline wheel install failed for {', '.join(missing_now)} (check platform/Python ABI wheel availability in tech/pypi-dev-vault/wheels).",
+                        command=" ".join(cmd_m), exit_code=proc.returncode, stdout=proc.stdout, stderr=proc.stderr,
+                        fix_hint="Ensure matching OS/Python wheel files (e.g. cp312 win_amd64) are cached inside tech/pypi-dev-vault/wheels.",
                     )
 
             elif did == "autostart_watcher":

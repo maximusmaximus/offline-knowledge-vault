@@ -3,24 +3,9 @@
 # Every push to `main` automatically publishes this tracker to GitHub Pages (`site/data/gaps.json`).
 
 schema_version: 1
-updated_at: '2026-12-22'
+updated_at: '2026-12-31'
 gaps:
   # ==================== OPEN / ACTIVE WORKFLOW GAPS ====================
-  - id: gap-siglip2-onnx-wheels
-    title: Offline Python ML Wheel Bundle for Full Neural SigLIP2 Vision Search
-    category: ai-vector
-    status: in_progress
-    priority: high
-    summary: Built-in pure-Python dense vectors (`okv-dense-256`) work on every PC today, and SigLIP2 weights + tokenizer are bundled, but neural pixel-level image-to-image embeddings require offline `onnxruntime`, `numpy`, and `pillow` wheels installed from the drive.
-    workflow_impact: Without these wheels, visual search relies on captions, tags, sidecars, and concept clusters instead of raw image pixels.
-    how_to_fill: Finish syncing `pypi-github-dev-vault` (Option B), then run `pip install --no-index --find-links <vault>/tech/pypi-dev-vault/wheels onnxruntime numpy pillow` via `okv onboard`.
-    catalog_ids:
-      - img-siglip2-vision-onnx
-      - img-siglip2-text-onnx
-      - img-siglip2-tokenizer-json
-      - pypi-github-dev-vault
-    updated_at: '2026-12-22'
-
   - id: gap-pdf-embedded-images
     title: Embedded Image Extraction From Scanned PDF Manuals (Beyond EPUBs)
     category: ai-vector
@@ -61,17 +46,6 @@ gaps:
       - voice-whisper-large-v3-turbo
     updated_at: '2026-12-22'
 
-  - id: gap-post-sync-auto-reindex
-    title: Automatic Post-Sync Vector & FTS Re-Index Hook
-    category: workflow
-    status: open
-    priority: medium
-    summary: After background media, bulk, or 3D sync batches complete, users currently trigger `okv vector-index` or click "Index All Images & Texts" manually to refresh `vault.db`.
-    workflow_impact: Newly downloaded images and books sit on disk until the next manual vector re-index pass.
-    how_to_fill: Trigger an incremental `index_vault_vectors()` refresh automatically at the end of `sync_media_collection`, `sync_bulk_collection`, `sync_3d_collection`, and `TransferManager` jobs.
-    catalog_ids: []
-    updated_at: '2026-12-22'
-
   - id: gap-standard-ebooks-opds
     title: Automated Standard Ebooks OPDS & CoMaps/FAA Chart Syncers
     category: knowledge
@@ -86,29 +60,47 @@ gaps:
       - comaps
     updated_at: '2026-12-22'
 
-  - id: gap-8tb-option-b-fill
-    title: Ongoing 8 TB Drive Fill (Visual Archives, Audio, Bulk Science & Trade Packs)
+  - id: gap-8tb-tier-fill-phase2
+    title: 8 TB Drive Phase 2 Fill (Tier 1 IA/OpenAlex/Kolibri/APT/Wikidata, Tier 2 Visuals/Video/Argos & Tier 3 Torrents/PAR2)
     category: media
     status: in_progress
     priority: high
-    summary: Multi-terabyte background syncs are actively streaming Objaverse 3D, Birdsong, Wikimedia Commons (14 categories), Art Museums CC0, NASA Images, LibriVox, MIT OCW, USGS Topos, PyPI, Field Guides, and the 10 new Trade/Survival packs onto the 8 TB drive.
-    workflow_impact: Visual archives and newly added trade/K-12 book collections reach full offline depth as the background sync jobs finish.
-    how_to_fill: Monitor active sync logs (`okv-option-b-8tb.log`, `okv-field-guides-8tb.log`, `okv-gap-packs-8tb.log`, `okv-3d-sync-8tb.log`), then run `okv vector-index` and `okv doctor`.
+    summary: Following 100% completion of Option B, 3D models, field guides, and 10 trade/K-12 packs (4.71 TiB used), Phase 2 streams remaining catalog IA packs, OpenAlex, Kolibri Khan Academy, Wikidata, filtered amd64 APT/PyPI wheels, deepened visual archives, practical video, Argos Translate pairs, Qwen4 shard 2, Top Open Torrent payloads, and 5% bit-rot parity while preserving the 5% safety buffer.
+    workflow_impact: Brings the 8 TB vault drive to near-complete multi-modal, scholarly, video, multilingual, and bit-rot-protected depth.
+    how_to_fill: Run the resumable Phase 2 orchestrator across Tier 1 -> Tier 2 -> Tier 3, then verify with `okv parity verify` and `okv vector-search --status`.
     catalog_ids:
-      - wikimedia-commons-visual-pack
-      - images-art-museums-cc0
-      - images-nasa-library
-      - ia-blacksmith-welding-machining
-      - ia-carpentry-building-plumbing
-      - ia-veterinary-livestock-care
-      - ia-small-engines-tractors-diesel
-      - ia-water-wells-pumps-sanitation
-      - ia-radio-neets-electronics
-      - ia-textiles-soap-practical-chem
-      - ia-austere-trauma-wilderness-med
-      - ia-navigation-seamanship-knots
-      - ia-k12-homeschool-literacy
-    updated_at: '2026-12-22'
+      - ia-bitsavers
+      - ia-usda-nal
+      - ia-manuals-automotive
+      - openalex-snapshot
+      - kolibri-khan
+      - wikidata-truthy-nt
+    updated_at: '2026-12-31'
+
+  - id: gap-howto-video-library
+    title: Practical How-To & Open Educational Video Library
+    category: media
+    status: in_progress
+    priority: medium
+    summary: Text manuals and audio archives are comprehensive, while offline instructional video (welding, carpentry, engine teardown, medical procedures, grafting, MIT OCW lectures) is still thin.
+    workflow_impact: Visual learners benefit from step-by-step demonstrations alongside static diagrams and manuals.
+    how_to_fill: Mirror open-licensed Internet Archive & Kolibri/OCW instructional videos into `education/video/` and `survival/video/` during Phase 2 Tier 2.
+    catalog_ids:
+      - kolibri-khan
+      - mit-ocw-archive
+    updated_at: '2026-12-31'
+
+  - id: gap-torrent-payloads-stage
+    title: Adaptive Top Open Torrent Payloads Download (`torrents/payloads/`)
+    category: workflow
+    status: in_progress
+    priority: medium
+    summary: The adaptive torrent planner and manifests (`torrents-manifest.json`, `magnets.txt`) are staged on the drive, while downloaded payload files inside `torrents/payloads/` (Academic Torrents, non-English core ZIMs) are now being populated.
+    workflow_impact: Activates the scored Top Open Torrents catalog as real offline datasets and multilingual ZIMs on disk.
+    how_to_fill: Run `okv torrents sync --vault <VAULT_DIR>` (or HTTP/aria2c Tier 3 sync) with strict 5% headroom guard.
+    catalog_ids:
+      - aria2-windows
+    updated_at: '2026-12-31'
 
   - id: gap-android-lan-qr-pairing
     title: Android Companion APK QR Pairing & Scoped Bearer Token Storage
@@ -136,6 +128,79 @@ gaps:
     updated_at: '2026-12-24'
 
   # ==================== RECENTLY FILLED GAPS ====================
+  - id: gap-persistent-vectors-parity-multishard
+    title: Persistent `vault_vectors.sqlite`, Post-Sync Auto-Reindex, Multi-Shard GGUF Guard & Zero-Dep FEC Parity
+    category: ai-vector
+    status: filled
+    priority: high
+    summary: Split multimodal vectors & images out of rebuildable `vault.db` into persistent `vault_vectors.sqlite` (with legacy migration, `local_documents` bug fix, raised 100k doc cap, optional numpy matrix scoring & FTS5 pre-filter for 400k+ items), wired incremental `maybe_auto_reindex_vectors()` hooks into all syncers, added atomic multi-shard GGUF downloads (`-00001-of-NNNNN`), offline `siglip2_wheels` onboarding installer, and pure-Python Cauchy Reed-Solomon GF(2^8) + native `par2` bit-rot parity (`okv parity`).
+    workflow_impact: Resolved — `okv watch` rebuilds can no longer wipe indexed vectors, split LLMs fetch all shards atomically, and critical archives can self-heal bit-rot offline.
+    how_to_fill: Filled via `okv/vector_db.py`, `okv/database.py`, `okv/parity.py`, `okv/downloader.py`, `okv/pirateface.py`, `okv/onboarding.py`, and `okv parity`.
+    catalog_ids:
+      - llm-pf-qwen4-35b-a3b-gguf
+    updated_at: '2026-12-31'
+
+  - id: gap-post-sync-auto-reindex
+    title: Automatic Post-Sync Vector & FTS Re-Index Hook
+    category: workflow
+    status: filled
+    priority: medium
+    summary: Incremental `maybe_auto_reindex_vectors()` now runs automatically after `sync_media_collection`, `sync_bulk_collection`, `sync_3d_collection`, `sync_archive_collection`, and `TransferManager` jobs finish downloading new items (opt out via `OKV_DISABLE_AUTO_REINDEX=1`).
+    workflow_impact: Resolved — newly downloaded books, manuals, images, and audio appear immediately in zero-LLM vector search.
+    how_to_fill: Filled via `okv/vector_db.py` hooks in all sync modules.
+    catalog_ids: []
+    updated_at: '2026-12-31'
+
+  - id: gap-siglip2-onnx-wheels
+    title: Offline Python ML Wheel Bundle for Full Neural SigLIP2 Vision Search
+    category: ai-vector
+    status: filled
+    priority: high
+    summary: Added `siglip2_wheels` inspection and offline installer (`pip install --no-index --find-links tech/pypi-dev-vault/wheels onnxruntime numpy pillow`) into `okv onboard`, staged missing cp312 win_amd64 `numpy` + `onnxruntime` runtime deps (`flatbuffers`, `coloredlogs`, `humanfriendly`, `pyreadline3`), and verified full `--no-index` offline install (`onnxruntime 1.32.0`, `numpy 2.5.5`, `pillow 13.0.0`).
+    workflow_impact: Resolved — pixel-level SigLIP2 ONNX vision embeddings and numpy-accelerated vector matrix search install 100% offline from the drive.
+    how_to_fill: Run `okv onboard --vault <VAULT_DIR> --install siglip2_wheels` on any offline Windows/macOS/Linux host.
+    catalog_ids:
+      - img-siglip2-vision-onnx
+      - img-siglip2-text-onnx
+      - img-siglip2-tokenizer-json
+      - pypi-github-dev-vault
+    updated_at: '2026-12-31'
+
+  - id: gap-parity-bitrot-protection
+    title: Forward Error Correction (PAR2 / GF(2^8) Reed-Solomon) Bit-Rot Protection
+    category: hardware
+    status: filled
+    priority: high
+    summary: Added `okv/parity.py` and `okv parity generate|verify|repair|status` supporting native `par2` when available plus a zero-dependency pure-Python systematic Cauchy Reed-Solomon GF(2^8) `.okvpar` engine that detects bit-rot and repairs corrupted data shards bit-for-bit.
+    workflow_impact: Resolved — core databases, manifests, medical, survival, and reference archives are protected against silent storage bit-rot.
+    how_to_fill: Run `okv parity generate --vault <VAULT_DIR> --redundancy 0.05` and verify anytime with `okv parity verify --vault <VAULT_DIR>`.
+    catalog_ids: []
+    updated_at: '2026-12-31'
+
+  - id: gap-8tb-option-b-fill
+    title: 8 TB Drive Option B Fill (Visual Archives, Audio, Bulk Science, 3D & 15 Book/Trade Packs)
+    category: media
+    status: filled
+    priority: high
+    summary: Completed 19/19 Option B collections (1.73 TB), 3/3 3D libraries (128.5 GB / 17,009 models), 5/5 illustrated field guides & car manuals (108.5 GB), and 10/10 trade/vet/engine/water/radio/med/nav/K-12 packs (191.7 GB).
+    workflow_impact: Resolved — core multi-terabyte offline text, visual, audio, 3D, GIS, and practical trade libraries are fully populated on the 8 TB drive.
+    how_to_fill: Completed on 2026-12-28; continued via `gap-8tb-tier-fill-phase2`.
+    catalog_ids:
+      - wikimedia-commons-visual-pack
+      - images-art-museums-cc0
+      - images-nasa-library
+      - ia-blacksmith-welding-machining
+      - ia-carpentry-building-plumbing
+      - ia-veterinary-livestock-care
+      - ia-small-engines-tractors-diesel
+      - ia-water-wells-pumps-sanitation
+      - ia-radio-neets-electronics
+      - ia-textiles-soap-practical-chem
+      - ia-austere-trauma-wilderness-med
+      - ia-navigation-seamanship-knots
+      - ia-k12-homeschool-literacy
+    updated_at: '2026-12-31'
+
   - id: gap-lan-multiuser-rbac
     title: Offline LAN Sharing, Multi-User RBAC, Device Approval, Groups/Profiles, Caddy HTTPS & QR Join Cards
     category: workflow

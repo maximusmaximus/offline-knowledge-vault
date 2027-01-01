@@ -31,7 +31,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from . import DEFAULT_DB_NAME, human_bytes
+from . import DEFAULT_DB_NAME, DEFAULT_VECTOR_DB_NAME, human_bytes
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".svg"}
 SKIP_DIR_NAMES = {".git", "__pycache__", "node_modules", "runtime", "app", ".venv", "venv", ".pad"}
@@ -484,7 +484,7 @@ def index_vault_images(
 ) -> dict[str, Any]:
     """Scan local vault directories & optional running Kiwix ZIMs to populate `vault_images`."""
     vp = Path(vault_dir).expanduser().resolve()
-    idx = ImageSearchIndex(db_path or (vp / DEFAULT_DB_NAME))
+    idx = ImageSearchIndex(db_path or (vp / DEFAULT_VECTOR_DB_NAME))
     local_count = 0
     zim_count = 0
 
@@ -580,7 +580,7 @@ def search_offline_images(
     live_kiwix_fallback: bool = True,
 ) -> dict[str, Any]:
     """Search offline images via hybrid Dense Vector DB + SQLite FTS5 + visual archives + live Kiwix ZIMs."""
-    target_db = db_path or ((Path(vault_dir) / DEFAULT_DB_NAME) if vault_dir else None)
+    target_db = db_path or ((Path(vault_dir) / DEFAULT_VECTOR_DB_NAME) if vault_dir else None)
     idx = ImageSearchIndex(target_db) if target_db else None
     hits: list[dict[str, Any]] = []
     vector_used = False
@@ -1202,7 +1202,7 @@ def generate_offline_image(
     }
     out_png.with_suffix(".json").write_text(json.dumps(sidecar, indent=2), encoding="utf-8")
 
-    idx = ImageSearchIndex(vp / DEFAULT_DB_NAME)
+    idx = ImageSearchIndex(vp / DEFAULT_VECTOR_DB_NAME)
     image_id = idx.upsert_image({
         "source_kind": "generated",
         "path_or_url": rel,
