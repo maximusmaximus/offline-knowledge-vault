@@ -8,7 +8,7 @@ Download any kit interactively with the Setup Wizard (`okv serve` / `okv-app`) o
 
 The smallest complete offline kit: Wikipedia top ~50k articles (intro), medicine subset, Wikivoyage & Simple English Wiktionary without images, first-aid, water, food preservation, knots, camping & repair guides, an example Organic Maps region, Android APKs, PLUS a compact Gemma 3 270M GGUF offline AI model and both Windows & Linux llama.cpp + kiwix-tools runtimes.
 
-**25 items, 1.922 GB** (1,921,642,930 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.4 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
+**25 items, 1.922 GB** (1,921,652,807 bytes, decimal GB = 1.790 GiB). A 2 GB drive (2.0 GB decimal) keeps **78.3 MB (3.9%) free** for filesystem overhead, SQLite `vault.db`, and browser fallback files.
 
 | id | item | size (MB) | category |
 |---|---|---|---|
@@ -479,7 +479,7 @@ Adds all of Project Gutenberg, Stack Overflow, Khan Academy (Kolibri), whole-pla
 
 Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML dump, global terrain, planet geocoder, TED, Survivor Library, and every remaining large ZIM.
 
-**304 items, 2730.3 GB** (catalog sizes; leave 10% headroom for updates).
+**304 items, 2730.2 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -600,7 +600,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `tails-iso` | Tails Portable Amnesic Live Linux ISO (amd64) | 1.77 GB | software |
 | `systemrescue-iso` | SystemRescue Live Recovery ISO (amd64) | 1.35 GB | software |
 | `void-linux-xfce-iso` | Void Linux Xfce Live ISO (x86_64 · Non-Systemd Lightweight) | 1.35 GB | software |
-| `archlinux-iso` | Arch Linux Live/Install ISO (x86_64) | 1.24 GB | software |
+| `archlinux-iso` | Arch Linux Live/Install ISO (x86_64) | 1.20 GB | software |
 | `3d-kicad-packages3d` | KiCad Official 3D Electronic Component Models (STEP / WRL Library) | 1.10 GB | software |
 | `minicpm-o-45-vision-mmproj` | MiniCPM-o 4.5 Vision Projector (MiniCPM-o-4_5-vision-F16.gguf) | 1.02 GB | software |
 | `kicad-windows` | KiCad PCB Schematic & Layout EDA Suite — Windows (x64) | 0.91 GB | software |
@@ -613,7 +613,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `kiwix-apps` | Kiwix reader apps (desktop AppImage/Windows/macOS, Android APK) | 0.50 GB | software |
 | `freecad-windows` | FreeCAD Parametric 3D CAD Modeler — Windows (x64 Installer) | 451.8 MB | software |
 | `qwen3-vl-4b-mmproj` | Qwen 3 VL 4B Vision Projector (mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf) | 454.0 MB | software |
-| `calibre-macos` | Calibre eBook Library & Converter — macOS (Universal DMG) | 419.1 MB | software |
+| `calibre-macos` | Calibre eBook Library & Converter — macOS (Universal DMG) | 418.9 MB | software |
 | `blender-windows` | Blender 5.3 3D Creation Suite — Windows (x64 MSI) | 383.6 MB | software |
 | `libreoffice-windows` | LibreOffice Full Office Suite — Windows (x64 MSI) | 376.3 MB | software |
 | `joplin-windows` | Joplin Offline Markdown Note-Taking — Windows (Setup EXE) | 368.9 MB | software |
@@ -624,9 +624,9 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 | `z-image-vae-safetensors` | Z-Image-Turbo / FLUX.1 Shared VAE (ae.safetensors · Ungated) | 335.3 MB | software |
 | `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `libreoffice-macos-arm64` | LibreOffice Full Office Suite — macOS (Apple Silicon DMG) | 300.7 MB | software |
-| `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 296.9 MB | software |
+| `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 298.0 MB | software |
 | `tinycore-coreplus-iso` | Tiny Core Linux CorePlus ISO (Ultra-Tiny RAM-Bootable Linux) | 287.3 MB | software |
-| `calibre-linux` | Calibre eBook Library & Converter — Linux (x86_64 TXZ) | 249.7 MB | software |
+| `calibre-linux` | Calibre eBook Library & Converter — Linux (x86_64 TXZ) | 250.9 MB | software |
 | `kdenlive-linux-appimage` | Kdenlive Non-Linear Video Editor — Linux (x86_64 AppImage) | 214.3 MB | software |
 | `joplin-macos-arm64` | Joplin Offline Markdown Note-Taking — macOS (Apple Silicon DMG) | 212.1 MB | software |
 | `joplin-linux-appimage` | Joplin Offline Markdown Note-Taking — Linux (AppImage) | 207.4 MB | software |
@@ -792,7 +792,7 @@ Adds raw data for rebuilding everything: OSM planet, Wikidata, the enwiki XML du
 
 Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernicus 30 m global DEM, full Debian offline package mirror, all Geofabrik continents, T.REX ARMS Field Manual Vault (all formats: ZIM + Markdown + PDFs + EPUBs), PirateFace Top-5 Stock & Top-5 Uncensored GGUFs, Hermes Agent + offline image search (SigLIP2) & local image generation (FLUX.3 Klein, FLUX.2 Klein, Z-Image-Turbo, Qwen-Image-2.1), visual/medical/STEM video ZIMs, multilingual Wikipedias, and Linux/recovery ISOs.
 
-**371 items, 7065.8 GB** (catalog sizes; leave 10% headroom for updates).
+**371 items, 7065.7 GB** (catalog sizes; leave 10% headroom for updates).
 
 | id | item | size | category |
 |---|---|---|---|
@@ -962,7 +962,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `alpine-extended-iso` | Alpine Linux Extended ISO (x86_64 · Offline Rescue & Router OS) | 1.47 GB | software |
 | `systemrescue-iso` | SystemRescue Live Recovery ISO (amd64) | 1.35 GB | software |
 | `void-linux-xfce-iso` | Void Linux Xfce Live ISO (x86_64 · Non-Systemd Lightweight) | 1.35 GB | software |
-| `archlinux-iso` | Arch Linux Live/Install ISO (x86_64) | 1.24 GB | software |
+| `archlinux-iso` | Arch Linux Live/Install ISO (x86_64) | 1.20 GB | software |
 | `3d-kicad-packages3d` | KiCad Official 3D Electronic Component Models (STEP / WRL Library) | 1.10 GB | software |
 | `minicpm-o-45-vision-mmproj` | MiniCPM-o 4.5 Vision Projector (MiniCPM-o-4_5-vision-F16.gguf) | 1.02 GB | software |
 | `kicad-windows` | KiCad PCB Schematic & Layout EDA Suite — Windows (x64) | 0.91 GB | software |
@@ -976,7 +976,7 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `sd-cpp-windows-cuda12` | stable-diffusion.cpp — Windows x64 NVIDIA CUDA 12 | 469.1 MB | software |
 | `freecad-windows` | FreeCAD Parametric 3D CAD Modeler — Windows (x64 Installer) | 451.8 MB | software |
 | `qwen3-vl-4b-mmproj` | Qwen 3 VL 4B Vision Projector (mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf) | 454.0 MB | software |
-| `calibre-macos` | Calibre eBook Library & Converter — macOS (Universal DMG) | 419.1 MB | software |
+| `calibre-macos` | Calibre eBook Library & Converter — macOS (Universal DMG) | 418.9 MB | software |
 | `blender-linux` | Blender 5.3 3D Creation Suite — Linux (x64 TAR.XZ) | 405.9 MB | software |
 | `blender-windows` | Blender 5.3 3D Creation Suite — Windows (x64 MSI) | 383.6 MB | software |
 | `libreoffice-windows` | LibreOffice Full Office Suite — Windows (x64 MSI) | 376.3 MB | software |
@@ -989,10 +989,10 @@ Complete multi-terabyte civilization & AI vault: all 4 TB archives plus Copernic
 | `z-image-vae-safetensors` | Z-Image-Turbo / FLUX.1 Shared VAE (ae.safetensors · Ungated) | 335.3 MB | software |
 | `pocketpal-ai-apk` | PocketPal AI Android APK (Offline Local GGUF LLM Runner — Gemma / Qwen / Llama) | 304.9 MB | software |
 | `libreoffice-macos-arm64` | LibreOffice Full Office Suite — macOS (Apple Silicon DMG) | 300.7 MB | software |
-| `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 296.9 MB | software |
+| `calibre-windows` | Calibre eBook Library & Converter — Windows (64-bit MSI) | 298.0 MB | software |
 | `tinycore-coreplus-iso` | Tiny Core Linux CorePlus ISO (Ultra-Tiny RAM-Bootable Linux) | 287.3 MB | software |
 | `qwen-image-vae-safetensors` | Qwen-Image-2.1 Shared VAE (qwen_image_vae.safetensors · Ungated) | 254.0 MB | software |
-| `calibre-linux` | Calibre eBook Library & Converter — Linux (x86_64 TXZ) | 249.7 MB | software |
+| `calibre-linux` | Calibre eBook Library & Converter — Linux (x86_64 TXZ) | 250.9 MB | software |
 | `kdenlive-linux-appimage` | Kdenlive Non-Linear Video Editor — Linux (x86_64 AppImage) | 214.3 MB | software |
 | `joplin-macos-arm64` | Joplin Offline Markdown Note-Taking — macOS (Apple Silicon DMG) | 212.1 MB | software |
 | `obs-studio-macos` | OBS Studio Screen Recording & Capture — macOS (Apple Silicon DMG) | 209.7 MB | software |
